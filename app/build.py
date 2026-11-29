@@ -31,6 +31,16 @@ def entre(html, ini, fin, nuevo):
     return html[:a] + nuevo + html[b:]
 
 
+I18N_DIR = os.path.join(AQUI, "i18n")
+TITULOS = json.load(open(os.path.join(I18N_DIR, "titulos.json"), encoding="utf-8"))
+
+
+def traducido(idioma, fichero):
+    """Ruta relativa del cuaderno traducido (cuadernos/en/…), o None si todavía no existe."""
+    ruta = os.path.join(CUADERNOS, idioma, fichero)
+    return f"{idioma}/{fichero}" if os.path.exists(ruta) else None
+
+
 def temas_js():
     filas = []
     for f in sorted(glob.glob(os.path.join(CUADERNOS, "Tema_*.ipynb"))):
@@ -40,8 +50,11 @@ def temas_js():
         nb = nbformat.read(f, 4)
         titulo = re.search(r"Tema (\d+)\. (.+?)</font>", nb.cells[0].source).group(2)
         modulo = 1 if n <= 40 else 2 if n <= 80 else 3 if n <= 130 else 4 if n <= 190 else 5
-        filas.append(f"  {{n: {n}, u: '{modulo}', t: L({json.dumps(titulo, ensure_ascii=False)}), "
-                     f"cuaderno: colabGH({json.dumps(os.path.basename(f))}), video: ''}}")
+        en, pt = TITULOS.get(titulo, [titulo, titulo])
+        fich = os.path.basename(f)
+        args = ", ".join(json.dumps(x, ensure_ascii=False) for x in (fich, traducido("en", fich), traducido("pt", fich)))
+        filas.append(f"  {{n: {n}, u: '{modulo}', t: L({json.dumps(titulo, ensure_ascii=False)}, {json.dumps(en, ensure_ascii=False)}, {json.dumps(pt, ensure_ascii=False)}), "
+                     f"cuaderno: cuadernoL({args}), video: ''}}")
     assert len(filas) == 30, len(filas)
     return "const TEMAS = [\n" + ",\n".join(filas) + "\n];"
 
@@ -51,7 +64,16 @@ def misiones_js():
     for f in sorted(glob.glob(os.path.join(AQUI, "src", "*.js"))):
         partes.append(open(f, encoding="utf-8").read())
     js = "\n".join(partes)
-    return js.replace("/*@@TEMAS@@*/", temas_js())
+    # traducciones: misiones (TRX) e interfaz (se añaden a I18N.en / I18N.pt)
+    trx = json.load(open(os.path.join(I18N_DIR, "misiones.json"), encoding="utf-8"))
+    ui = json.load(open(os.path.join(I18N_DIR, "ui.json"), encoding="utf-8"))
+    f0 = "Tema_000_Guia_del_entorno_Google_Colab.ipynb"
+    for l in ("en", "pt"):
+        ui[l]["s.ruta.lede"] = ui[l]["s.ruta.lede"].replace("@@C0@@", "https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/" + (traducido(l, f0) or f0))
+    cabeza = ("const TRX = " + json.dumps(trx, ensure_ascii=False) + ";\n"
+              "Object.assign(I18N.en, " + json.dumps(ui["en"], ensure_ascii=False) + ");\n"
+              "Object.assign(I18N.pt, " + json.dumps(ui["pt"], ensure_ascii=False) + ");\n")
+    return cabeza + js.replace("/*@@TEMAS@@*/", temas_js())
 
 
 PINTA_AYUDA = r"""function pintaAyuda(m, p) {
@@ -70,7 +92,7 @@ def main():
     html = re.sub(r"<title>.*?</title>", "<title>Bioestadística · Bioestadística con Python e inteligencia artificial para Medicina</title>", html, count=1)
     html = sustituye(html, "<span>PyMed<em>IA</em></span>", "<span>Bio<em>estadística</em></span>")
     html = sustituye(html, 'const APP="pymedia";const APP_NAME="PyMedIA";const LOGO_ICON="cpu";const LANGS_ON=["es", "en", "pt"];',
-                     'const APP="bioestadistica";const APP_NAME="Bioestadística";const LOGO_ICON="cpu";const LANGS_ON=["es"];')
+                     'const APP="bioestadistica";const APP_NAME="Bioestadística";const LOGO_ICON="cpu";const LANGS_ON=["es", "en", "pt"];')
     html = re.sub(r'<p class="eyebrow" data-i18n="hero.eyebrow">.*?</p>',
                   '<p class="eyebrow" data-i18n="hero.eyebrow">Bioestadística (1964) · 2.º de Medicina · Universidad Miguel Hernández de Elche</p>', html, count=1)
     html = re.sub(r'<h1 data-i18n="hero.h1">.*?</h1>',
@@ -78,7 +100,7 @@ def main():
     html = re.sub(r'<p class="lede" data-i18n="hero.lede">.*?</p>',
                   '<p class="lede" data-i18n="hero.lede">Tres misiones por cada uno de los 30 temas: una básica sin ayuda, una clínica con pistas y un reto con asistente de IA. Escribes Python real en tu navegador, el código lo corrige, te explica tus fallos típicos y genera el informe de evaluación continua.</p>', html, count=1)
     html = re.sub(r'<p class="fa-idea">.*?</p>',
-                  '<p class="fa-idea">Práctica de los 30 cuadernos de Colab de la asignatura (CC BY 4.0). Motor de corrección basado en PyMedIA, del mismo autor.</p>', html, count=1)
+                  '<p class="fa-idea" data-i18n="fa.idea">Práctica de los 30 cuadernos de Colab de la asignatura (CC BY 4.0). Motor de corrección basado en PyMedIA, del mismo autor.</p>', html, count=1)
     html = re.sub(r'<p class="sh-lede" data-i18n="s.ruta.lede">.*?</p>',
                   '<p class="sh-lede" data-i18n="s.ruta.lede">Los 30 temas de la asignatura en sus 5 módulos. Cada tema enlaza a su cuaderno de Colab y a su presentación de clase, y tiene tres misiones: básica (sin ayuda), clínica (con pistas) y reto (con asistente). Antes de empezar: Tema 0, guía del entorno (<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_blank" rel="noopener">cuaderno ↗</a> · <a href="presentaciones/tema_000.html" target="_blank" rel="noopener">presentación ↗</a> · <a href=\"videos/ver.html?t=0\" target=\"_blank\" rel=\"noopener\">vídeo ↗</a>).</p>', html, count=1)
     html = re.sub(r'<footer class="fa-foot"><hr><p><b>PyMedIA</b>',
@@ -93,9 +115,9 @@ def main():
 
     # ── enlaces a la página de cuadernos ──
     html = sustituye(html, '<button class="tb-btn" id="btnIA" type="button">',
-                     '<a class="tb-btn" href="cuadernos.html" style="text-decoration:none"><svg class="i"><use href="#i-doc"/></svg><span class="lbl">Cuadernos</span></a><button class="tb-btn" id="btnIA" type="button">')
+                     '<a class="tb-btn" href="cuadernos.html" style="text-decoration:none"><svg class="i"><use href="#i-doc"/></svg><span class="lbl" data-i18n="nav.cuadernos">Cuadernos</span></a><button class="tb-btn" id="btnIA" type="button">')
     html = sustituye(html, '<span data-i18n="s.ejemplo">Ver un ejemplo</span></button>',
-                     '<span data-i18n="s.ejemplo">Ver un ejemplo</span></button><a class="btn btn-ghost btn-big" href="cuadernos.html" style="text-decoration:none"><svg class="i"><use href="#i-doc"/></svg><span>Cuadernos de Colab</span></a>')
+                     '<span data-i18n="s.ejemplo">Ver un ejemplo</span></button><a class="btn btn-ghost btn-big" href="cuadernos.html" style="text-decoration:none"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="btn.cuadernos">Cuadernos de Colab</span></a>')
 
     # ── temas y misiones ──
     html = entre(html, "/* ── mapa de temas del Módulo 1", "/* ══ runner.js", misiones_js() + "\n\n")
@@ -107,6 +129,7 @@ def main():
 
     # ── interfaz ──
     html = sustituye(html, "${esc(t('Unidad {0}', u.u))}", "${esc(t('Módulo {0}', u.u))}")
+    html = sustituye(html, '<a href="${x.cuaderno}" target="_blank" rel="noopener">${esc(t(\'Cuaderno de Colab\'))}', '<a href="${txt(x.cuaderno)}" target="_blank" rel="noopener">${esc(t(\'Cuaderno de Colab\'))}')
     html = sustituye(html, """<a href="${videoUrl(x.video)}" target="_blank" rel="noopener">${esc(t('Vídeo'))} ↗</a>""",
                      """<a href="presentaciones/tema_${String(x.n).padStart(3, '0')}.html" target="_blank" rel="noopener">${esc(t('Presentación'))} ↗</a> · <a href="videos/ver.html?t=${x.n}" target="_blank" rel="noopener">${esc(t('Vídeo'))} ↗</a>""")
     html = re.sub(r"const REFUERZO = \{.*?\};", "const REFUERZO = refuerzos();", html, count=1)
@@ -117,6 +140,8 @@ def main():
     html = sustituye(html, "abreMision('m20-1', {ejemplo: true})", "abreMision(EJEMPLO.id, {ejemplo: true})")
     html = re.sub(r"const EJ_CODIGO = .*?;\n", "const EJ_CODIGO = EJEMPLO.code;\n", html, count=1)
     html = re.sub(r"<p>Responde a las cuatro preguntas\.", "<p>Responde a todas las preguntas.", html, count=1)
+    html = sustituye(html, "<p>Answer the four questions.", "<p>Answer all the questions.")
+    html = sustituye(html, "<p>Responda às quatro perguntas.", "<p>Responda a todas as perguntas.")
     html = entre(html, "function pintaAyuda(m, p) {", "  $('btnPista').onclick", PINTA_AYUDA)
     html = sustituye(html, "$('mSub').textContent = t('Tema {0} · {1} · Nivel {2}', m.tema, txt(tm.t), m.nivel);",
                      "$('mSub').textContent = t('Tema {0} · {1} · {2}', m.tema, txt(tm.t), t(NOM_NIVEL[m.nivel]));")

@@ -9,7 +9,7 @@ const trozo = (a, b) => js.slice(js.indexOf(a), js.indexOf(b));
 const codigo = [
   "const esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));",
   'const chunk = (a, n) => { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };',
-  'let S = {prog: {}};',
+  'let S = {prog: {}}; const I18N = {en: {}, pt: {}};',
   trozo('const L = (es, en, pt)', '/* ══ runner.js'),
   'module.exports = {MIS, instancia, buildSpec, semillaDe};'
 ].join('\n');

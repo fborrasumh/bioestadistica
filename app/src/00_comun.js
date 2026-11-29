@@ -2,12 +2,14 @@
    Todos los datos son SINTÉTICOS y los nombres, inventados. ══ */
 const REPO_URL = 'https://github.com/fborrasumh/bioestadistica';
 const colabGH = f => `https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/${f}`;
+/* cuaderno en cada idioma: cuadernos/en/ y cuadernos/pt/ (si todavía no existe, el español) */
+const cuadernoL = (es, en, pt) => L(colabGH(es), colabGH(en || es), colabGH(pt || es));
 const UNIDADES = [
-  {u: '1', t: L('Descubriendo Python'), url: REPO_URL},
-  {u: '2', t: L('Programando con IA'), url: REPO_URL},
-  {u: '3', t: L('Procesado inicial de datos'), url: REPO_URL},
-  {u: '4', t: L('Probabilidad'), url: REPO_URL},
-  {u: '5', t: L('Generalización de conclusiones'), url: REPO_URL}
+  {u: '1', t: L('Descubriendo Python', 'Discovering Python', 'Descobrindo o Python'), url: REPO_URL},
+  {u: '2', t: L('Programando con IA', 'Programming with AI', 'Programando com IA'), url: REPO_URL},
+  {u: '3', t: L('Procesado inicial de datos', 'Initial data processing', 'Processamento inicial de dados'), url: REPO_URL},
+  {u: '4', t: L('Probabilidad', 'Probability', 'Probabilidade'), url: REPO_URL},
+  {u: '5', t: L('Generalización de conclusiones', 'Generalising conclusions', 'Generalização de conclusões'), url: REPO_URL}
 ];
 /*@@TEMAS@@*/
 const videoUrl = id => id;
@@ -38,7 +40,21 @@ const nn = num;
 const ARR = (nombre, v, n = 10) => pyLista(nombre, v, n);
 
 /* ── atajos para escribir misiones en español (los otros idiomas caen al español) ── */
-const E = s => L(s);
+/* E(): el texto en español y sus traducciones de i18n/misiones.json (TRX, lo inyecta build.py).
+   Si una cadena lleva números variables, se busca su plantilla con {0}, {1}…; si solo tiene números, se cambia la coma decimal en inglés. */
+const _NUM = /\d+(?:[.,]\d+)*/g;
+const _enNum = x => x.replace(/(\d),(\d)/g, '$1.$2');
+function E(s) {
+  if (typeof s !== 'string') return L(s);
+  let t = TRX[s];
+  if (!t) {
+    const nums = []; const k = s.replace(_NUM, m => { nums.push(m); return `{${nums.length - 1}}`; });
+    const p = nums.length ? TRX[k] : null;
+    if (p) t = p.map((x, j) => x.replace(/\{(\d+)\}/g, (_, i) => j === 0 ? _enNum(nums[+i]) : nums[+i]));
+    else if (nums.length && !/[A-Za-zÁÉÍÓÚáéíóúñ]{2}/.test(s)) t = [_enNum(s), s];
+  }
+  return t ? L(s, t[0], t[1]) : L(s);
+}
 /* test de 4 preguntas: cada pregunta [enunciado, [correcta, distractor, distractor, distractor], explicación]; la app baraja las opciones */
 function QZ(id, tema, nivel, titulo, preguntas, pistas = []) {
   return M({id, tema, k: 'quiz', nivel, t: E(titulo),
