@@ -7,6 +7,7 @@ Materiales de la asignatura Bioestadística (código 1964) del Grado en Medicina
 ## Contenido del repositorio
 
 - `cuadernos/`: el Tema 0 (guía de Colab, lectura previa) y los 30 cuadernos de Google Colab, uno por tema (Tema 10 a Tema 300), cada uno para una sesión de 50 minutos.
+- `cuadernos/en/` y `cuadernos/pt/`: los mismos cuadernos en inglés y en portugués, con las figuras traducidas (`figuras/en/`, `figuras/pt/`) y enlaces a la app en su idioma (`?lang=en`, `?lang=pt`). Se generan con `scripts/traduce_cuaderno.py` a partir de las traducciones de `traducciones/` (una por tema y la común de la plantilla); las figuras, con `scripts/figuras_i18n.py` y el diccionario `figuras/i18n/`. La app (selector de idioma) y `cuadernos.html` enlazan a la versión de cada idioma.
 - `scripts/`: los scripts que generan cada cuaderno a partir de una plantilla común.
 - `cuadernos.html`: página con los 31 cuadernos (abrir en Colab, ver en GitHub, practicar en la app), con buscador; se enlaza desde la barra superior y la portada de la app; su botón «Practicar en la app» abre la ruta en las misiones del tema con el enlace directo `index.html#tema-150` (sirve para cualquier tema: `#tema-10` … `#tema-300`) y se regenera con `scripts/pagina_cuadernos.py`.
 - `index.html`: la app **Bioestadística** (se publica en https://fborrasumh.github.io/bioestadistica/ al activar GitHub Pages).

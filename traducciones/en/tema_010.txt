@@ -1,0 +1,413 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_010_Introduccion_bioestadistica_computacional.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 10. Introduction to computational biostatistics in health sciences: the Google Colab environment and artificial intelligence assistants</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 1. Discovering Python**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 10](https://fborrasumh.github.io/bioestadistica/#tema-10)
+
+**Prerequisite:** having worked through [Topic 0. Guide to the working environment](https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_000_Guia_del_entorno_Google_Colab.ipynb).
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Explain what biostatistics contributes to clinical practice and evidence-based medicine.
+2. Distinguish population, sample, parameter and statistic in a clinical problem.
+3. Classify clinical variables by type and measurement scale.
+4. Identify the main sources of data in health sciences.
+5. Run and document simple clinical calculations in a Colab notebook.
+6. Use an artificial intelligence assistant safely: no patient data, no exposed access key, and always checking its answer.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Tour of the notebook | 5 |
+| 4. Demonstration: clinical calculations in Python | 15 |
+| 5. Practice in the Biostatistics app | 10 |
+| 6. Self-assessment | 5 |
+
+Sections marked **going further** are not covered in class: they are study material.
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">From Carmen to 3,000 patients</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_escala.png" width="780" alt="From Carmen to 3,000 patients"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>With <b>one</b> patient, clinical judgement decides: 148/92 mmHg is hypertension.</li><li>With <b>3,000</b> patients the questions change: what proportion is controlled? does the programme work?</li><li>Answering them takes data, statistics and, today, code.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Question for the class:</b> How would you know whether hypertension control in your health centre has improved this year?</p></div>
+=== [11]
+In a Primary Care clinic, **Carmen**, aged 58 (a synthetic patient), is seen. The nurse records:
+
+| Item | Value |
+| --- | --- |
+| Weight | 68 kg |
+| Height | 1.63 m |
+| Blood pressure | 148/92 mmHg |
+| Fasting glucose | 112 mg/dL |
+| Smoker | Yes |
+| Dyspnoea grade (mMRC scale, 0 to 4) | 1 |
+| Hospital admissions in the last year | 0 |
+
+With these data, the doctor decides using clinical judgement. Blood pressure is in the hypertension range (≥ 140/90 mmHg). Fasting glucose between 100 and 125 mg/dL indicates impaired fasting glucose.
+
+But the health centre looks after **3,000 people with hypertension**, and the questions change scale:
+
+- What proportion have their blood pressure under control?
+- Is control worse in smokers than in non-smokers, or is the difference due to chance?
+- Has control improved since the protocol was changed?
+
+Answering requires **turning clinical records into data**, **summarising them** and **quantifying uncertainty**. That is what biostatistics is about, and in this course we will do it with code.
+=== [13]
+### <font color='steelblue'>2.1 Biostatistics and evidence-based medicine</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_e2_1.png" width="760" alt="Venn diagram: the clinical decision combines scientific evidence, clinical experience and patient values; biostatistics contributes describing, measuring uncertainty and generalising.">
+=== [15]
+**Biostatistics** is the application of statistical methods to the life and health sciences. It provides the tools to:
+
+- **Describe** what is observed in a group of patients.
+- **Measure the uncertainty** of any conclusion drawn from data.
+- **Generalise** what is observed in a group to the population it comes from.
+
+**Evidence-based medicine** combines the best available scientific evidence with clinical experience and patient values. Almost all that evidence rests on biostatistical methods: for example, the efficacy of a drug, the reliability of a diagnostic test or the reference values of a lab test. Without biostatistics you cannot read a scientific paper critically.
+=== [16]
+### <font color='steelblue'>2.2 Population, sample, parameter and statistic</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Population and sample, parameter and statistic</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_poblacion.png" width="780" alt="Population and sample, parameter and statistic"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The <b>population</b> is the whole group of interest; it can almost never be measured in full.</li><li>The <b>sample</b> is the part that is measured: it yields a <b>statistic</b> (x̄, p̂).</li><li>Inference uses the statistic to estimate the population <b>parameter</b> (μ, p).</li></ul></div>
+=== [19]
+| Concept | Definition | In Carmen's case |
+| --- | --- | --- |
+| **Population** | The complete set of individuals about which we want to conclude | All people with hypertension in the health department |
+| **Sample** | The subset of the population actually studied | 300 patients with hypertension from the centre, chosen at random |
+| **Parameter** | Numerical value describing the population (almost always unknown) | True proportion of patients with controlled blood pressure |
+| **Statistic** | Numerical value calculated in the sample | Proportion of controlled patients among the 300 studied |
+
+Inferential statistics, covered in Module 5, lets us move from the statistic to the parameter with a known margin of error.
+=== [20]
+### <font color='steelblue'>2.3 Types of variables</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">What type of variable each item is</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_variables.png" width="780" alt="What type of variable each item is"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The type of variable decides how it is summarised, how it is plotted and which test is used.</li><li>Ordinal is not quantitative: between NYHA II and III there is no «one unit».</li></ul></div>
+=== [23]
+Each recorded characteristic of a patient is a **variable**. Its type determines how it is summarised, how it is plotted and which statistical test is used.
+
+| Type | Subtype | Feature | Examples |
+| --- | --- | --- | --- |
+| Quantitative | Continuous | Can take any value in an interval | Weight, height, glucose, blood pressure |
+| Quantitative | Discrete | Takes whole values, usually counts | Admissions in the last year, number of children |
+| Qualitative | Nominal | Categories with no order | Blood group, sex, smoker (yes/no) |
+| Qualitative | Ordinal | Categories with a natural order | mMRC dyspnoea, tumour stage, Glasgow scale in bands |
+
+A qualitative variable with only two categories (smoker yes/no, cured yes/no) is called **dichotomous** or **binary**. It is the most common kind in clinical trials.
+
+A **derived variable** is calculated from others: BMI is obtained from weight and height.
+=== [24]
+### <font color='steelblue'>2.4 Why program</font>
+=== [25]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_e2_4.png" width="760" alt="Comparison of spreadsheet and code on reproducibility, scalability and traceability.">
+=== [26]
+A spreadsheet is enough for 30 patients. For 3,000, or to repeat the same analysis every month with new data, code offers three advantages:
+
+- **Reproducibility:** anyone can repeat the analysis and get the same result.
+- **Scalability:** the same code works for 30 or for 300,000 patients.
+- **Traceability:** every step is written down and can be reviewed, like a protocol.
+=== [27]
+### <font color='steelblue'>2.5 Artificial intelligence: three rules</font>
+=== [28]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Three rules for working with AI</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_normas_ia.png" width="780" alt="Three rules for working with AI"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>AI is an everyday working tool in this course.</li><li>These three rules apply in every topic and in the Colab exams.</li></ul></div>
+=== [30]
+Colab and the Biostatistics app include assistants based on **large language models** (LLMs). They write and explain code quickly, but **they can be wrong with complete confidence**, in statistics too. In Topic 80 we will study why.
+
+1. **Never** enter real patient data (Regulation (EU) 2016/679 on data protection, and professional confidentiality).
+2. The **access key** is personal, like a password: it is stored in Secrets, never in the code.
+3. **Every answer is checked**: run it, test it on a known case and understand it line by line.
+=== [31]
+### <font color='steelblue'>Going further: data sources in health sciences</font>
+=== [32]
+| Source | Example | Advantage | Limitation |
+| --- | --- | --- | --- |
+| Electronic health record | Primary Care records | Large volume and real-world practice data | Incomplete data or data recorded with different criteria |
+| Population registries | Cancer and mortality registries | Coverage of a whole population | Few variables per patient |
+| Health surveys | Spanish National Health Survey | Information on the general population | Self-reported, not measured, data |
+| Clinical trials | Comparison of two treatments | Maximum control of bias | Selected patients, not always representative |
+| Open data | Data portals of health agencies | Free, reusable access | Their quality and licence must be checked |
+
+In this course we will work with **synthetic data** (computer-generated with realistic features) and with **open data**. Never with data on identifiable patients.
+=== [33]
+## <font color='steelblue'>3. Tour of the notebook (5 min)</font>
+=== [34]
+Quick review of what was covered in Topic 0:
+
+1. Check that you are in **your copy**. It must be in your Drive. If you have already renamed it, its name does not start with *Copy of*.
+2. Open the **table of contents** in the sidebar and find section 4.
+3. Run the next cell and look at the number that appears on its left.
+4. Run it again: the number increases, because it shows the order of execution.
+=== [35]
+print("My Biostatistics notebook is ready")
+=== [36]
+## <font color='steelblue'>4. Demonstration: clinical calculations in Python (15 min)</font>
+=== [37]
+### <font color='steelblue'>4.1 Body mass index</font>
+=== [38]
+$$\text{BMI} = \frac{\text{weight (kg)}}{\text{height (m)}^2}$$
+
+Each value is stored in a **variable** whose name says what it is and its unit. In Python, powers are written `**` and the decimal separator is the **point**. (Variable names in these notebooks are kept in Spanish: `peso_kg` is weight and `talla_m` is height.)
+=== [39]
+# Data for patient Carmen (synthetic)
+peso_kg = 68
+talla_m = 1.63
+
+imc = peso_kg / talla_m ** 2
+imc
+=== [40]
+To show the result rounded and with its unit we use a **formatted string** (*f-string*): `{imc:.1f}` inserts the value with one decimal.
+=== [41]
+print(f"Carmen's BMI: {imc:.1f} kg/m²")
+=== [42]
+**Interpretation:** according to the World Health Organization, a BMI between 25.0 and 29.9 kg/m² corresponds to overweight.
+=== [43]
+### <font color='steelblue'>4.2 Mean arterial pressure</font>
+=== [44]
+Mean arterial pressure (MAP) estimates the perfusion pressure of the organs:
+
+$$\text{MAP} \approx \text{DBP} + \frac{\text{SBP} - \text{DBP}}{3}$$
+
+Parentheses fix the order of operations, just as in mathematics.
+=== [45]
+pas_mmHg = 148   # systolic blood pressure
+pad_mmHg = 92    # diastolic blood pressure
+
+pam_mmHg = pad_mmHg + (pas_mmHg - pad_mmHg) / 3
+print(f"Mean arterial pressure: {pam_mmHg:.0f} mmHg")
+=== [46]
+### <font color='steelblue'>4.3 Body surface area</font>
+=== [47]
+Body surface area is used to adjust the dose of many drugs, such as chemotherapy. The Mosteller formula is:
+
+$$\text{BSA (m}^2) = \sqrt{\frac{\text{height (cm)} \times \text{weight (kg)}}{3600}}$$
+
+The square root is obtained by raising to 0.5. Note that this formula uses height **in centimetres**: that is why the variable carries the unit in its name.
+=== [48]
+talla_cm = talla_m * 100
+superficie_corporal_m2 = (talla_cm * peso_kg / 3600) ** 0.5
+print(f"Body surface area: {superficie_corporal_m2:.2f} m²")
+=== [49]
+### <font color='steelblue'>4.4 Changing units</font>
+=== [50]
+Glucose is expressed in mg/dL in Spain and in mmol/L in other countries and in many papers. To go from mg/dL to mmol/L, divide by 18 (roughly the molar mass of glucose divided by 10).
+=== [51]
+glucemia_mg_dl = 112
+glucemia_mmol_l = glucemia_mg_dl / 18
+print(f"Glucose: {glucemia_mg_dl} mg/dL = {glucemia_mmol_l:.1f} mmol/L")
+=== [52]
+### <font color='steelblue'>4.5 Checking a result</font>
+=== [53]
+Before trusting a calculation, your own or the assistant's, check it against a value you know. The comparison `==` returns `True` or `False`.
+
+We worked out by hand that Carmen's BMI is 25.6 kg/m². Let's check:
+=== [55]
+### <font color='steelblue'>4.6 A look at where the course is going</font>
+=== [56]
+The next cell generates **200 synthetic patients** and compares systolic blood pressure in smokers and non-smokers. **You do not need to understand this code yet.** By the end of Module 3 you will be able to write it. In Module 5 you will be able to decide whether the difference is real or due to chance.
+=== [57]
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(seed=1964)
+pacientes = pd.DataFrame({
+    "edad": rng.integers(40, 80, size=200),
+    "fumador": rng.choice(["sí", "no"], size=200, p=[0.3, 0.7]),
+    "pas_mmHg": rng.normal(135, 15, size=200).round(),
+})
+
+# edad = age, fumador = smoker (sí/no), pas_mmHg = systolic blood pressure
+pacientes.groupby("fumador")["pas_mmHg"].describe().round(1)
+=== [58]
+### <font color='steelblue'>4.7 The access key, without exposing it</font>
+=== [59]
+If you have already stored your key in **Secrets** (next section), this cell checks whether it exists without showing it. It looks for the two names we will use in the course: `GEMINI_API_KEY` and `OPENAI_API_KEY`.
+=== [60]
+for nombre in ["GEMINI_API_KEY", "OPENAI_API_KEY"]:
+    try:
+        from google.colab import userdata
+        clave = userdata.get(nombre)
+        print(f"{nombre}: configured")
+    except Exception as error:
+        print(f"{nombre}: not configured ({type(error).__name__})")
+=== [61]
+### <font color='steelblue'>Going further: how to get an access key (API key)</font>
+=== [62]
+For the course, **one** key is enough. We recommend **Google Gemini**, which has a free tier with no credit card. **OpenAI** is paid and optional.
+
+| | Google Gemini | OpenAI |
+| --- | --- | --- |
+| Cost | Free tier with usage limits; no card required | Paid: credits are bought in advance (minimum 5 dollars) |
+| Where to get it | Google AI Studio (aistudio.google.com) | OpenAI platform (platform.openai.com) |
+| Secret name in Colab | `GEMINI_API_KEY` | `OPENAI_API_KEY` |
+| Age requirement | 18 years | According to its terms of use |
+
+#### Option A. Free Google Gemini key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/) with your Google account and accept the terms of use.
+2. Click **Get API key** in the side menu.
+3. Click **Create API key**. If asked, choose to create it in a new project: AI Studio sets it up for you.
+4. Copy the key and store it in the Colab **Secrets** panel with the name `GEMINI_API_KEY` (steps at the end of this section).
+5. Check in the list of keys that the project appears as *Free*. Do not turn on billing: it is not needed for the course.
+
+If a notice says the free tier is not available for your project, create the key in another project. If the problem persists, ask the lecturer. Do not turn on billing to solve it.
+
+#### Option B. Paid OpenAI key
+
+1. Go to the [OpenAI platform](https://platform.openai.com/) with your account. A ChatGPT account works for signing in, but the API is paid separately. A ChatGPT subscription does not include API use.
+2. In the **Billing** section, add a payment method and buy the minimum amount of credits.
+3. **Turn off auto-reload**, which is on by default, so you are not charged without noticing. Credits expire after a year and are not refunded.
+4. In **API keys**, click **Create new secret key** and give it a name. Copy it at that moment: it is not shown again.
+5. Store it in Colab **Secrets** with the name `OPENAI_API_KEY`.
+
+#### Storing the key in Colab
+
+1. Open the **Secrets** panel (key icon in the left sidebar).
+2. Click **Add new secret**.
+3. Type the exact name (`GEMINI_API_KEY` or `OPENAI_API_KEY`) and paste the key as the value.
+4. Turn on the notebook access switch.
+5. Run the cell in section 4.7 to check it.
+
+#### Safety rules
+
+- The key is personal: it is not shared, not written in code and not sent by email or messaging.
+- Do you think someone has seen your key? **Delete it** in AI Studio or on the OpenAI platform and create another.
+- The terms of these services forbid using them in real clinical practice or to give medical advice. In the course we use them only to learn, with synthetic data.
+- Neither the free nor the paid tier authorises sending patient data.
+=== [63]
+### <font color='steelblue'>4.8 Asking the assistant for help safely</font>
+=== [64]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_esquema.png" width="760" alt="Flow: write the request; if it identifies someone, remove the data; ask for code and explanation; compare with a known case.">
+=== [65]
+| Inappropriate request | Appropriate request |
+| --- | --- |
+| «Calculate the BMI of Carmen López, record no. 123456, who weighs 68 kg and is 1.63 m tall» | «Write in Python the BMI calculation from two variables, peso_kg and talla_m, and explain each line» |
+| Identifies a person and asks only for a number | Identifies nobody, asks for code and explanation, and the result can be checked |
+
+**Try it:** open the Colab assistant and ask it for body surface area with the Mosteller formula. Compare its result with the one in section 4.3. If they do not match, find out why before accepting either version.
+=== [67]
+**Using a decimal comma.** In Python, `1,63` is not a number: it is a pair of values (1 and 63). Run the cell and look at the result.
+=== [69]
+**Mixing units.** If height is written in centimetres (163) in the BMI formula, the result is 10,000 times smaller. Putting the unit in the name (`talla_m`, `talla_cm`) prevents the error.
+
+**Forgetting parentheses.** `92 + 148 - 92 / 3` is not mean arterial pressure: Python divides before adding.
+=== [70]
+print("Without parentheses:", 92 + 148 - 92 / 3)
+print("With parentheses:", 92 + (148 - 92) / 3)
+=== [71]
+**Running cells out of order.** If a cell uses a variable before the cell that defines it has been run, Python responds with `NameError`.
+
+**Mixing up upper and lower case.** `Peso_kg` and `peso_kg` are different variables.
+
+**Exposing the access key** by writing it in a cell and then sharing the notebook.
+=== [72]
+## <font color='steelblue'>5. Practice in the Biostatistics app (10 min)</font>
+=== [73]
+Open **[unit 10 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** classify the variables of a synthetic clinical record by type and measurement scale.
+2. **Clinical mission (with hints):** calculate a patient's BMI, mean arterial pressure and body surface area, and write their interpretation.
+3. **Challenge mission (with assistant):** set up the assistant with your key, review what data are sent and check the code it suggests.
+
+When you finish, export the **unit report**: it is part of the integrative case study (25 % of the grade).
+=== [74]
+## <font color='steelblue'>6. Self-assessment (5 min)</font>
+=== [75]
+Answer without the assistant and without running code. If you have not run the notebook setup, do it first.
+=== [76]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'Dyspnoea grade on the mMRC scale (0 to 4) is a variable that is:',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Qualitative ordinal', 'correct': True,
+               'feedback': 'Correct: its categories have a natural order, but the distance between them is not necessarily equal.'},
+              {'answer': 'Quantitative continuous', 'correct': False,
+               'feedback': 'It only takes five values that express categories, not a continuous measurement.'},
+              {'answer': 'Quantitative discrete', 'correct': False,
+               'feedback': 'The numbers are labels of ordered categories, not counts.'},
+              {'answer': 'Qualitative nominal', 'correct': False,
+               'feedback': 'Its categories do have an order.'}]},
+ {'question': 'In a study of 300 hypertensive patients from one centre, 62 % have controlled blood pressure. That 62 % is:',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A statistic', 'correct': True,
+               'feedback': 'Correct: it is calculated in the sample studied.'},
+              {'answer': 'A parameter', 'correct': False,
+               'feedback': 'The parameter would be the proportion in the whole population, which we do not know.'},
+              {'answer': 'A population', 'correct': False,
+               'feedback': 'The population is the set of individuals, not a numerical value.'},
+              {'answer': 'A variable', 'correct': False,
+               'feedback': 'The variable is «controlled pressure (yes/no)»; 62 % is a summary of it.'}]},
+ {'question': 'What does the cell talla = 1,80 followed by print(talla) show?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '(1, 80)', 'correct': True,
+               'feedback': 'Correct: the comma separates two values and Python creates a pair (tuple).'},
+              {'answer': '1.8', 'correct': False,
+               'feedback': 'The decimal separator in Python is the point, not the comma.'},
+              {'answer': '1,80', 'correct': False,
+               'feedback': 'Python does not read the comma as a decimal separator.'},
+              {'answer': 'An error', 'correct': False,
+               'feedback': 'There is no error: the expression is valid, although it does not do what was intended.'}]},
+ {'question': 'Which of these expressions correctly calculates mean arterial pressure with SBP = 148 and DBP = 92?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '92 + (148 - 92) / 3', 'correct': True,
+               'feedback': 'Correct: the parentheses force subtraction before division.'},
+              {'answer': '92 + 148 - 92 / 3', 'correct': False,
+               'feedback': 'Python divides 92 by 3 before adding and subtracting.'},
+              {'answer': '(92 + 148 - 92) / 3', 'correct': False,
+               'feedback': 'It divides the whole sum by 3, not just the difference.'},
+              {'answer': '92 + 148 / 3', 'correct': False,
+               'feedback': 'It does not subtract the diastolic value before dividing.'}]},
+ {'question': 'Which of these requests to an AI assistant follows the course rules?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Asking for a function that calculates BMI and explains each line', 'correct': True,
+               'feedback': 'Correct: it contains no identifying data and produces code you can check.'},
+              {'answer': 'Pasting a real patient\'s discharge report for it to summarise', 'correct': False,
+               'feedback': 'Real patient data are never entered.'},
+              {'answer': 'Writing the API key in the message so the assistant can set it up', 'correct': False,
+               'feedback': 'The key is never shared.'},
+              {'answer': 'Copying its answer into a report without running it', 'correct': False,
+               'feedback': 'Every answer is checked before it is used.'}]}]
+display_quiz(preguntas)
+=== [78]
+- Biostatistics turns clinical observations into well-founded conclusions and quantifies their uncertainty.
+- A **sample** is studied to learn about a **population**; the **statistic** estimates the **parameter**.
+- The type of variable decides how it is summarised and analysed.
+- In Python, the decimal separator is the point, and variables should carry the unit in their name.
+- The AI assistant helps, but it does not replace checking or your judgement. Never send it patient data or the access key.
+=== [80]
+| Term | Definition |
+| --- | --- |
+| Biostatistics | Application of statistical methods to the life and health sciences |
+| Population | Complete set of individuals about which we want to conclude |
+| Sample | Subset of the population that is studied |
+| Parameter | Value that describes the population |
+| Statistic | Value calculated in the sample |
+| Variable | Characteristic recorded for each individual |
+| Dichotomous variable | Qualitative variable with two categories |
+| Synthetic data | Computer-generated data that mimic the features of real data |
+| LLM | Large language model, the basis of AI assistants |
+| API key | Personal key that authorises use of an AI service from code |
+=== [82]
+- [Official Python tutorial](https://docs.python.org/3/tutorial/)
+- [Google Colab frequently asked questions](https://research.google.com/colaboratory/faq.html)
+- [World Health Organization BMI classification](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight)
+=== [83]
+## <font color='steelblue'>Challenges for this topic in the app</font>
+
+Practise what you have seen with the three missions of Topic 10 in the **Biostatistics** app. They count towards continuous assessment.
+
+1. **Basic (no help):** Types of variables in a clinical record
+2. **Clinical (with hints):** BMI, mean arterial pressure and body surface area
+3. **Challenge (with AI assistant):** Working with an AI assistant and an API key
+
+<a href="https://fborrasumh.github.io/bioestadistica/#tema-10" target="_blank" style="display:inline-block;padding:10px 18px;background:#C8461F;color:#fff;border-radius:8px;font-weight:bold;text-decoration:none">Open the Topic 10 challenges in the app ↗</a>
+=== [84]
+---
+*Topic 10 · Biostatistics (1964) · Degree in Medicine · Universidad Miguel Hernández de Elche · Fernando Borrás Rocher · CC BY 4.0*

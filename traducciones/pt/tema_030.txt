@@ -1,0 +1,320 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_030_Logica_booleana_y_estructuras_condicionales.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 30. Lógica booleana e estruturas condicionais aplicadas à classificação clínica</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 1. Descobrindo Python**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 30](https://fborrasumh.github.io/bioestadistica/#tema-30)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Escrever comparações entre valores clínicos e obter um resultado lógico (`True` ou `False`).
+2. Combinar várias condições com os operadores `and`, `or` e `not`.
+3. Construir estruturas `if`, `elif` e `else` para classificar um doente segundo critérios clínicos.
+4. Ordenar corretamente as condições e tratar os limites de cada categoria.
+5. Lidar com dados ausentes antes de aplicar uma regra de decisão.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: regras clínicas em Python | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">O António na Urgência: a escala qSOFA</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_qsofa.png" width="780" alt="O António na Urgência: a escala qSOFA"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Cada critério é uma pergunta de sim ou não: uma <b>comparação</b>.</li><li>A pontuação decide a conduta: é uma <b>estrutura condicional</b>.</li><li>Escrita em Python, a regra aplica-se da mesma forma a 1 ou a 10 000 doentes.</li></ul></div>
+=== [11]
+Chega ao serviço de Urgência o **António**, de 77 anos (doente sintético), com febre e suspeita de infeção respiratória. Na triagem registam-se:
+
+| Dado | Valor |
+| --- | --- |
+| Frequência respiratória | 24 cpm |
+| Pressão arterial sistólica | 96 mmHg |
+| Estado mental | Desorientado (Glasgow 14) |
+
+A escala **qSOFA** (*quick Sequential Organ Failure Assessment*) soma um ponto por cada critério que se cumpre. Os critérios são: frequência respiratória ≥ 22 cpm, pressão sistólica ≤ 100 mmHg e alteração do estado mental. Uma pontuação de 2 ou mais identifica doentes com infeção e maior risco de má evolução.
+
+O António cumpre os três critérios. Para um clínico, a decisão é imediata. Mas um **sistema de alerta** do processo clínico toma-a com todos os doentes que chegam. Por isso a regra tem de estar escrita sem ambiguidade: **se** se cumpre isto **e** aquilo, **então** ativa-se o alerta. Isso é a lógica condicional.
+=== [13]
+### <font color='steelblue'>2.1 Comparações</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_esquema.png" width="760" alt="Reta numérica em 22 cpm: fr_rpm &gt;= 22 inclui o 22; fr_rpm &gt; 22 exclui-o.">
+=== [15]
+Uma comparação devolve um valor lógico (`bool`): `True` ou `False`.
+
+| Operador | Significado | Exemplo clínico | Resultado com FR = 24 |
+| --- | --- | --- | --- |
+| `==` | Igual a | `fr_rpm == 22` | `False` |
+| `!=` | Diferente de | `fr_rpm != 22` | `True` |
+| `<` / `>` | Menor / maior que | `fr_rpm > 22` | `True` |
+| `<=` / `>=` | Menor ou igual / maior ou igual | `fr_rpm >= 22` | `True` |
+| `in` | Pertence a | `"tos" in sintomas` | Depende da lista |
+
+(`fr_rpm` é a frequência respiratória; `"tos"` é «tosse».) **Não confundas `=` com `==`.** Um só sinal **atribui** um valor; dois sinais **comparam**.
+=== [16]
+### <font color='steelblue'>2.2 Operadores lógicos</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">and, or, not</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_logicos.png" width="780" alt="and, or, not"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li><b>and</b>: são precisas as duas condições. <b>or</b>: basta uma.</li><li>A hipertensão é «PAS ≥ 140 <b>or</b> PAD ≥ 90»: com and perder-se-iam doentes.</li></ul></div>
+=== [19]
+| Operador | Verdadeiro quando… | Exemplo clínico |
+| --- | --- | --- |
+| `and` | Se cumprem **todas** as condições | Febre **e** tosse |
+| `or` | Se cumpre **pelo menos uma** | Dor torácica **ou** dispneia |
+| `not` | A condição **não** se cumpre | **Não** alérgico à penicilina |
+
+Tabela de verdade:
+
+| A | B | A `and` B | A `or` B | `not` A |
+| --- | --- | --- | --- | --- |
+| True | True | True | True | False |
+| True | False | False | True | False |
+| False | True | False | True | True |
+| False | False | False | False | True |
+=== [20]
+### <font color='steelblue'>2.3 Estruturas condicionais</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">if, elif, else: ganha o primeiro critério que se cumpre</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_imc.png" width="780" alt="if, elif, else: ganha o primeiro critério que se cumpre"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>As categorias verificam-se por ordem: só se executa um ramo.</li><li>Os erros típicos estão nas fronteiras: um IMC de 25 é normal ou excesso de peso?</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Que categoria daria o vosso código a um IMC de exatamente 30?</p></div>
+=== [23]
+```python
+if condição_1:
+    ações se se cumprir a condição 1
+elif condição_2:
+    ações se não se cumprir a 1 mas sim a 2
+else:
+    ações se não se cumprir nenhuma
+```
+
+- As ações de cada ramo vão **indentadas** com 4 espaços: assim o Python sabe o que pertence a cada ramo.
+- Cada linha `if`, `elif` e `else` termina em **dois pontos**.
+- O Python avalia as condições **de cima para baixo** e executa **só o primeiro ramo que se cumpre**. Por isso a ordem importa.
+=== [24]
+## <font color='steelblue'>3. Demonstração: regras clínicas em Python (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 Comparações e operadores lógicos</font>
+=== [26]
+fr_rpm = 24
+pas_mmHg = 96
+estado_mental_alterado = True
+
+print("FR ≥ 22:", fr_rpm >= 22)
+print("PAS ≤ 100:", pas_mmHg <= 100)
+print("FR alta e PAS baixa:", fr_rpm >= 22 and pas_mmHg <= 100)
+print("Algum dos três:", fr_rpm >= 22 or pas_mmHg <= 100 or estado_mental_alterado)
+=== [27]
+### <font color='steelblue'>3.2 A escala qSOFA</font>
+=== [28]
+Em Python, `True` vale 1 e `False` vale 0 ao somar. Assim, a pontuação qSOFA é a soma dos três critérios.
+=== [29]
+qsofa = (fr_rpm >= 22) + (pas_mmHg <= 100) + estado_mental_alterado
+print("qSOFA:", qsofa)
+
+if qsofa >= 2:
+    print("qSOFA positivo: doente com maior risco. Avaliar disfunção orgânica.")
+else:
+    print("qSOFA negativo. Manter a vigilância clínica.")
+=== [30]
+### <font color='steelblue'>3.3 Várias categorias: o índice de massa corporal</font>
+=== [31]
+Com `elif` encadeiam-se tantas categorias quantas forem precisas. Classificação da OMS para adultos:
+
+| IMC (kg/m²) | Categoria |
+| --- | --- |
+| < 18,5 | Baixo peso |
+| 18,5 a 24,9 | Normal |
+| 25,0 a 29,9 | Excesso de peso |
+| ≥ 30,0 | Obesidade |
+=== [32]
+peso_kg = 68
+talla_m = 1.63
+imc = peso_kg / talla_m ** 2
+
+if imc < 18.5:
+    categoria = "baixo peso"
+elif imc < 25:
+    categoria = "normal"
+elif imc < 30:
+    categoria = "excesso de peso"
+else:
+    categoria = "obesidade"
+
+print(f"IMC {imc:.1f} kg/m²: {categoria}")
+=== [33]
+Repara que a segunda condição é só `imc < 25`. Não é preciso escrever `imc >= 18.5 and imc < 25`: se o IMC fosse menor que 18,5, já se teria executado o primeiro ramo.
+=== [34]
+### <font color='steelblue'>3.4 Duas variáveis ao mesmo tempo: a pressão arterial</font>
+=== [35]
+A diretriz da Sociedade Europeia de Hipertensão (2023) classifica a pressão arterial no consultório assim:
+
+| Categoria | PAS (mmHg) | | PAD (mmHg) |
+| --- | --- | --- | --- |
+| Ótima | < 120 | e | < 80 |
+| Normal | 120 a 129 | e/ou | 80 a 84 |
+| Normal-alta | 130 a 139 | e/ou | 85 a 89 |
+| Hipertensão grau 1 | 140 a 159 | e/ou | 90 a 99 |
+| Hipertensão grau 2 | 160 a 179 | e/ou | 100 a 109 |
+| Hipertensão grau 3 | ≥ 180 | e/ou | ≥ 110 |
+
+Se a sistólica e a diastólica caírem em categorias diferentes, atribui-se **a mais alta**. Por isso convém começar por verificar a categoria mais grave e usar `or`.
+=== [36]
+pas_mmHg = 148
+pad_mmHg = 92
+
+if pas_mmHg >= 180 or pad_mmHg >= 110:
+    categoria_pa = "hipertensão grau 3"
+elif pas_mmHg >= 160 or pad_mmHg >= 100:
+    categoria_pa = "hipertensão grau 2"
+elif pas_mmHg >= 140 or pad_mmHg >= 90:
+    categoria_pa = "hipertensão grau 1"
+elif pas_mmHg >= 130 or pad_mmHg >= 85:
+    categoria_pa = "normal-alta"
+elif pas_mmHg >= 120 or pad_mmHg >= 80:
+    categoria_pa = "normal"
+else:
+    categoria_pa = "ótima"
+
+print(f"{pas_mmHg}/{pad_mmHg} mmHg: {categoria_pa}")
+=== [37]
+Experimenta com 132/101 mmHg: a sistólica seria normal-alta, mas a diastólica leva-a a hipertensão grau 2.
+=== [38]
+### <font color='steelblue'>3.5 Pertença a uma lista: sintomas de alarme</font>
+=== [39]
+sintomas = ["febre", "tosse", "dispneia"]
+sintomas_alarma = ["dispneia", "dor torácica", "hemoptise"]
+
+if "dispneia" in sintomas:
+    print("Apresenta dispneia: avaliar a saturação de oxigénio.")
+
+alarma = any(s in sintomas_alarma for s in sintomas)
+print("Algum sintoma de alarme?", alarma)
+=== [40]
+A função `any()` devolve `True` se **algum** dos elementos cumprir a condição; `all()` devolve `True` se **todos** a cumprirem. A sintaxe `for s in sintomas` explica-se no Tema 40.
+=== [41]
+### <font color='steelblue'>3.6 Verificar primeiro que o dado existe</font>
+=== [42]
+Uma regra clínica não pode ser aplicada se faltar um dado. Comparar `None` com um número dá erro, por isso primeiro verifica-se que o valor existe com `is None`.
+=== [43]
+glucemia_ayunas_mg_dl = None     # resultado pendente
+
+if glucemia_ayunas_mg_dl is None:
+    print("Glicemia não disponível: não é possível classificar.")
+elif glucemia_ayunas_mg_dl >= 126:
+    print("Compatível com diabetes (confirmar com uma segunda determinação).")
+elif glucemia_ayunas_mg_dl >= 100:
+    print("Anomalia da glicemia em jejum.")
+else:
+    print("Glicemia em jejum normal.")
+=== [44]
+### <font color='steelblue'>Aprofundamento: a expressão condicional numa linha</font>
+=== [45]
+temperatura_c = 38.4
+estado = "febril" if temperatura_c >= 38 else "apirético"
+print(estado)
+=== [47]
+**Ordenar mal as condições.** Se se verificar `imc >= 25` antes de `imc >= 30`, um doente com IMC 34 sai como excesso de peso. Executa-se sempre o primeiro ramo que se cumpre.
+=== [48]
+imc = 34
+if imc >= 25:
+    print("Classificação errada: excesso de peso")
+elif imc >= 30:
+    print("Nunca se chega aqui")
+=== [49]
+**Errar os limites.** «PAS ≤ 100» não é o mesmo que «PAS < 100». Um doente com exatamente 100 mmHg cumpre o primeiro critério, mas não o segundo. Verifica sempre os valores fronteira.
+
+**Usar `=` em vez de `==`** dentro de um `if`: produz `SyntaxError`.
+
+**Esquecer os dois pontos ou a indentação.** Produzem `SyntaxError` e `IndentationError`.
+
+**Comparar texto sem o normalizar.** `"Disnea" == "disnea"` é `False`. Normaliza com `.lower()` antes de comparar.
+
+**Escrever mal uma condição composta.** `fr_rpm >= 22 or 30` é sempre verdadeira, porque `30` por si só se considera verdadeiro. O correto é repetir a variável: `fr_rpm >= 22 or fr_rpm >= 30`.
+=== [51]
+Abre a **[unidade 30 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** prever o resultado de comparações e condições compostas com dados clínicos.
+2. **Missão clínica (com pistas):** programar a classificação da glicemia em jejum e a da pressão arterial, verificando os valores fronteira.
+3. **Missão desafio (com assistente):** programar a escala CURB-65 de gravidade da pneumonia. Verificar com casos conhecidos o código que o assistente propuser.
+
+No fim, exporta o **relatório da unidade**.
+=== [54]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Com fr = 22 e pas = 100, quanto vale (fr >= 22) + (pas < 100)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '1', 'correct': True,
+               'feedback': 'Correto: fr >= 22 é True (1) e pas < 100 é False (0), porque 100 não é menor que 100.'},
+              {'answer': '2', 'correct': False,
+               'feedback': 'Revê o segundo critério: 100 < 100 é falso.'},
+              {'answer': '0', 'correct': False,
+               'feedback': 'O primeiro critério cumpre-se: 22 >= 22.'},
+              {'answer': 'True', 'correct': False,
+               'feedback': 'Ao somar valores lógicos obtém-se um número.'}]},
+ {'question': 'Um doente tem 130/112 mmHg. Segundo o código da secção 3.4, como se classifica?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Hipertensão grau 3', 'correct': True,
+               'feedback': 'Correto: a diastólica ≥ 110 basta, porque a condição usa or.'},
+              {'answer': 'Normal-alta', 'correct': False,
+               'feedback': 'Essa seria a categoria da sistólica, mas atribui-se a mais alta.'},
+              {'answer': 'Hipertensão grau 1', 'correct': False,
+               'feedback': 'A diastólica de 112 ultrapassa o limiar do grau 3.'},
+              {'answer': 'Não é possível classificar', 'correct': False,
+               'feedback': 'Com os dois valores disponíveis, a regra dá uma categoria.'}]},
+ {'question': 'Que expressão é verdadeira só se o doente tiver febre e não for alérgico à penicilina?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'fiebre and not alergia_penicilina', 'correct': True,
+               'feedback': 'Correto: and exige as duas condições e not inverte a segunda.'},
+              {'answer': 'fiebre or not alergia_penicilina', 'correct': False,
+               'feedback': 'Com or bastaria uma das duas.'},
+              {'answer': 'not fiebre and alergia_penicilina', 'correct': False,
+               'feedback': 'Inverte as duas condições em relação ao pedido.'},
+              {'answer': 'fiebre and alergia_penicilina', 'correct': False,
+               'feedback': 'Selecionaria precisamente os alérgicos.'}]},
+ {'question': 'Numa cadeia if/elif para o IMC, porque se verifica imc < 18.5 antes de imc < 25?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Porque só se executa o primeiro ramo que se cumpre', 'correct': True,
+               'feedback': 'Correto: se se verificasse antes imc < 25, o baixo peso nunca seria detetado.'},
+              {'answer': 'Porque o Python ordena as condições automaticamente', 'correct': False,
+               'feedback': 'O Python respeita a ordem em que são escritas.'},
+              {'answer': 'Por estilo: a ordem não influencia o resultado', 'correct': False,
+               'feedback': 'A ordem muda, sim, o resultado.'},
+              {'answer': 'Porque elif só admite comparações com <', 'correct': False,
+               'feedback': 'elif admite qualquer condição.'}]},
+ {'question': 'A glicemia de um doente vale None. O que acontece ao executar if glucemia >= 126:?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Produz-se um TypeError', 'correct': True,
+               'feedback': 'Correto: não se pode comparar None com um número. É preciso verificar antes se é None.'},
+              {'answer': 'A condição é False e passa-se ao ramo seguinte', 'correct': False,
+               'feedback': 'O Python não compara None com números: dá erro.'},
+              {'answer': 'A condição é True', 'correct': False,
+               'feedback': 'A comparação nem sequer pode ser avaliada.'},
+              {'answer': 'O Python substitui None por 0', 'correct': False,
+               'feedback': 'O Python nunca substitui automaticamente um dado ausente.'}]}]
+display_quiz(preguntas)
+=== [56]
+- Uma comparação produz `True` ou `False`; `and`, `or` e `not` combinam-nas.
+- `if`, `elif` e `else` traduzem uma regra clínica em código; só se executa o primeiro ramo que se cumpre.
+- Com categorias ordenadas, começa por um extremo e respeita os limites exatos da diretriz.
+- Verifica que o dado existe (`is None`) antes de aplicar uma regra.
+=== [58]
+| Termo | Definição |
+| --- | --- |
+| Valor lógico (`bool`) | `True` ou `False` |
+| Operador de comparação | Símbolo que compara dois valores: `==`, `!=`, `<`, `>`, `<=`, `>=` |
+| Operador lógico | `and`, `or`, `not`: combinam ou invertem condições |
+| Estrutura condicional | Bloco `if`/`elif`/`else` que executa código conforme se cumprem condições |
+| Indentação | Espaços no início da linha que indicam que código pertence a cada bloco |
+| Valor fronteira | Valor exato do limite entre duas categorias |
+=== [60]
+- [Tutorial de Python: a instrução if](https://docs.python.org/pt-br/3/tutorial/controlflow.html#if-statements)
+- Singer M, *et al.* The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315(8):801-810. doi:[10.1001/jama.2016.0287](https://doi.org/10.1001/jama.2016.0287)
+- Mancia G, *et al.* 2023 ESH Guidelines for the management of arterial hypertension. *J Hypertens*. 2023;41(12):1874-2071. doi:[10.1097/HJH.0000000000003480](https://doi.org/10.1097/HJH.0000000000003480)

@@ -1,0 +1,339 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_040_Estructuras_iterativas_series_de_pacientes.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 40. Iterative structures for processing series of patients</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 1. Discovering Python**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 40](https://fborrasumh.github.io/bioestadistica/#tema-40)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Go through a series of measurements or a cohort of patients with a `for` loop.
+2. Use accumulators and counters to calculate totals, means and proportions.
+3. Combine loops and conditions to detect alarm values.
+4. Go through several lists at once with `zip()` and number the elements with `enumerate()`.
+5. Repeat a calculation while a condition holds with a `while` loop.
+6. Calculate the prevalence of a condition in a synthetic cohort.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: loops with clinical data | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Eight patients, 40 glucose readings: who has had hypoglycaemia?</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Checking each value by hand is slow and error-prone, and tomorrow it will have to be done again.</li><li>The instruction is always the same: <b>for each</b> patient and <b>for each</b> glucose reading, check whether it is < 70.</li></ul></div>
+=== [10]
+#@title Figure: Eight patients, 40 glucose readings: who has had hypoglycaemia?
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(40)
+plt.figure(figsize=(10, 4.5))
+for p in range(8):
+    g = rng.normal(140, 45, rng.integers(4, 7)).clip(45, 300)
+    plt.scatter([p + 1] * len(g), g, s=90, c=["firebrick" if x < 70 else "steelblue" for x in g], zorder=3)
+plt.axhline(70, color="firebrick", linestyle="--", label="Hypoglycaemia: < 70 mg/dL")
+plt.xticks(range(1, 9), [f"P{p}" for p in range(1, 9)])
+plt.xlabel("Patient")
+plt.ylabel("Capillary glucose (mg/dL)")
+plt.title("Glucose readings in the last 24 hours", fontweight="bold")
+plt.legend()
+plt.show()
+=== [12]
+The nurse in charge of an Endocrinology ward asks for a report at the end of the shift. There are 8 patients with diabetes on the ward. How many have had any **hypoglycaemia** (glucose < 70 mg/dL) in the last 24 hours? What has each one's mean glucose been?
+
+Each patient has between 4 and 6 capillary glucose readings. Checking them one by one is slow and error-prone, and tomorrow it will have to be done again. What is needed is an instruction that says: **for each patient**, and **for each glucose reading** of that patient, check whether it is below 70.
+
+A **loop** repeats the same operation on every element of a series. It is the basis of any data analysis.
+=== [14]
+### <font color='steelblue'>2.1 The for loop</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The for loop goes through the series element by element</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_for.png" width="780" alt="The for loop goes through the series element by element"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>On each pass, the variable takes the next value of the list.</li><li>The body of the loop (indented) is repeated as many times as there are elements.</li></ul></div>
+=== [17]
+```python
+for element in series:
+    actions with element
+```
+
+- `series` can be a list, a string, a `range()` or any collection.
+- On each pass (**iteration**), `element` takes the next value of the series.
+- The actions are indented, as in an `if`.
+=== [18]
+### <font color='steelblue'>2.2 Accumulators and counters</font>
+=== [19]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_esquema.png" width="760" alt="Accumulator and counter with glucose readings 110, 65 and 140: total reaches 315, n_hipo reaches 1 and the mean is 105.">
+=== [20]
+To summarise a series, use a variable that is initialised **before** the loop and updated **inside** it:
+
+| Pattern | Initialisation | Inside the loop | Clinical example |
+| --- | --- | --- | --- |
+| Accumulator | `total = 0` | `total = total + valor` | Sum of glucose readings for the mean |
+| Counter | `n = 0` | `n = n + 1` if a condition is met | Number of hypoglycaemias |
+| List of results | `resultados = []` | `resultados.append(...)` | Each patient's BMI |
+
+`total = total + valor` can be shortened to `total += valor`.
+=== [21]
+### <font color='steelblue'>2.3 The while loop</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">while: repeat as long as a condition holds</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>It is used when you do not know in advance how many passes are needed.</li><li>Careful: if the condition never stops being true, the loop does not end.</li></ul></div>
+=== [23]
+#@title Figure: while: repeat as long as a condition holds
+import matplotlib.pyplot as plt
+
+concentracion, umbral, horas, t = 16.0, 1.0, [0], [16.0]
+while concentracion >= umbral:          # repeats while drug remains above the threshold
+    concentracion = concentracion / 2   # one half-life
+    horas.append(horas[-1] + 6)
+    t.append(concentracion)
+plt.figure(figsize=(10, 4.5))
+plt.plot(horas, t, "o-", color="steelblue", linewidth=2.5, markersize=9)
+plt.axhline(umbral, color="firebrick", linestyle="--", label="Threshold: the loop stops")
+for h, c in zip(horas, t):
+    plt.annotate(f"{c:g}", (h, c), textcoords="offset points", xytext=(0, 10), ha="center")
+plt.xlabel("Hours (half-life of 6 h)")
+plt.ylabel("Concentration (mg/L)")
+plt.title(f"The loop made {len(horas) - 1} passes", fontweight="bold")
+plt.legend()
+plt.show()
+=== [25]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_e2_3.png" width="760" alt="Flow chart of a while loop that halves the concentration while it is at least 10 mg/L: 100, 50, 25, 12.5 and 6.25; 4 half-lives.">
+=== [26]
+```python
+while condition:
+    actions
+```
+
+It repeats the actions **while** the condition is true. It is used when you do not know in advance how many repetitions are needed: for example, how many half-lives it takes for a drug to fall below a level. Something inside the loop must change so that the condition eventually becomes false; otherwise the loop never ends.
+=== [27]
+### <font color='steelblue'>2.4 Prevalence</font>
+=== [28]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Prevalence = cases / total</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_prevalencia.png" width="780" alt="Prevalence = cases / total"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>With a counter inside a loop, the first measure of frequency is calculated.</li><li>It is a proportion: between 0 and 1, or between 0 % and 100 %, and always at a given moment.</li></ul></div>
+=== [30]
+**Prevalence** is the proportion of individuals in a population who have a condition at a given moment:
+
+$$\text{Prevalence} = \frac{\text{number of cases}}{\text{total number of individuals}}$$
+
+It is the first indicator we will calculate with a loop: a counter of cases divided by the total.
+=== [31]
+## <font color='steelblue'>3. Demonstration: loops with clinical data (20 min)</font>
+=== [32]
+### <font color='steelblue'>3.1 Going through a series of measurements</font>
+=== [34]
+### <font color='steelblue'>3.2 Accumulator: the mean</font>
+=== [35]
+total = 0
+for glucemia in glucemias_mg_dl:
+    total += glucemia
+
+media = total / len(glucemias_mg_dl)
+print(f"Mean glucose: {media:.1f} mg/dL")
+=== [36]
+Python has the function `sum()`, which does the same in one line. Writing the loop helps you understand what `sum()` does inside, and it is needed when the calculation is more complex than a sum.
+=== [38]
+### <font color='steelblue'>3.3 Loop with a condition: detecting hypoglycaemia</font>
+=== [39]
+hipoglucemias = 0
+for glucemia in glucemias_mg_dl:
+    if glucemia < 70:
+        hipoglucemias += 1
+        print(f"Hypoglycaemia detected: {glucemia} mg/dL")
+
+print("Total hypoglycaemias:", hipoglucemias)
+=== [40]
+### <font color='steelblue'>3.4 Numbering with enumerate() and pairing with zip()</font>
+=== [41]
+`enumerate()` gives the position and the value at the same time. Here 1 is added to the position to number the readings from 1, as on the nursing chart.
+=== [42]
+for posicion, glucemia in enumerate(glucemias_mg_dl):
+    print(f"Reading {posicion + 1}: {glucemia} mg/dL")
+=== [43]
+`zip()` goes through several lists at once, pairing their elements. Useful when systolic and diastolic values are stored in separate lists.
+=== [44]
+horas = ["08:00", "14:00", "20:00"]
+pas_mmHg = [152, 138, 145]
+pad_mmHg = [94, 86, 91]
+
+for hora, pas, pad in zip(horas, pas_mmHg, pad_mmHg):
+    pam = pad + (pas - pad) / 3
+    print(f"{hora}  BP {pas}/{pad} mmHg  MAP {pam:.0f} mmHg")
+=== [45]
+### <font color='steelblue'>3.5 Repeating a number of times: range()</font>
+=== [46]
+`range(n)` generates the numbers from 0 to n − 1. `range(start, end, step)` lets you choose the start, the end (not included) and the step.
+=== [47]
+# Times of administration of an antibiotic every 8 hours over one day
+for hora in range(0, 24, 8):
+    print(f"Dose at {hora:02d}:00")
+=== [48]
+### <font color='steelblue'>3.6 Going through a cohort</font>
+=== [49]
+The cohort from the case: each patient is a dictionary with their code and glucose readings. A loop **inside another** (nested loops) goes first through the patients and, for each one, through their glucose readings.
+=== [50]
+cohorte = [
+    {"codigo": "E-01", "glucemias": [182, 165, 148, 139]},
+    {"codigo": "E-02", "glucemias": [96, 64, 110, 128, 105]},
+    {"codigo": "E-03", "glucemias": [210, 198, 176, 160, 155, 149]},
+    {"codigo": "E-04", "glucemias": [88, 72, 69, 91]},
+    {"codigo": "E-05", "glucemias": [140, 132, 151, 147]},
+    {"codigo": "E-06", "glucemias": [120, 115, 98, 101, 110]},
+    {"codigo": "E-07", "glucemias": [65, 58, 92, 140]},
+    {"codigo": "E-08", "glucemias": [170, 162, 158, 149, 152]},
+]
+
+pacientes_con_hipoglucemia = 0
+
+for paciente in cohorte:
+    glucemias = paciente["glucemias"]
+    media = sum(glucemias) / len(glucemias)
+
+    tuvo_hipoglucemia = False
+    for glucemia in glucemias:
+        if glucemia < 70:
+            tuvo_hipoglucemia = True
+
+    if tuvo_hipoglucemia:
+        pacientes_con_hipoglucemia += 1
+
+    marca = "  ← hypoglycaemia" if tuvo_hipoglucemia else ""
+    print(f"{paciente['codigo']}: mean {media:.0f} mg/dL{marca}")
+
+proporcion = pacientes_con_hipoglucemia / len(cohorte)
+print(f"\nPatients with any hypoglycaemia: {pacientes_con_hipoglucemia} of {len(cohorte)} ({proporcion:.0%})")
+=== [51]
+The format `{proporcion:.0%}` multiplies by 100 and adds the percent sign.
+=== [52]
+### <font color='steelblue'>3.7 The while loop: elimination of a drug</font>
+=== [53]
+A drug with a **half-life** of 6 hours halves its plasma concentration every 6 hours. If the initial concentration is 40 mg/L, how many hours will it take to fall to 5 mg/L or less? We do not know in advance how many passes will be needed: it is a typical case for `while`.
+=== [54]
+concentracion_mg_l = 40
+vida_media_h = 6
+umbral_mg_l = 5
+horas = 0
+
+while concentracion_mg_l > umbral_mg_l:
+    concentracion_mg_l = concentracion_mg_l / 2
+    horas += vida_media_h
+    print(f"At {horas} h: {concentracion_mg_l:.1f} mg/L")
+
+print(f"It takes {horas} hours ({horas // vida_media_h} half-lives) to reach {umbral_mg_l} mg/L")
+=== [55]
+### <font color='steelblue'>Going further: break and continue</font>
+=== [56]
+`break` leaves the loop as soon as something happens; `continue` jumps to the next pass. Useful for stopping at the **first** alarm or for skipping missing data.
+=== [57]
+saturaciones = [97, 96, None, 94, 89, 95]
+
+for toma, sat in enumerate(saturaciones, start=1):
+    if sat is None:
+        print(f"Reading {toma}: no data, skipped")
+        continue
+    if sat < 90:
+        print(f"Reading {toma}: saturation {sat} %. Notify the doctor on call.")
+        break
+    print(f"Reading {toma}: {sat} %")
+=== [58]
+### <font color='steelblue'>Going further: list comprehensions</font>
+=== [59]
+A **list comprehension** builds a new list in a single line from another. It is a compact way of writing a loop with `append()`.
+=== [62]
+**Initialising the accumulator inside the loop.** If `total = 0` is written inside the `for`, it is reset to zero on each pass and at the end it only contains the last value.
+
+**Forgetting the indentation.** Whatever is not indented is not part of the loop and runs only once at the end.
+
+**Infinite while loops.** If nothing inside the loop changes anything that affects the condition, the loop does not end. In Colab it is stopped with the cell's ■ button.
+
+**Modifying the list being traversed.** Adding or removing elements of a list while going through it with `for` gives unpredictable results; it is better to build a new list.
+
+**Dividing by zero.** When calculating a mean or a proportion, check that the series is not empty: `len(lista) == 0` leads to `ZeroDivisionError`.
+=== [64]
+Open **[unit 40 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** predict how many times a loop runs and what final value an accumulator has.
+2. **Clinical mission (with hints):** calculate the prevalence of hypertension in a synthetic cohort and each patient's BMI.
+3. **Challenge mission (with assistant):** program with `while` how many maintenance doses are needed to reach a drug's steady state. Check the code the assistant suggests.
+
+When you finish, export the **unit report**.
+=== [67]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'How many times is print run in: for h in range(0, 24, 6): print(h)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '4', 'correct': True,
+               'feedback': 'Correct: range(0, 24, 6) generates 0, 6, 12 and 18; 24 is not included.'},
+              {'answer': '5', 'correct': False,
+               'feedback': 'The end of range is not included: 24 does not appear.'},
+              {'answer': '24', 'correct': False, 'feedback': 'The step is 6, not 1.'},
+              {'answer': '6', 'correct': False,
+               'feedback': 'Check which numbers range generates with step 6.'}]},
+ {'question': 'You want to count glucose readings below 70 mg/dL. Where should contador = 0 go?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Before the loop', 'correct': True,
+               'feedback': 'Correct: if it goes inside, the counter is reset to zero on each pass.'},
+              {'answer': 'Inside the loop, before the if', 'correct': False,
+               'feedback': 'It would be reset on each pass and would only count the last reading.'},
+              {'answer': 'Inside the if', 'correct': False,
+               'feedback': 'It would be reset to zero every time a case was detected.'},
+              {'answer': 'After the loop', 'correct': False,
+               'feedback': 'The loop would try to use a variable that does not exist yet.'}]},
+ {'question': 'In a cohort of 250 patients, 45 have diabetes. What is the prevalence of diabetes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '18 %', 'correct': True, 'feedback': 'Correct: 45 / 250 = 0.18.'},
+              {'answer': '45 %', 'correct': False,
+               'feedback': '45 is the number of cases, not the proportion.'},
+              {'answer': '5.6 %', 'correct': False,
+               'feedback': 'It comes from dividing 250 by 45: the division is the wrong way round.'},
+              {'answer': '82 %', 'correct': False,
+               'feedback': 'That is the proportion of patients without diabetes.'}]},
+ {'question': 'When is a while loop preferable to a for loop?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'When you do not know in advance how many repetitions are needed', 'correct': True,
+               'feedback': 'Correct: while repeats as long as a condition holds.'},
+              {'answer': 'When going through a list of patients', 'correct': False,
+               'feedback': 'To go through a known list, a for is clearer.'},
+              {'answer': 'Always, because it is faster', 'correct': False,
+               'feedback': 'It is not faster; each one has its use.'},
+              {'answer': 'Never: while is discouraged in Python', 'correct': False,
+               'feedback': 'while is a basic, useful structure.'}]},
+ {'question': 'A drug has a half-life of 4 hours and an initial concentration of 80 mg/L. What is its concentration at 12 hours?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '10 mg/L', 'correct': True,
+               'feedback': 'Correct: 12 hours are 3 half-lives: 80 → 40 → 20 → 10.'},
+              {'answer': '20 mg/L', 'correct': False,
+               'feedback': 'That is only 2 half-lives (8 hours).'},
+              {'answer': '26.7 mg/L', 'correct': False,
+               'feedback': 'The concentration does not fall linearly: it halves with each half-life.'},
+              {'answer': '0 mg/L', 'correct': False,
+               'feedback': 'The concentration halves with each half-life, but it never reaches exactly zero.'}]}]
+display_quiz(preguntas)
+=== [69]
+- A `for` loop applies the same operation to every element of a series.
+- Accumulators and counters are initialised before the loop and updated inside it.
+- A loop with an `if` inside detects alarm values and calculates proportions such as prevalence.
+- `while` repeats as long as a condition holds; inside, something must change for it to end.
+=== [71]
+| Term | Definition |
+| --- | --- |
+| Loop | Structure that repeats a block of instructions |
+| Iteration | Each pass of a loop |
+| Accumulator | Variable that adds up values on each iteration |
+| Counter | Variable that counts how many times a condition is met |
+| Nested loops | A loop inside another |
+| Prevalence | Proportion of individuals with a condition at a given moment |
+| Half-life | Time it takes for a drug's concentration to halve |
+=== [73]
+- [Python tutorial: the for statement and the range() function](https://docs.python.org/3/tutorial/controlflow.html#for-statements)
+- [Python tutorial: list comprehensions](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)

@@ -1,0 +1,320 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_030_Logica_booleana_y_estructuras_condicionales.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 30. Boolean logic and conditional structures applied to clinical classification</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 1. Discovering Python**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 30](https://fborrasumh.github.io/bioestadistica/#tema-30)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Write comparisons between clinical values and obtain a boolean result (`True` or `False`).
+2. Combine several conditions with the operators `and`, `or` and `not`.
+3. Build `if`, `elif` and `else` structures to classify a patient according to clinical criteria.
+4. Order the conditions correctly and handle the limits of each category.
+5. Deal with missing data before applying a decision rule.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: clinical rules in Python | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Antonio in the Emergency Department: the qSOFA score</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_qsofa.png" width="780" alt="Antonio in the Emergency Department: the qSOFA score"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Each criterion is a yes-or-no question: a <b>comparison</b>.</li><li>The score decides what to do: it is a <b>conditional structure</b>.</li><li>Written in Python, the rule is applied the same way to 1 or to 10,000 patients.</li></ul></div>
+=== [11]
+**Antonio**, aged 77 (a synthetic patient), arrives at the Emergency Department with fever and a suspected respiratory infection. At triage the following are recorded:
+
+| Item | Value |
+| --- | --- |
+| Respiratory rate | 24 breaths/min |
+| Systolic blood pressure | 96 mmHg |
+| Mental status | Disoriented (Glasgow 14) |
+
+The **qSOFA** score (*quick Sequential Organ Failure Assessment*) adds one point for each criterion met. The criteria are: respiratory rate ≥ 22 breaths/min, systolic pressure ≤ 100 mmHg and altered mental status. A score of 2 or more identifies patients with infection at higher risk of a poor outcome.
+
+Antonio meets all three criteria. For a clinician, the decision is immediate. But an **alert system** in the health record makes it for every patient who arrives. That is why the rule must be written without ambiguity: **if** this **and** that are met, **then** the alert is triggered. That is conditional logic.
+=== [13]
+### <font color='steelblue'>2.1 Comparisons</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_esquema.png" width="760" alt="Number line at 22 breaths/min: fr_rpm &gt;= 22 includes 22; fr_rpm &gt; 22 excludes it.">
+=== [15]
+A comparison returns a boolean value (`bool`): `True` or `False`.
+
+| Operator | Meaning | Clinical example | Result with RR = 24 |
+| --- | --- | --- | --- |
+| `==` | Equal to | `fr_rpm == 22` | `False` |
+| `!=` | Not equal to | `fr_rpm != 22` | `True` |
+| `<` / `>` | Less / greater than | `fr_rpm > 22` | `True` |
+| `<=` / `>=` | Less or equal / greater or equal | `fr_rpm >= 22` | `True` |
+| `in` | Belongs to | `"tos" in sintomas` | Depends on the list |
+
+(`fr_rpm` is the respiratory rate; `"tos"` is «cough».) **Do not confuse `=` with `==`.** A single sign **assigns** a value; two signs **compare**.
+=== [16]
+### <font color='steelblue'>2.2 Logical operators</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">and, or, not</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_logicos.png" width="780" alt="and, or, not"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li><b>and</b>: both conditions are needed. <b>or</b>: one is enough.</li><li>Hypertension is «SBP ≥ 140 <b>or</b> DBP ≥ 90»: with and, patients would be missed.</li></ul></div>
+=== [19]
+| Operator | True when… | Clinical example |
+| --- | --- | --- |
+| `and` | **All** conditions are met | Fever **and** cough |
+| `or` | **At least one** is met | Chest pain **or** dyspnoea |
+| `not` | The condition is **not** met | **Not** allergic to penicillin |
+
+Truth table:
+
+| A | B | A `and` B | A `or` B | `not` A |
+| --- | --- | --- | --- | --- |
+| True | True | True | True | False |
+| True | False | False | True | False |
+| False | True | False | True | True |
+| False | False | False | False | True |
+=== [20]
+### <font color='steelblue'>2.3 Conditional structures</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">if, elif, else: the first criterion met wins</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_030_imc.png" width="780" alt="if, elif, else: the first criterion met wins"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Categories are checked in order: only one branch runs.</li><li>Typical errors lie at the boundaries: is a BMI of 25 normal or overweight?</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Question for the class:</b> What category would your code give to a BMI of exactly 30?</p></div>
+=== [23]
+```python
+if condition_1:
+    actions if condition 1 is met
+elif condition_2:
+    actions if condition 1 is not met but condition 2 is
+else:
+    actions if none is met
+```
+
+- The actions of each branch are **indented** by 4 spaces: that is how Python knows what belongs to each branch.
+- Each `if`, `elif` and `else` line ends with a **colon**.
+- Python evaluates the conditions **from top to bottom** and runs **only the first branch that is met**. That is why order matters.
+=== [24]
+## <font color='steelblue'>3. Demonstration: clinical rules in Python (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 Comparisons and logical operators</font>
+=== [26]
+fr_rpm = 24
+pas_mmHg = 96
+estado_mental_alterado = True
+
+print("RR ≥ 22:", fr_rpm >= 22)
+print("SBP ≤ 100:", pas_mmHg <= 100)
+print("High RR and low SBP:", fr_rpm >= 22 and pas_mmHg <= 100)
+print("Any of the three:", fr_rpm >= 22 or pas_mmHg <= 100 or estado_mental_alterado)
+=== [27]
+### <font color='steelblue'>3.2 The qSOFA score</font>
+=== [28]
+In Python, `True` counts as 1 and `False` as 0 when adding. So the qSOFA score is the sum of the three criteria.
+=== [29]
+qsofa = (fr_rpm >= 22) + (pas_mmHg <= 100) + estado_mental_alterado
+print("qSOFA:", qsofa)
+
+if qsofa >= 2:
+    print("qSOFA positive: higher-risk patient. Assess organ dysfunction.")
+else:
+    print("qSOFA negative. Keep up clinical monitoring.")
+=== [30]
+### <font color='steelblue'>3.3 Several categories: body mass index</font>
+=== [31]
+With `elif` you can chain as many categories as needed. WHO classification for adults:
+
+| BMI (kg/m²) | Category |
+| --- | --- |
+| < 18.5 | Underweight |
+| 18.5 to 24.9 | Normal |
+| 25.0 to 29.9 | Overweight |
+| ≥ 30.0 | Obesity |
+=== [32]
+peso_kg = 68
+talla_m = 1.63
+imc = peso_kg / talla_m ** 2
+
+if imc < 18.5:
+    categoria = "underweight"
+elif imc < 25:
+    categoria = "normal"
+elif imc < 30:
+    categoria = "overweight"
+else:
+    categoria = "obesity"
+
+print(f"BMI {imc:.1f} kg/m²: {categoria}")
+=== [33]
+Notice that the second condition is just `imc < 25`. There is no need to write `imc >= 18.5 and imc < 25`: if the BMI were below 18.5, the first branch would already have run.
+=== [34]
+### <font color='steelblue'>3.4 Two variables at once: blood pressure</font>
+=== [35]
+The European Society of Hypertension guideline (2023) classifies office blood pressure as follows:
+
+| Category | SBP (mmHg) | | DBP (mmHg) |
+| --- | --- | --- | --- |
+| Optimal | < 120 | and | < 80 |
+| Normal | 120 to 129 | and/or | 80 to 84 |
+| High-normal | 130 to 139 | and/or | 85 to 89 |
+| Grade 1 hypertension | 140 to 159 | and/or | 90 to 99 |
+| Grade 2 hypertension | 160 to 179 | and/or | 100 to 109 |
+| Grade 3 hypertension | ≥ 180 | and/or | ≥ 110 |
+
+If systolic and diastolic fall into different categories, **the higher one** is assigned. That is why it is best to start by checking the most severe category and to use `or`.
+=== [36]
+pas_mmHg = 148
+pad_mmHg = 92
+
+if pas_mmHg >= 180 or pad_mmHg >= 110:
+    categoria_pa = "grade 3 hypertension"
+elif pas_mmHg >= 160 or pad_mmHg >= 100:
+    categoria_pa = "grade 2 hypertension"
+elif pas_mmHg >= 140 or pad_mmHg >= 90:
+    categoria_pa = "grade 1 hypertension"
+elif pas_mmHg >= 130 or pad_mmHg >= 85:
+    categoria_pa = "high-normal"
+elif pas_mmHg >= 120 or pad_mmHg >= 80:
+    categoria_pa = "normal"
+else:
+    categoria_pa = "optimal"
+
+print(f"{pas_mmHg}/{pad_mmHg} mmHg: {categoria_pa}")
+=== [37]
+Try 132/101 mmHg: the systolic value would be high-normal, but the diastolic one takes it to grade 2 hypertension.
+=== [38]
+### <font color='steelblue'>3.5 Membership of a list: warning symptoms</font>
+=== [39]
+sintomas = ["fever", "cough", "dyspnoea"]
+sintomas_alarma = ["dyspnoea", "chest pain", "haemoptysis"]
+
+if "dyspnoea" in sintomas:
+    print("Has dyspnoea: assess oxygen saturation.")
+
+alarma = any(s in sintomas_alarma for s in sintomas)
+print("Any warning symptom?", alarma)
+=== [40]
+The function `any()` returns `True` if **any** of the elements meets the condition; `all()` returns `True` if **all** of them do. The syntax `for s in sintomas` is explained in Topic 40.
+=== [41]
+### <font color='steelblue'>3.6 First check that the value exists</font>
+=== [42]
+A clinical rule cannot be applied if a value is missing. Comparing `None` with a number raises an error, so first check that the value exists with `is None`.
+=== [43]
+glucemia_ayunas_mg_dl = None     # result pending
+
+if glucemia_ayunas_mg_dl is None:
+    print("Glucose not available: cannot classify.")
+elif glucemia_ayunas_mg_dl >= 126:
+    print("Consistent with diabetes (confirm with a second measurement).")
+elif glucemia_ayunas_mg_dl >= 100:
+    print("Impaired fasting glucose.")
+else:
+    print("Normal fasting glucose.")
+=== [44]
+### <font color='steelblue'>Going further: the one-line conditional expression</font>
+=== [45]
+temperatura_c = 38.4
+estado = "febrile" if temperatura_c >= 38 else "afebrile"
+print(estado)
+=== [47]
+**Ordering conditions wrongly.** If `imc >= 25` is checked before `imc >= 30`, a patient with BMI 34 comes out as overweight. The first branch that is met always runs.
+=== [48]
+imc = 34
+if imc >= 25:
+    print("Wrong classification: overweight")
+elif imc >= 30:
+    print("This is never reached")
+=== [49]
+**Getting the limits wrong.** «SBP ≤ 100» is not the same as «SBP < 100». A patient with exactly 100 mmHg meets the first criterion but not the second. Always check the boundary values.
+
+**Using `=` instead of `==`** inside an `if`: it raises `SyntaxError`.
+
+**Forgetting the colon or the indentation.** They raise `SyntaxError` and `IndentationError`.
+
+**Comparing text without normalising it.** `"Disnea" == "disnea"` is `False`. Normalise with `.lower()` before comparing.
+
+**Writing a compound condition wrongly.** `fr_rpm >= 22 or 30` is always true, because `30` on its own counts as true. The correct form repeats the variable: `fr_rpm >= 22 or fr_rpm >= 30`.
+=== [51]
+Open **[unit 30 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** predict the result of comparisons and compound conditions with clinical data.
+2. **Clinical mission (with hints):** program the classification of fasting glucose and of blood pressure, checking the boundary values.
+3. **Challenge mission (with assistant):** program the CURB-65 pneumonia severity score. Check the code the assistant suggests against known cases.
+
+When you finish, export the **unit report**.
+=== [54]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'With fr = 22 and pas = 100, what is the value of (fr >= 22) + (pas < 100)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '1', 'correct': True,
+               'feedback': 'Correct: fr >= 22 is True (1) and pas < 100 is False (0), because 100 is not less than 100.'},
+              {'answer': '2', 'correct': False,
+               'feedback': 'Check the second criterion: 100 < 100 is false.'},
+              {'answer': '0', 'correct': False,
+               'feedback': 'The first criterion is met: 22 >= 22.'},
+              {'answer': 'True', 'correct': False,
+               'feedback': 'Adding boolean values gives a number.'}]},
+ {'question': 'A patient has 130/112 mmHg. According to the code in section 3.4, how are they classified?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Grade 3 hypertension', 'correct': True,
+               'feedback': 'Correct: a diastolic ≥ 110 is enough, because the condition uses or.'},
+              {'answer': 'High-normal', 'correct': False,
+               'feedback': 'That would be the systolic category, but the higher one is assigned.'},
+              {'answer': 'Grade 1 hypertension', 'correct': False,
+               'feedback': 'A diastolic of 112 exceeds the grade 3 threshold.'},
+              {'answer': 'Cannot be classified', 'correct': False,
+               'feedback': 'With both values available, the rule gives a category.'}]},
+ {'question': 'Which expression is true only if the patient has fever and is not allergic to penicillin?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'fiebre and not alergia_penicilina', 'correct': True,
+               'feedback': 'Correct: and requires both conditions and not inverts the second.'},
+              {'answer': 'fiebre or not alergia_penicilina', 'correct': False,
+               'feedback': 'With or, one of the two would be enough.'},
+              {'answer': 'not fiebre and alergia_penicilina', 'correct': False,
+               'feedback': 'It inverts both conditions compared with what was asked.'},
+              {'answer': 'fiebre and alergia_penicilina', 'correct': False,
+               'feedback': 'It would select precisely the allergic patients.'}]},
+ {'question': 'In an if/elif chain for BMI, why is imc < 18.5 checked before imc < 25?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Because only the first branch that is met runs', 'correct': True,
+               'feedback': 'Correct: if imc < 25 were checked first, underweight would never be detected.'},
+              {'answer': 'Because Python sorts the conditions automatically', 'correct': False,
+               'feedback': 'Python keeps the order in which they are written.'},
+              {'answer': 'For style: the order does not affect the result', 'correct': False,
+               'feedback': 'The order does change the result.'},
+              {'answer': 'Because elif only accepts comparisons with <', 'correct': False,
+               'feedback': 'elif accepts any condition.'}]},
+ {'question': 'A patient\'s glucose is None. What happens when if glucemia >= 126: is run?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A TypeError is raised', 'correct': True,
+               'feedback': 'Correct: None cannot be compared with a number. Check first whether it is None.'},
+              {'answer': 'The condition is False and the next branch is tried', 'correct': False,
+               'feedback': 'Python does not compare None with numbers: it raises an error.'},
+              {'answer': 'The condition is True', 'correct': False,
+               'feedback': 'The comparison cannot even be evaluated.'},
+              {'answer': 'Python replaces None with 0', 'correct': False,
+               'feedback': 'Python never replaces a missing value automatically.'}]}]
+display_quiz(preguntas)
+=== [56]
+- A comparison produces `True` or `False`; `and`, `or` and `not` combine them.
+- `if`, `elif` and `else` translate a clinical rule into code; only the first branch that is met runs.
+- With ordered categories, start at one end and respect the exact limits of the guideline.
+- Check that the value exists (`is None`) before applying a rule.
+=== [58]
+| Term | Definition |
+| --- | --- |
+| Boolean value (`bool`) | `True` or `False` |
+| Comparison operator | Symbol that compares two values: `==`, `!=`, `<`, `>`, `<=`, `>=` |
+| Logical operator | `and`, `or`, `not`: combine or invert conditions |
+| Conditional structure | `if`/`elif`/`else` block that runs code depending on whether conditions are met |
+| Indentation | Spaces at the start of a line that show which code belongs to each block |
+| Boundary value | Exact value of the limit between two categories |
+=== [60]
+- [Python tutorial: the if statement](https://docs.python.org/3/tutorial/controlflow.html#if-statements)
+- Singer M, *et al.* The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315(8):801-810. doi:[10.1001/jama.2016.0287](https://doi.org/10.1001/jama.2016.0287)
+- Mancia G, *et al.* 2023 ESH Guidelines for the management of arterial hypertension. *J Hypertens*. 2023;41(12):1874-2071. doi:[10.1097/HJH.0000000000003480](https://doi.org/10.1097/HJH.0000000000003480)

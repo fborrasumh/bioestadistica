@@ -1,0 +1,413 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_010_Introduccion_bioestadistica_computacional.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 10. Introdução à bioestatística computacional em ciências da saúde: ambiente Google Colab e assistentes de inteligência artificial</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 1. Descobrindo Python**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 10](https://fborrasumh.github.io/bioestadistica/#tema-10)
+
+**Pré-requisito:** ter trabalhado o [Tema 0. Guia do ambiente de trabalho](https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_000_Guia_del_entorno_Google_Colab.ipynb).
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Explicar o que a bioestatística traz à prática clínica e à medicina baseada na evidência.
+2. Distinguir população, amostra, parâmetro e estatística num problema clínico.
+3. Classificar as variáveis clínicas segundo o seu tipo e a sua escala de medida.
+4. Identificar as principais fontes de dados em ciências da saúde.
+5. Executar e documentar cálculos clínicos simples num caderno do Colab.
+6. Usar um assistente de inteligência artificial com segurança: sem dados de doentes, sem expor a chave de acesso e verificando sempre a sua resposta.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Percurso pelo caderno | 5 |
+| 4. Demonstração: cálculos clínicos em Python | 15 |
+| 5. Prática na app Bioestatística | 10 |
+| 6. Autoavaliação | 5 |
+
+As secções marcadas como **aprofundamento** não se explicam na aula: são material de estudo.
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Da Carmen a 3000 doentes</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_escala.png" width="780" alt="Da Carmen a 3000 doentes"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Com <b>uma</b> doente decide o juízo clínico: 148/92 mmHg é hipertensão.</li><li>Com <b>3000</b> doentes as perguntas são outras: que proporção está controlada? o programa funciona?</li><li>Responder-lhes exige dados, estatística e, hoje, código.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Como saberiam se o controlo da hipertensão do vosso centro melhorou este ano?</p></div>
+=== [11]
+Numa consulta de Cuidados de Saúde Primários é atendida a **Carmen**, de 58 anos (doente sintética). A enfermeira regista:
+
+| Dado | Valor |
+| --- | --- |
+| Peso | 68 kg |
+| Altura | 1,63 m |
+| Pressão arterial | 148/92 mmHg |
+| Glicemia em jejum | 112 mg/dL |
+| Fumadora | Sim |
+| Grau de dispneia (escala mMRC, de 0 a 4) | 1 |
+| Internamentos hospitalares no último ano | 0 |
+
+Com estes dados, o médico decide com o seu juízo clínico. A pressão arterial está na faixa de hipertensão (≥ 140/90 mmHg). A glicemia em jejum, entre 100 e 125 mg/dL, indica anomalia da glicemia em jejum.
+
+Mas o centro de saúde acompanha **3000 pessoas com hipertensão**, e as perguntas mudam de escala:
+
+- Que proporção tem a pressão arterial controlada?
+- O controlo é pior nos fumadores do que nos não fumadores, ou a diferença é fruto do acaso?
+- O controlo melhorou desde que se mudou o protocolo?
+
+Responder exige **transformar os registos clínicos em dados**, **resumi-los** e **quantificar a incerteza**. Esse é o objeto da bioestatística, e nesta unidade curricular fá-lo-emos com código.
+=== [13]
+### <font color='steelblue'>2.1 Bioestatística e medicina baseada na evidência</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_e2_1.png" width="760" alt="Diagrama de Venn: a decisão clínica une evidência científica, experiência clínica e valores do doente; a bioestatística contribui para descrever, medir a incerteza e generalizar.">
+=== [15]
+A **bioestatística** é a aplicação dos métodos estatísticos às ciências da vida e da saúde. Fornece as ferramentas para:
+
+- **Descrever** o que se observa num grupo de doentes.
+- **Medir a incerteza** de qualquer conclusão tirada de dados.
+- **Generalizar** o que se observa num grupo à população de onde provém.
+
+A **medicina baseada na evidência** integra a melhor evidência científica disponível com a experiência clínica e os valores do doente. Quase toda essa evidência assenta em métodos bioestatísticos. Por exemplo: a eficácia de um fármaco, a fiabilidade de um teste diagnóstico ou os valores de referência de uma análise. Sem bioestatística não se pode ler criticamente um artigo científico.
+=== [16]
+### <font color='steelblue'>2.2 População, amostra, parâmetro e estatística</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">População e amostra, parâmetro e estatística</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_poblacion.png" width="780" alt="População e amostra, parâmetro e estatística"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A <b>população</b> é todo o grupo que interessa; quase nunca se pode medir por inteiro.</li><li>A <b>amostra</b> é a parte que se mede: dela sai uma <b>estatística</b> (x̄, p̂).</li><li>A inferência usa a estatística para estimar o <b>parâmetro</b> (μ, p) da população.</li></ul></div>
+=== [19]
+| Conceito | Definição | No caso da Carmen |
+| --- | --- | --- |
+| **População** | Conjunto completo de indivíduos sobre o qual se quer concluir | Todas as pessoas com hipertensão da área de saúde |
+| **Amostra** | Subconjunto da população que se estuda realmente | 300 doentes com hipertensão do centro, escolhidos ao acaso |
+| **Parâmetro** | Valor numérico que descreve a população (quase sempre desconhecido) | Proporção real de doentes com a pressão controlada |
+| **Estatística** | Valor numérico calculado na amostra | Proporção de doentes controlados entre os 300 estudados |
+
+A estatística inferencial, que veremos no Módulo 5, permite passar da estatística ao parâmetro com uma margem de erro conhecida.
+=== [20]
+### <font color='steelblue'>2.3 Tipos de variáveis</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Que tipo de variável é cada dado</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_variables.png" width="780" alt="Que tipo de variável é cada dado"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O tipo de variável decide como se resume, como se representa e que teste se usa.</li><li>Ordinal não é quantitativa: entre NYHA II e III não há «uma unidade».</li></ul></div>
+=== [23]
+Cada característica registada de um doente é uma **variável**. O seu tipo determina como se resume, como se representa e que teste estatístico se usa.
+
+| Tipo | Subtipo | Característica | Exemplos |
+| --- | --- | --- | --- |
+| Quantitativa | Contínua | Pode tomar qualquer valor num intervalo | Peso, altura, glicemia, pressão arterial |
+| Quantitativa | Discreta | Toma valores inteiros, normalmente contagens | Internamentos no último ano, número de filhos |
+| Qualitativa | Nominal | Categorias sem ordem | Grupo sanguíneo, sexo, fumador (sim/não) |
+| Qualitativa | Ordinal | Categorias com uma ordem natural | Dispneia mMRC, estádio tumoral, escala de Glasgow por intervalos |
+
+Uma variável qualitativa com só duas categorias (fumador sim/não, curado sim/não) chama-se **dicotómica** ou **binária**. É a mais frequente nos ensaios clínicos.
+
+Uma **variável derivada** calcula-se a partir de outras: o IMC obtém-se do peso e da altura.
+=== [24]
+### <font color='steelblue'>2.4 Porquê programar</font>
+=== [25]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_e2_4.png" width="760" alt="Comparação entre folha de cálculo e código em reprodutibilidade, escalabilidade e rastreabilidade.">
+=== [26]
+Uma folha de cálculo chega para 30 doentes. Para 3000, ou para repetir a mesma análise todos os meses com dados novos, o código oferece três vantagens:
+
+- **Reprodutibilidade:** qualquer pessoa pode repetir a análise e obter o mesmo resultado.
+- **Escalabilidade:** o mesmo código serve para 30 ou para 300 000 doentes.
+- **Rastreabilidade:** cada passo fica escrito e pode ser revisto, como um protocolo.
+=== [27]
+### <font color='steelblue'>2.5 Inteligência artificial: três regras</font>
+=== [28]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Três regras para trabalhar com IA</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_normas_ia.png" width="780" alt="Três regras para trabalhar com IA"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A IA é uma ferramenta de trabalho diária nesta unidade curricular.</li><li>Estas três regras aplicam-se em todos os temas e nos exames com Colab.</li></ul></div>
+=== [30]
+O Colab e a app Bioestatística incluem assistentes baseados em **modelos de linguagem de grande dimensão** (LLM). Escrevem e explicam código com rapidez, mas **podem enganar-se com total segurança**, também em estatística. No Tema 80 estudaremos porquê.
+
+1. **Nunca** introduzas dados reais de doentes (Regulamento (UE) 2016/679, de proteção de dados, e sigilo profissional).
+2. A **chave de acesso** é pessoal, como uma palavra-passe: guarda-se nos Secrets, nunca no código.
+3. **Toda a resposta é verificada**: executa-se, confirma-se com um caso conhecido e entende-se linha a linha.
+=== [31]
+### <font color='steelblue'>Aprofundamento: fontes de dados em ciências da saúde</font>
+=== [32]
+| Fonte | Exemplo | Vantagem | Limitação |
+| --- | --- | --- | --- |
+| Processo clínico eletrónico | Registos de Cuidados de Saúde Primários | Grande volume e dados reais da prática | Dados incompletos ou registados com critérios diferentes |
+| Registos populacionais | Registos de cancro, de mortalidade | Cobertura de toda uma população | Poucas variáveis por doente |
+| Inquéritos de saúde | Inquérito Nacional de Saúde de Espanha | Informação da população geral | Dados declarados, não medidos |
+| Ensaios clínicos | Comparação de dois tratamentos | Máximo controlo do enviesamento | Doentes selecionados, nem sempre representativos |
+| Dados abertos | Portais de dados de organismos de saúde | Acesso livre e reutilizável | É preciso verificar a sua qualidade e a sua licença |
+
+Nesta unidade curricular trabalharemos com **dados sintéticos** (gerados por computador com características realistas) e com **dados abertos**. Nunca com dados de doentes identificáveis.
+=== [33]
+## <font color='steelblue'>3. Percurso pelo caderno (5 min)</font>
+=== [34]
+Revisão rápida do que foi trabalhado no Tema 0:
+
+1. Verifica que estás na **tua cópia**. Deve estar no teu Drive. Se já lhe mudaste o nome, este não começa por *Cópia de*.
+2. Abre o **índice** na barra lateral e localiza a secção 4.
+3. Executa a célula seguinte e observa o número que aparece à sua esquerda.
+4. Volta a executá-la: o número aumenta, porque indica a ordem de execução.
+=== [35]
+print("O meu caderno de Bioestatística está pronto")
+=== [36]
+## <font color='steelblue'>4. Demonstração: cálculos clínicos em Python (15 min)</font>
+=== [37]
+### <font color='steelblue'>4.1 Índice de massa corporal</font>
+=== [38]
+$$\text{IMC} = \frac{\text{peso (kg)}}{\text{altura (m)}^2}$$
+
+Cada dado guarda-se numa **variável** com um nome que indica o que é e em que unidade está. Em Python a potência escreve-se `**` e o separador decimal é o **ponto**. (Os nomes das variáveis destes cadernos mantêm-se em espanhol: `peso_kg` é o peso e `talla_m` é a altura.)
+=== [39]
+# Dados da doente Carmen (sintéticos)
+peso_kg = 68
+talla_m = 1.63
+
+imc = peso_kg / talla_m ** 2
+imc
+=== [40]
+Para apresentar o resultado com a sua unidade e arredondado usa-se uma **cadeia formatada** (*f-string*): `{imc:.1f}` insere o valor com uma casa decimal.
+=== [41]
+print(f"IMC da Carmen: {imc:.1f} kg/m²")
+=== [42]
+**Interpretação:** segundo a Organização Mundial da Saúde, um IMC entre 25,0 e 29,9 kg/m² corresponde a excesso de peso.
+=== [43]
+### <font color='steelblue'>4.2 Pressão arterial média</font>
+=== [44]
+A pressão arterial média (PAM) estima a pressão de perfusão dos órgãos:
+
+$$\text{PAM} \approx \text{PAD} + \frac{\text{PAS} - \text{PAD}}{3}$$
+
+Os parênteses fixam a ordem das operações, tal como em matemática.
+=== [45]
+pas_mmHg = 148   # pressão arterial sistólica
+pad_mmHg = 92    # pressão arterial diastólica
+
+pam_mmHg = pad_mmHg + (pas_mmHg - pad_mmHg) / 3
+print(f"Pressão arterial média: {pam_mmHg:.0f} mmHg")
+=== [46]
+### <font color='steelblue'>4.3 Superfície corporal</font>
+=== [47]
+A superfície corporal usa-se para ajustar a dose de muitos fármacos, como os quimioterápicos. A fórmula de Mosteller é:
+
+$$\text{SC (m}^2) = \sqrt{\frac{\text{altura (cm)} \times \text{peso (kg)}}{3600}}$$
+
+A raiz quadrada obtém-se elevando a 0,5. Repara que esta fórmula usa a altura **em centímetros**: por isso a variável leva a unidade no nome.
+=== [48]
+talla_cm = talla_m * 100
+superficie_corporal_m2 = (talla_cm * peso_kg / 3600) ** 0.5
+print(f"Superfície corporal: {superficie_corporal_m2:.2f} m²")
+=== [49]
+### <font color='steelblue'>4.4 Mudança de unidades</font>
+=== [50]
+A glicemia exprime-se em mg/dL em Espanha e em mmol/L noutros países e em muitos artigos. Para passar de mg/dL a mmol/L divide-se por 18 (aproximadamente, a massa molar da glicose dividida por 10).
+=== [51]
+glucemia_mg_dl = 112
+glucemia_mmol_l = glucemia_mg_dl / 18
+print(f"Glicemia: {glucemia_mg_dl} mg/dL = {glucemia_mmol_l:.1f} mmol/L")
+=== [52]
+### <font color='steelblue'>4.5 Verificar um resultado</font>
+=== [53]
+Antes de confiares num cálculo, teu ou do assistente, verifica-o com um valor que conheças. A comparação `==` devolve `True` (verdadeiro) ou `False` (falso).
+
+Calculámos à mão que o IMC da Carmen é 25,6 kg/m². Vamos verificá-lo:
+=== [55]
+### <font color='steelblue'>4.6 Um olhar sobre o destino do curso</font>
+=== [56]
+A célula seguinte gera **200 doentes sintéticos** e compara a pressão arterial sistólica de fumadores e não fumadores. **Ainda não é preciso entender este código.** No fim do Módulo 3 saberás escrevê-lo. No Módulo 5 saberás decidir se a diferença é real ou fruto do acaso.
+=== [57]
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(seed=1964)
+pacientes = pd.DataFrame({
+    "edad": rng.integers(40, 80, size=200),
+    "fumador": rng.choice(["sí", "no"], size=200, p=[0.3, 0.7]),
+    "pas_mmHg": rng.normal(135, 15, size=200).round(),
+})
+
+# edad = idade, fumador = fumador (sí/no), pas_mmHg = pressão arterial sistólica
+pacientes.groupby("fumador")["pas_mmHg"].describe().round(1)
+=== [58]
+### <font color='steelblue'>4.7 A chave de acesso, sem a expor</font>
+=== [59]
+Se já guardaste a tua chave nos **Secrets** (secção seguinte), esta célula verifica se existe sem a mostrar. Procura os dois nomes que usaremos no curso: `GEMINI_API_KEY` e `OPENAI_API_KEY`.
+=== [60]
+for nombre in ["GEMINI_API_KEY", "OPENAI_API_KEY"]:
+    try:
+        from google.colab import userdata
+        clave = userdata.get(nombre)
+        print(f"{nombre}: configurada")
+    except Exception as error:
+        print(f"{nombre}: não configurada ({type(error).__name__})")
+=== [61]
+### <font color='steelblue'>Aprofundamento: como obter uma chave de acesso (API key)</font>
+=== [62]
+Para a unidade curricular basta **uma** chave. Recomendamos a do **Google Gemini**, que tem um nível gratuito sem cartão de crédito. A da **OpenAI** é paga e opcional.
+
+| | Google Gemini | OpenAI |
+| --- | --- | --- |
+| Custo | Nível gratuito com limites de uso; não pede cartão | Pago: compram-se créditos antecipadamente (mínimo 5 dólares) |
+| Onde se obtém | Google AI Studio (aistudio.google.com) | Plataforma da OpenAI (platform.openai.com) |
+| Nome do secret no Colab | `GEMINI_API_KEY` | `OPENAI_API_KEY` |
+| Requisito de idade | 18 anos | Segundo as suas condições de utilização |
+
+#### Opção A. Chave gratuita do Google Gemini
+
+1. Entra no [Google AI Studio](https://aistudio.google.com/) com a tua conta Google e aceita as condições de utilização.
+2. Carrega em **Get API key** (Obter chave de API) no menu lateral.
+3. Carrega em **Create API key** (Criar chave de API). Se te pedir, escolhe criá-la num projeto novo: o AI Studio prepara-o sozinho.
+4. Copia a chave e guarda-a no painel **Secrets** do Colab com o nome `GEMINI_API_KEY` (passos no fim desta secção).
+5. Confirma na lista de chaves que o projeto aparece como gratuito (*Free*). Não ative a faturação: não é necessária para a unidade curricular.
+
+Se um aviso disser que o nível gratuito não está disponível para o teu projeto, cria a chave noutro projeto. Se o problema continuar, fala com o professor. Não ative a faturação para o resolver.
+
+#### Opção B. Chave paga da OpenAI
+
+1. Entra na [plataforma da OpenAI](https://platform.openai.com/) com a tua conta. A conta do ChatGPT serve para entrar, mas a API paga-se à parte. A subscrição do ChatGPT não inclui o uso da API.
+2. Na secção de faturação (**Billing**), acrescenta um método de pagamento e compra o mínimo de créditos.
+3. **Desativa a recarga automática** (*auto-reload*), que vem ativada por defeito, para não fazer cobranças sem dares por isso. Os créditos caducam ao fim de um ano e não são devolvidos.
+4. Em **API keys**, carrega em **Create new secret key** e dá-lhe um nome. Copia-a nesse momento: depois não volta a ser mostrada.
+5. Guarda-a nos **Secrets** do Colab com o nome `OPENAI_API_KEY`.
+
+#### Guardar a chave no Colab
+
+1. Abre o painel **Secrets** (ícone da chave na barra lateral esquerda).
+2. Carrega em **Adicionar novo secret**.
+3. Escreve o nome exato (`GEMINI_API_KEY` ou `OPENAI_API_KEY`) e cola a chave no valor.
+4. Ativa o interruptor de acesso do caderno.
+5. Executa a célula da secção 4.7 para o confirmar.
+
+#### Regras de segurança
+
+- A chave é pessoal: não se partilha, não se escreve no código e não se envia por correio eletrónico nem por mensagens.
+- Achas que alguém viu a tua chave? **Apaga-a** no AI Studio ou na plataforma da OpenAI e cria outra.
+- As condições destes serviços proíbem usá-los na prática clínica real ou para dar aconselhamento médico. Na unidade curricular usamo-los só para aprender, com dados sintéticos.
+- Nem o nível gratuito nem o pago autorizam o envio de dados de doentes.
+=== [63]
+### <font color='steelblue'>4.8 Pedir ajuda ao assistente com segurança</font>
+=== [64]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_010_esquema.png" width="760" alt="Fluxo: escreve o pedido; se identificar alguém, retira os dados; pede código e explicação; compara com um caso conhecido.">
+=== [65]
+| Pedido inadequado | Pedido adequado |
+| --- | --- |
+| «Calcula o IMC de Carmen López, processo 123456, que pesa 68 kg e mede 1,63 m» | «Escreve em Python o cálculo do IMC a partir de duas variáveis, peso_kg e talla_m, e explica cada linha» |
+| Identifica uma pessoa e pede só um número | Não identifica ninguém, pede código e explicação, e o resultado pode ser verificado |
+
+**Experimenta:** abre o assistente do Colab e pede-lhe a superfície corporal com a fórmula de Mosteller. Compara o seu resultado com o da secção 4.3. Se não coincidirem, descobre porquê antes de dares por boa qualquer das duas versões.
+=== [67]
+**Usar a vírgula decimal.** Em Python, `1,63` não é um número: é um par de valores (1 e 63). Executa a célula e observa o resultado.
+=== [69]
+**Misturar unidades.** Se se escrever a altura em centímetros (163) na fórmula do IMC, o resultado é 10 000 vezes menor. Pôr a unidade no nome (`talla_m`, `talla_cm`) previne o erro.
+
+**Esquecer os parênteses.** `92 + 148 - 92 / 3` não é a pressão arterial média: o Python divide antes de somar.
+=== [70]
+print("Sem parênteses:", 92 + 148 - 92 / 3)
+print("Com parênteses:", 92 + (148 - 92) / 3)
+=== [71]
+**Executar as células fora de ordem.** Se uma célula usar uma variável antes de se executar a célula que a define, o Python responde com `NameError`.
+
+**Confundir maiúsculas e minúsculas.** `Peso_kg` e `peso_kg` são variáveis diferentes.
+
+**Expor a chave de acesso** escrevendo-a numa célula e partilhando depois o caderno.
+=== [72]
+## <font color='steelblue'>5. Prática na app Bioestatística (10 min)</font>
+=== [73]
+Abre a **[unidade 10 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** classificar as variáveis de um processo clínico sintético segundo o seu tipo e a sua escala de medida.
+2. **Missão clínica (com pistas):** calcular o IMC, a pressão arterial média e a superfície corporal de um doente e redigir a sua interpretação.
+3. **Missão desafio (com assistente):** configurar o assistente com a tua chave, rever que dados são enviados e verificar o código que te propuser.
+
+No fim, exporta o **relatório da unidade**: faz parte do caso prático integrador (25 % da nota).
+=== [74]
+## <font color='steelblue'>6. Autoavaliação (5 min)</font>
+=== [75]
+Responde sem o assistente e sem executar código. Se ainda não executaste a configuração do caderno, fá-lo antes.
+=== [76]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'O grau de dispneia segundo a escala mMRC (0 a 4) é uma variável:',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Qualitativa ordinal', 'correct': True,
+               'feedback': 'Correto: as suas categorias têm uma ordem natural, mas a distância entre elas não é necessariamente igual.'},
+              {'answer': 'Quantitativa contínua', 'correct': False,
+               'feedback': 'Só toma cinco valores que exprimem categorias, não uma medida contínua.'},
+              {'answer': 'Quantitativa discreta', 'correct': False,
+               'feedback': 'Os números são etiquetas de categorias ordenadas, não contagens.'},
+              {'answer': 'Qualitativa nominal', 'correct': False,
+               'feedback': 'As suas categorias têm, sim, uma ordem.'}]},
+ {'question': 'Num estudo com 300 doentes hipertensos de um centro, 62 % têm a pressão controlada. Esses 62 % são:',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Uma estatística', 'correct': True,
+               'feedback': 'Correto: calcula-se na amostra estudada.'},
+              {'answer': 'Um parâmetro', 'correct': False,
+               'feedback': 'O parâmetro seria a proporção em toda a população, que não conhecemos.'},
+              {'answer': 'Uma população', 'correct': False,
+               'feedback': 'A população é o conjunto de indivíduos, não um valor numérico.'},
+              {'answer': 'Uma variável', 'correct': False,
+               'feedback': 'A variável é «pressão controlada (sim/não)»; os 62 % são um resumo dela.'}]},
+ {'question': 'O que mostra a célula talla = 1,80 seguida de print(talla)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '(1, 80)', 'correct': True,
+               'feedback': 'Correto: a vírgula separa dois valores e o Python cria um par (tuplo).'},
+              {'answer': '1.8', 'correct': False,
+               'feedback': 'O separador decimal em Python é o ponto, não a vírgula.'},
+              {'answer': '1,80', 'correct': False,
+               'feedback': 'O Python não interpreta a vírgula como separador decimal.'},
+              {'answer': 'Um erro', 'correct': False,
+               'feedback': 'Não há erro: a expressão é válida, embora não faça o que se pretendia.'}]},
+ {'question': 'Qual destas expressões calcula corretamente a pressão arterial média com PAS = 148 e PAD = 92?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '92 + (148 - 92) / 3', 'correct': True,
+               'feedback': 'Correto: os parênteses obrigam a subtrair antes de dividir.'},
+              {'answer': '92 + 148 - 92 / 3', 'correct': False,
+               'feedback': 'O Python divide 92 por 3 antes de somar e subtrair.'},
+              {'answer': '(92 + 148 - 92) / 3', 'correct': False,
+               'feedback': 'Divide por 3 toda a soma, não só a diferença.'},
+              {'answer': '92 + 148 / 3', 'correct': False,
+               'feedback': 'Não subtrai a diastólica antes de dividir.'}]},
+ {'question': 'Qual destes pedidos a um assistente de IA cumpre as regras da unidade curricular?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Pedir uma função que calcule o IMC e que explique cada linha', 'correct': True,
+               'feedback': 'Correto: não contém dados identificativos e produz código verificável.'},
+              {'answer': 'Colar a nota de alta de um doente real para que a resuma', 'correct': False,
+               'feedback': 'Nunca se introduzem dados reais de doentes.'},
+              {'answer': 'Escrever a API key na mensagem para que o assistente a configure', 'correct': False,
+               'feedback': 'A chave nunca se partilha.'},
+              {'answer': 'Copiar a sua resposta para um relatório sem a executar', 'correct': False,
+               'feedback': 'Toda a resposta é verificada antes de ser usada.'}]}]
+display_quiz(preguntas)
+=== [78]
+- A bioestatística transforma observações clínicas em conclusões fundamentadas e quantifica a sua incerteza.
+- Estuda-se uma **amostra** para conhecer uma **população**; a **estatística** estima o **parâmetro**.
+- O tipo de variável decide como se resume e se analisa.
+- Em Python, o separador decimal é o ponto e as variáveis devem levar a unidade no nome.
+- O assistente de IA ajuda, mas não substitui a verificação nem o teu juízo. Nunca lhe envies dados de doentes nem a chave de acesso.
+=== [80]
+| Termo | Definição |
+| --- | --- |
+| Bioestatística | Aplicação dos métodos estatísticos às ciências da vida e da saúde |
+| População | Conjunto completo de indivíduos sobre o qual se quer concluir |
+| Amostra | Subconjunto da população que se estuda |
+| Parâmetro | Valor que descreve a população |
+| Estatística | Valor calculado na amostra |
+| Variável | Característica que se regista em cada indivíduo |
+| Variável dicotómica | Variável qualitativa com duas categorias |
+| Dados sintéticos | Dados gerados por computador que imitam as características de dados reais |
+| LLM | Modelo de linguagem de grande dimensão, base dos assistentes de IA |
+| API key | Chave pessoal que autoriza o uso de um serviço de IA a partir do código |
+=== [82]
+- [Tutorial oficial de Python em português](https://docs.python.org/pt-br/3/tutorial/)
+- [Perguntas frequentes do Google Colab](https://research.google.com/colaboratory/faq.html)
+- [Classificação do IMC da Organização Mundial da Saúde](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight)
+=== [83]
+## <font color='steelblue'>Desafios deste tema na app</font>
+
+Pratica o que viste com as três missões do Tema 10 na app **Bioestatística**. Contam para a avaliação contínua.
+
+1. **Básica (sem ajuda):** Tipos de variáveis de um registo clínico
+2. **Clínica (com pistas):** IMC, pressão arterial média e superfície corporal
+3. **Desafio (com assistente de IA):** Trabalhar com um assistente de IA e uma chave de API
+
+<a href="https://fborrasumh.github.io/bioestadistica/#tema-10" target="_blank" style="display:inline-block;padding:10px 18px;background:#C8461F;color:#fff;border-radius:8px;font-weight:bold;text-decoration:none">Abrir os desafios do Tema 10 na app ↗</a>
+=== [84]
+---
+*Tema 10 · Bioestatística (1964) · Licenciatura em Medicina · Universidad Miguel Hernández de Elche · Fernando Borrás Rocher · CC BY 4.0*

@@ -1,0 +1,367 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 0. Guide to the working environment: Jupyter notebooks and Google Colab</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Preliminary material · Required reading before the first session**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 60 to 90 minutes of independent work
+
+**When:** before Topic 10 (first session, 7/9). In class it will be taken as known.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [4]
+## <font color='steelblue'>Overview</font>
+=== [5]
+The whole course is worked through in **Google Colab notebooks** like this one. A notebook brings together in a single document the explanation, the code for the calculations and their results. That way anyone can repeat the analysis step by step.
+
+In medicine this is essential. If an analysis cannot be repeated, it cannot be checked. And an unchecked result should not guide clinical decisions. The notebook is like a laboratory protocol: it records what was done, with which data and in what order.
+
+This guide needs no prior programming knowledge. Read it with the notebook open and **run each code cell** as you go.
+=== [7]
+By the end of this guide you will be able to:
+
+1. Explain what a Jupyter notebook is and what Google Colab offers.
+2. Open a notebook, save your own copy and organise it in Google Drive.
+3. Recognise the parts of the Colab interface.
+4. Write formatted text cells (Markdown) and formulas (LaTeX).
+5. Run code cells and understand the order of execution.
+6. Build a simple form for a clinical calculator.
+7. Store an access key in the Secrets panel and use the AI assistant safely.
+8. Share, download and comment on a notebook.
+=== [8]
+## <font color='steelblue'>Contents</font>
+=== [9]
+1. Jupyter notebooks and Google Colab
+2. First steps
+3. The Colab interface
+4. Text cells: Markdown
+5. Formulas with LaTeX
+6. Code cells
+7. Forms
+8. Charts
+9. Secrets and the artificial intelligence assistant
+10. Saving, sharing and downloading
+11. Keyboard shortcuts
+12. Self-assessment
+13. Challenge: your first clinical notebook
+=== [10]
+## <font color='steelblue'>1. Jupyter notebooks and Google Colab</font>
+=== [11]
+A **Jupyter notebook** is an interactive document that combines text, executable code and results: numbers, tables and charts. It is developed by the open-source [Jupyter Project](https://jupyter.org/), and its files have the `.ipynb` extension.
+
+**Google Colab** (Colaboratory) is a free Google service for opening and running Jupyter notebooks in the browser:
+
+- There is nothing to install: the code runs on a Google server.
+- Notebooks are saved in Google Drive, like any other Google document.
+- They can be shared and commented on like a text document.
+- It includes an artificial intelligence assistant that helps you write and explain code.
+
+In this course we will use **Python**, the most widely used language in data science and biomedical research.
+=== [12]
+## <font color='steelblue'>2. First steps</font>
+=== [13]
+**Step 1. Sign in** to your Google account in the browser (Chrome, Firefox, Edge or Safari).
+
+**Step 2. Open the notebook.** The course notebooks open with the **Open in Colab** button in their header or from the course repository.
+
+**Step 3. Save your copy.** The original notebook is read-only for you. Before writing anything, go to **File → Save a copy in Drive**. Colab creates the copy in the *Colab Notebooks* folder of your Drive and opens it in a new tab. **Always work on your copy.**
+
+**Step 4. Name it.** Click the notebook name, top left, and rename it. We recommend a Drive folder for the course and names such as `Tema_010_your_name.ipynb`.
+
+**Step 5. Connect.** When you run the first code cell, Colab connects to a server (*Connected* and the RAM usage appear top right). If you leave the notebook idle for a while, the connection is lost and you have to run the cells again.
+=== [14]
+## <font color='steelblue'>3. The Colab interface</font>
+=== [15]
+| Area | What it contains |
+| --- | --- |
+| Menu bar (top) | File, Edit, View, Insert, Runtime, Tools, Help |
+| **+ Code** and **+ Text** buttons | Add a code or text cell below the selected cell |
+| Connection indicator (top right) | Server status and memory used |
+| Left sidebar | Table of contents, search, variables, **Secrets** (key icon) and files |
+| Notebook body | The sequence of cells, from top to bottom |
+
+The **table of contents** in the sidebar is built automatically from the headings of the text cells. Use it to move around long notebooks.
+=== [16]
+## <font color='steelblue'>4. Text cells: Markdown</font>
+=== [17]
+Text cells are written in **Markdown**, a very simple markup language. Double-click a text cell to edit it and press `Shift + Enter` to see the result.
+
+| You write | You get |
+| --- | --- |
+| `**Main diagnosis**` | **Main diagnosis** |
+| `*type 2 diabetes mellitus*` | *type 2 diabetes mellitus* |
+| `` `peso_kg` `` | `peso_kg` |
+| `[WHO guideline](https://www.who.int)` | [WHO guideline](https://www.who.int) |
+| `# Title`, `## Section`, `### Subsection` | Three levels of headings |
+| `- Item` | Bulleted list |
+| `1. Item` | Numbered list |
+| `---` | Horizontal line |
+=== [18]
+**Example: a formatted clinical note.** Double-click this cell to see how it is written.
+
+---
+
+### Synthetic patient 001
+
+**Reason for visit:** follow-up of high blood pressure.
+
+**Vital signs:**
+
+- Blood pressure: 148/92 mmHg
+- Heart rate: 78 bpm
+- BMI: 25.6 kg/m²
+
+**Plan:** repeat the measurement in two weeks and consider *adjusting treatment*.
+
+| Date | SBP (mmHg) | DBP (mmHg) |
+| --- | --- | --- |
+| 01/09 | 152 | 94 |
+| 15/09 | 148 | 92 |
+
+---
+=== [19]
+Images published online are inserted with `![alternative text](image address)`. The alternative text describes the image for people who cannot see it; always write it.
+=== [20]
+## <font color='steelblue'>5. Formulas with LaTeX</font>
+=== [21]
+Formulas are written in **LaTeX** between dollar signs. With one `$` the formula stays inside the line; with `$$` it is centred on its own line.
+
+| You write | You get |
+| --- | --- |
+| `$x^2$` | $x^2$ |
+| `$x_i$` | $x_i$ |
+| `$\frac{a}{b}$` | $\frac{a}{b}$ |
+| `$\sqrt{x}$` | $\sqrt{x}$ |
+| `$\bar{x}$` | $\bar{x}$ |
+| `$\sum_{i=1}^{n} x_i$` | $\sum_{i=1}^{n} x_i$ |
+| `$\mu$, $\sigma$, $\alpha$` | $\mu$, $\sigma$, $\alpha$ |
+
+**Three formulas we will use during the course:**
+
+Body mass index:
+$$\text{BMI} = \frac{\text{weight (kg)}}{\text{height (m)}^2}$$
+
+Sensitivity of a diagnostic test:
+$$\text{Se} = \frac{TP}{TP + FN}$$
+
+Mean of a sample of $n$ patients:
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+=== [22]
+## <font color='steelblue'>6. Code cells</font>
+=== [23]
+A code cell contains Python instructions. To run it, click the ▶ button on its left or press `Shift + Enter`. The result appears just below.
+
+Anything after `#` is a **comment**: Python does not run it, but it explains the code to whoever reads it.
+=== [24]
+# This is a comment: Python ignores it
+print("Hello, Medicine")
+=== [25]
+### Cells share memory
+
+Whatever is defined in a cell is available to the others **once it has been run**. Run the next two cells in order.
+=== [27]
+print("Heart rate:", frecuencia_cardiaca_lpm, "bpm")
+=== [28]
+### The order of execution
+
+The number to the left of each cell, such as `[3]`, shows the order in which it was run. **What matters is the order in which you run the cells, not the order in which they appear.** If you change a value in a cell above and do not run it again, the cells below use the old value.
+
+If the notebook behaves strangely, restart the session from the **Runtime** menu. Then **run all** the cells from the beginning.
+
+### Cells show the last result
+
+If the last line of a cell is an expression, Colab shows its value without needing `print`.
+=== [29]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_000_esquema.png" width="760" alt="Three cells numbered [1], [3] and [2]: cell [3] shows 250 because it was run after [2]. If something fails, restart and run all.">
+=== [30]
+# Approximate mean arterial pressure (MAP) from 148/92 mmHg
+92 + (148 - 92) / 3
+=== [31]
+### Error messages
+
+When something fails, Python shows an error message. **Read it from the last line**: that is where the type of error and its cause are. Remove the `#` from the next line, run the cell and look at the message; then put the `#` back.
+=== [33]
+The message `NameError: name 'saturacion_oxigeno' is not defined` means the variable does not exist. Either it was never defined, or the cell that defines it has not been run.
+=== [34]
+## <font color='steelblue'>7. Forms</font>
+=== [35]
+Colab **forms** turn a code cell into a small application with fields for entering data. All you need are special comments: `#@title` for the title and `#@param` for each field.
+
+Change the weight and height in the form and run the cell.
+=== [36]
+#@title Body mass index calculator
+peso_kg = 68    #@param {type:"number"}
+talla_m = 1.63  #@param {type:"number"}
+
+imc = peso_kg / talla_m ** 2
+
+if imc < 18.5:
+    categoria = "underweight"
+elif imc < 25:
+    categoria = "normal weight"
+elif imc < 30:
+    categoria = "overweight"
+else:
+    categoria = "obesity"
+
+print(f"BMI: {imc:.1f} kg/m² ({categoria}, according to the WHO classification)")
+=== [37]
+With the cell's three-dot menu you can hide the code and leave only the form visible. This is how the setup and quiz cells in these notebooks work.
+=== [38]
+## <font color='steelblue'>8. Charts</font>
+=== [39]
+A code cell can produce charts. You do not need to understand this code yet; you will learn to write it in Topic 60.
+=== [40]
+import matplotlib.pyplot as plt
+
+dias = [1, 2, 3, 4, 5, 6, 7]
+glucemia_mg_dl = [142, 135, 128, 131, 120, 118, 112]
+
+plt.plot(dias, glucemia_mg_dl, marker="o")
+plt.axhline(100, linestyle="--", color="gray", label="Upper normal limit (fasting)")
+plt.xlabel("Follow-up day")
+plt.ylabel("Fasting glucose (mg/dL)")
+plt.title("Synthetic patient 002: glucose over one week")
+plt.legend()
+plt.show()
+=== [41]
+## <font color='steelblue'>9. Secrets and the artificial intelligence assistant</font>
+=== [42]
+### The Colab assistant
+
+Colab includes an artificial intelligence assistant that can generate, explain and fix code. It is very useful, with three rules that apply throughout the course:
+
+1. **Never** enter real patient data: no names, no medical record numbers, nothing that identifies a person. This is forbidden by the General Data Protection Regulation (Regulation (EU) 2016/679) and by the duty of professional confidentiality.
+2. **Always check** what it suggests: run it, test it with a case whose result you know, and make sure you understand every line.
+3. **You are responsible.** The assistant can be wrong with complete confidence; an error in a clinical analysis has consequences.
+
+### Access keys (API keys)
+
+To use AI models from code or from the course app, you need a personal **access key**. It is like a password: whoever has it can use it in your name and spend your quota.
+
+- Never write it in a code cell or share it.
+- Store it in the **Secrets** panel (key icon in the sidebar). Click *Add new secret* and type a name (for example `GEMINI_API_KEY`). Paste the key as the value.
+- Turn on the notebook's access to that secret with its switch.
+
+Topic 10 explains step by step how to get a free Google Gemini key or a paid OpenAI one.
+
+The next cell checks whether the key exists **without showing it**.
+=== [43]
+try:
+    from google.colab import userdata
+    clave = userdata.get("GEMINI_API_KEY")
+    print("Key configured:", clave is not None)
+except Exception as error:
+    print("No key configured or the notebook is not running in Colab:", type(error).__name__)
+=== [44]
+## <font color='steelblue'>10. Saving, sharing and downloading</font>
+=== [45]
+| Action | How |
+| --- | --- |
+| Save your copy | **File → Save a copy in Drive** (the first time); after that, `Ctrl + S` |
+| Recover an earlier version | **File → Revision history** |
+| Share | **Share** button, top right, as in any Google document |
+| Download | **File → Download → Download .ipynb** |
+| Comment on a cell | The cell's comment icon |
+
+Before sharing a notebook, check that it contains no access keys and no data about real people.
+=== [46]
+## <font color='steelblue'>11. Keyboard shortcuts</font>
+=== [47]
+| Shortcut | Action |
+| --- | --- |
+| `Shift + Enter` | Run the cell and move to the next one |
+| `Ctrl + Enter` | Run the cell without moving |
+| `Ctrl + M`, then `B` | Insert a code cell below |
+| `Ctrl + M`, then `M` | Convert the cell to text |
+| `Ctrl + M`, then `Y` | Convert the cell to code |
+| `Ctrl + M`, then `D` | Delete the cell |
+| `Ctrl + /` | Turn the selected lines into comments |
+
+On a Mac, replace `Ctrl` with `Cmd`.
+=== [48]
+## <font color='steelblue'>12. Self-assessment</font>
+=== [49]
+Run the cell (if you have not run the setup cell yet, do that first) and answer the questions.
+=== [50]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'You open a course notebook with the «Open in Colab» button. What must you do before changing it?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Save a copy in Drive and work on it', 'correct': True,
+               'feedback': 'Correct: the original is read-only and your changes would be lost.'},
+              {'answer': 'Nothing: changes are saved automatically in the original', 'correct': False,
+               'feedback': 'The original is not yours; your changes would not be saved.'},
+              {'answer': 'Download it and open it with a text editor', 'correct': False,
+               'feedback': 'There is no need: Colab works directly on your copy in Drive.'},
+              {'answer': 'Restart the runtime', 'correct': False,
+               'feedback': 'Restarting does not create a copy of your own.'}]},
+ {'question': 'You define the variable peso_kg in cell 3 but do not run it. When you run cell 4, which uses peso_kg, what happens?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A NameError appears', 'correct': True,
+               'feedback': 'Correct: the variable only exists once the cell that defines it has been run.'},
+              {'answer': 'Python uses the value written in cell 3', 'correct': False,
+               'feedback': 'Python only knows what has been run.'},
+              {'answer': 'Colab runs cell 3 automatically', 'correct': False,
+               'feedback': 'Colab does not run cells on its own.'},
+              {'answer': 'You get the value 0', 'correct': False,
+               'feedback': 'Python does not give default values to variables that do not exist.'}]},
+ {'question': 'How do you write the word «hypertension» in bold in a text cell?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '**hypertension**', 'correct': True,
+               'feedback': 'Correct: two asterisks on each side.'},
+              {'answer': '*hypertension*', 'correct': False,
+               'feedback': 'A single asterisk gives italics.'},
+              {'answer': '# hypertension', 'correct': False,
+               'feedback': 'A hash at the start of a line creates a heading.'},
+              {'answer': '`hypertension`', 'correct': False,
+               'feedback': 'Backticks produce code text.'}]},
+ {'question': 'Where should the access key to an AI model be stored?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'In the Colab Secrets panel', 'correct': True,
+               'feedback': 'Correct: the code reads it without showing it.'},
+              {'answer': 'In a code cell, to have it handy', 'correct': False,
+               'feedback': 'Anyone with access to the notebook could see it.'},
+              {'answer': 'In a text cell formatted as code', 'correct': False,
+               'feedback': 'It is still visible to anyone who opens the notebook.'},
+              {'answer': 'In the message sent to the assistant', 'correct': False,
+               'feedback': 'The key is never shared, not even with the assistant.'}]},
+ {'question': 'Which of these requests to the AI assistant follows the course rules?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '«Write a Python function that calculates BMI and explain each line»', 'correct': True,
+               'feedback': 'Correct: it identifies nobody and produces code you can check.'},
+              {'answer': '«Summarise this medical record» followed by a real patient\'s report', 'correct': False,
+               'feedback': 'Real patient data are never entered.'},
+              {'answer': '«Calculate the BMI of Juan García, record no. 123456»', 'correct': False,
+               'feedback': 'It contains identifying data.'},
+              {'answer': '«Give me the result without explanations, I will not check it»', 'correct': False,
+               'feedback': 'Every answer from the assistant is checked.'}]}]
+display_quiz(preguntas)
+=== [51]
+## <font color='steelblue'>13. Challenge: your first clinical notebook</font>
+=== [52]
+Create a new notebook (**File → New notebook in Drive**), name it `Tema_000_reto_your_name.ipynb` and build in it:
+
+1. A text cell with a level-1 title and your name in bold.
+2. A text cell with the clinical note of an invented patient: reason for visit, list of vital signs and a table with two measurements.
+3. A text cell with the BMI formula written in LaTeX.
+4. A code cell that stores your patient's weight and height in variables and shows their BMI with one decimal.
+5. A code cell with a form that calculates mean arterial pressure from the systolic and diastolic values:
+$$\text{MAP} \approx \text{DBP} + \frac{\text{SBP} - \text{DBP}}{3}$$
+6. A comment in one of the cells explaining what it does.
+
+At the end, check that the notebook contains no real data about anyone and no access key.
+=== [54]
+- [Google Colab frequently asked questions](https://research.google.com/colaboratory/faq.html)
+- [Markdown guide](https://www.markdownguide.org/basic-syntax/)
+- [Official Python tutorial](https://docs.python.org/3/tutorial/)
+=== [55]
+---
+*Topic 0 · Biostatistics (1964) · Degree in Medicine · Universidad Miguel Hernández de Elche · Fernando Borrás Rocher · CC BY 4.0*

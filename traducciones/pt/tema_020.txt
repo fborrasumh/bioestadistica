@@ -1,0 +1,307 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_020_Representacion_de_datos_clinicos_en_Python.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 20. Representação de dados clínicos em Python: tipos numéricos, cadeias de texto e estruturas de dados</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 1. Descobrindo Python**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 20](https://fborrasumh.github.io/bioestadistica/#tema-20)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Distinguir os tipos de dados básicos do Python: inteiros, decimais, texto, lógicos e valor nulo.
+2. Relacionar cada tipo de dado do Python com o tipo de variável clínica que representa.
+3. Converter dados de um tipo para outro, em particular texto que contém números.
+4. Manipular cadeias de texto clínico: limpar, normalizar e extrair partes.
+5. Guardar séries de medições em **listas** e a ficha de um doente num **dicionário**.
+6. Reconhecer os erros mais frequentes ao misturar tipos de dados.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: tipos e estruturas em Python | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Cada dado tem o seu tipo</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_020_caso.png" width="780" alt="Cada dado tem o seu tipo"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O que para nós é «o peso», para o Python pode ser um número ou um texto.</li><li>Antes de calcular é preciso dar a cada dado o seu tipo: número, texto, lista… ou <b>ausente</b>.</li></ul></div>
+=== [11]
+Um interno exporta do processo clínico eletrónico os dados de um doente internado em Medicina Interna (doente sintético). A exportação está em espanhol, porque vem de um hospital espanhol:
+
+```
+Paciente: P-0457 | Edad: 72 | Sexo: varón | Diabetes: sí
+Glucemias capilares (mg/dL): 182, 165, 210, 148, 139
+Diagnóstico: "  Insuficiencia cardiaca DESCOMPENSADA "
+Peso al ingreso: "81,5"
+Fracción de eyección: (no registrada)
+```
+
+(Código do doente, idade 72, sexo masculino, diabetes sim; glicemias capilares; diagnóstico «insuficiência cardíaca descompensada»; peso à entrada; fração de ejeção não registada.)
+
+Para um computador, cada um destes dados é de natureza diferente. A idade é um número inteiro. O peso aparece como **texto** com vírgula decimal. O diagnóstico tem espaços a mais e maiúsculas irregulares. As glicemias são uma **série** de valores. A fração de ejeção **falta**.
+
+Antes de calcular o que quer que seja é preciso **representar cada dado com o tipo adequado**. Se não forem preparados, a média das glicemias, a comparação de diagnósticos ou o IMC darão erros. Ou, pior, darão resultados falsos sem aviso.
+=== [13]
+### <font color='steelblue'>2.1 Tipos de dados básicos</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_020_e2_1.png" width="760" alt="Os cinco tipos de dado (int, float, str, bool, None) com um exemplo clínico de cada um; o dado ausente não é um zero.">
+=== [15]
+| Tipo em Python | Nome | Exemplo | Variável clínica que costuma representar |
+| --- | --- | --- | --- |
+| `int` | Inteiro | `72` | Quantitativa discreta: idade em anos, número de internamentos |
+| `float` | Decimal (vírgula flutuante) | `81.5` | Quantitativa contínua: peso, glicemia, creatinina |
+| `str` | Cadeia de texto | `"varón"` | Qualitativa: sexo, diagnóstico, serviço |
+| `bool` | Lógico | `True`, `False` | Dicotómica: diabetes sim/não, óbito sim/não |
+| `NoneType` | Valor nulo | `None` | Dado **ausente**: não medido ou não registado |
+
+A função `type()` indica o tipo de qualquer valor.
+
+**O dado ausente não é um zero.** Uma fração de ejeção não registada não é uma fração de ejeção de 0 %. Confundi-los é um dos erros mais graves ao analisar dados clínicos; por isso o Python tem um valor específico, `None`.
+=== [16]
+### <font color='steelblue'>2.2 Estruturas de dados</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Quatro formas de agrupar dados</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_020_estructuras.png" width="780" alt="Quatro formas de agrupar dados"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li><b>Lista</b>: série ordenada que muda (glicemias). <b>Tuplo</b>: valores fixos que vão juntos (PAS/PAD).</li><li><b>Dicionário</b>: ficha com campos (idade, sexo…). <b>Conjunto</b>: valores únicos (diagnósticos).</li></ul></div>
+=== [19]
+| Estrutura | Sintaxe | Para que serve | Exemplo clínico |
+| --- | --- | --- | --- |
+| Lista | `[182, 165, 210]` | Série ordenada de valores, modificável | Glicemias de um internamento |
+| Tuplo | `(148, 92)` | Grupo fixo de valores que vão juntos | Pressão arterial sistólica e diastólica |
+| Dicionário | `{"edad": 72, "sexo": "varón"}` | Pares **chave → valor** | Ficha de um doente |
+| Conjunto | `{"HTA", "DM2"}` | Elementos únicos, sem ordem | Diagnósticos diferentes de um serviço |
+
+**Os índices começam em 0.** Numa lista, o primeiro elemento é o `[0]`, o segundo o `[1]` e o último o `[-1]`.
+=== [20]
+## <font color='steelblue'>3. Demonstração: tipos e estruturas em Python (20 min)</font>
+=== [21]
+### <font color='steelblue'>3.1 Números e tipos</font>
+=== [23]
+Operações aritméticas básicas: `+`, `-`, `*`, `/` (divisão com decimais), `//` (divisão inteira), `%` (resto) e `**` (potência).
+=== [24]
+dias_ingreso = 17
+print("Semanas completas:", dias_ingreso // 7)
+print("Dias que sobram:", dias_ingreso % 7)
+print("Internamento em semanas:", round(dias_ingreso / 7, 1))
+=== [25]
+### <font color='steelblue'>3.2 Converter texto em números</font>
+=== [26]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_020_esquema.png" width="760" alt="Fluxo: &quot;81,5&quot; passa a &quot;81.5&quot; com replace e a 81.5 com float. int(81.9) dá 81; round(81.9) dá 82.">
+=== [27]
+Os dados exportados chegam muitas vezes como **texto**. O peso `"81,5"` não serve para calcular até ser convertido. Primeiro troca a vírgula por um ponto; depois converte-o em `float`.
+=== [29]
+As funções `int()`, `float()` e `str()` convertem entre tipos. `int()` **trunca** (tira as casas decimais); para arredondar usa-se `round()`.
+=== [30]
+print(int(81.9), round(81.9))
+print("Peso: " + str(peso_kg) + " kg")
+=== [31]
+### <font color='steelblue'>3.3 Cadeias de texto clínico</font>
+=== [32]
+As cadeias têm **métodos**, funções que se aplicam com um ponto a seguir ao texto. Os mais úteis para limpar texto clínico:
+
+| Método | O que faz |
+| --- | --- |
+| `.strip()` | Tira os espaços do início e do fim |
+| `.lower()` / `.upper()` | Passa a minúsculas / maiúsculas |
+| `.capitalize()` | Primeira letra em maiúscula e o resto em minúscula |
+| `.replace(a, b)` | Substitui `a` por `b` |
+| `.split(separador)` | Divide o texto numa lista |
+| `.startswith(x)` | Verifica se começa por `x` |
+=== [33]
+diagnostico = "  Insuficiencia cardiaca DESCOMPENSADA "   # «insuficiência cardíaca descompensada»
+diagnostico_limpio = diagnostico.strip().capitalize()
+print(f"[{diagnostico}]")
+print(f"[{diagnostico_limpio}]")
+=== [34]
+Normalizar o texto é imprescindível para contar casos: para o Python, `"Insuficiencia cardiaca"` e `"insuficiencia cardiaca "` são textos **diferentes**.
+=== [35]
+=
+=== [36]
+Os caracteres de uma cadeia também se numeram a partir de 0, e podem extrair-se **fatias** com `[início:fim]` (o fim não se inclui).
+=== [37]
+codigo = "P-0457"
+print("Prefixo:", codigo[0])
+print("Número:", codigo[2:])
+print("Comprimento:", len(codigo))
+=== [38]
+linea = "Paciente: P-0457 | Edad: 72 | Sexo: varón | Diabetes: sí"
+campos = linea.split(" | ")
+print(campos)
+print("Idade como texto:", campos[1].split(": ")[1])
+=== [39]
+### <font color='steelblue'>3.4 Listas: séries de medições</font>
+=== [40]
+glucemias_mg_dl = [182, 165, 210, 148, 139]
+
+print("Primeira:", glucemias_mg_dl[0])
+print("Última:", glucemias_mg_dl[-1])
+print("Número de medições:", len(glucemias_mg_dl))
+print("Máxima:", max(glucemias_mg_dl), "· Mínima:", min(glucemias_mg_dl))
+print(f"Média: {sum(glucemias_mg_dl) / len(glucemias_mg_dl):.1f} mg/dL")
+=== [41]
+As listas podem ser ampliadas com `.append()`, ordenadas com `sorted()` e recortadas com fatias.
+=== [42]
+glucemias_mg_dl.append(126)        # nova glicemia do dia seguinte
+print("Série atualizada:", glucemias_mg_dl)
+print("Ordenada:", sorted(glucemias_mg_dl))
+print("Primeiras três:", glucemias_mg_dl[:3])
+=== [43]
+### <font color='steelblue'>3.5 Tuplos: valores que vão juntos</font>
+=== [44]
+presion_arterial = (148, 92)       # (sistólica, diastólica)
+pas, pad = presion_arterial        # desempacotamento
+print(f"PAS {pas} mmHg · PAD {pad} mmHg")
+=== [45]
+Um tuplo não pode ser modificado. É útil para dados que não devem mudar por engano, como uma medição já registada.
+=== [46]
+### <font color='steelblue'>3.6 Dicionários: a ficha do doente</font>
+=== [47]
+paciente = {
+    "codigo": "P-0457",
+    "edad": 72,
+    "sexo": "varón",
+    "diabetes": True,
+    "peso_kg": 81.5,
+    "glucemias_mg_dl": [182, 165, 210, 148, 139],
+    "fraccion_eyeccion": None,
+}
+
+print("Idade:", paciente["edad"])
+print("Glicemia máxima:", max(paciente["glucemias_mg_dl"]))
+print("Tem registada a fração de ejeção?", paciente["fraccion_eyeccion"] is not None)
+=== [48]
+Acrescentam-se ou modificam-se dados atribuindo um valor a uma chave. O método `.get()` devolve um valor por defeito se a chave não existir, em vez de dar erro.
+=== [49]
+paciente["fraccion_eyeccion"] = 35       # o ecocardiograma já está relatado
+paciente["servicio"] = "Medicina Interna"
+
+print(paciente["fraccion_eyeccion"])
+print(paciente.get("alergias", "não registado"))
+print(list(paciente.keys()))
+=== [50]
+### <font color='steelblue'>3.7 Uma coorte: lista de dicionários</font>
+=== [51]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Uma coorte é uma lista de fichas</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_020_cohorte.png" width="780" alt="Uma coorte é uma lista de fichas"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Cada doente é um dicionário; a coorte, uma lista de dicionários.</li><li>É exatamente a estrutura de uma tabela: linhas = doentes, colunas = variáveis (Tema 100).</li></ul></div>
+=== [53]
+Vários doentes representam-se como uma **lista de dicionários**: cada elemento da lista é a ficha de um doente. Esta é a estrutura que, no Tema 100, se transformará numa tabela de dados com Pandas.
+=== [54]
+cohorte = [
+    {"codigo": "P-0457", "edad": 72, "diabetes": True},
+    {"codigo": "P-0458", "edad": 65, "diabetes": False},
+    {"codigo": "P-0459", "edad": 81, "diabetes": True},
+]
+
+print("Doentes:", len(cohorte))
+print("Idade do segundo doente:", cohorte[1]["edad"])
+=== [55]
+### <font color='steelblue'>Aprofundamento: conjuntos para valores únicos</font>
+=== [56]
+diagnosticos_servicio = ["HTA", "DM2", "HTA", "EPOC", "DM2", "HTA"]   # HTA hipertensão, DM2 diabetes tipo 2, EPOC DPOC
+distintos = set(diagnosticos_servicio)
+print("Diagnósticos diferentes:", distintos)
+print("Número de diagnósticos diferentes:", len(distintos))
+=== [58]
+**Somar texto e números.** `"Peso: " + 81.5` produz `TypeError`. É preciso converter o número com `str()` ou, melhor, usar uma cadeia formatada (*f-string*).
+=== [59]
+peso_kg = 81.5
+print(f"Peso: {peso_kg} kg")
+=== [60]
+**Converter texto com vírgula.** `float("81,5")` produz `ValueError`: primeiro é preciso substituir a vírgula por um ponto.
+
+**Sair da lista.** Numa lista de 5 elementos, o índice `[5]` não existe (os válidos vão de 0 a 4) e produz `IndexError`.
+
+**Pedir uma chave inexistente.** `paciente["alergias"]` produz `KeyError` se a chave não existir; `paciente.get("alergias")` devolve `None`.
+
+**Tratar o dado ausente como zero.** Substituir um `None` por `0` antes de calcular uma média enviesa-a para baixo. No Tema 100 veremos como tratar corretamente os valores em falta.
+
+Tira o `#` de cada linha, uma a uma, para ver as mensagens de erro:
+=== [61]
+=
+=== [63]
+Abre a **[unidade 20 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** atribuir o tipo de dado do Python adequado a cada campo de um processo clínico sintético.
+2. **Missão clínica (com pistas):** limpar um texto exportado do processo clínico e construir o dicionário do doente.
+3. **Missão desafio (com assistente):** calcular a média de uma série de sinais vitais com valores ausentes, sem os tratar como zeros. Depois, verificar o código que o assistente propuser.
+
+No fim, exporta o **relatório da unidade**.
+=== [66]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Que tipo de dado do Python é o mais adequado para registar se um doente é fumador?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'bool', 'correct': True,
+               'feedback': 'Correto: é uma variável dicotómica, com dois valores possíveis.'},
+              {'answer': 'float', 'correct': False,
+               'feedback': 'float representa quantidades contínuas, não categorias.'},
+              {'answer': 'list', 'correct': False,
+               'feedback': 'Uma lista guarda vários valores; aqui só há um.'},
+              {'answer': 'None', 'correct': False,
+               'feedback': 'None representa um dado ausente, não uma resposta sim/não.'}]},
+ {'question': 'A lista glucemias = [182, 165, 210, 148, 139]. O que devolve glucemias[1]?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '165', 'correct': True,
+               'feedback': 'Correto: os índices começam em 0, por isso [1] é o segundo elemento.'},
+              {'answer': '182', 'correct': False, 'feedback': '182 é glucemias[0].'},
+              {'answer': '139', 'correct': False, 'feedback': '139 é glucemias[-1].'},
+              {'answer': 'Um erro', 'correct': False,
+               'feedback': 'O índice 1 existe numa lista de cinco elementos.'}]},
+ {'question': 'Qual é a forma correta de converter o texto "81,5" no número 81.5?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'float("81,5".replace(",", "."))', 'correct': True,
+               'feedback': 'Correto: primeiro troca-se a vírgula pelo ponto e depois converte-se.'},
+              {'answer': 'float("81,5")', 'correct': False,
+               'feedback': 'Produz ValueError: o Python não aceita a vírgula decimal.'},
+              {'answer': 'int("81,5")', 'correct': False,
+               'feedback': 'int não aceita casas decimais nem vírgula.'},
+              {'answer': 'str(81,5)', 'correct': False,
+               'feedback': 'str converte em texto, que é precisamente o contrário do que se procura.'}]},
+ {'question': 'A fração de ejeção de um doente não foi medida. Como deve ser registada?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'None', 'correct': True,
+               'feedback': 'Correto: indica que o dado falta, sem o confundir com um valor real.'},
+              {'answer': '0', 'correct': False,
+               'feedback': 'Um 0 % é um valor clínico (incompatível com a vida), não um dado ausente.'},
+              {'answer': '""', 'correct': False,
+               'feedback': 'Uma cadeia vazia é texto, não um valor nulo, e dificulta os cálculos.'},
+              {'answer': 'False', 'correct': False,
+               'feedback': 'False é um valor lógico, não um dado ausente.'}]},
+ {'question': 'paciente = {"edad": 72, "sexo": "varón"}. O que devolve paciente.get("alergias")?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'None', 'correct': True,
+               'feedback': 'Correto: .get() devolve None se a chave não existir.'},
+              {'answer': 'KeyError', 'correct': False,
+               'feedback': 'Isso acontece com paciente["alergias"], não com .get().'},
+              {'answer': '"alergias"', 'correct': False,
+               'feedback': '.get() devolve o valor associado, não o nome da chave.'},
+              {'answer': 'False', 'correct': False,
+               'feedback': '.get() não devolve valores lógicos por defeito.'}]}]
+display_quiz(preguntas)
+=== [68]
+- Cada dado clínico representa-se com um tipo: `int`, `float`, `str`, `bool` ou `None`.
+- O dado ausente regista-se como `None`, nunca como zero.
+- O texto exportado limpa-se e converte-se antes de calcular.
+- As listas guardam séries de medições; os dicionários, a ficha de um doente; uma lista de dicionários, uma coorte.
+- Os índices começam em 0.
+=== [70]
+| Termo | Definição |
+| --- | --- |
+| Tipo de dado | Natureza de um valor, que determina que operações admite |
+| Cadeia (`str`) | Sequência de caracteres de texto |
+| Método | Função própria de um tipo de dado que se aplica com um ponto, como `.strip()` |
+| Índice | Posição de um elemento numa lista ou numa cadeia, começando por 0 |
+| Lista | Série ordenada e modificável de valores |
+| Tuplo | Série ordenada que não pode ser modificada |
+| Dicionário | Coleção de pares chave → valor |
+| `None` | Valor nulo do Python; representa um dado ausente |
+=== [72]
+- [Tutorial de Python: introdução informal (números, texto e listas)](https://docs.python.org/pt-br/3/tutorial/introduction.html)
+- [Tutorial de Python: estruturas de dados](https://docs.python.org/pt-br/3/tutorial/datastructures.html)

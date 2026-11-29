@@ -36,6 +36,10 @@ def tarjeta(n, titulo, fichero, diapos):
     practica = f'<a class="btn ghost" href="./#tema-{n}">Practicar en la app</a>' if n else ""
     presenta = f'<a class="btn ghost" href="presentaciones/tema_{n:03d}.html" target="_blank" rel="noopener">Presentación ↗</a>'
     presenta += f'<a class="btn ghost" href="videos/ver.html?t={n}" target="_blank" rel="noopener">Vídeo ↗</a>'
+    for l, nombre in (("en", "English"), ("pt", "Português")):
+        if os.path.exists(os.path.join(AQUI, "..", "cuadernos", l, fichero)):
+            presenta += (f'<a class="btn ghost" href="https://colab.research.google.com/github/{REPO}/blob/main/cuadernos/{l}/{fichero}" '
+                         f'target="_blank" rel="noopener" lang="{l}">Colab · {nombre} ↗</a>')
     return f"""<article class="card" data-busca="{html.escape(f'tema {n} {titulo}'.lower())}">
   <p class="num">Tema {n}</p>
   <h3>{html.escape(titulo)}</h3>

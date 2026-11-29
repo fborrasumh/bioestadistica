@@ -1,0 +1,367 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 0. Guia do ambiente de trabalho: cadernos Jupyter e Google Colab</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Material preliminar · Leitura obrigatória antes da primeira sessão**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** entre 60 e 90 minutos de trabalho autónomo
+
+**Quando:** antes do Tema 10 (primeira sessão, 7/9). Na aula será dado como conhecido.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [4]
+## <font color='steelblue'>Apresentação</font>
+=== [5]
+Toda a unidade curricular é trabalhada em **cadernos do Google Colab** como este. Um caderno reúne num só documento a explicação, o código dos cálculos e os seus resultados. Assim, qualquer pessoa pode repetir a análise passo a passo.
+
+Em medicina isto é essencial. Se uma análise não pode ser repetida, não pode ser revista. E um resultado não revisto não deve orientar decisões clínicas. O caderno é como o protocolo de um laboratório: documenta o que se fez, com que dados e por que ordem.
+
+Este guia não exige nenhum conhecimento prévio de programação. Lê-o com o caderno aberto e **executa cada célula de código** à medida que avanças.
+=== [7]
+No fim deste guia serás capaz de:
+
+1. Explicar o que é um caderno Jupyter e o que oferece o Google Colab.
+2. Abrir um caderno, guardar a tua própria cópia e organizá-la no Google Drive.
+3. Reconhecer as partes da interface do Colab.
+4. Escrever células de texto com formatação (Markdown) e fórmulas (LaTeX).
+5. Executar células de código e entender a ordem de execução.
+6. Criar um formulário simples para uma calculadora clínica.
+7. Guardar uma chave de acesso no painel Secrets e usar o assistente de IA com segurança.
+8. Partilhar, descarregar e comentar um caderno.
+=== [8]
+## <font color='steelblue'>Conteúdos</font>
+=== [9]
+1. Cadernos Jupyter e Google Colab
+2. Primeiros passos
+3. A interface do Colab
+4. Células de texto: Markdown
+5. Fórmulas com LaTeX
+6. Células de código
+7. Formulários
+8. Gráficos
+9. Secrets e assistente de inteligência artificial
+10. Guardar, partilhar e descarregar
+11. Atalhos de teclado
+12. Autoavaliação
+13. Desafio: o teu primeiro caderno clínico
+=== [10]
+## <font color='steelblue'>1. Cadernos Jupyter e Google Colab</font>
+=== [11]
+Um **caderno Jupyter** (*Jupyter Notebook*) é um documento interativo que combina texto, código executável e resultados: números, tabelas e gráficos. É desenvolvido pelo [Projeto Jupyter](https://jupyter.org/), de código aberto, e os seus ficheiros têm a extensão `.ipynb`.
+
+O **Google Colab** (Colaboratory) é um serviço gratuito da Google que permite abrir e executar cadernos Jupyter a partir do navegador:
+
+- Não é preciso instalar nada: o código é executado num servidor da Google.
+- Os cadernos guardam-se no Google Drive, como qualquer outro documento da Google.
+- Podem ser partilhados e comentados como um documento de texto.
+- Inclui um assistente de inteligência artificial que ajuda a escrever e explicar código.
+
+Nesta unidade curricular usaremos a linguagem **Python**, a mais difundida em ciência de dados e em investigação biomédica.
+=== [12]
+## <font color='steelblue'>2. Primeiros passos</font>
+=== [13]
+**Passo 1. Inicia sessão** na tua conta Google no navegador (Chrome, Firefox, Edge ou Safari).
+
+**Passo 2. Abre o caderno.** Os cadernos da unidade curricular abrem-se com o botão **Abrir no Colab** do seu cabeçalho ou a partir do repositório.
+
+**Passo 3. Guarda a tua cópia.** O caderno original é só de leitura para ti. Antes de escrever o que quer que seja, vai a **Ficheiro → Guardar uma cópia no Drive**. O Colab cria a cópia na pasta *Colab Notebooks* do teu Drive e abre-a num novo separador. **Trabalha sempre na tua cópia.**
+
+**Passo 4. Dá-lhe um nome.** Clica no nome do caderno, em cima à esquerda, e muda-lhe o nome. Recomendamos uma pasta no Drive para a unidade curricular e nomes do tipo `Tema_010_o_teu_nome.ipynb`.
+
+**Passo 5. Liga-te.** Ao executar a primeira célula de código, o Colab liga-se a um servidor (em cima à direita aparece *Ligado* e o uso de memória RAM). Se deixares o caderno inativo durante algum tempo, a ligação perde-se e é preciso voltar a executar as células.
+=== [14]
+## <font color='steelblue'>3. A interface do Colab</font>
+=== [15]
+| Zona | O que contém |
+| --- | --- |
+| Barra de menus (em cima) | Ficheiro, Editar, Ver, Inserir, Ambiente de execução, Ferramentas, Ajuda |
+| Botões **+ Código** e **+ Texto** | Acrescentam uma célula de código ou de texto por baixo da célula selecionada |
+| Indicador de ligação (em cima à direita) | Estado do servidor e memória utilizada |
+| Barra lateral esquerda | Índice do caderno, pesquisa, variáveis, **Secrets** (ícone da chave) e ficheiros |
+| Corpo do caderno | A sequência de células, de cima para baixo |
+
+O **índice** da barra lateral constrói-se sozinho a partir dos títulos das células de texto. Usa-o para te moveres em cadernos longos.
+=== [16]
+## <font color='steelblue'>4. Células de texto: Markdown</font>
+=== [17]
+As células de texto escrevem-se em **Markdown**, uma linguagem de marcação muito simples. Faz duplo clique numa célula de texto para a editar e carrega em `Shift + Enter` para ver o resultado.
+
+| Escreves | Obténs |
+| --- | --- |
+| `**Diagnóstico principal**` | **Diagnóstico principal** |
+| `*diabetes mellitus tipo 2*` | *diabetes mellitus tipo 2* |
+| `` `peso_kg` `` | `peso_kg` |
+| `[Guia da OMS](https://www.who.int)` | [Guia da OMS](https://www.who.int) |
+| `# Título`, `## Secção`, `### Subsecção` | Títulos de três níveis |
+| `- Elemento` | Lista com marcas |
+| `1. Elemento` | Lista numerada |
+| `---` | Linha horizontal |
+=== [18]
+**Exemplo: uma nota clínica com formatação.** Faz duplo clique nesta célula para ver como está escrita.
+
+---
+
+### Doente sintético 001
+
+**Motivo da consulta:** controlo da hipertensão arterial.
+
+**Sinais vitais:**
+
+- Pressão arterial: 148/92 mmHg
+- Frequência cardíaca: 78 bpm
+- IMC: 25,6 kg/m²
+
+**Plano:** repetir a medição dentro de duas semanas e ponderar *ajuste do tratamento*.
+
+| Data | PAS (mmHg) | PAD (mmHg) |
+| --- | --- | --- |
+| 01/09 | 152 | 94 |
+| 15/09 | 148 | 92 |
+
+---
+=== [19]
+As imagens publicadas na internet inserem-se com `![texto alternativo](endereço da imagem)`. O texto alternativo descreve a imagem para quem não a pode ver; escreve-o sempre.
+=== [20]
+## <font color='steelblue'>5. Fórmulas com LaTeX</font>
+=== [21]
+As fórmulas escrevem-se em **LaTeX** entre cifrões. Com um `$` a fórmula fica dentro da linha; com `$$` fica centrada na sua própria linha.
+
+| Escreves | Obténs |
+| --- | --- |
+| `$x^2$` | $x^2$ |
+| `$x_i$` | $x_i$ |
+| `$\frac{a}{b}$` | $\frac{a}{b}$ |
+| `$\sqrt{x}$` | $\sqrt{x}$ |
+| `$\bar{x}$` | $\bar{x}$ |
+| `$\sum_{i=1}^{n} x_i$` | $\sum_{i=1}^{n} x_i$ |
+| `$\mu$, $\sigma$, $\alpha$` | $\mu$, $\sigma$, $\alpha$ |
+
+**Três fórmulas que usaremos durante o curso:**
+
+Índice de massa corporal:
+$$\text{IMC} = \frac{\text{peso (kg)}}{\text{altura (m)}^2}$$
+
+Sensibilidade de um teste diagnóstico:
+$$\text{Se} = \frac{VP}{VP + FN}$$
+
+Média de uma amostra de $n$ doentes:
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+=== [22]
+## <font color='steelblue'>6. Células de código</font>
+=== [23]
+Uma célula de código contém instruções em Python. Para a executar, clica no botão ▶ que aparece à sua esquerda ou carrega em `Shift + Enter`. O resultado aparece logo por baixo.
+
+O que vem depois de `#` é um **comentário**: o Python não o executa, mas explica o código a quem o lê.
+=== [24]
+# Isto é um comentário: o Python ignora-o
+print("Olá, Medicina")
+=== [25]
+### As células partilham memória
+
+O que se define numa célula fica disponível para as outras **depois de executada**. Executa as duas células seguintes por ordem.
+=== [27]
+print("Frequência cardíaca:", frecuencia_cardiaca_lpm, "bpm")
+=== [28]
+### A ordem de execução
+
+O número que aparece à esquerda de cada célula, como `[3]`, indica por que ordem foi executada. **O que conta é a ordem em que executas as células, não a ordem em que aparecem.** Se mudares um valor numa célula de cima e não a voltares a executar, as células de baixo usam o valor antigo.
+
+Se o caderno se comportar de forma estranha, reinicia a sessão no menu **Ambiente de execução**. Depois, **executa todas** as células desde o início.
+
+### As células mostram o último resultado
+
+Se a última linha de uma célula for uma expressão, o Colab mostra o seu valor sem precisar de `print`.
+=== [29]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_000_esquema.png" width="760" alt="Três células numeradas [1], [3] e [2]: a célula [3] mostra 250 porque foi executada depois da [2]. Se algo falhar, reinicia e executa tudo.">
+=== [30]
+# Pressão arterial média (PAM) aproximada a partir de 148/92 mmHg
+92 + (148 - 92) / 3
+=== [31]
+### As mensagens de erro
+
+Quando algo falha, o Python mostra uma mensagem de erro. **Lê-a a partir da última linha**: é aí que estão o tipo de erro e a sua causa. Tira o `#` da linha seguinte, executa a célula e observa a mensagem; depois volta a pôr o `#`.
+=== [33]
+A mensagem `NameError: name 'saturacion_oxigeno' is not defined` indica que a variável não existe. Ou nunca foi definida, ou não se executou a célula que a define.
+=== [34]
+## <font color='steelblue'>7. Formulários</font>
+=== [35]
+Os **formulários** do Colab transformam uma célula de código numa pequena aplicação com campos para introduzir dados. Basta acrescentar comentários especiais: `#@title` para o título e `#@param` para cada campo.
+
+Muda o peso e a altura no formulário e executa a célula.
+=== [36]
+#@title Calculadora do índice de massa corporal
+peso_kg = 68    #@param {type:"number"}
+talla_m = 1.63  #@param {type:"number"}
+
+imc = peso_kg / talla_m ** 2
+
+if imc < 18.5:
+    categoria = "baixo peso"
+elif imc < 25:
+    categoria = "peso normal"
+elif imc < 30:
+    categoria = "excesso de peso"
+else:
+    categoria = "obesidade"
+
+print(f"IMC: {imc:.1f} kg/m² ({categoria}, segundo a classificação da OMS)")
+=== [37]
+Com o menu de três pontos da célula podes esconder o código e deixar visível só o formulário. É assim que funcionam as células de configuração e de perguntas destes cadernos.
+=== [38]
+## <font color='steelblue'>8. Gráficos</font>
+=== [39]
+Uma célula de código pode produzir gráficos. Ainda não precisas de entender este código; aprenderás a escrevê-lo no Tema 60.
+=== [40]
+import matplotlib.pyplot as plt
+
+dias = [1, 2, 3, 4, 5, 6, 7]
+glucemia_mg_dl = [142, 135, 128, 131, 120, 118, 112]
+
+plt.plot(dias, glucemia_mg_dl, marker="o")
+plt.axhline(100, linestyle="--", color="gray", label="Limite da normalidade em jejum")
+plt.xlabel("Dia de seguimento")
+plt.ylabel("Glicemia em jejum (mg/dL)")
+plt.title("Doente sintético 002: glicemia durante uma semana")
+plt.legend()
+plt.show()
+=== [41]
+## <font color='steelblue'>9. Secrets e assistente de inteligência artificial</font>
+=== [42]
+### O assistente do Colab
+
+O Colab inclui um assistente de inteligência artificial que pode gerar, explicar e corrigir código. É uma ajuda muito útil, com três regras que se aplicam em toda a unidade curricular:
+
+1. **Nunca** introduzas dados reais de doentes: nem nomes, nem números de processo clínico, nem nenhum dado que identifique uma pessoa. Proíbem-no o Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679) e o dever de sigilo profissional.
+2. **Verifica sempre** o que propõe: executa-o, confirma-o com um caso cujo resultado conheças e garante que entendes cada linha.
+3. **O responsável és tu.** O assistente pode enganar-se com total segurança; um erro numa análise clínica tem consequências.
+
+### As chaves de acesso (API keys)
+
+Para usar modelos de IA a partir do código ou da app da unidade curricular, precisas de uma **chave de acesso** pessoal. É como uma palavra-passe: quem a tiver pode usá-la em teu nome e gastar a tua quota.
+
+- Nunca a escrevas numa célula de código nem a partilhes.
+- Guarda-a no painel **Secrets** (ícone da chave na barra lateral). Carrega em *Adicionar novo secret* e escreve um nome (por exemplo `GEMINI_API_KEY`). Cola a chave no valor.
+- Ativa o acesso do caderno a esse secret com o interruptor correspondente.
+
+O Tema 10 explica passo a passo como obter uma chave gratuita do Google Gemini ou uma paga da OpenAI.
+
+A célula seguinte verifica se a chave existe **sem a mostrar**.
+=== [43]
+try:
+    from google.colab import userdata
+    clave = userdata.get("GEMINI_API_KEY")
+    print("Chave configurada:", clave is not None)
+except Exception as error:
+    print("Não há chave configurada ou o caderno não está a correr no Colab:", type(error).__name__)
+=== [44]
+## <font color='steelblue'>10. Guardar, partilhar e descarregar</font>
+=== [45]
+| Ação | Como |
+| --- | --- |
+| Guardar a tua cópia | **Ficheiro → Guardar uma cópia no Drive** (da primeira vez); depois, `Ctrl + S` |
+| Recuperar uma versão anterior | **Ficheiro → Histórico de revisões** |
+| Partilhar | Botão **Partilhar**, em cima à direita, como em qualquer documento da Google |
+| Descarregar | **Ficheiro → Transferir → Transferir .ipynb** |
+| Comentar uma célula | Ícone de comentário da célula |
+
+Antes de partilhar um caderno, verifica que não contém chaves de acesso nem dados de pessoas reais.
+=== [46]
+## <font color='steelblue'>11. Atalhos de teclado</font>
+=== [47]
+| Atalho | Ação |
+| --- | --- |
+| `Shift + Enter` | Executar a célula e passar à seguinte |
+| `Ctrl + Enter` | Executar a célula sem sair dela |
+| `Ctrl + M`, depois `B` | Inserir uma célula de código por baixo |
+| `Ctrl + M`, depois `M` | Converter a célula em texto |
+| `Ctrl + M`, depois `Y` | Converter a célula em código |
+| `Ctrl + M`, depois `D` | Eliminar a célula |
+| `Ctrl + /` | Transformar em comentário as linhas selecionadas |
+
+No Mac, substitui `Ctrl` por `Cmd`.
+=== [48]
+## <font color='steelblue'>12. Autoavaliação</font>
+=== [49]
+Executa a célula (se ainda não executaste a configuração, faz isso primeiro) e responde às perguntas.
+=== [50]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Abres um caderno da unidade curricular com o botão «Abrir no Colab». O que deves fazer antes de o modificar?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Guardar uma cópia no Drive e trabalhar nela', 'correct': True,
+               'feedback': 'Correto: o original é só de leitura e as tuas alterações perder-se-iam.'},
+              {'answer': 'Nada: as alterações guardam-se sozinhas no original', 'correct': False,
+               'feedback': 'O original não é teu; as tuas alterações não seriam guardadas.'},
+              {'answer': 'Descarregá-lo e abri-lo com um editor de texto', 'correct': False,
+               'feedback': 'Não é necessário: o Colab trabalha diretamente sobre a tua cópia no Drive.'},
+              {'answer': 'Reiniciar o ambiente de execução', 'correct': False,
+               'feedback': 'Reiniciar não cria uma cópia própria.'}]},
+ {'question': 'Defines a variável peso_kg na célula 3 mas não a executas. Ao executar a célula 4, que usa peso_kg, o que acontece?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Aparece um NameError', 'correct': True,
+               'feedback': 'Correto: a variável só existe quando se executa a célula que a define.'},
+              {'answer': 'O Python usa o valor escrito na célula 3', 'correct': False,
+               'feedback': 'O Python só conhece o que foi executado.'},
+              {'answer': 'O Colab executa automaticamente a célula 3', 'correct': False,
+               'feedback': 'O Colab não executa células por iniciativa própria.'},
+              {'answer': 'Obtém-se o valor 0', 'correct': False,
+               'feedback': 'O Python não atribui valores por defeito a variáveis que não existem.'}]},
+ {'question': 'Como se escreve numa célula de texto a palavra «hipertensão» a negrito?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '**hipertensão**', 'correct': True,
+               'feedback': 'Correto: dois asteriscos de cada lado.'},
+              {'answer': '*hipertensão*', 'correct': False,
+               'feedback': 'Um só asterisco produz itálico.'},
+              {'answer': '# hipertensão', 'correct': False,
+               'feedback': 'O cardinal no início da linha cria um título.'},
+              {'answer': '`hipertensão`', 'correct': False,
+               'feedback': 'O acento grave produz texto de código.'}]},
+ {'question': 'Onde se deve guardar a chave de acesso a um modelo de IA?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'No painel Secrets do Colab', 'correct': True,
+               'feedback': 'Correto: o código lê-a sem a mostrar.'},
+              {'answer': 'Numa célula de código, para a ter à mão', 'correct': False,
+               'feedback': 'Qualquer pessoa com acesso ao caderno a poderia ver.'},
+              {'answer': 'Numa célula de texto com formato de código', 'correct': False,
+               'feedback': 'Continua visível para quem abrir o caderno.'},
+              {'answer': 'Na mensagem enviada ao assistente', 'correct': False,
+               'feedback': 'A chave nunca se partilha, nem com o assistente.'}]},
+ {'question': 'Qual destes pedidos ao assistente de IA cumpre as regras da unidade curricular?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '«Escreve uma função em Python que calcule o IMC e explica cada linha»', 'correct': True,
+               'feedback': 'Correto: não identifica ninguém e produz código verificável.'},
+              {'answer': '«Resume este processo clínico» seguido do relatório de um doente real', 'correct': False,
+               'feedback': 'Nunca se introduzem dados reais de doentes.'},
+              {'answer': '«Calcula o IMC de Juan García, processo 123456»', 'correct': False,
+               'feedback': 'Contém dados identificativos.'},
+              {'answer': '«Dá-me o resultado sem explicações, não o vou rever»', 'correct': False,
+               'feedback': 'Toda a resposta do assistente é verificada.'}]}]
+display_quiz(preguntas)
+=== [51]
+## <font color='steelblue'>13. Desafio: o teu primeiro caderno clínico</font>
+=== [52]
+Cria um caderno novo (**Ficheiro → Novo caderno no Drive**), chama-lhe `Tema_000_reto_o_teu_nome.ipynb` e constrói nele:
+
+1. Uma célula de texto com um título de nível 1 e o teu nome a negrito.
+2. Uma célula de texto com a nota clínica de um doente inventado: motivo da consulta, lista de sinais vitais e tabela com duas medições.
+3. Uma célula de texto com a fórmula do IMC escrita em LaTeX.
+4. Uma célula de código que guarde o peso e a altura do teu doente em variáveis e mostre o seu IMC com uma casa decimal.
+5. Uma célula de código com um formulário que calcule a pressão arterial média a partir da sistólica e da diastólica:
+$$\text{PAM} \approx \text{PAD} + \frac{\text{PAS} - \text{PAD}}{3}$$
+6. Um comentário numa das células a explicar o que faz.
+
+No fim, verifica que o caderno não contém dados reais de ninguém nem nenhuma chave de acesso.
+=== [54]
+- [Perguntas frequentes do Google Colab](https://research.google.com/colaboratory/faq.html)
+- [Guia de Markdown](https://www.markdownguide.org/basic-syntax/)
+- [Tutorial oficial de Python em português](https://docs.python.org/pt-br/3/tutorial/)
+=== [55]
+---
+*Tema 0 · Bioestatística (1964) · Licenciatura em Medicina · Universidad Miguel Hernández de Elche · Fernando Borrás Rocher · CC BY 4.0*

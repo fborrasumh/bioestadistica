@@ -1,0 +1,339 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_040_Estructuras_iterativas_series_de_pacientes.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 40. Estruturas iterativas para o processamento de séries de doentes</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 1. Descobrindo Python**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 40](https://fborrasumh.github.io/bioestadistica/#tema-40)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Percorrer uma série de medições ou uma coorte de doentes com um ciclo `for`.
+2. Usar acumuladores e contadores para calcular totais, médias e proporções.
+3. Combinar ciclos e condições para detetar valores de alarme.
+4. Percorrer várias listas ao mesmo tempo com `zip()` e numerar os elementos com `enumerate()`.
+5. Repetir um cálculo enquanto se cumprir uma condição com um ciclo `while`.
+6. Calcular a prevalência de uma condição numa coorte sintética.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: ciclos com dados clínicos | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Oito doentes, 40 glicemias: quem teve hipoglicemia?</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Rever à mão cada valor é lento e sujeito a erros, e amanhã será preciso repeti-lo.</li><li>A instrução é sempre a mesma: <b>para cada</b> doente e <b>para cada</b> glicemia, verifica se é < 70.</li></ul></div>
+=== [10]
+#@title Figura: Oito doentes, 40 glicemias: quem teve hipoglicemia?
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(40)
+plt.figure(figsize=(10, 4.5))
+for p in range(8):
+    g = rng.normal(140, 45, rng.integers(4, 7)).clip(45, 300)
+    plt.scatter([p + 1] * len(g), g, s=90, c=["firebrick" if x < 70 else "steelblue" for x in g], zorder=3)
+plt.axhline(70, color="firebrick", linestyle="--", label="Hipoglicemia: < 70 mg/dL")
+plt.xticks(range(1, 9), [f"P{p}" for p in range(1, 9)])
+plt.xlabel("Doente")
+plt.ylabel("Glicemia capilar (mg/dL)")
+plt.title("Glicemias das últimas 24 horas", fontweight="bold")
+plt.legend()
+plt.show()
+=== [12]
+A enfermeira-chefe de um serviço de Endocrinologia pede um relatório no fim do turno. Há 8 doentes com diabetes internados. Quantos tiveram alguma **hipoglicemia** (glicemia < 70 mg/dL) nas últimas 24 horas? Qual foi a glicemia média de cada um?
+
+Cada doente tem entre 4 e 6 glicemias capilares. Revê-las uma a uma é lento e sujeito a erros, e amanhã será preciso repeti-lo. O que é preciso é uma instrução que diga: **para cada doente**, e **para cada glicemia** desse doente, verifica se é menor que 70.
+
+Um **ciclo** repete a mesma operação sobre todos os elementos de uma série. É a base de qualquer análise de dados.
+=== [14]
+### <font color='steelblue'>2.1 O ciclo for</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">O ciclo for percorre a série elemento a elemento</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_for.png" width="780" alt="O ciclo for percorre a série elemento a elemento"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Em cada volta, a variável toma o valor seguinte da lista.</li><li>O corpo do ciclo (indentado) repete-se tantas vezes quantos os elementos.</li></ul></div>
+=== [17]
+```python
+for elemento in serie:
+    ações com elemento
+```
+
+- `serie` pode ser uma lista, uma cadeia, um `range()` ou qualquer coleção.
+- Em cada volta (**iteração**), `elemento` toma o valor seguinte da série.
+- As ações vão indentadas, como num `if`.
+=== [18]
+### <font color='steelblue'>2.2 Acumuladores e contadores</font>
+=== [19]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_esquema.png" width="760" alt="Acumulador e contador com as glicemias 110, 65 e 140: total chega a 315, n_hipo a 1 e a média é 105.">
+=== [20]
+Para resumir uma série usa-se uma variável que se inicializa **antes** do ciclo e se atualiza **dentro** dele:
+
+| Padrão | Inicialização | Dentro do ciclo | Exemplo clínico |
+| --- | --- | --- | --- |
+| Acumulador | `total = 0` | `total = total + valor` | Soma de glicemias para a média |
+| Contador | `n = 0` | `n = n + 1` se se cumprir uma condição | Número de hipoglicemias |
+| Lista de resultados | `resultados = []` | `resultados.append(...)` | IMC de cada doente |
+
+`total = total + valor` pode abreviar-se como `total += valor`.
+=== [21]
+### <font color='steelblue'>2.3 O ciclo while</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">while: repetir enquanto se cumprir uma condição</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Usa-se quando não se sabe de antemão quantas voltas são precisas.</li><li>Cuidado: se a condição nunca deixar de se cumprir, o ciclo não termina.</li></ul></div>
+=== [23]
+#@title Figura: while: repetir enquanto se cumprir uma condição
+import matplotlib.pyplot as plt
+
+concentracion, umbral, horas, t = 16.0, 1.0, [0], [16.0]
+while concentracion >= umbral:          # repete-se enquanto houver fármaco acima do limiar
+    concentracion = concentracion / 2   # uma semivida
+    horas.append(horas[-1] + 6)
+    t.append(concentracion)
+plt.figure(figsize=(10, 4.5))
+plt.plot(horas, t, "o-", color="steelblue", linewidth=2.5, markersize=9)
+plt.axhline(umbral, color="firebrick", linestyle="--", label="Limiar: o ciclo para")
+for h, c in zip(horas, t):
+    plt.annotate(f"{c:g}", (h, c), textcoords="offset points", xytext=(0, 10), ha="center")
+plt.xlabel("Horas (semivida de 6 h)")
+plt.ylabel("Concentração (mg/L)")
+plt.title(f"O ciclo deu {len(horas) - 1} voltas", fontweight="bold")
+plt.legend()
+plt.show()
+=== [25]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_e2_3.png" width="760" alt="Fluxograma de um while que divide a concentração por 2 enquanto for pelo menos 10 mg/L: 100, 50, 25, 12,5 e 6,25; 4 semividas.">
+=== [26]
+```python
+while condição:
+    ações
+```
+
+Repete as ações **enquanto** a condição for verdadeira. Usa-se quando não se sabe de antemão quantas repetições são precisas. Por exemplo, quantas semividas demora um fármaco a descer abaixo de um nível. Dentro do ciclo algo tem de mudar para que a condição acabe por ser falsa; caso contrário, o ciclo nunca termina.
+=== [27]
+### <font color='steelblue'>2.4 Prevalência</font>
+=== [28]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Prevalência = casos / total</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_040_prevalencia.png" width="780" alt="Prevalência = casos / total"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Com um contador dentro de um ciclo calcula-se a primeira medida de frequência.</li><li>É uma proporção: entre 0 e 1, ou entre 0 % e 100 %, e sempre num dado momento.</li></ul></div>
+=== [30]
+A **prevalência** é a proporção de indivíduos de uma população que apresentam uma condição num dado momento:
+
+$$\text{Prevalência} = \frac{\text{número de casos}}{\text{número total de indivíduos}}$$
+
+É o primeiro indicador que calcularemos com um ciclo: um contador de casos dividido pelo total.
+=== [31]
+## <font color='steelblue'>3. Demonstração: ciclos com dados clínicos (20 min)</font>
+=== [32]
+### <font color='steelblue'>3.1 Percorrer uma série de medições</font>
+=== [34]
+### <font color='steelblue'>3.2 Acumulador: a média</font>
+=== [35]
+total = 0
+for glucemia in glucemias_mg_dl:
+    total += glucemia
+
+media = total / len(glucemias_mg_dl)
+print(f"Glicemia média: {media:.1f} mg/dL")
+=== [36]
+O Python tem a função `sum()`, que faz o mesmo numa linha. Escrever o ciclo serve para entender o que `sum()` faz por dentro e para quando o cálculo é mais complexo do que uma soma.
+=== [38]
+### <font color='steelblue'>3.3 Ciclo com condição: detetar hipoglicemias</font>
+=== [39]
+hipoglucemias = 0
+for glucemia in glucemias_mg_dl:
+    if glucemia < 70:
+        hipoglucemias += 1
+        print(f"Hipoglicemia detetada: {glucemia} mg/dL")
+
+print("Total de hipoglicemias:", hipoglucemias)
+=== [40]
+### <font color='steelblue'>3.4 Numerar com enumerate() e emparelhar com zip()</font>
+=== [41]
+`enumerate()` dá ao mesmo tempo a posição e o valor. Aqui soma-se 1 à posição para numerar as medições a partir de 1, como se faria na folha de enfermagem.
+=== [42]
+for posicion, glucemia in enumerate(glucemias_mg_dl):
+    print(f"Medição {posicion + 1}: {glucemia} mg/dL")
+=== [43]
+`zip()` percorre várias listas ao mesmo tempo, emparelhando os seus elementos. Útil quando a sistólica e a diastólica se guardam em listas separadas.
+=== [44]
+horas = ["08:00", "14:00", "20:00"]
+pas_mmHg = [152, 138, 145]
+pad_mmHg = [94, 86, 91]
+
+for hora, pas, pad in zip(horas, pas_mmHg, pad_mmHg):
+    pam = pad + (pas - pad) / 3
+    print(f"{hora}  PA {pas}/{pad} mmHg  PAM {pam:.0f} mmHg")
+=== [45]
+### <font color='steelblue'>3.5 Repetir um número de vezes: range()</font>
+=== [46]
+`range(n)` gera os números de 0 a n − 1. `range(início, fim, passo)` permite escolher o início, o fim (não incluído) e o salto.
+=== [47]
+# Horas de administração de um antibiótico de 8 em 8 horas durante um dia
+for hora in range(0, 24, 8):
+    print(f"Dose às {hora:02d}:00")
+=== [48]
+### <font color='steelblue'>3.6 Percorrer uma coorte</font>
+=== [49]
+A coorte do caso: cada doente é um dicionário com o seu código e as suas glicemias. Um ciclo **dentro de outro** (ciclos aninhados) percorre primeiro os doentes e, para cada um, as suas glicemias.
+=== [50]
+cohorte = [
+    {"codigo": "E-01", "glucemias": [182, 165, 148, 139]},
+    {"codigo": "E-02", "glucemias": [96, 64, 110, 128, 105]},
+    {"codigo": "E-03", "glucemias": [210, 198, 176, 160, 155, 149]},
+    {"codigo": "E-04", "glucemias": [88, 72, 69, 91]},
+    {"codigo": "E-05", "glucemias": [140, 132, 151, 147]},
+    {"codigo": "E-06", "glucemias": [120, 115, 98, 101, 110]},
+    {"codigo": "E-07", "glucemias": [65, 58, 92, 140]},
+    {"codigo": "E-08", "glucemias": [170, 162, 158, 149, 152]},
+]
+
+pacientes_con_hipoglucemia = 0
+
+for paciente in cohorte:
+    glucemias = paciente["glucemias"]
+    media = sum(glucemias) / len(glucemias)
+
+    tuvo_hipoglucemia = False
+    for glucemia in glucemias:
+        if glucemia < 70:
+            tuvo_hipoglucemia = True
+
+    if tuvo_hipoglucemia:
+        pacientes_con_hipoglucemia += 1
+
+    marca = "  ← hipoglicemia" if tuvo_hipoglucemia else ""
+    print(f"{paciente['codigo']}: média {media:.0f} mg/dL{marca}")
+
+proporcion = pacientes_con_hipoglucemia / len(cohorte)
+print(f"\nDoentes com alguma hipoglicemia: {pacientes_con_hipoglucemia} de {len(cohorte)} ({proporcion:.0%})")
+=== [51]
+O formato `{proporcion:.0%}` multiplica por 100 e acrescenta o sinal de percentagem.
+=== [52]
+### <font color='steelblue'>3.7 O ciclo while: eliminação de um fármaco</font>
+=== [53]
+Um fármaco com uma **semivida** de 6 horas reduz a sua concentração plasmática para metade de 6 em 6 horas. Se a concentração inicial for 40 mg/L, quantas horas demorará a descer a 5 mg/L ou menos? Não sabemos de antemão quantas voltas serão precisas: é um caso típico de `while`.
+=== [54]
+concentracion_mg_l = 40
+vida_media_h = 6
+umbral_mg_l = 5
+horas = 0
+
+while concentracion_mg_l > umbral_mg_l:
+    concentracion_mg_l = concentracion_mg_l / 2
+    horas += vida_media_h
+    print(f"Às {horas} h: {concentracion_mg_l:.1f} mg/L")
+
+print(f"Demora {horas} horas ({horas // vida_media_h} semividas) a chegar a {umbral_mg_l} mg/L")
+=== [55]
+### <font color='steelblue'>Aprofundamento: break e continue</font>
+=== [56]
+`break` sai do ciclo assim que algo se cumpre; `continue` salta para a volta seguinte. Útil para parar no **primeiro** alarme ou para ignorar dados ausentes.
+=== [57]
+saturaciones = [97, 96, None, 94, 89, 95]
+
+for toma, sat in enumerate(saturaciones, start=1):
+    if sat is None:
+        print(f"Medição {toma}: sem dado, omite-se")
+        continue
+    if sat < 90:
+        print(f"Medição {toma}: saturação {sat} %. Avisar o médico de urgência.")
+        break
+    print(f"Medição {toma}: {sat} %")
+=== [58]
+### <font color='steelblue'>Aprofundamento: listas por compreensão</font>
+=== [59]
+Uma **lista por compreensão** constrói uma lista nova numa só linha a partir de outra. É uma forma compacta de escrever um ciclo com `append()`.
+=== [62]
+**Inicializar o acumulador dentro do ciclo.** Se `total = 0` for escrito dentro do `for`, volta a zero em cada volta e no fim só contém o último valor.
+
+**Esquecer a indentação.** O que não está indentado não faz parte do ciclo e executa-se uma só vez no fim.
+
+**Ciclos while infinitos.** Se dentro do ciclo nada mudar que afete a condição, o ciclo não termina. No Colab para-se com o botão ■ da célula.
+
+**Modificar a lista que se percorre.** Acrescentar ou retirar elementos de uma lista enquanto se percorre com `for` produz resultados imprevisíveis; é melhor construir uma lista nova.
+
+**Dividir por zero.** Ao calcular uma média ou uma proporção, verifica que a série não está vazia: `len(lista) == 0` produz `ZeroDivisionError`.
+=== [64]
+Abre a **[unidade 40 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** prever quantas vezes se executa um ciclo e que valor final tem um acumulador.
+2. **Missão clínica (com pistas):** calcular a prevalência de hipertensão numa coorte sintética e o IMC de cada doente.
+3. **Missão desafio (com assistente):** programar com `while` quantas doses de manutenção são precisas para chegar ao estado estacionário de um fármaco. Verificar o código que o assistente propuser.
+
+No fim, exporta o **relatório da unidade**.
+=== [67]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Quantas vezes se executa print em: for h in range(0, 24, 6): print(h)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '4', 'correct': True,
+               'feedback': 'Correto: range(0, 24, 6) gera 0, 6, 12 e 18; o 24 não se inclui.'},
+              {'answer': '5', 'correct': False,
+               'feedback': 'O fim de range não se inclui: o 24 não aparece.'},
+              {'answer': '24', 'correct': False, 'feedback': 'O passo é 6, não 1.'},
+              {'answer': '6', 'correct': False,
+               'feedback': 'Revê que números gera range com passo 6.'}]},
+ {'question': 'Quer-se contar as glicemias menores que 70 mg/dL. Onde deve ir contador = 0?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Antes do ciclo', 'correct': True,
+               'feedback': 'Correto: se ficar dentro, o contador volta a zero em cada volta.'},
+              {'answer': 'Dentro do ciclo, antes do if', 'correct': False,
+               'feedback': 'Reiniciar-se-ia em cada volta e só contaria a última glicemia.'},
+              {'answer': 'Dentro do if', 'correct': False,
+               'feedback': 'Voltaria a zero cada vez que se detetasse um caso.'},
+              {'answer': 'Depois do ciclo', 'correct': False,
+               'feedback': 'O ciclo tentaria usar uma variável que ainda não existe.'}]},
+ {'question': 'Numa coorte de 250 doentes, 45 têm diabetes. Qual é a prevalência da diabetes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '18 %', 'correct': True, 'feedback': 'Correto: 45 / 250 = 0,18.'},
+              {'answer': '45 %', 'correct': False,
+               'feedback': '45 é o número de casos, não a proporção.'},
+              {'answer': '5,6 %', 'correct': False,
+               'feedback': 'Resulta de dividir 250 por 45: a ordem da divisão está invertida.'},
+              {'answer': '82 %', 'correct': False,
+               'feedback': 'Essa é a proporção de doentes sem diabetes.'}]},
+ {'question': 'Quando é preferível um ciclo while a um ciclo for?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Quando não se sabe de antemão quantas repetições são precisas', 'correct': True,
+               'feedback': 'Correto: while repete enquanto se cumprir uma condição.'},
+              {'answer': 'Quando se percorre uma lista de doentes', 'correct': False,
+               'feedback': 'Para percorrer uma lista conhecida é mais claro um for.'},
+              {'answer': 'Sempre, porque é mais rápido', 'correct': False,
+               'feedback': 'Não é mais rápido; cada um tem o seu uso.'},
+              {'answer': 'Nunca: while é desaconselhado em Python', 'correct': False,
+               'feedback': 'while é uma estrutura básica e útil.'}]},
+ {'question': 'Um fármaco tem uma semivida de 4 horas e uma concentração inicial de 80 mg/L. Que concentração tem às 12 horas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '10 mg/L', 'correct': True,
+               'feedback': 'Correto: 12 horas são 3 semividas: 80 → 40 → 20 → 10.'},
+              {'answer': '20 mg/L', 'correct': False,
+               'feedback': 'Isso são só 2 semividas (8 horas).'},
+              {'answer': '26,7 mg/L', 'correct': False,
+               'feedback': 'A concentração não desce de forma linear: reduz-se para metade em cada semivida.'},
+              {'answer': '0 mg/L', 'correct': False,
+               'feedback': 'A concentração reduz-se para metade em cada semivida, mas nunca chega exatamente a zero.'}]}]
+display_quiz(preguntas)
+=== [69]
+- Um ciclo `for` aplica a mesma operação a cada elemento de uma série.
+- Os acumuladores e contadores inicializam-se antes do ciclo e atualizam-se dentro dele.
+- Um ciclo com um `if` lá dentro deteta valores de alarme e calcula proporções como a prevalência.
+- `while` repete enquanto se cumprir uma condição; lá dentro, algo tem de mudar para que termine.
+=== [71]
+| Termo | Definição |
+| --- | --- |
+| Ciclo | Estrutura que repete um bloco de instruções |
+| Iteração | Cada uma das voltas de um ciclo |
+| Acumulador | Variável que vai somando valores em cada iteração |
+| Contador | Variável que conta quantas vezes se cumpre uma condição |
+| Ciclos aninhados | Um ciclo dentro de outro |
+| Prevalência | Proporção de indivíduos com uma condição num dado momento |
+| Semivida | Tempo que a concentração de um fármaco demora a reduzir-se para metade |
+=== [73]
+- [Tutorial de Python: a instrução for e a função range()](https://docs.python.org/pt-br/3/tutorial/controlflow.html#for-statements)
+- [Tutorial de Python: listas por compreensão](https://docs.python.org/pt-br/3/tutorial/datastructures.html#list-comprehensions)

@@ -1,0 +1,201 @@
+@@ES
+#### Desarrollo para el estudio
+@@EN
+#### Study notes
+@@PT
+#### Desenvolvimento para o estudo
+@@ES
+## <font color='steelblue'>Configuración del cuaderno</font>
+@@EN
+## <font color='steelblue'>Notebook setup</font>
+@@PT
+## <font color='steelblue'>Configuração do caderno</font>
+@@ES
+Ejecuta esta celda al empezar. Instala el módulo de preguntas interactivas y prepara el cuaderno.
+
+**Para dar la clase con el cuaderno:** antes de empezar, usa **Entorno de ejecución → Ejecutar todo**. Así se dibujan los gráficos. Las celdas con borde azul son las diapositivas. Debajo de cada una está el desarrollo del bloque; pliégalo con la flecha de su título. El índice (☰, a la izquierda) sirve para saltar de un bloque a otro.
+@@EN
+Run this cell first. It installs the interactive quiz module and sets up the notebook.
+
+**To teach the class with the notebook:** before you start, use **Runtime → Run all** so that the charts are drawn. Cells with a blue border are the slides. Below each one are the study notes for that block; fold them with the arrow next to their heading. The table of contents (☰, on the left) lets you jump from block to block.
+@@PT
+Executa esta célula ao começar. Instala o módulo de perguntas interativas e prepara o caderno.
+
+**Para dar a aula com o caderno:** antes de começar, usa **Ambiente de execução → Executar tudo**. Assim desenham-se os gráficos. As células com borda azul são os diapositivos. Por baixo de cada um está o desenvolvimento do bloco; dobra-o com a seta do seu título. O índice (☰, à esquerda) serve para saltar de um bloco para outro.
+@@ES
+#@title Ejecutar configuración
+%pip install -q jupyterquiz==2.9.6.4
+from jupyterquiz import display_quiz
+print("Cuaderno configurado")
+@@EN
+#@title Run setup
+%pip install -q jupyterquiz==2.9.6.4
+from jupyterquiz import display_quiz
+print("Notebook ready")
+@@PT
+#@title Executar configuração
+%pip install -q jupyterquiz==2.9.6.4
+from jupyterquiz import display_quiz
+print("Caderno configurado")
+@@ES
+## <font color='steelblue'>Objetivos de aprendizaje</font>
+@@EN
+## <font color='steelblue'>Learning objectives</font>
+@@PT
+## <font color='steelblue'>Objetivos de aprendizagem</font>
+@@ES
+## <font color='steelblue'>Para saber más</font>
+@@EN
+## <font color='steelblue'>Further reading</font>
+@@PT
+## <font color='steelblue'>Para saber mais</font>
+@@ES
+## <font color='steelblue'>Plan de la sesión</font>
+@@EN
+## <font color='steelblue'>Session plan</font>
+@@PT
+## <font color='steelblue'>Plano da sessão</font>
+@@ES
+## <font color='steelblue'>1. Caso clínico de partida (5 min)</font>
+@@EN
+## <font color='steelblue'>1. Opening clinical case (5 min)</font>
+@@PT
+## <font color='steelblue'>1. Caso clínico de partida (5 min)</font>
+@@ES
+## <font color='steelblue'>2. Conceptos clave (10 min)</font>
+@@EN
+## <font color='steelblue'>2. Key concepts (10 min)</font>
+@@PT
+## <font color='steelblue'>2. Conceitos-chave (10 min)</font>
+@@ES
+### <font color='steelblue'>Ampliación: errores frecuentes</font>
+@@EN
+### <font color='steelblue'>Going further: common mistakes</font>
+@@PT
+### <font color='steelblue'>Aprofundamento: erros frequentes</font>
+@@ES
+## <font color='steelblue'>Ideas clave</font>
+@@EN
+## <font color='steelblue'>Key ideas</font>
+@@PT
+## <font color='steelblue'>Ideias-chave</font>
+@@ES
+## <font color='steelblue'>Glosario</font>
+@@EN
+## <font color='steelblue'>Glossary</font>
+@@PT
+## <font color='steelblue'>Glossário</font>
+@@ES
+## <font color='steelblue'>4. Práctica en la app Bioestadística (10 min)</font>
+@@EN
+## <font color='steelblue'>4. Practice in the Biostatistics app (10 min)</font>
+@@PT
+## <font color='steelblue'>4. Prática na app Bioestatística (10 min)</font>
+@@ES
+## <font color='steelblue'>5. Autoevaluación (5 min)</font>
+@@EN
+## <font color='steelblue'>5. Self-assessment (5 min)</font>
+@@PT
+## <font color='steelblue'>5. Autoavaliação (5 min)</font>
+@@ES
+Responde sin asistente y sin ejecutar código.
+@@EN
+Answer without the assistant and without running code.
+@@PT
+Responde sem o assistente e sem executar código.
+@@ES
+Responde sin asistente.
+@@EN
+Answer without the assistant.
+@@PT
+Responde sem o assistente.
+@@ES
+Responde a mano, sin asistente y sin ejecutar código.
+@@EN
+Answer by hand, without the assistant and without running code.
+@@PT
+Responde à mão, sem o assistente e sem executar código.
+@@ES
+Esta celda prepara la conexión con el modelo de lenguaje (Tema 80). Lee la clave de Secretos sin mostrarla. Si no hay clave, el cuaderno funciona con respuestas de ejemplo. Si el modelo indicado ya no existe, cambia la variable `MODELO`.
+@@EN
+This cell sets up the connection to the language model (Topic 80). It reads the key from Secrets without showing it. Without a key, the notebook works with sample answers. If the model named no longer exists, change the `MODELO` variable.
+@@PT
+Esta célula prepara a ligação ao modelo de linguagem (Tema 80). Lê a chave dos Secrets sem a mostrar. Sem chave, o caderno funciona com respostas de exemplo. Se o modelo indicado já não existir, muda a variável `MODELO`.
+@@ES
+%pip install -q google-genai
+
+MODELO = "gemini-2.5-flash"
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get("GEMINI_API_KEY"))
+    print("Conexión preparada con el modelo", MODELO)
+except Exception as error:
+    cliente = None
+    print("Sin clave o fuera de Colab: se usarán respuestas de ejemplo.", type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    """Envía un prompt al modelo y devuelve su texto (None si no hay conexión)."""
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text
+@@EN
+%pip install -q google-genai
+
+MODELO = "gemini-2.5-flash"
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get("GEMINI_API_KEY"))
+    print("Connection ready with model", MODELO)
+except Exception as error:
+    cliente = None
+    print("No key or not in Colab: sample answers will be used.", type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    """Sends a prompt to the model and returns its text (None if there is no connection)."""
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text
+@@PT
+%pip install -q google-genai
+
+MODELO = "gemini-2.5-flash"
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get("GEMINI_API_KEY"))
+    print("Ligação preparada com o modelo", MODELO)
+except Exception as error:
+    cliente = None
+    print("Sem chave ou fora do Colab: serão usadas respostas de exemplo.", type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    """Envia um prompt ao modelo e devolve o seu texto (None se não houver ligação)."""
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text
