@@ -35,6 +35,7 @@ def tarjeta(n, titulo, fichero, diapos):
     extra = f'<span class="chip">{diapos} diapositivas</span>' if diapos else '<span class="chip">Lectura previa</span>'
     practica = f'<a class="btn ghost" href="./#tema-{n}">Practicar en la app</a>' if n else ""
     presenta = f'<a class="btn ghost" href="presentaciones/tema_{n:03d}.html" target="_blank" rel="noopener">Presentación ↗</a>'
+    presenta += f'<a class="btn ghost" href="videos/ver.html?t={n}" target="_blank" rel="noopener">Vídeo ↗</a>'
     return f"""<article class="card" data-busca="{html.escape(f'tema {n} {titulo}'.lower())}">
   <p class="num">Tema {n}</p>
   <h3>{html.escape(titulo)}</h3>

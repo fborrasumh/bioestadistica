@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00.000 --> 00:03.156
+Hola. A veces se comparan dos pruebas,
+
+00:03.156 --> 00:07.807
+dos modelos o dos observadores con los mismos pacientes.
+
+00:07.807 --> 00:12.375
+Esos datos son apareados, y se analizan de otra manera.
+
+00:12.375 --> 00:14.700
+En este tema vas a ver cómo.
+
+00:15.300 --> 00:18.589
+Urgencias evalúa un asistente de inteligencia
+
+00:18.589 --> 00:21.658
+artificial que propone el nivel de triaje.
+
+00:21.658 --> 00:26.993
+El modelo nuevo y el anterior se prueban con los mismos doscientos casos,
+
+00:26.993 --> 00:31.012
+con el triaje correcto fijado por un panel de expertos.
+
+00:31.012 --> 00:34.301
+El nuevo acierta el ochenta y uno por ciento.
+
+00:34.301 --> 00:37.589
+¿Es mejor? Los casos en que aciertan los dos,
+
+00:37.589 --> 00:40.586
+o fallan los dos, no dicen cuál es mejor.
+
+00:40.586 --> 00:43.216
+Lo que importa son los discordantes:
+
+00:43.216 --> 00:46.505
+veintidós casos en que solo acierta el nuevo,
+
+00:46.505 --> 00:49.867
+frente a ocho en que solo acierta el anterior.
+
+00:50.467 --> 00:53.169
+¿Cuándo son apareados los datos?
+
+00:53.169 --> 00:58.488
+Cuando cada observación de un grupo tiene su pareja en el otro:
+
+00:58.488 --> 01:01.358
+el mismo paciente antes y después,
+
+01:01.358 --> 01:05.242
+la misma radiografía leída por dos radiólogos,
+
+01:05.242 --> 01:08.535
+el mismo caso resuelto por dos modelos.
+
+01:08.535 --> 01:15.121
+El apareamiento elimina la variabilidad entre pacientes y aumenta la potencia.
+
+01:15.121 --> 01:18.329
+Pero solo si se analiza como apareado.
+
+01:18.329 --> 01:22.467
+Con una ji cuadrado normal se pierde esa ventaja.
+
+01:23.067 --> 01:26.945
+La prueba de McNemar ordena los pares en una tabla.
+
+01:26.945 --> 01:30.139
+Las casillas en que los dos aciertan o los
+
+01:30.139 --> 01:33.410
+dos fallan no informan sobre la diferencia.
+
+01:33.410 --> 01:37.288
+McNemar compara solo las dos casillas discordantes.
+
+01:37.288 --> 01:40.178
+Si los modelos fueran igual de buenos,
+
+01:40.178 --> 01:45.121
+los discordantes se repartirían por igual entre las dos casillas.
+
+01:45.121 --> 01:49.000
+Veintidós frente a ocho es un reparto muy desigual.
+
+01:49.600 --> 01:55.503
+La segunda pregunta es otra: ¿coinciden el modelo y la enfermera de triaje?
+
+01:55.503 --> 01:59.123
+Para la concordancia se usa la kappa de Cohen.
+
+01:59.123 --> 02:02.350
+Parte del acuerdo observado y le resta el
+
+02:02.350 --> 02:05.419
+acuerdo que se esperaría solo por azar.
+
+02:05.419 --> 02:10.771
+Una kappa de uno es acuerdo perfecto; de cero, el que daría el azar.
+
+02:10.771 --> 02:16.752
+En escalas ordinales, como los niveles de triaje, se usa la kappa ponderada,
+
+02:16.752 --> 02:19.900
+que castiga más los desacuerdos grandes.
+
+02:20.500 --> 02:24.805
+Cuidado con confundir asociación y concordancia.
+
+02:24.805 --> 02:29.648
+Si un observador puntúa siempre un nivel más que otro,
+
+02:29.648 --> 02:35.837
+sus puntuaciones están perfectamente asociadas, pero nunca coinciden.
+
+02:35.837 --> 02:40.770
+La ji cuadrado mide asociación; la kappa, concordancia.
+
+02:40.770 --> 02:47.945
+Y otra cosa: dos observadores pueden estar muy de acuerdo y equivocarse los dos.
+
+02:47.945 --> 02:50.367
+Concordancia no es validez.
+
+02:50.967 --> 02:55.648
+Ahora te toca a ti. Abre el cuaderno del tema doscientos cuarenta
+
+02:55.648 --> 03:00.401
+y compara los dos modelos con McNemar y su concordancia con kappa.
+
+03:00.401 --> 03:04.434
+Después, en la app Bioestadística, tienes tres misiones:
+
+03:04.434 --> 03:09.691
+la kappa de Cohen a mano, dos pruebas de cribado en los mismos pacientes,
+
+03:09.691 --> 03:15.309
+y un reto con tus propios datos: ¿mejora tu resultado tras la pista de la app?
+
+03:15.309 --> 03:18.333
+Nos vemos en el tema doscientos cincuenta.

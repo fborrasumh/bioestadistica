@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:02.424
+Hola. Bienvenido a Bioestadística.
+
+00:02.424 --> 00:07.343
+En este primer tema vas a ver por qué un médico necesita estadística,
+
+00:07.343 --> 00:10.836
+por qué en esta asignatura la haremos con código,
+
+00:10.836 --> 00:13.830
+y cuáles son las tres normas para trabajar
+
+00:13.830 --> 00:16.967
+con un asistente de inteligencia artificial.
+
+00:17.567 --> 00:20.902
+Carmen tiene cincuenta y ocho años y una
+
+00:20.902 --> 00:24.487
+presión arterial de ciento cuarenta y ocho,
+
+00:24.487 --> 00:31.157
+noventa y dos. Con una sola paciente, decide el juicio clínico: es hipertensión.
+
+00:31.157 --> 00:36.993
+Pero el centro de salud atiende a tres mil pacientes con hipertensión.
+
+00:36.993 --> 00:39.494
+Ahora las preguntas son otras.
+
+00:39.494 --> 00:42.163
+¿Qué proporción está controlada?
+
+00:42.163 --> 00:45.914
+¿Ha mejorado este año? ¿Funciona el programa?
+
+00:45.914 --> 00:50.333
+Responderlas exige datos, estadística y, hoy, código.
+
+00:50.933 --> 00:54.361
+Casi nunca se puede medir a toda la población.
+
+00:54.361 --> 00:56.447
+Por eso se mide una muestra.
+
+00:56.447 --> 01:01.960
+De la muestra sale un estadístico, por ejemplo una media o una proporción.
+
+01:01.960 --> 01:06.728
+Con él estimamos el parámetro de la población, que no conocemos.
+
+01:06.728 --> 01:10.602
+Toda la segunda mitad de la asignatura trata de cómo
+
+01:10.602 --> 01:14.700
+hacer esa estimación y de cuánto nos podemos equivocar.
+
+01:15.300 --> 01:18.560
+Cada dato clínico es un tipo de variable.
+
+01:18.560 --> 01:21.026
+El sexo es cualitativa nominal.
+
+01:21.026 --> 01:26.274
+La clase funcional de la NYHA es cualitativa ordinal: tiene orden,
+
+01:26.274 --> 01:30.409
+pero entre la clase dos y la tres no hay una unidad.
+
+01:30.409 --> 01:35.976
+El número de ingresos es cuantitativa discreta, y la presión arterial,
+
+01:35.976 --> 01:41.144
+cuantitativa continua. El tipo de variable decide cómo se resume,
+
+01:41.144 --> 01:45.200
+cómo se representa y qué prueba estadística se usa.
+
+01:45.800 --> 01:49.735
+Una hoja de cálculo basta para treinta pacientes.
+
+01:49.735 --> 01:54.312
+Para tres mil, o para repetir el mismo análisis cada mes,
+
+01:54.312 --> 01:56.802
+el código ofrece tres ventajas.
+
+01:56.802 --> 02:03.145
+Reproducibilidad: otra persona repite el análisis y obtiene el mismo resultado.
+
+02:03.145 --> 02:06.438
+Escalabilidad: el mismo código sirve para
+
+02:06.438 --> 02:09.730
+treinta o para trescientos mil pacientes.
+
+02:09.730 --> 02:15.833
+Trazabilidad: cada paso queda escrito y se puede revisar, como un protocolo.
+
+02:16.433 --> 02:21.565
+Usaremos asistentes de inteligencia artificial todos los días.
+
+02:21.565 --> 02:24.794
+Escriben y explican código muy deprisa,
+
+02:24.794 --> 02:28.519
+pero se pueden equivocar con total seguridad.
+
+02:28.519 --> 02:34.975
+Por eso hay tres normas. Primera: nunca introduzcas datos reales de pacientes.
+
+02:34.975 --> 02:40.273
+Segunda: la clave de acceso es personal y se guarda en Secretos,
+
+02:40.273 --> 02:45.901
+nunca en el código. Tercera: toda respuesta se verifica, se ejecuta,
+
+02:45.901 --> 02:51.033
+se comprueba con un caso conocido y se entiende línea a línea.
+
+02:51.633 --> 02:55.219
+Ahora te toca a ti. Abre el cuaderno del tema diez
+
+02:55.219 --> 02:58.661
+y calcula con Python el índice de masa corporal,
+
+02:58.661 --> 03:03.035
+la presión arterial media y la superficie corporal de Carmen.
+
+03:03.035 --> 03:07.051
+Después, en la app Bioestadística, tienes tres misiones:
+
+03:07.051 --> 03:10.565
+clasificar las variables de una historia clínica,
+
+03:10.565 --> 03:16.159
+repetir esos cálculos y trabajar con un asistente de IA y una clave de acceso.
+
+03:16.159 --> 03:18.167
+Nos vemos en el tema veinte.

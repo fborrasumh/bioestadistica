@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:03.798
+Hola. Empieza el Módulo cuatro, la probabilidad.
+
+00:03.798 --> 00:07.042
+En este tema vas a aprender a cuantificar
+
+00:07.042 --> 00:10.127
+la incertidumbre con unas pocas reglas,
+
+00:10.127 --> 00:13.767
+y a comprobar tus cálculos con una simulación.
+
+00:14.367 --> 00:17.079
+Una pareja acude a consejo genético.
+
+00:17.079 --> 00:21.449
+Los dos son portadores sanos de una mutación del gen CFTR,
+
+00:21.449 --> 00:26.799
+la de la fibrosis quística, que se hereda de forma autosómica recesiva.
+
+00:26.799 --> 00:30.868
+Cada hijo recibe un alelo de cada progenitor, al azar.
+
+00:30.868 --> 00:34.183
+Hay cuatro combinaciones igual de probables.
+
+00:34.183 --> 00:40.211
+La probabilidad de un hijo afectado es un cuarto; de un portador sano, un medio;
+
+00:40.211 --> 00:43.300
+y de un hijo sano no portador, un cuarto.
+
+00:43.900 --> 00:47.839
+La probabilidad se puede entender de tres formas.
+
+00:47.839 --> 00:52.341
+La clásica cuenta casos favorables entre casos posibles,
+
+00:52.341 --> 00:54.672
+como en el cuadro de Punnett.
+
+00:54.672 --> 00:58.450
+La frecuentista es la proporción a largo plazo:
+
+00:58.450 --> 01:01.585
+si repites el experimento muchas veces,
+
+01:01.585 --> 01:04.961
+la frecuencia se acerca a la probabilidad.
+
+01:04.961 --> 01:07.614
+Es la ley de los grandes números.
+
+01:07.614 --> 01:10.749
+Y la subjetiva es un grado de creencia,
+
+01:10.749 --> 01:14.367
+como la sospecha clínica antes de una prueba.
+
+01:14.967 --> 01:17.223
+Tres reglas cubren casi todo.
+
+01:17.223 --> 01:23.215
+La probabilidad de A o B es la de A más la de B menos la de los dos a la vez;
+
+01:23.215 --> 01:27.183
+si no restas la intersección, la cuentas dos veces.
+
+01:27.183 --> 01:30.685
+La probabilidad de no A es uno menos la de A.
+
+01:30.685 --> 01:33.486
+Y si dos sucesos son independientes,
+
+01:33.486 --> 01:39.167
+la probabilidad de los dos a la vez es el producto de sus probabilidades.
+
+01:39.767 --> 01:42.188
+Si la pareja tiene tres hijos,
+
+01:42.188 --> 01:46.707
+¿qué probabilidad hay de que al menos uno esté afectado?
+
+01:46.707 --> 01:51.387
+Sumar un cuarto tres veces da tres cuartos, y es un error:
+
+01:51.387 --> 01:54.131
+con cuatro hijos daría más de uno.
+
+01:54.131 --> 01:56.552
+El atajo es el complementario.
+
+01:56.552 --> 02:02.120
+La probabilidad de que ninguno esté afectado es tres cuartos al cubo.
+
+02:02.120 --> 02:08.333
+La de al menos uno es uno menos eso: alrededor de cero coma cincuenta y ocho.
+
+02:08.933 --> 02:13.231
+Cuando los casos son muchos, se cuentan sin enumerarlos.
+
+02:13.231 --> 02:18.987
+Si el orden no importa, como elegir doce pacientes de un grupo de cuarenta,
+
+02:18.987 --> 02:22.671
+se usan combinaciones. Si el orden importa, como
+
+02:22.671 --> 02:25.972
+asignar tres turnos distintos, variaciones.
+
+02:25.972 --> 02:28.965
+Y cuando dudes de un cálculo, simúlalo:
+
+02:28.965 --> 02:33.800
+repite el experimento cien mil veces en el ordenador y compara.
+
+02:34.400 --> 02:39.577
+Ahora te toca a ti. Abre el cuaderno del tema ciento cuarenta,
+
+02:39.577 --> 02:43.335
+calcula a mano las probabilidades del consejo
+
+02:43.335 --> 02:46.926
+genético y compruébalas con una simulación.
+
+02:46.926 --> 02:50.934
+Recuerda que el examen de este módulo es a mano.
+
+02:50.934 --> 02:56.863
+En la app Bioestadística tienes tres misiones: cruces genéticos; unión,
+
+02:56.863 --> 03:00.537
+intersección e independencia en una cohorte;
+
+03:00.537 --> 03:03.627
+y combinaciones en un ensayo clínico.
+
+03:03.627 --> 03:06.800
+Nos vemos en el tema ciento cincuenta.

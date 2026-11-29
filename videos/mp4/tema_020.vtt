@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00.000 --> 00:06.243
+Hola. En este tema vas a aprender cómo guarda Python los datos de un paciente.
+
+00:06.243 --> 00:08.324
+Parece un detalle técnico,
+
+00:08.324 --> 00:14.246
+pero de él depende que un cálculo salga bien o que salga un error, o peor,
+
+00:14.246 --> 00:15.767
+un resultado falso.
+
+00:16.367 --> 00:21.591
+Un residente exporta los datos de un paciente de Medicina Interna.
+
+00:21.591 --> 00:23.570
+La edad es setenta y dos.
+
+00:23.570 --> 00:25.945
+Hay cinco glucemias capilares.
+
+00:25.945 --> 00:30.140
+El diagnóstico tiene espacios y mayúsculas sobrantes.
+
+00:30.140 --> 00:35.760
+El peso aparece como texto, ochenta y uno coma cinco, con coma decimal.
+
+00:35.760 --> 00:39.322
+Y la fracción de eyección no está registrada.
+
+00:39.322 --> 00:45.100
+Para un ordenador, cada uno de estos datos es de una naturaleza distinta,
+
+00:45.100 --> 00:47.000
+y hay que tratarlos así.
+
+00:47.600 --> 00:50.609
+Python tiene cinco tipos básicos.
+
+00:50.609 --> 00:52.979
+Los enteros, como la edad.
+
+00:52.979 --> 00:55.532
+Los decimales, como el peso.
+
+00:55.532 --> 00:58.267
+El texto, como el diagnóstico.
+
+00:58.267 --> 01:03.738
+Los valores lógicos, verdadero o falso, como tener diabetes.
+
+01:03.738 --> 01:06.929
+Y None, que significa dato ausente.
+
+01:06.929 --> 01:12.764
+Esto es muy importante: un dato que falta se registra como None,
+
+01:12.764 --> 01:19.967
+nunca como cero. Una fracción de eyección de cero sería un paciente sin latido.
+
+01:20.567 --> 01:24.246
+El peso exportado es un texto con coma decimal.
+
+01:24.246 --> 01:28.317
+Primero se cambia la coma por un punto, con replace.
+
+01:28.317 --> 01:31.526
+Después se convierte en número con float.
+
+01:31.526 --> 01:34.031
+Solo entonces se puede calcular.
+
+01:34.031 --> 01:37.945
+Cuidado con int: no redondea, corta los decimales.
+
+01:37.945 --> 01:42.251
+Ochenta y uno coma nueve se convierte en ochenta y uno.
+
+01:42.251 --> 01:46.400
+Comprueba siempre el tipo de un dato antes de usarlo.
+
+01:47.000 --> 01:49.868
+Los datos se agrupan en estructuras.
+
+01:49.868 --> 01:54.170
+Una lista guarda una serie ordenada que puede cambiar,
+
+01:54.170 --> 01:56.321
+como las glucemias del día.
+
+01:56.321 --> 01:59.985
+Una tupla guarda valores fijos que van juntos,
+
+01:59.985 --> 02:02.694
+como la sistólica y la diastólica.
+
+02:02.694 --> 02:07.792
+Un diccionario es una ficha con campos: edad, sexo, diagnóstico.
+
+02:07.792 --> 02:10.660
+Y un conjunto guarda valores únicos,
+
+02:10.660 --> 02:14.324
+como los diagnósticos distintos de una planta.
+
+02:14.324 --> 02:18.467
+Recuerda: los índices de una lista empiezan en cero.
+
+02:19.067 --> 02:23.495
+Ahora junta las piezas. Cada paciente es un diccionario.
+
+02:23.495 --> 02:26.659
+La cohorte es una lista de diccionarios.
+
+02:26.659 --> 02:29.822
+Si lo piensas, es exactamente una tabla:
+
+02:29.822 --> 02:34.251
+cada fila es un paciente y cada columna es una variable.
+
+02:34.251 --> 02:39.550
+Es la estructura que usarás en el tema cien con la librería pandas,
+
+02:39.550 --> 02:43.267
+y la de casi todas las bases de datos clínicas.
+
+02:43.867 --> 02:47.522
+Ahora te toca a ti. Abre el cuaderno del tema
+
+02:47.522 --> 02:51.503
+veinte y limpia los datos del paciente exportado.
+
+02:51.503 --> 02:56.052
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:56.052 --> 02:58.977
+decir el tipo de dato de cada campo,
+
+02:58.977 --> 03:03.120
+limpiar un texto exportado de la historia clínica y
+
+03:03.120 --> 03:07.344
+calcular la media de una serie con valores ausentes.
+
+03:07.344 --> 03:09.700
+Nos vemos en el tema treinta.

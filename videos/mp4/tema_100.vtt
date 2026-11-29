@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:04.127
+Hola. Empieza el Módulo tres, el procesado de datos.
+
+00:04.127 --> 00:10.239
+En este tema vas a trabajar con pandas, la herramienta de Python para tablas,
+
+00:10.239 --> 00:16.033
+y vas a aprender la regla más importante del análisis: primero se limpia,
+
+00:16.033 --> 00:17.700
+y después se analiza.
+
+00:18.300 --> 00:22.511
+Tres centros de salud reúnen un registro de riesgo
+
+00:22.511 --> 00:26.132
+cardiovascular con cuatrocientos pacientes.
+
+00:26.132 --> 00:31.775
+Una enfermera calcula el peso medio y obtiene setenta y ocho kilos.
+
+00:31.775 --> 00:37.081
+Parece razonable. Pero al revisar los datos aparecen problemas:
+
+00:37.081 --> 00:42.723
+un paciente pesa seiscientos ochenta kilos, otro siete coma cuatro,
+
+00:42.723 --> 00:46.261
+y hay tallas de uno coma seis centímetros.
+
+00:46.261 --> 00:49.377
+La media se calculó sin ningún error.
+
+00:49.377 --> 00:54.767
+Ningún error impide hacer la cuenta, aunque los datos estén mal.
+
+00:55.367 --> 00:58.431
+En pandas, una tabla es un DataFrame.
+
+00:58.431 --> 01:04.146
+Cada fila es un paciente y cada columna es una variable, con su tipo.
+
+01:04.146 --> 01:06.961
+Un dato ausente se marca como NaN.
+
+01:06.961 --> 01:11.351
+Pandas lo excluye de las medias y lo cuenta con isna.
+
+01:11.351 --> 01:17.976
+La primera revisión de cualquier conjunto de datos son tres instrucciones: info,
+
+01:17.976 --> 01:21.703
+describe y value counts. Con ellas ves tipos,
+
+01:21.703 --> 01:24.933
+rangos y categorías raras en un minuto.
+
+01:25.533 --> 01:30.728
+Los valores perdidos se cuantifican y se tratan según por qué faltan.
+
+01:30.728 --> 01:35.998
+Si faltan completamente al azar, analizar solo los completos no sesga.
+
+01:35.998 --> 01:40.665
+Si faltan según otras variables, por ejemplo más en un centro,
+
+01:40.665 --> 01:42.623
+hay que tenerlo en cuenta.
+
+01:42.623 --> 01:45.032
+Y si faltan por su propio valor,
+
+01:45.032 --> 01:50.979
+por ejemplo porque no se pesa a los pacientes más graves, el problema es serio.
+
+01:50.979 --> 01:54.367
+Lo que nunca se hace es rellenarlos con cero.
+
+01:54.967 --> 01:57.393
+Hay que distinguir dos cosas.
+
+01:57.393 --> 02:02.162
+Un error de registro es un valor imposible o incoherente,
+
+02:02.162 --> 02:08.186
+como seiscientos ochenta kilos o una talla de uno coma seis centímetros.
+
+02:08.186 --> 02:13.708
+Se corrige si se puede justificar, o se convierte en dato ausente.
+
+02:13.708 --> 02:17.054
+Un atípico real es extremo pero posible,
+
+02:17.054 --> 02:20.485
+como un paciente de ciento ochenta kilos.
+
+02:20.485 --> 02:24.333
+Ese se conserva: eliminarlo sesga el análisis.
+
+02:24.933 --> 02:29.743
+Cada decisión de limpieza se anota en un registro: qué se cambió,
+
+02:29.743 --> 02:32.481
+por qué y a cuántos pacientes afectó.
+
+02:32.481 --> 02:38.031
+Así, otro investigador puede repetir la limpieza y llegar a la misma tabla.
+
+02:38.031 --> 02:41.509
+Esto vale también cuando la limpieza la propone
+
+02:41.509 --> 02:44.469
+un asistente de inteligencia artificial:
+
+02:44.469 --> 02:50.167
+hay que auditar cada cambio, porque a veces borra atípicos reales sin avisar.
+
+02:50.767 --> 02:54.213
+Ahora te toca a ti. Abre el cuaderno del tema cien
+
+02:54.213 --> 02:57.521
+y limpia el registro cardiovascular paso a paso,
+
+02:57.521 --> 02:59.450
+con su registro de limpieza.
+
+02:59.450 --> 03:03.310
+Después, en la app Bioestadística, tienes tres misiones:
+
+03:03.310 --> 03:06.342
+decidir si un valor es un error de registro,
+
+03:06.342 --> 03:11.787
+un atípico real o un dato plausible; limpiar un registro de pacientes con EPOC;
+
+03:11.787 --> 03:15.026
+y auditar la limpieza que propone un asistente.
+
+03:15.026 --> 03:17.300
+Nos vemos en el tema ciento diez.

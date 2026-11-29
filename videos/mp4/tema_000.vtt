@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00.000 --> 00:05.476
+Hola. Antes del primer tema, vamos a preparar tu laboratorio de trabajo.
+
+00:05.476 --> 00:09.203
+En esta asignatura no usarás una hoja de cálculo.
+
+00:09.203 --> 00:11.713
+Usarás cuadernos de Google Colab.
+
+00:11.713 --> 00:13.995
+En tres minutos verás qué son,
+
+00:13.995 --> 00:19.167
+cómo se guardan y cómo se trabaja con ellos sin miedo a romper nada.
+
+00:19.767 --> 00:24.490
+Un cuaderno Jupyter reúne en un solo documento la explicación,
+
+00:24.490 --> 00:27.765
+el código de los cálculos y sus resultados.
+
+00:27.765 --> 00:33.479
+Google Colab lo abre en el navegador y lo ejecuta en un servidor de Google,
+
+00:33.479 --> 00:35.993
+así que no hay que instalar nada.
+
+00:35.993 --> 00:38.202
+En medicina esto es esencial.
+
+00:38.202 --> 00:42.468
+Si un análisis no se puede repetir, no se puede revisar.
+
+00:42.468 --> 00:47.724
+El cuaderno es como el protocolo de un laboratorio: dice qué se hizo,
+
+00:47.724 --> 00:49.933
+con qué datos y en qué orden.
+
+00:50.533 --> 00:53.031
+El primer paso es siempre el mismo.
+
+00:53.031 --> 00:56.241
+Abre el cuaderno con el botón Abrir en Colab.
+
+00:56.241 --> 00:59.024
+El original es de solo lectura para ti.
+
+00:59.024 --> 01:04.161
+Antes de escribir nada, ve a Archivo y elige Guardar una copia en Drive.
+
+01:04.161 --> 01:08.584
+Colab crea la copia en la carpeta Colab Notebooks de tu Drive.
+
+01:08.584 --> 01:12.723
+Ponle un nombre claro, con el número del tema y tu nombre.
+
+01:12.723 --> 01:15.933
+A partir de ahí, trabaja siempre en tu copia.
+
+01:16.533 --> 01:19.811
+Un cuaderno tiene dos tipos de celdas.
+
+01:19.811 --> 01:25.159
+Las de texto se escriben en Markdown y pueden llevar fórmulas.
+
+01:25.159 --> 01:27.833
+Las de código contienen Python:
+
+01:27.833 --> 01:33.698
+se ejecutan con el botón de la izquierda o con mayúsculas más intro.
+
+01:33.698 --> 01:39.046
+Las celdas comparten memoria, pero solo después de ejecutarse.
+
+01:39.046 --> 01:45.170
+El número que aparece a la izquierda indica el orden real de ejecución.
+
+01:45.170 --> 01:51.467
+Si algo falla de forma extraña, usa Entorno de ejecución y Ejecutar todo.
+
+01:52.067 --> 01:54.353
+Vas a ver mensajes de error.
+
+01:54.353 --> 02:00.640
+Es normal, y es útil. Léelos desde la última línea, porque ahí está la causa.
+
+02:00.640 --> 02:06.927
+Por ejemplo, NameError indica que una variable no existe: o nunca se definió,
+
+02:06.927 --> 02:11.172
+o la celda que la define no se ha ejecutado todavía.
+
+02:11.172 --> 02:15.418
+Corrige, vuelve a ejecutar y comprueba el resultado.
+
+02:15.418 --> 02:21.133
+Así trabaja cualquier persona que programa, también los profesionales.
+
+02:21.733 --> 02:25.776
+Colab tiene un asistente de inteligencia artificial,
+
+02:25.776 --> 02:31.840
+y en algunos temas usarás un modelo de lenguaje con tu propia clave de acceso.
+
+02:31.840 --> 02:35.183
+Esa clave es personal, como una contraseña.
+
+02:35.183 --> 02:39.537
+Se guarda en el panel de Secretos, el icono de la llave,
+
+02:39.537 --> 02:42.025
+y nunca se escribe en el código.
+
+02:42.025 --> 02:44.202
+Y una norma sin excepciones:
+
+02:44.202 --> 02:48.867
+nunca introduzcas datos reales de pacientes en un asistente.
+
+02:49.467 --> 02:53.280
+Ahora te toca a ti. Abre la guía en Colab, guarda
+
+02:53.280 --> 02:57.015
+tu copia y ejecuta cada celda a medida que lees.
+
+02:57.015 --> 03:00.828
+Prueba el formulario de la calculadora del índice
+
+03:00.828 --> 03:04.407
+de masa corporal y escribe tu primera fórmula.
+
+03:04.407 --> 03:09.309
+Al final te espera un pequeño reto: tu primer cuaderno clínico.
+
+03:09.309 --> 03:12.733
+Con esto, estás preparado para el Tema diez.

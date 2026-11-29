@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo del tema · Bioestadística (1964)</title>
+<meta name="description" content="Vídeo resumen de 3 minutos de cada tema de Bioestadística (1964), con subtítulos. Fernando Borrás Rocher, UMH. CC BY 4.0. Voz generada con IA.">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
+header{background:var(--tinta);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a.logo{font-family:Georgia,serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+header a.logo em{font-style:normal;color:var(--naranja)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(22px,3vw,32px);margin:.2em 0 .6em;border-left:7px solid var(--naranja);padding-left:12px}
+video{width:100%;border-radius:12px;background:#000;display:block}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn{display:inline-block;padding:10px 15px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+.btn:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+p.nota{color:var(--suave);font-size:14px}
+select{font:inherit;padding:8px 10px;border-radius:9px;border:1px solid #33475B;background:#14304A;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="../cuadernos.html">Bio<em>estadística</em></a>
+  <label>Tema <select id="sel" aria-label="Elegir tema"></select></label>
+</header>
+<main>
+  <h1 id="tit">Vídeo del tema</h1>
+  <video id="v" controls preload="metadata" playsinline>
+    <track id="sub" kind="subtitles" srclang="es" label="Español" default>
+  </video>
+  <div class="acc" id="acc"></div>
+  <p class="nota">Vídeo de unos 3 minutos con subtítulos (botón CC del reproductor). Voz generada con inteligencia artificial. Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0.</p>
+</main>
+<script>
+const TEMAS = {0:'Guía del entorno: cuadernos Jupyter y Google Colab',10:'Introducción a la bioestadística computacional',20:'Representación de datos clínicos en Python',30:'Lógica booleana y estructuras condicionales',40:'Estructuras iterativas: series de pacientes',50:'Funciones, índices y escalas clínicas',60:'Módulos, aleatoriedad y visualización con Matplotlib',70:'Ficheros y formatos de datos sanitarios: CSV y JSON',80:'Modelos de lenguaje: funcionamiento, limitaciones y API',90:'Programación asistida por IA y mejora recursiva',100:'Pandas: valores perdidos y atípicos',110:'Integración de datos clínicos y tablas de frecuencias',120:'Estadística descriptiva univariante',130:'Análisis bivariante: asociación y correlación',140:'Fundamentos de probabilidad y técnicas de recuento',150:'Probabilidad condicionada y teorema de Bayes',160:'Evaluación de pruebas diagnósticas y de cribado',170:'Variables aleatorias discretas: binomial y Poisson',180:'Variables continuas: normal e intervalos de referencia',190:'Simulación de Monte Carlo y distribuciones muestrales',200:'Estimación puntual e intervalos de confianza',210:'Contraste de hipótesis: significación, errores y potencia',220:'Inferencia sobre proporciones',230:'Tablas de contingencia: RR, OR y NNT',240:'Datos apareados y concordancia: McNemar y kappa',250:'Inferencia sobre medias: pruebas t',260:'Más de dos grupos: ANOVA y no paramétricas',270:'Regresión lineal simple y múltiple',280:'Regresión logística',290:'Modelos predictivos e IA en la práctica clínica',300:'Lectura crítica de la evidencia y mejora recursiva'};
+const FICHEROS = {"0": "Tema_000_Guia_del_entorno_Google_Colab.ipynb", "260": "Tema_260_Comparacion_de_mas_de_dos_grupos_ANOVA_y_pruebas_no_parametricas.ipynb", "80": "Tema_080_Modelos_de_lenguaje_funcionamiento_limitaciones_y_API.ipynb", "240": "Tema_240_Datos_apareados_y_concordancia_McNemar_y_kappa_de_Cohen.ipynb", "150": "Tema_150_Probabilidad_condicionada_y_teorema_de_Bayes.ipynb", "200": "Tema_200_Estimacion_puntual_e_intervalos_de_confianza.ipynb", "290": "Tema_290_Modelos_predictivos_e_IA_en_la_practica_clinica_desarrollo_validacion_y_comunicacion.ipynb", "250": "Tema_250_Inferencia_sobre_medias_pruebas_t_independientes_y_relacionadas.ipynb", "70": "Tema_070_Ficheros_y_formatos_de_datos_sanitarios_CSV_y_JSON.ipynb", "20": "Tema_020_Representacion_de_datos_clinicos_en_Python.ipynb", "100": "Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb", "300": "Tema_300_Lectura_critica_de_la_evidencia_y_evaluacion_de_la_mejora_recursiva.ipynb", "210": "Tema_210_Contraste_de_hipotesis_significacion_errores_y_potencia.ipynb", "160": "Tema_160_Evaluacion_de_pruebas_diagnosticas_y_de_cribado.ipynb", "230": "Tema_230_Tablas_de_contingencia_y_medidas_de_asociacion_RR_OR_y_NNT.ipynb", "180": "Tema_180_Variables_continuas_distribucion_normal_e_intervalos_de_referencia.ipynb", "270": "Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb", "220": "Tema_220_Inferencia_sobre_proporciones_en_una_y_dos_poblaciones.ipynb", "60": "Tema_060_Modulos_aleatoriedad_y_visualizacion_con_Matplotlib.ipynb", "10": "Tema_010_Introduccion_bioestadistica_computacional.ipynb", "40": "Tema_040_Estructuras_iterativas_series_de_pacientes.ipynb", "110": "Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb", "280": "Tema_280_Modelo_de_regresion_logistica.ipynb", "190": "Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb", "140": "Tema_140_Fundamentos_de_probabilidad_y_tecnicas_de_recuento.ipynb", "30": "Tema_030_Logica_booleana_y_estructuras_condicionales.ipynb", "50": "Tema_050_Funciones_indices_y_escalas_clinicas.ipynb", "130": "Tema_130_Analisis_bivariante_asociacion_y_correlacion.ipynb", "120": "Tema_120_Estadistica_descriptiva_univariante.ipynb", "90": "Tema_090_Programacion_asistida_por_IA_y_mejora_recursiva.ipynb", "170": "Tema_170_Variables_aleatorias_discretas_binomial_y_Poisson.ipynb"};
+const ns = Object.keys(TEMAS).map(Number).sort((a, b) => a - b);
+const sel = document.getElementById('sel');
+sel.innerHTML = ns.map(n => `<option value="${n}">${n}</option>`).join('');
+const pad = n => String(n).padStart(3, '0');
+function carga(n) {
+  if (!(n in TEMAS)) n = 0;
+  sel.value = n;
+  document.getElementById('tit').textContent = `Tema ${n}. ${TEMAS[n]}`;
+  document.title = `Tema ${n} · Vídeo · Bioestadística (1964)`;
+  const v = document.getElementById('v');
+  v.src = `mp4/tema_${pad(n)}.mp4`;
+  document.getElementById('sub').src = `mp4/tema_${pad(n)}.vtt`;
+  const app = n ? `../#tema-${n}` : '../';
+  document.getElementById('acc').innerHTML =
+    `<a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/${FICHEROS[n]}" target="_blank" rel="noopener">Cuaderno en Colab ↗</a>` +
+    `<a class="btn ghost" href="../presentaciones/tema_${pad(n)}.html">Presentación</a>` +
+    `<a class="btn ghost" href="${app}">${n ? 'Misiones en la app' : 'App Bioestadística'}</a>` +
+    `<a class="btn ghost" href="mp4/tema_${pad(n)}.mp4" download>Descargar MP4</a>`;
+  history.replaceState(null, '', `?t=${n}`);
+}
+sel.onchange = () => carga(+sel.value);
+carga(+(new URLSearchParams(location.search).get('t') || 0));
+</script>
+</body>
+</html>

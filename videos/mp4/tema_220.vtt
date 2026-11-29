@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:03.006
+Hola. Muchos resultados clínicos son
+
+00:03.006 --> 00:06.846
+proporciones: fumadores, controlados, curados.
+
+00:06.846 --> 00:12.691
+En este tema vas a comparar una proporción con un valor de referencia,
+
+00:12.691 --> 00:17.533
+y dos proporciones entre sí, eligiendo la prueba adecuada.
+
+00:18.133 --> 00:22.207
+La enfermera de prevención quiere diseñar una campaña
+
+00:22.207 --> 00:26.282
+antitabaco con la cohorte de cuatrocientos pacientes.
+
+00:26.282 --> 00:29.818
+Tiene dos preguntas. El plan de salud usa como
+
+00:29.818 --> 00:33.507
+referencia un veintidós por ciento de fumadores.
+
+00:33.507 --> 00:37.274
+¿Es distinta la prevalencia de nuestra población?
+
+00:37.274 --> 00:41.348
+Y en la cohorte fuman el veintiocho por ciento de los
+
+00:41.348 --> 00:45.115
+hombres y el dieciocho por ciento de las mujeres.
+
+00:45.115 --> 00:48.267
+¿Es real esa diferencia o puede ser azar?
+
+00:48.867 --> 00:54.309
+Para la primera pregunta, una proporción frente a un valor de referencia,
+
+00:54.309 --> 00:56.769
+se usa la prueba binomial exacta.
+
+00:56.769 --> 01:01.317
+Supón que la prevalencia real fuera del veintidós por ciento.
+
+01:01.317 --> 01:04.821
+La distribución binomial dice cuántos fumadores
+
+01:04.821 --> 01:07.654
+esperarías en cuatrocientos pacientes,
+
+01:07.654 --> 01:12.947
+y con qué probabilidad saldría un número tan alejado como el observado.
+
+01:12.947 --> 01:16.600
+Se acompaña del intervalo de confianza de Wilson.
+
+01:17.200 --> 01:20.340
+Para la segunda pregunta se compara la
+
+01:20.340 --> 01:24.307
+proporción de fumadores en hombres y en mujeres.
+
+01:24.307 --> 01:29.265
+Lo más útil es la diferencia, con su intervalo de confianza.
+
+01:29.265 --> 01:35.793
+La prueba z para dos proporciones, equivalente a la ji cuadrado, da el valor p.
+
+01:35.793 --> 01:38.024
+Y una advertencia práctica:
+
+01:38.024 --> 01:42.900
+comparar proporciones parecidas exige muestras muy grandes.
+
+01:43.500 --> 01:46.457
+La pregunta clave para elegir es esta:
+
+01:46.457 --> 01:51.437
+¿son los mismos pacientes medidos dos veces, o grupos distintos?
+
+01:51.437 --> 01:56.105
+Si son los mismos, los datos son apareados y se usa McNemar,
+
+01:56.105 --> 01:59.296
+que verás en el tema doscientos cuarenta.
+
+01:59.296 --> 02:03.498
+Si son grupos distintos, la prueba z o la ji cuadrado.
+
+02:03.498 --> 02:09.100
+Y si las frecuencias esperadas son pequeñas, la prueba exacta de Fisher.
+
+02:09.700 --> 02:12.730
+¿Cómo sabes si las esperadas son pequeñas?
+
+02:12.730 --> 02:14.751
+En una tabla de dos por dos,
+
+02:14.751 --> 02:17.925
+la frecuencia esperada de cada casilla es el
+
+02:17.925 --> 02:21.100
+total de su fila por el total de su columna,
+
+02:21.100 --> 02:24.491
+dividido entre el total. En este ensayo piloto,
+
+02:24.491 --> 02:27.954
+dos casillas tienen esperados menores que cinco.
+
+02:27.954 --> 02:32.500
+Con esos números, la ji cuadrado no es fiable, y se usa Fisher.
+
+02:33.100 --> 02:37.130
+Ahora te toca a ti. Abre el cuaderno del tema doscientos
+
+02:37.130 --> 02:41.016
+veinte y responde a las dos preguntas de la enfermera.
+
+02:41.016 --> 02:45.046
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:45.046 --> 02:47.565
+elegir la prueba para proporciones,
+
+02:47.565 --> 02:52.963
+comparar la prevalencia de diabetes del centro rural con la de los urbanos,
+
+02:52.963 --> 02:58.288
+y decidir la prueba adecuada para los eventos en fumadores y no fumadores.
+
+02:58.288 --> 03:01.167
+Nos vemos en el tema doscientos treinta.

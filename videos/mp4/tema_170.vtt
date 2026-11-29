@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:05.522
+Hola. Muchas preguntas clínicas son recuentos: cuántos pacientes responden,
+
+00:05.522 --> 00:07.952
+cuántas infecciones hay este mes.
+
+00:07.952 --> 00:12.738
+En este tema vas a modelar esos recuentos con dos distribuciones,
+
+00:12.738 --> 00:14.800
+la binomial y la de Poisson.
+
+00:15.400 --> 00:21.256
+Cirugía General registra de media tres infecciones de herida quirúrgica al mes.
+
+00:21.256 --> 00:25.555
+En marzo hay ocho. ¿Hay que activar el protocolo de brote?
+
+00:25.555 --> 00:30.150
+El número de infecciones varía de un mes a otro por puro azar.
+
+00:30.150 --> 00:35.413
+Si nada hubiera cambiado, ocho o más casos ocurrirían, aproximadamente,
+
+00:35.413 --> 00:37.562
+en uno de cada ochenta meses.
+
+00:37.562 --> 00:39.860
+Es raro bajo el modelo de azar.
+
+00:39.860 --> 00:44.233
+Eso justifica investigar, pero no prueba que haya un brote.
+
+00:44.833 --> 00:50.427
+Una variable aleatoria discreta toma valores que se cuentan: cero, uno, dos.
+
+00:50.427 --> 00:53.592
+Se describe con su función de probabilidad,
+
+00:53.592 --> 00:58.818
+que da la probabilidad de cada valor, y con su función de distribución,
+
+00:58.818 --> 01:02.204
+que acumula las probabilidades hasta un valor.
+
+01:02.204 --> 01:05.516
+Su esperanza es el valor medio a largo plazo,
+
+01:05.516 --> 01:08.533
+y su varianza mide cuánto se aleja de él.
+
+01:09.133 --> 01:15.349
+La binomial cuenta los éxitos en un número fijo de ensayos independientes,
+
+01:15.349 --> 01:18.037
+todos con la misma probabilidad.
+
+01:18.037 --> 01:23.917
+Por ejemplo, cuántos pacientes de un grupo responden a un tratamiento.
+
+01:23.917 --> 01:27.697
+Su media es n por p. Si diez pacientes tienen
+
+01:27.697 --> 01:31.392
+cada uno un treinta por ciento de responder,
+
+01:31.392 --> 01:36.096
+se esperan tres. Y su varianza, n por p por uno menos p.
+
+01:36.096 --> 01:41.388
+Si los ensayos no son independientes, o la probabilidad cambia,
+
+01:41.388 --> 01:42.900
+ya no es binomial.
+
+01:43.500 --> 01:49.160
+La de Poisson cuenta sucesos en un intervalo de tiempo o de espacio,
+
+01:49.160 --> 01:55.152
+sin un máximo fijo: infecciones al mes, ingresos en la UCI en una noche.
+
+01:55.152 --> 01:58.481
+Tiene un solo parámetro, la tasa lambda.
+
+01:58.481 --> 02:02.144
+Su media y su varianza son iguales a lambda.
+
+02:02.144 --> 02:07.221
+Si la varianza observada es mucho mayor, hay sobredispersión,
+
+02:07.221 --> 02:10.467
+típica de contagios o de conglomerados.
+
+02:11.067 --> 02:13.601
+Para elegir, pregúntate qué cuentas.
+
+02:13.601 --> 02:17.332
+Si son éxitos en un número fijo de ensayos, binomial.
+
+02:17.332 --> 02:21.062
+Si son sucesos con una tasa en un intervalo, Poisson.
+
+02:21.062 --> 02:26.131
+Y un aviso: no observar ningún caso no demuestra que el riesgo sea cero.
+
+02:26.131 --> 02:28.242
+Con cero casos en n pacientes,
+
+02:28.242 --> 02:32.888
+el límite superior aproximado del riesgo es tres dividido entre n.
+
+02:32.888 --> 02:34.367
+Es la regla del tres.
+
+02:34.967 --> 02:39.224
+Ahora te toca a ti. Abre el cuaderno del tema ciento setenta
+
+02:39.224 --> 02:42.913
+y calcula la probabilidad de ocho o más infecciones.
+
+02:42.913 --> 02:46.886
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:46.886 --> 02:50.931
+decidir si un recuento es binomial, de Poisson o ninguna;
+
+02:50.931 --> 02:55.472
+la probabilidad de cuatro o más ingresos en la UCI en una noche;
+
+02:55.472 --> 03:00.012
+y simular los aciertos de un modelo de IA en cuarenta preguntas.
+
+03:00.012 --> 03:02.567
+Nos vemos en el tema ciento ochenta.

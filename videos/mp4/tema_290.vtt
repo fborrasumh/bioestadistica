@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00.000 --> 00:03.493
+Hola. Cada vez más hospitales compran sistemas
+
+00:03.493 --> 00:07.137
+de inteligencia artificial que predicen riesgos.
+
+00:07.137 --> 00:10.098
+En este tema vas a aprender a hacer las
+
+00:10.098 --> 00:13.667
+preguntas que el folleto comercial no responde.
+
+00:14.267 --> 00:18.618
+Una empresa ofrece un sistema que predice qué pacientes
+
+00:18.618 --> 00:22.337
+tendrán un evento cardiovascular en cinco años.
+
+00:22.337 --> 00:28.271
+El folleto dice: entrenado con seiscientos pacientes y dieciséis variables,
+
+00:28.271 --> 00:31.514
+exactitud del ochenta y nueve por ciento,
+
+00:31.514 --> 00:34.679
+área bajo la curva de cero coma noventa.
+
+00:34.679 --> 00:40.376
+¿Impresiona? Si el evento ocurre en el once por ciento de los pacientes,
+
+00:40.376 --> 00:43.699
+un modelo que diga siempre no habrá evento
+
+00:43.699 --> 00:46.705
+acierta el ochenta y nueve por ciento.
+
+00:46.705 --> 00:48.367
+Sin servir para nada.
+
+00:48.967 --> 00:54.937
+Un modelo predictivo tiene un objetivo distinto del de los temas anteriores.
+
+00:54.937 --> 00:59.651
+En un modelo explicativo interesa el efecto de una variable,
+
+00:59.651 --> 01:01.850
+ajustado por los confusores.
+
+01:01.850 --> 01:07.978
+En un modelo predictivo interesa predecir bien el riesgo de un paciente nuevo,
+
+01:07.978 --> 01:10.335
+con las variables disponibles.
+
+01:10.335 --> 01:14.734
+Por eso un modelo predictivo se juzga por una sola cosa:
+
+01:14.734 --> 01:18.033
+cómo predice en pacientes que no ha visto.
+
+01:18.633 --> 01:21.779
+Un modelo evaluado con sus propios datos de
+
+01:21.779 --> 01:25.290
+entrenamiento se ha adaptado también a su ruido.
+
+01:25.290 --> 01:28.069
+Ese rendimiento aparente es optimista,
+
+01:28.069 --> 01:31.581
+más cuantas más variables y menos eventos tenga.
+
+01:31.581 --> 01:35.677
+Lo que cuenta es el rendimiento en pacientes reservados,
+
+01:35.677 --> 01:41.163
+que no se usaron para construirlo, y mejor aún en pacientes de otro centro.
+
+01:41.163 --> 01:45.186
+La validación cruzada, que reparte los datos en rondas,
+
+01:45.186 --> 01:47.600
+ayuda cuando hay pocos pacientes.
+
+01:48.200 --> 01:50.686
+Hay que evaluar dos propiedades.
+
+01:50.686 --> 01:54.103
+La discriminación es la capacidad de ordenar
+
+01:54.103 --> 01:56.977
+bien a los pacientes según su riesgo,
+
+01:56.977 --> 02:00.084
+y se mide con el área bajo la curva ROC.
+
+02:00.084 --> 02:04.434
+La calibración es que las probabilidades sean correctas:
+
+02:04.434 --> 02:08.706
+que de los pacientes con un veinte por ciento predicho,
+
+02:08.706 --> 02:11.580
+tenga el evento un veinte por ciento.
+
+02:11.580 --> 02:17.095
+Un modelo puede ordenar bien y, aun así, sobrestimar todos los riesgos.
+
+02:17.095 --> 02:21.367
+Al cambiar de población, la calibración suele empeorar.
+
+02:21.967 --> 02:27.191
+La guía TRIPOD más AI dice qué debe contar un estudio de predicción,
+
+02:27.191 --> 02:30.187
+también los de inteligencia artificial.
+
+02:30.187 --> 02:34.259
+De dónde salen los datos y quiénes son los pacientes.
+
+02:34.259 --> 02:37.793
+Cómo se desarrolló y cómo se validó el modelo.
+
+02:37.793 --> 02:42.018
+Y su rendimiento, con la incertidumbre y por subgrupos.
+
+02:42.018 --> 02:47.933
+Úsala como lista de preguntas antes de aceptar cualquier cifra de un folleto.
+
+02:48.533 --> 02:53.404
+Ahora te toca a ti. Abre el cuaderno del tema doscientos noventa,
+
+02:53.404 --> 02:56.701
+desarrolla un modelo con parte de la cohorte
+
+02:56.701 --> 02:59.699
+y valídalo con los pacientes reservados.
+
+02:59.699 --> 03:05.094
+Después, en la app Bioestadística, tienes tres misiones: discriminación,
+
+03:05.094 --> 03:11.014
+calibración y rendimiento aparente; validar un modelo con pacientes reservados;
+
+03:11.014 --> 03:15.135
+y preparar las preguntas TRIPOD más AI para la empresa.
+
+03:15.135 --> 03:17.233
+Nos vemos en el último tema.

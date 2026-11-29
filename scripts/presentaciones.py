@@ -206,6 +206,11 @@ def construye(f, todos):
 <div class="ses lab"><h3>💻 Sesión de Colab</h3><ul>{col("colab")}</ul><p class="help">Cada estudiante abre su copia del cuaderno, predice el resultado y después ejecuta la celda.</p></div></div>
 <p class="help">Teclas: ← → para pasar · <kbd>N</kbd> notas del profesor · <kbd>M</kbd> cambiar de modo · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> índice.</p>""")
 
+    if os.path.exists(os.path.join(AQUI, "..", "videos", "mp4", f"tema_{n:03d}.mp4")):
+        diapo("ambos", "Vídeo", f"""<h2>Vídeo del tema (3 minutos)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../videos/mp4/tema_{n:03d}.mp4"><track kind="subtitles" srclang="es" label="Español" src="../videos/mp4/tema_{n:03d}.vtt" default></video>
+<p class="help">Para la clase invertida: los estudiantes lo ven antes de la sesión. Subtítulos con el botón CC. Voz generada con IA.</p>""")
+
     pausa_hecha = False
     for s in secs:
         tit = s["titulo"]
@@ -249,7 +254,7 @@ def construye(f, todos):
     sig = todos[i + 1] if i + 1 < len(todos) else None
     nav = "".join(f'<a class="btn ghost" href="tema_{t[0]:03d}.html">{lab} Tema {t[0]}</a>' for t, lab in ((prev, "←"), (sig, "→")) if t)
     diapo("ambos", "Cierre", f"""<h2>Para seguir</h2>
-<div class="acc"><a class="btn" href="{colab}" target="_blank" rel="noopener">Cuaderno del Tema {n} en Colab ↗</a><a class="btn" href="{app}" target="_blank" rel="noopener">{'Misiones del tema en la app ↗' if n else 'App Bioestadística ↗'}</a><a class="btn ghost" href="../cuadernos.html">Todos los cuadernos</a></div>
+<div class="acc"><a class="btn" href="{colab}" target="_blank" rel="noopener">Cuaderno del Tema {n} en Colab ↗</a><a class="btn" href="{app}" target="_blank" rel="noopener">{'Misiones del tema en la app ↗' if n else 'App Bioestadística ↗'}</a><a class="btn ghost" href="../videos/ver.html?t={n}">Vídeo del tema</a><a class="btn ghost" href="../cuadernos.html">Todos los cuadernos</a></div>
 <div class="acc">{nav}</div>""", clase="portada")
 
     secciones_html = []

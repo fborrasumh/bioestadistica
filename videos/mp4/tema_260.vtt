@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00.000 --> 00:05.892
+Hola. Cuando hay más de dos grupos, o muchas variables, aparece un problema:
+
+00:05.892 --> 00:10.931
+cuantas más comparaciones haces, más falsos positivos encuentras.
+
+00:10.931 --> 00:13.800
+En este tema vas a ver cómo evitarlo.
+
+00:14.400 --> 00:17.570
+Un residente compara la presión sistólica
+
+00:17.570 --> 00:20.818
+de tres grupos de peso con tres pruebas t,
+
+00:20.818 --> 00:24.143
+dos a dos. Otro ha comparado entre los tres
+
+00:24.143 --> 00:27.546
+centros de salud la glucemia, el colesterol,
+
+00:27.546 --> 00:32.185
+el HDL, el índice de masa corporal, la presión, y mucho más,
+
+00:32.185 --> 00:34.892
+hasta encontrar algo significativo.
+
+00:34.892 --> 00:38.603
+Con veinte comparaciones sin ningún efecto real,
+
+00:38.603 --> 00:42.856
+la probabilidad de obtener al menos un p menor que cero
+
+00:42.856 --> 00:46.800
+coma cero cinco es del sesenta y cuatro por ciento.
+
+00:47.400 --> 00:53.583
+Es el mismo cálculo que el de la analítica de Javier en el tema ciento ochenta.
+
+00:53.583 --> 00:59.532
+Con cada comparación hay un cinco por ciento de riesgo de un falso positivo.
+
+00:59.532 --> 01:02.271
+Con k comparaciones independientes,
+
+01:02.271 --> 01:05.715
+la probabilidad de al menos uno es uno menos
+
+01:05.715 --> 01:08.689
+cero coma noventa y cinco elevado a k.
+
+01:08.689 --> 01:12.368
+Crece muy deprisa. Lo que se encuentra buscando
+
+01:12.368 --> 01:16.125
+sin plan es una hipótesis para un nuevo estudio,
+
+01:16.125 --> 01:17.533
+no una conclusión.
+
+01:18.133 --> 01:23.835
+El análisis de la varianza resuelve el primer problema con una sola prueba.
+
+01:23.835 --> 01:26.876
+Compara la variabilidad entre los grupos
+
+01:26.876 --> 01:29.993
+con la variabilidad dentro de los grupos.
+
+01:29.993 --> 01:33.870
+Si las medias de los grupos se separan mucho más de
+
+01:33.870 --> 01:37.595
+lo que varían los pacientes dentro de cada grupo,
+
+01:37.595 --> 01:39.648
+el estadístico F es grande.
+
+01:39.648 --> 01:43.677
+Un ANOVA significativo dice que alguna media difiere.
+
+01:43.677 --> 01:46.033
+La prueba de Tukey dice cuáles.
+
+01:46.633 --> 01:51.848
+Cuando hay que hacer muchas comparaciones, se corrige el umbral.
+
+01:51.848 --> 01:57.470
+Bonferroni divide alfa entre el número de comparaciones: es sencillo,
+
+01:57.470 --> 02:03.093
+pero muy estricto. Holm ordena los valores p y los corrige por pasos:
+
+02:03.093 --> 02:08.063
+protege igual frente a los falsos positivos y es más potente.
+
+02:08.063 --> 02:14.500
+Con estos cuatro valores p, Bonferroni declara significativo uno, y Holm, tres.
+
+02:15.100 --> 02:21.002
+Las pruebas no paramétricas ordenan los valores y trabajan con su posición,
+
+02:21.002 --> 02:25.567
+el rango. No suponen normalidad y resisten a los atípicos.
+
+02:25.567 --> 02:31.548
+Son útiles con muestras pequeñas, datos muy asimétricos y escalas ordinales,
+
+02:31.548 --> 02:34.381
+como el dolor o la escala de Rankin.
+
+02:34.381 --> 02:37.844
+Mann-Whitney sustituye a la t independiente,
+
+02:37.844 --> 02:41.700
+Wilcoxon a la apareada y Kruskal-Wallis al ANOVA.
+
+02:42.300 --> 02:47.625
+Ahora te toca a ti. Abre el cuaderno del tema doscientos sesenta y compara la
+
+02:47.625 --> 02:52.742
+presión sistólica de los grupos de peso con un ANOVA y la prueba de Tukey.
+
+02:52.742 --> 02:56.614
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:56.614 --> 02:59.450
+los falsos positivos con k comparaciones,
+
+02:59.450 --> 03:02.631
+la presión sistólica en cuatro grupos de edad,
+
+03:02.631 --> 03:06.434
+y corregir con Holm una búsqueda de algo significativo.
+
+03:06.434 --> 03:09.200
+Nos vemos en el tema doscientos setenta.

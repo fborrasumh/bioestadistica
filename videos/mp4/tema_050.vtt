@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:05.886
+Hola. En este tema vas a convertir escalas clínicas en funciones de Python.
+
+00:05.886 --> 00:09.653
+Una función se escribe una vez y se usa siempre.
+
+00:09.653 --> 00:14.205
+Por eso, si está mal, se equivoca con todos los pacientes.
+
+00:14.205 --> 00:18.600
+Vas a aprender a escribirlas y, sobre todo, a probarlas.
+
+00:19.200 --> 00:23.004
+Rosa tiene setenta y ocho años y llega a Urgencias
+
+00:23.004 --> 00:26.656
+con una fibrilación auricular que no se conocía.
+
+00:26.656 --> 00:28.635
+Es hipertensa y diabética.
+
+00:28.635 --> 00:31.069
+El médico necesita dos cálculos.
+
+00:31.069 --> 00:37.004
+La escala CHA2DS2-VASc estima su riesgo de ictus y orienta la anticoagulación.
+
+00:37.004 --> 00:41.949
+El aclaramiento de creatinina decide la dosis del anticoagulante.
+
+00:41.949 --> 00:46.971
+Estos dos cálculos se repiten todos los días, en muchos pacientes.
+
+00:46.971 --> 00:50.167
+Son candidatos perfectos para una función.
+
+00:50.767 --> 00:56.391
+Una función empieza con def, su nombre y sus parámetros entre paréntesis:
+
+00:56.391 --> 01:00.012
+los datos que necesita, como la edad o el peso.
+
+01:00.012 --> 01:03.865
+Después viene el cuerpo, sangrado, con el cálculo.
+
+01:03.865 --> 01:09.643
+Y termina con return, que devuelve el resultado a quien llama a la función.
+
+01:09.643 --> 01:13.958
+Cuidado: print solo muestra el resultado en la pantalla.
+
+01:13.958 --> 01:17.733
+Sin return, quien llama a la función recibe None.
+
+01:18.333 --> 01:22.577
+Una vez escrita, la misma función sirve en la consulta,
+
+01:22.577 --> 01:27.284
+en el informe de alta y en un estudio con miles de pacientes.
+
+01:27.284 --> 01:30.448
+Si encuentras un error, lo corriges en un
+
+01:30.448 --> 01:33.920
+solo sitio y queda corregido en todas partes.
+
+01:33.920 --> 01:37.315
+Por eso las funciones llevan nombres claros,
+
+01:37.315 --> 01:43.333
+parámetros con unidades y un comentario que explica de qué guía clínica salen.
+
+01:43.933 --> 01:48.148
+Ninguna función se usa sin pasar sus casos de prueba.
+
+01:48.148 --> 01:53.556
+Un caso de prueba son unos datos de entrada y el resultado esperado,
+
+01:53.556 --> 01:57.691
+calculado a mano a partir de la guía, no del código.
+
+01:57.691 --> 02:00.872
+Los más útiles son los valores frontera.
+
+02:00.872 --> 02:04.690
+En CHA2DS2-VASc, la edad suma un punto desde los
+
+02:04.690 --> 02:08.905
+sesenta y cinco años y dos desde los setenta y cinco.
+
+02:08.905 --> 02:12.483
+Prueba con sesenta y cuatro, sesenta y cinco,
+
+02:12.483 --> 02:15.267
+setenta y cuatro y setenta y cinco.
+
+02:15.867 --> 02:19.201
+Esto vale el doble si la función la ha escrito
+
+02:19.201 --> 02:22.100
+un asistente de inteligencia artificial.
+
+02:22.100 --> 02:27.535
+En el cuaderno, el asistente propone una función de presión arterial media.
+
+02:27.535 --> 02:30.579
+Con ciento veinte, ochenta, devuelve cien.
+
+02:30.579 --> 02:34.276
+Pero el valor esperado es noventa y tres coma tres.
+
+02:34.276 --> 02:38.262
+La función parecía correcta y se ejecutaba sin errores.
+
+02:38.262 --> 02:41.233
+Solo el caso de prueba descubre el fallo.
+
+02:41.833 --> 02:45.886
+Ahora te toca a ti. Abre el cuaderno del tema cincuenta
+
+02:45.886 --> 02:50.013
+y escribe las funciones de Rosa con sus casos de prueba.
+
+02:50.013 --> 02:54.140
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:54.140 --> 02:59.151
+la superficie corporal de Mosteller, la escala CURB-65 como función,
+
+02:59.151 --> 03:00.994
+con sus valores frontera,
+
+03:00.994 --> 03:03.868
+y una escala de coma de Glasgow escrita
+
+03:03.868 --> 03:06.963
+por un asistente que tendrás que corregir.
+
+03:06.963 --> 03:09.100
+Nos vemos en el tema sesenta.

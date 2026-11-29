@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00.000 --> 00:03.219
+Hola. Muchos resultados clínicos son un sí
+
+00:03.219 --> 00:06.514
+o un no: evento o no evento, curación o no.
+
+00:06.514 --> 00:10.115
+En este tema vas a usar la regresión logística,
+
+00:10.115 --> 00:14.867
+el modelo multivariante más usado en la investigación clínica.
+
+00:15.467 --> 00:20.049
+En el tema doscientos treinta viste que los diabéticos de la
+
+00:20.049 --> 00:24.402
+cohorte tienen más eventos cardiovasculares a cinco años,
+
+00:24.402 --> 00:28.449
+con una odds ratio cruda de uno coma setenta y siete.
+
+00:28.449 --> 00:32.115
+Pero los diabéticos son, de media, algo mayores,
+
+00:32.115 --> 00:35.552
+y la edad es el factor de riesgo más potente.
+
+00:35.552 --> 00:40.134
+¿Cuánto del exceso se debe a la diabetes y cuánto a la edad?
+
+00:40.134 --> 00:43.571
+Y el equipo quiere además una herramienta que
+
+00:43.571 --> 00:47.084
+dé la probabilidad de evento de cada paciente,
+
+00:47.084 --> 00:48.000
+como SCORE2.
+
+00:48.600 --> 00:51.716
+Para un evento binario, una recta no sirve.
+
+00:51.716 --> 00:55.918
+Puede predecir probabilidades negativas o mayores que uno.
+
+00:55.918 --> 00:59.903
+Y el efecto de un factor no es igual en toda la escala:
+
+00:59.903 --> 01:03.526
+pasar del uno al dos por ciento de riesgo no es lo
+
+01:03.526 --> 01:07.076
+mismo que pasar del cincuenta al cincuenta y uno.
+
+01:07.076 --> 01:10.554
+La regresión logística modela el logaritmo de la
+
+01:10.554 --> 01:14.105
+odds como una combinación lineal de los factores,
+
+01:14.105 --> 01:17.800
+y devuelve siempre probabilidades entre cero y uno.
+
+01:18.400 --> 01:23.383
+El cálculo de la probabilidad de un paciente tiene tres pasos.
+
+01:23.383 --> 01:27.241
+Primero, se suma el término independiente y cada
+
+01:27.241 --> 01:31.340
+coeficiente multiplicado por el valor del paciente:
+
+01:31.340 --> 01:34.877
+eso es z. Segundo, la odds es e elevado a z.
+
+01:34.877 --> 01:40.262
+Tercero, la probabilidad es la odds dividida entre uno más la odds.
+
+01:40.262 --> 01:44.200
+Es lo que hacen por dentro las escalas de riesgo.
+
+01:44.800 --> 01:47.168
+Cada coeficiente, elevado a e,
+
+01:47.168 --> 01:51.192
+es una odds ratio ajustada por las demás variables.
+
+01:51.192 --> 01:57.269
+Una odds ratio mayor que uno indica más odds de evento; menor que uno, menos.
+
+01:57.269 --> 02:01.215
+Si su intervalo cruza el uno, no es significativa.
+
+02:01.215 --> 02:07.371
+Para variables cuantitativas, exprésala por un incremento con sentido clínico:
+
+02:07.371 --> 02:12.501
+por cada diez años de edad o por cada diez milímetros de presión,
+
+02:12.501 --> 02:14.000
+no por cada unidad.
+
+02:14.600 --> 02:19.185
+Lo que limita un modelo logístico no es el número de pacientes,
+
+02:19.185 --> 02:22.751
+sino el de eventos. Como orientación, se piden al
+
+02:22.751 --> 02:26.245
+menos diez eventos por cada variable del modelo.
+
+02:26.245 --> 02:29.374
+Con menos, las odds ratios varían muchísimo
+
+02:29.374 --> 02:32.649
+de una muestra a otra y tienden a exagerarse.
+
+02:32.649 --> 02:38.399
+Y un factor que no sale significativo en un modelo pequeño no queda descartado:
+
+02:38.399 --> 02:40.000
+puede faltar potencia.
+
+02:40.600 --> 02:45.223
+Ahora te toca a ti. Abre el cuaderno del tema doscientos ochenta
+
+02:45.223 --> 02:49.413
+y ajusta el modelo de riesgo cardiovascular de la cohorte.
+
+02:49.413 --> 02:53.458
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:53.458 --> 02:57.287
+pasar de coeficientes a odds ratios y probabilidades,
+
+02:57.287 --> 03:02.415
+la odds ratio del tabaco cruda y ajustada por sexo con Mantel-Haenszel,
+
+03:02.415 --> 03:05.811
+y decidir cuántas variables caben en un modelo.
+
+03:05.811 --> 03:08.700
+Nos vemos en el tema doscientos noventa.

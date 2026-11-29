@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:04.529
+Hola. En este tema vas a pasar de la correlación a la regresión.
+
+00:04.529 --> 00:08.917
+Vas a medir cuánto cambia una variable con otra y, sobre todo,
+
+00:08.917 --> 00:13.233
+a ajustar por las variables que pueden confundir la relación.
+
+00:13.833 --> 00:18.015
+En la cohorte, los pacientes con la presión sistólica
+
+00:18.015 --> 00:21.723
+más alta tienen también la creatinina más alta.
+
+00:21.723 --> 00:27.720
+Un residente lo interpreta como prueba de que la hipertensión daña el riñón,
+
+00:27.720 --> 00:30.718
+y propone intensificar el tratamiento.
+
+00:30.718 --> 00:35.926
+Pero ya viste en el tema ciento treinta que la edad eleva las dos.
+
+00:35.926 --> 00:40.502
+Dentro de cada grupo de edad, la relación casi desaparece.
+
+00:40.502 --> 00:43.500
+La regresión múltiple permite medirlo.
+
+00:44.100 --> 00:48.812
+La regresión lineal simple ajusta una recta a la nube de puntos.
+
+00:48.812 --> 00:52.200
+La pendiente es el cambio medio de la variable
+
+00:52.200 --> 00:55.439
+respuesta por cada unidad de la explicativa,
+
+00:55.439 --> 01:00.520
+por ejemplo, cuántos milímetros sube la presión por cada año de edad.
+
+01:00.520 --> 01:03.465
+La recta se elige por mínimos cuadrados:
+
+01:03.465 --> 01:07.515
+la que hace mínima la suma de los residuos al cuadrado.
+
+01:07.515 --> 01:10.976
+Y el coeficiente R cuadrado dice qué proporción
+
+01:10.976 --> 01:13.700
+de la variabilidad explica el modelo.
+
+01:14.300 --> 01:18.933
+En la regresión múltiple entran varias variables a la vez.
+
+01:18.933 --> 01:24.525
+Cada coeficiente es el efecto de su variable con las demás constantes:
+
+01:24.525 --> 01:28.600
+está ajustado. Aquí, el modelo de presión sistólica
+
+01:28.600 --> 01:32.275
+con la edad y el sexo da dos rectas paralelas.
+
+01:32.275 --> 01:36.828
+La pendiente de la edad es la misma en hombres y mujeres,
+
+01:36.828 --> 01:42.500
+y la distancia entre las rectas es la diferencia por sexo a igual edad.
+
+01:43.100 --> 01:48.192
+La confusión se detecta comparando el coeficiente crudo con el ajustado.
+
+01:48.192 --> 01:51.799
+Si el coeficiente de la presión sobre la creatinina
+
+01:51.799 --> 01:54.698
+cambia mucho al añadir la edad al modelo,
+
+01:54.698 --> 01:56.820
+la edad confundía la relación.
+
+01:56.820 --> 02:00.285
+Pero el ajuste solo controla lo que se ha medido.
+
+02:00.285 --> 02:04.458
+Queda la confusión residual, y la confusión por indicación:
+
+02:04.458 --> 02:09.691
+los pacientes con la presión más alta son los que reciben más tratamiento,
+
+02:09.691 --> 02:12.167
+y eso tampoco lo corrige el modelo.
+
+02:12.767 --> 02:14.937
+Un modelo hay que revisarlo.
+
+02:14.937 --> 02:20.827
+Se representan los residuos, la diferencia entre lo observado y lo predicho,
+
+02:20.827 --> 02:23.229
+frente a los valores predichos.
+
+02:23.229 --> 02:27.337
+Una nube sin patrón indica que el modelo es adecuado.
+
+02:27.337 --> 02:30.902
+Una curva indica que la relación no es lineal.
+
+02:30.902 --> 02:34.544
+Un embudo, que la variabilidad no es constante.
+
+02:34.544 --> 02:40.667
+Y en cualquier informe, indica siempre cuántos pacientes entraron en el modelo.
+
+02:41.267 --> 02:46.709
+Ahora te toca a ti. Abre el cuaderno del tema doscientos setenta y
+
+02:46.709 --> 02:51.986
+ajusta la relación entre la presión y la creatinina por la edad.
+
+02:51.986 --> 02:56.604
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:56.604 --> 02:59.737
+interpretar coeficientes de regresión,
+
+02:59.737 --> 03:02.953
+la asociación cruda y ajustada por sexo
+
+03:02.953 --> 03:06.416
+entre el índice de masa corporal y el HDL,
+
+03:06.416 --> 03:10.868
+y el supuesto efecto del tratamiento antihipertensivo.
+
+03:10.868 --> 03:14.167
+Nos vemos en el tema doscientos ochenta.

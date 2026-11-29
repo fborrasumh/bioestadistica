@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00.000 --> 00:04.891
+Hola. Empieza el Módulo cinco, la generalización de conclusiones.
+
+00:04.891 --> 00:09.030
+En este tema vas a aprender a dar una cifra que sale de
+
+00:09.030 --> 00:12.943
+una muestra con la incertidumbre que le corresponde:
+
+00:12.943 --> 00:14.900
+el intervalo de confianza.
+
+00:15.500 --> 00:20.354
+Un centro de salud tiene tres mil pacientes con hipertensión y el
+
+00:20.354 --> 00:24.984
+objetivo de que el sesenta y cinco por ciento esté controlado.
+
+00:24.984 --> 00:30.137
+Elige al azar ciento veinte y encuentra setenta y cuatro controlados:
+
+00:30.137 --> 00:33.049
+un sesenta y uno coma siete por ciento.
+
+00:33.049 --> 00:34.991
+¿No se cumple el objetivo?
+
+00:34.991 --> 00:38.949
+Con otros ciento veinte pacientes saldría otra cifra.
+
+00:38.949 --> 00:43.355
+El intervalo de confianza del noventa y cinco por ciento va
+
+00:43.355 --> 00:47.910
+del cincuenta y dos coma siete al sesenta y nueve coma nueve,
+
+00:47.910 --> 00:51.046
+e incluye el objetivo. Con esta muestra no
+
+00:51.046 --> 00:54.033
+se puede afirmar ni negar que se cumpla.
+
+00:54.633 --> 00:58.076
+Una estimación puntual es un solo número:
+
+00:58.076 --> 01:01.518
+una media o una proporción de la muestra.
+
+01:01.518 --> 01:07.899
+Un buen estimador es insesgado, es decir, en promedio acierta el valor real,
+
+01:07.899 --> 01:11.846
+y es preciso: varía poco de una muestra a otra.
+
+01:11.846 --> 01:16.715
+Piensa en una diana. El sesgo es apuntar fuera del centro.
+
+01:16.715 --> 01:21.333
+La falta de precisión es que los disparos se dispersan.
+
+01:21.933 --> 01:25.336
+¿Qué significa el noventa y cinco por ciento?
+
+01:25.336 --> 01:30.176
+Imagina cien residentes, cada uno con su muestra y su intervalo.
+
+01:30.176 --> 01:35.697
+Unos noventa y cinco intervalos contienen el valor real, y unos cinco no.
+
+01:35.697 --> 01:41.671
+El noventa y cinco por ciento se refiere al método, no a un intervalo concreto.
+
+01:41.671 --> 01:45.301
+Nadie sabe si su intervalo es de los que fallan.
+
+01:45.301 --> 01:49.233
+Por eso se habla de confianza, y no de probabilidad.
+
+01:49.833 --> 01:53.171
+La anchura del intervalo depende de tres cosas.
+
+01:53.171 --> 01:57.929
+Del tamaño de la muestra, a través de uno partido por la raíz de n:
+
+01:57.929 --> 02:03.610
+para reducirla a la mitad hay que multiplicar por cuatro el número de pacientes.
+
+02:03.610 --> 02:05.883
+De la variabilidad de los datos.
+
+02:05.883 --> 02:07.658
+Y del nivel de confianza:
+
+02:07.658 --> 02:10.712
+un intervalo del noventa y nueve por ciento
+
+02:10.712 --> 02:13.623
+es más ancho que uno del noventa y cinco.
+
+02:13.623 --> 02:17.600
+Por eso el tamaño muestral se calcula antes del estudio.
+
+02:18.200 --> 02:21.265
+Para una proporción hay varios métodos.
+
+02:21.265 --> 02:26.059
+El más conocido, el de Wald, falla con proporciones pequeñas.
+
+02:26.059 --> 02:31.011
+Con un caso de veinte pacientes da un límite inferior negativo,
+
+02:31.011 --> 02:34.391
+y una proporción negativa no tiene sentido.
+
+02:34.391 --> 02:38.006
+El método de Wilson da un intervalo razonable,
+
+02:38.006 --> 02:43.272
+de cero coma cero cero nueve a cero coma doscientos treinta y seis.
+
+02:43.272 --> 02:46.023
+Para medias se usa la t de Student.
+
+02:46.023 --> 02:50.267
+Y toda estimación se comunica con su intervalo y su n.
+
+02:50.867 --> 02:55.460
+Ahora te toca a ti. Abre el cuaderno del tema doscientos y
+
+02:55.460 --> 03:00.132
+calcula los intervalos del centro de salud y de la cohorte.
+
+03:00.132 --> 03:04.170
+Recuerda que el examen de este módulo es con Colab.
+
+03:04.170 --> 03:07.813
+En la app Bioestadística tienes tres misiones:
+
+03:07.813 --> 03:10.664
+interpretar intervalos de confianza,
+
+03:10.664 --> 03:15.336
+la prevalencia de obesidad y el LDL medio con su intervalo,
+
+03:15.336 --> 03:19.770
+y la exactitud de un modelo de IA con treinta preguntas.
+
+03:19.770 --> 03:22.700
+Nos vemos en el tema doscientos diez.

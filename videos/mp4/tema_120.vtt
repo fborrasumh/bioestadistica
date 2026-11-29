@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00.000 --> 00:06.037
+Hola. Describir una variable parece fácil: se calcula la media y ya está.
+
+00:06.037 --> 00:10.172
+En este tema vas a ver por qué eso a veces engaña,
+
+00:10.172 --> 00:15.300
+y cómo elegir el resumen adecuado según la forma de los datos.
+
+00:15.900 --> 00:19.858
+Un hospital revisa once ingresos por neumonía.
+
+00:19.858 --> 00:26.656
+Las estancias son tres, cuatro, cuatro, cinco, cinco, cinco, seis, seis, siete,
+
+00:26.656 --> 00:28.893
+ocho y treinta y dos días.
+
+00:28.893 --> 00:35.088
+El paciente de treinta y dos días tuvo complicaciones y pasó por la UCI.
+
+00:35.088 --> 00:39.648
+La media es siete coma siete días; la mediana, cinco.
+
+00:39.648 --> 00:45.930
+Si la gerencia planifica camas con una estancia típica de casi ocho días,
+
+00:45.930 --> 00:51.867
+se equivoca. Diez de los once pacientes estuvieron ocho días o menos.
+
+00:52.467 --> 00:58.544
+La media usa todos los datos, pero se deja arrastrar por los valores extremos.
+
+00:58.544 --> 01:04.699
+La mediana es el valor central: es robusta, y un valor extremo apenas la mueve.
+
+01:04.699 --> 01:08.828
+Cada medida de centro va con su medida de dispersión.
+
+01:08.828 --> 01:12.022
+La desviación típica acompaña a la media.
+
+01:12.022 --> 01:16.853
+El rango intercuartílico, que va del primer al tercer cuartil,
+
+01:16.853 --> 01:18.567
+acompaña a la mediana.
+
+01:19.167 --> 01:23.106
+El diagrama de caja lo resume todo en un gráfico.
+
+01:23.106 --> 01:26.401
+La caja va del primer al tercer cuartil y
+
+01:26.401 --> 01:29.858
+contiene la mitad central de los pacientes.
+
+01:29.858 --> 01:32.511
+La línea de dentro es la mediana.
+
+01:32.511 --> 01:36.691
+Los puntos que quedan a más de uno coma cinco rangos
+
+01:36.691 --> 01:41.675
+intercuartílicos de la caja se señalan como posibles atípicos.
+
+01:41.675 --> 01:45.533
+Recuerda el tema cien: se revisan, no se borran.
+
+01:46.133 --> 01:49.975
+La forma de la distribución decide el resumen.
+
+01:49.975 --> 01:54.486
+Si es simétrica, la media y la mediana casi coinciden,
+
+01:54.486 --> 01:58.662
+y se describe con la media y la desviación típica.
+
+01:58.662 --> 02:04.509
+Si es asimétrica, como la estancia, los triglicéridos o la creatinina,
+
+02:04.509 --> 02:06.931
+la media se va hacia la cola,
+
+02:06.931 --> 02:11.608
+y se describe con la mediana y el rango intercuartílico.
+
+02:11.608 --> 02:15.200
+Mira siempre el histograma antes de elegir.
+
+02:15.800 --> 02:19.669
+Una trampa frecuente. La desviación típica de una
+
+02:19.669 --> 02:23.460
+muestra se calcula dividiendo entre n menos uno.
+
+02:23.460 --> 02:26.855
+Pandas y el módulo statistics lo hacen así.
+
+02:26.855 --> 02:30.014
+Pero numpy, por defecto, divide entre n.
+
+02:30.014 --> 02:33.567
+Con muestras pequeñas, la diferencia se nota.
+
+02:33.567 --> 02:36.331
+Comprueba siempre qué función usas,
+
+02:36.331 --> 02:40.200
+también en el código que te propone un asistente.
+
+02:40.800 --> 02:45.147
+Ahora te toca a ti. Abre el cuaderno del tema ciento
+
+02:45.147 --> 02:48.908
+veinte, calcula a mano y con Python la media,
+
+02:48.908 --> 02:55.010
+la mediana y los cuartiles, y dibuja el histograma y el diagrama de caja.
+
+02:55.010 --> 02:59.691
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:59.691 --> 03:05.710
+describir siete hemoglobinas, describir el LDL y la HbA1c de la cohorte,
+
+03:05.710 --> 03:10.391
+y corregir los resúmenes de un asistente que divide mal.
+
+03:10.391 --> 03:13.400
+Nos vemos en el tema ciento treinta.

@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00.000 --> 00:03.517
+Hola. Los titulares de prensa y muchos folletos
+
+00:03.517 --> 00:07.034
+comunican los beneficios en términos relativos.
+
+00:07.034 --> 00:10.925
+En este tema vas a aprender a calcular y a comunicar
+
+00:10.925 --> 00:14.667
+las medidas que necesita un paciente para decidir.
+
+00:15.267 --> 00:18.173
+Un titular dice que un fármaco reduce un
+
+00:18.173 --> 00:21.588
+treinta y tres por ciento el riesgo de infarto.
+
+00:21.588 --> 00:26.529
+Un paciente de cincuenta y ocho años te pregunta si debería tomarlo.
+
+00:26.529 --> 00:28.782
+En el ensayo, a los cinco años,
+
+00:28.782 --> 00:31.833
+tuvieron un infarto el tres por ciento con
+
+00:31.833 --> 00:34.958
+placebo y el dos por ciento con el fármaco.
+
+00:34.958 --> 00:40.044
+De tres a dos es una reducción relativa del treinta y tres por ciento.
+
+00:40.044 --> 00:43.096
+Pero la reducción absoluta es de un punto:
+
+00:43.096 --> 00:48.400
+hay que tratar a cien personas durante cinco años para evitar un infarto.
+
+00:49.000 --> 00:50.959
+En la tabla de dos por dos,
+
+00:50.959 --> 00:55.677
+el riesgo de cada grupo son sus eventos divididos entre su total.
+
+00:55.677 --> 00:59.523
+El riesgo relativo es el cociente de los dos riesgos.
+
+00:59.523 --> 01:02.208
+La diferencia de riesgos es su resta,
+
+01:02.208 --> 01:07.143
+y el número necesario a tratar es uno dividido entre esa diferencia.
+
+01:07.143 --> 01:09.973
+La odds ratio compara odds, no riesgos,
+
+01:09.973 --> 01:14.400
+y solo se parece al riesgo relativo cuando el evento es raro.
+
+01:15.000 --> 01:18.131
+Esta es la idea más importante del tema.
+
+01:18.131 --> 01:21.654
+Un tratamiento suele reducir el riesgo en una
+
+01:21.654 --> 01:25.724
+proporción parecida en pacientes de distinto riesgo.
+
+01:25.724 --> 01:28.151
+Pero el beneficio absoluto, no.
+
+01:28.151 --> 01:30.499
+En un paciente de riesgo alto,
+
+01:30.499 --> 01:34.648
+la misma reducción relativa evita muchos más eventos,
+
+01:34.648 --> 01:37.936
+y el número necesario a tratar es pequeño.
+
+01:37.936 --> 01:43.885
+Por eso las guías deciden según el riesgo absoluto, con escalas como SCORE2,
+
+01:43.885 --> 01:46.233
+y no solo según el colesterol.
+
+01:46.833 --> 01:48.988
+La medida depende del diseño.
+
+01:48.988 --> 01:52.183
+En un estudio de cohortes o en un ensayo se
+
+01:52.183 --> 01:55.676
+sigue a los pacientes y se cuentan los eventos:
+
+01:55.676 --> 01:58.648
+se pueden calcular riesgos, su cociente,
+
+01:58.648 --> 02:01.992
+su diferencia y el número necesario a tratar.
+
+02:01.992 --> 02:04.593
+En un estudio de casos y controles,
+
+02:04.593 --> 02:07.937
+el investigador decide cuántos casos incluye.
+
+02:07.937 --> 02:12.767
+Los riesgos no se pueden estimar, y solo es válida la odds ratio.
+
+02:13.367 --> 02:16.916
+Para contrastar si dos variables cualitativas
+
+02:16.916 --> 02:20.149
+son independientes se usa la ji cuadrado.
+
+02:20.149 --> 02:26.380
+Se compara la tabla observada con la que se esperaría si no hubiera asociación.
+
+02:26.380 --> 02:30.007
+Cuanto más se alejan, mayor es el estadístico.
+
+02:30.007 --> 02:34.187
+Pero recuerda: la ji cuadrado dice si hay asociación.
+
+02:34.187 --> 02:37.657
+El riesgo relativo, la diferencia de riesgos
+
+02:37.657 --> 02:41.127
+y el número necesario a tratar dicen cuánta,
+
+02:41.127 --> 02:43.967
+y eso es lo que importa al paciente.
+
+02:44.567 --> 02:48.789
+Ahora te toca a ti. Abre el cuaderno del tema doscientos
+
+02:48.789 --> 02:53.538
+treinta y calcula todas las medidas del ensayo y de la cohorte.
+
+02:53.538 --> 02:59.268
+Después, en la app Bioestadística, tienes tres misiones: el riesgo relativo,
+
+02:59.268 --> 03:02.359
+la odds ratio, la reducción absoluta y el
+
+03:02.359 --> 03:05.300
+número necesario a tratar de un ensayo;
+
+03:05.300 --> 03:09.899
+el riesgo relativo de evento cardiovascular con su intervalo;
+
+03:09.899 --> 03:13.442
+y pasar de la reducción relativa a la absoluta.
+
+03:13.442 --> 03:16.533
+Nos vemos en el tema doscientos cuarenta.

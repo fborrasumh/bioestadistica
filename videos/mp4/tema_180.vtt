@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:05.276
+Hola. Todos los informes de laboratorio traen intervalos de referencia.
+
+00:05.276 --> 00:09.660
+En este tema vas a entender de dónde salen, qué significan,
+
+00:09.660 --> 00:14.267
+y por qué casi todo el mundo tiene algún valor fuera de rango.
+
+00:14.867 --> 00:18.806
+Javier tiene treinta y cinco años y se encuentra bien.
+
+00:18.806 --> 00:20.775
+En su analítica de empresa,
+
+00:20.775 --> 00:24.787
+dos de los veinte parámetros salen marcados en negrita,
+
+00:24.787 --> 00:28.508
+ligeramente por encima del intervalo de referencia.
+
+00:28.508 --> 00:33.906
+Está preocupado. Pero un intervalo de referencia contiene, por definición,
+
+00:33.906 --> 00:38.283
+al noventa y cinco por ciento central de las personas sanas.
+
+00:38.283 --> 00:41.273
+Un cinco por ciento de sanos queda fuera.
+
+00:41.273 --> 00:45.067
+Fuera significa poco frecuente en sanos, no enfermo.
+
+00:45.667 --> 00:49.758
+En una variable continua, como la presión arterial,
+
+00:49.758 --> 00:54.010
+la probabilidad es el área bajo la curva de densidad.
+
+00:54.010 --> 00:58.984
+La probabilidad de que la sistólica esté entre ciento veinte y
+
+00:58.984 --> 01:03.798
+ciento cuarenta es el área sombreada entre esos dos valores.
+
+01:03.798 --> 01:06.767
+Y la probabilidad de un valor exacto,
+
+01:06.767 --> 01:11.500
+por ejemplo de ciento treinta coma cero cero cero, es cero.
+
+01:12.100 --> 01:15.606
+La distribución normal es simétrica y queda
+
+01:15.606 --> 01:19.275
+definida por su media y su desviación típica.
+
+01:19.275 --> 01:23.188
+Entre la media más y menos una desviación típica
+
+01:23.188 --> 01:27.183
+está el sesenta y ocho por ciento de los valores.
+
+01:27.183 --> 01:33.134
+Entre más y menos uno coma noventa y seis, el noventa y cinco por ciento.
+
+01:33.134 --> 01:37.700
+Y entre más y menos tres, el noventa y nueve coma siete.
+
+01:38.300 --> 01:43.472
+Tipificar es medir a cuántas desviaciones típicas de la media está un valor.
+
+01:43.472 --> 01:47.351
+Se resta la media y se divide entre la desviación típica.
+
+01:47.351 --> 01:51.706
+Así, variables con unidades distintas quedan en la misma escala,
+
+01:51.706 --> 01:54.769
+y basta una sola tabla para cualquier normal.
+
+01:54.769 --> 01:59.396
+Un valor con z mayor que uno coma noventa y seis, en valor absoluto,
+
+01:59.396 --> 02:02.867
+queda fuera del noventa y cinco por ciento central.
+
+02:03.467 --> 02:06.495
+Volvamos a Javier. Si cada parámetro deja
+
+02:06.495 --> 02:09.375
+fuera al cinco por ciento de los sanos,
+
+02:09.375 --> 02:11.961
+y los veinte fueran independientes,
+
+02:11.961 --> 02:15.654
+la probabilidad de que al menos uno salga fuera es
+
+02:15.654 --> 02:19.568
+uno menos cero coma noventa y cinco elevado a veinte:
+
+02:19.568 --> 02:22.670
+alrededor del sesenta y cuatro por ciento.
+
+02:22.670 --> 02:25.108
+Lo raro es que todo salga normal.
+
+02:25.108 --> 02:30.352
+Y si la variable no es normal, el intervalo se calcula con percentiles,
+
+02:30.352 --> 02:31.533
+no con la media.
+
+02:32.133 --> 02:36.956
+Ahora te toca a ti. Abre el cuaderno del tema ciento ochenta y
+
+02:36.956 --> 02:41.933
+calcula probabilidades e intervalos de referencia con la normal.
+
+02:41.933 --> 02:46.289
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:46.289 --> 02:51.267
+probabilidades y percentiles de la hemoglobina en mujeres sanas,
+
+02:51.267 --> 02:56.244
+el intervalo de referencia de la TSH, y el de los triglicéridos,
+
+02:56.244 --> 02:58.733
+teniendo en cuenta su asimetría.
+
+02:58.733 --> 03:01.533
+Nos vemos en el tema ciento noventa.

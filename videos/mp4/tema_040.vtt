@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00.000 --> 00:03.428
+Hola. En este tema vas a aprender a repetir
+
+00:03.428 --> 00:06.936
+una misma operación con todos los pacientes,
+
+00:06.936 --> 00:09.408
+sin cansarte y sin equivocarte.
+
+00:09.408 --> 00:15.467
+Es lo que hacen los bucles, y son la base de casi todo el análisis de datos.
+
+00:16.067 --> 00:19.378
+La supervisora de una planta de Endocrinología
+
+00:19.378 --> 00:21.898
+pide un informe al final del turno.
+
+00:21.898 --> 00:24.201
+Hay ocho pacientes con diabetes,
+
+00:24.201 --> 00:28.305
+y cada uno tiene entre cuatro y seis glucemias capilares.
+
+00:28.305 --> 00:31.904
+¿Cuántos han tenido alguna hipoglucemia, es decir,
+
+00:31.904 --> 00:34.424
+una glucemia por debajo de setenta?
+
+00:34.424 --> 00:40.183
+Revisarlas una a una es lento, propenso a errores, y mañana habrá que repetirlo.
+
+00:40.183 --> 00:43.567
+La instrucción, en cambio, es siempre la misma.
+
+00:44.167 --> 00:48.190
+El bucle for recorre una serie elemento a elemento.
+
+00:48.190 --> 00:53.239
+En cada vuelta, la variable toma el siguiente valor de la lista,
+
+00:53.239 --> 00:57.578
+y se ejecuta el cuerpo del bucle, las líneas sangradas.
+
+00:57.578 --> 01:02.863
+Si la lista tiene cinco glucemias, el cuerpo se repite cinco veces.
+
+01:02.863 --> 01:07.833
+Si tiene cinco mil, también funciona, sin cambiar ni una línea.
+
+01:08.433 --> 01:14.099
+Para calcular dentro de un bucle se usan acumuladores y contadores.
+
+01:14.099 --> 01:20.440
+Antes del bucle, el total vale cero y el contador de hipoglucemias también.
+
+01:20.440 --> 01:23.992
+En cada vuelta, el total suma la glucemia,
+
+01:23.992 --> 01:29.065
+y si la glucemia es menor que setenta, el contador sube uno.
+
+01:29.065 --> 01:34.984
+Al terminar, la media es el total dividido entre el número de valores.
+
+01:34.984 --> 01:39.043
+Un error típico es inicializar dentro del bucle:
+
+01:39.043 --> 01:41.833
+entonces se borra en cada vuelta.
+
+01:42.433 --> 01:48.306
+Con un contador dentro de un bucle calculas tu primera medida epidemiológica:
+
+01:48.306 --> 01:51.433
+la prevalencia. Cuentas los pacientes que
+
+01:51.433 --> 01:54.866
+tienen la condición y divides entre el total.
+
+01:54.866 --> 01:59.899
+Es una proporción, entre cero y uno, o entre cero y cien por cien,
+
+01:59.899 --> 02:02.874
+y siempre se refiere a un momento dado.
+
+02:02.874 --> 02:04.933
+La usarás en todo el curso.
+
+02:05.533 --> 02:09.039
+A veces no sabes cuántas vueltas hacen falta.
+
+02:09.039 --> 02:15.271
+Por ejemplo, ¿cuántas horas tarda un fármaco en bajar de una concentración dada?
+
+02:15.271 --> 02:20.023
+Para eso está while: repite mientras se cumpla una condición.
+
+02:20.023 --> 02:24.619
+Dentro del bucle, algo debe cambiar, aquí la concentración,
+
+02:24.619 --> 02:27.813
+que se divide entre dos en cada semivida.
+
+02:27.813 --> 02:33.733
+Si nada cambia, la condición se cumple siempre, y el bucle no termina nunca.
+
+02:34.333 --> 02:38.960
+Ahora te toca a ti. Abre el cuaderno del tema cuarenta y
+
+02:38.960 --> 02:43.422
+prepara el informe de hipoglucemias de la supervisora.
+
+02:43.422 --> 02:48.048
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:48.048 --> 02:51.105
+predecir cuántas vueltas da un bucle,
+
+02:51.105 --> 02:54.493
+calcular la prevalencia de hipertensión y
+
+02:54.493 --> 02:57.798
+el índice de masa corporal de una serie,
+
+02:57.798 --> 03:02.672
+y calcular con while la dosis hasta el estado estacionario.
+
+03:02.672 --> 03:05.233
+Nos vemos en el tema cincuenta.

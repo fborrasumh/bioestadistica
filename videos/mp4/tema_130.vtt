@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:05.970
+Hola. En este tema vas a estudiar dos variables a la vez: cómo representarlas,
+
+00:05.970 --> 00:08.955
+cómo medir su asociación y, sobre todo,
+
+00:08.955 --> 00:13.700
+cómo no sacar conclusiones causales que los datos no permiten.
+
+00:14.300 --> 00:19.016
+En dos mil doce, una revista médica publicó, con ironía,
+
+00:19.016 --> 00:24.657
+que los países que más chocolate consumen tienen más premios Nobel.
+
+00:24.657 --> 00:31.141
+La correlación es real, pero nadie cree que el chocolate haga ganar un Nobel:
+
+00:31.141 --> 00:35.099
+las dos cosas se asocian a la riqueza del país.
+
+00:35.099 --> 00:38.383
+En nuestro registro pasa algo parecido.
+
+00:38.383 --> 00:42.593
+La presión sistólica y la creatinina suben juntas.
+
+00:42.593 --> 00:44.867
+Pero la edad eleva las dos.
+
+00:45.467 --> 00:49.973
+El tipo de las dos variables decide el gráfico y el resumen.
+
+00:49.973 --> 00:54.104
+Dos cuantitativas, como la edad y la presión sistólica,
+
+00:54.104 --> 00:57.033
+se ven en un gráfico de dispersión y se
+
+00:57.033 --> 01:00.188
+resumen con un coeficiente de correlación.
+
+01:00.188 --> 01:04.544
+Una cualitativa y una cuantitativa, como el sexo y el HDL,
+
+01:04.544 --> 01:07.098
+se comparan con diagramas de caja.
+
+01:07.098 --> 01:11.755
+Dos cualitativas, como la diabetes y el evento cardiovascular,
+
+01:11.755 --> 01:14.233
+van en una tabla de contingencia.
+
+01:14.833 --> 01:21.910
+El coeficiente de Pearson mide solo la relación lineal, y va de menos uno a uno.
+
+01:21.910 --> 01:24.210
+El de Spearman usa rangos:
+
+01:24.210 --> 01:29.960
+mide si la relación es monótona y resiste a los valores atípicos.
+
+01:29.960 --> 01:34.117
+Pero un coeficiente nunca sustituye al gráfico.
+
+01:34.117 --> 01:40.928
+Una relación en forma de U perfecta puede dar una correlación cercana a cero,
+
+01:40.928 --> 01:46.767
+y un solo punto extremo puede crear una correlación que no existe.
+
+01:47.367 --> 01:52.735
+Cuando dos variables se asocian, hay cuatro explicaciones posibles.
+
+01:52.735 --> 01:56.902
+Que X cause Y. Que Y cause X, la causalidad inversa.
+
+01:56.902 --> 02:01.149
+Que una tercera variable cause las dos, la confusión.
+
+02:01.149 --> 02:06.117
+O el azar. Antes de hablar de causa, piensa en las otras tres.
+
+02:06.117 --> 02:11.565
+El primer paso para controlar una posible confusión es estratificar:
+
+02:11.565 --> 02:16.533
+mirar la asociación dentro de cada grupo de edad, por ejemplo.
+
+02:17.133 --> 02:21.138
+En el cuaderno lo comprobarás con el registro.
+
+02:21.138 --> 02:24.794
+En toda la cohorte, la presión sistólica y
+
+02:24.794 --> 02:28.537
+la creatinina parecen claramente asociadas.
+
+02:28.537 --> 02:35.502
+Pero si separas a los pacientes por grupos de edad y miras dentro de cada grupo,
+
+02:35.502 --> 02:38.113
+la asociación casi desaparece.
+
+02:38.113 --> 02:41.856
+La edad era la que movía las dos variables.
+
+02:41.856 --> 02:47.167
+Lo retomarás en el tema doscientos setenta, con la regresión.
+
+02:47.767 --> 02:52.470
+Ahora te toca a ti. Abre el cuaderno del tema ciento treinta y
+
+02:52.470 --> 02:57.324
+explora las relaciones del registro con gráficos y coeficientes.
+
+02:57.324 --> 03:01.572
+Después, en la app Bioestadística, tienes tres misiones:
+
+03:01.572 --> 03:05.516
+emparejar gráficos de dispersión con su correlación,
+
+03:05.516 --> 03:09.157
+estudiar el índice de masa corporal y la presión
+
+03:09.157 --> 03:12.419
+arterial por separado en hombres y mujeres,
+
+03:12.419 --> 03:16.060
+y detectar conclusiones causales injustificadas.
+
+03:16.060 --> 03:18.867
+Nos vemos en el tema ciento cuarenta.

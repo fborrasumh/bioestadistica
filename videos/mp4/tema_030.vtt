@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:03.278
+Hola. Muchas decisiones clínicas son reglas:
+
+00:03.278 --> 00:05.959
+si se cumple esto, entonces aquello.
+
+00:05.959 --> 00:09.684
+En este tema vas a escribir esas reglas en Python,
+
+00:09.684 --> 00:14.600
+y vas a aprender dónde suelen estar los errores: en las fronteras.
+
+00:15.200 --> 00:19.665
+Antonio tiene setenta y siete años y llega a Urgencias
+
+00:19.665 --> 00:23.634
+con fiebre y sospecha de infección respiratoria.
+
+00:23.634 --> 00:26.446
+Respira a veinticuatro por minuto,
+
+00:26.446 --> 00:31.241
+tiene una sistólica de noventa y seis y está desorientado.
+
+00:31.241 --> 00:35.210
+La escala qSOFA suma un punto por cada criterio:
+
+00:35.210 --> 00:38.766
+frecuencia respiratoria de veintidós o más,
+
+00:38.766 --> 00:43.479
+sistólica de cien o menos y alteración del estado mental.
+
+00:43.479 --> 00:47.448
+Antonio suma tres. Cada criterio es una pregunta
+
+00:47.448 --> 00:51.500
+de sí o no, y eso, en Python, es una comparación.
+
+00:52.100 --> 00:55.427
+Una comparación produce verdadero o falso.
+
+00:55.427 --> 00:58.200
+Y aquí está el primer error típico.
+
+00:58.200 --> 01:02.081
+Mayor o igual que veintidós incluye el veintidós.
+
+01:02.081 --> 01:04.537
+Mayor que veintidós lo excluye.
+
+01:04.537 --> 01:08.260
+Un paciente que respira exactamente a veintidós
+
+01:08.260 --> 01:11.508
+por minuto cumple el criterio en la guía.
+
+01:11.508 --> 01:15.468
+Si escribes mal el signo, tu código lo deja fuera.
+
+01:15.468 --> 01:19.667
+Copia siempre los límites exactos de la guía clínica.
+
+01:20.267 --> 01:24.493
+Las comparaciones se combinan con tres operadores.
+
+01:24.493 --> 01:27.283
+And exige que se cumplan las dos.
+
+01:27.283 --> 01:31.509
+Or se conforma con una. Not invierte el resultado.
+
+01:31.509 --> 01:37.426
+La hipertensión se define como una sistólica de ciento cuarenta o más,
+
+01:37.426 --> 01:40.300
+o una diastólica de noventa o más.
+
+01:40.300 --> 01:42.921
+Si escribes and en lugar de or,
+
+01:42.921 --> 01:48.500
+pierdes a todos los pacientes que solo tienen alta una de las dos.
+
+01:49.100 --> 01:54.288
+Para clasificar en varias categorías se usan if, elif y else.
+
+01:54.288 --> 01:57.775
+Python comprueba las condiciones en orden
+
+01:57.775 --> 02:01.177
+y ejecuta solo la primera que se cumple.
+
+02:01.177 --> 02:07.811
+Por eso conviene empezar por un extremo, por ejemplo por la obesidad, y bajar.
+
+02:07.811 --> 02:10.023
+Y otra vez, las fronteras.
+
+02:10.023 --> 02:16.572
+¿Un índice de masa corporal de exactamente veinticinco es normal o sobrepeso?
+
+02:16.572 --> 02:22.100
+¿Y uno de treinta? Tu código debe responder lo mismo que la guía.
+
+02:22.700 --> 02:28.527
+Un último consejo. Antes de aplicar una regla, comprueba que el dato existe.
+
+02:28.527 --> 02:32.053
+Si la sistólica no está registrada, vale None,
+
+02:32.053 --> 02:35.657
+y cualquier comparación con ella dará un error.
+
+02:35.657 --> 02:40.180
+Peor aún sería tratar un dato ausente como si fuera normal.
+
+02:40.180 --> 02:44.933
+Primero pregunta si el dato es None, y solo después clasifica.
+
+02:45.533 --> 02:49.139
+Ahora te toca a ti. Abre el cuaderno del tema
+
+02:49.139 --> 02:52.824
+treinta y programa la escala qSOFA de Antonio.
+
+02:52.824 --> 02:57.311
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:57.311 --> 03:01.557
+predecir el resultado de comparaciones y condiciones,
+
+03:01.557 --> 03:05.963
+clasificar la glucemia en ayunas y la presión arterial,
+
+03:05.963 --> 03:10.530
+y programar la escala CURB-65 de gravedad de la neumonía.
+
+03:10.530 --> 03:12.933
+Nos vemos en el tema cuarenta.

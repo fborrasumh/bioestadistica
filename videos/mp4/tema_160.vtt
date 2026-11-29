@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:03.232
+Hola. Cada día pides pruebas diagnósticas.
+
+00:03.232 --> 00:07.772
+En este tema vas a aprender a medir cuánto vale una prueba,
+
+00:07.772 --> 00:13.467
+a leer sus resultados y a elegir su punto de corte según para qué la usas.
+
+00:14.067 --> 00:19.059
+En Atención Primaria se valora a pacientes con disnea reciente.
+
+00:19.059 --> 00:22.941
+El péptido natriurético NT-proBNP ayuda a decidir
+
+00:22.941 --> 00:26.824
+si la causa puede ser una insuficiencia cardiaca.
+
+00:26.824 --> 00:32.767
+Los valores altos apuntan a ella, pero los enfermos y los sanos se solapan.
+
+00:32.767 --> 00:38.076
+Si bajas el punto de corte, detectas casi todas las insuficiencias,
+
+00:38.076 --> 00:40.691
+a cambio de más falsos positivos.
+
+00:40.691 --> 00:46.633
+Si lo subes, te equivocas menos con los sanos, pero se te escapan enfermos.
+
+00:47.233 --> 00:50.775
+Para evaluar una prueba se compara con un patrón
+
+00:50.775 --> 00:53.874
+de referencia en una tabla de dos por dos.
+
+00:53.874 --> 00:58.449
+La sensibilidad es la proporción de enfermos que dan positivo.
+
+00:58.449 --> 01:01.917
+La especificidad, la de sanos que dan negativo.
+
+01:01.917 --> 01:05.680
+Las dos se leen por columnas y describen la prueba.
+
+01:05.680 --> 01:10.107
+Los valores predictivos se leen por filas: de los positivos,
+
+01:10.107 --> 01:14.018
+cuántos están enfermos. Y dependen de la prevalencia,
+
+01:14.018 --> 01:17.633
+como viste con Lucía en el tema ciento cincuenta.
+
+01:18.233 --> 01:21.303
+Fíjate en qué casillas usa cada índice.
+
+01:21.303 --> 01:27.048
+La sensibilidad divide los verdaderos positivos entre todos los enfermos.
+
+01:27.048 --> 01:32.636
+La especificidad divide los verdaderos negativos entre todos los sanos.
+
+01:32.636 --> 01:35.706
+El valor predictivo positivo divide los
+
+01:35.706 --> 01:39.405
+verdaderos positivos entre todos los positivos.
+
+01:39.405 --> 01:43.733
+Si te equivocas de denominador, te equivocas de índice.
+
+01:44.333 --> 01:46.464
+Dos reglas para recordar.
+
+01:46.464 --> 01:49.617
+SpPIn: con una prueba muy específica,
+
+01:49.617 --> 01:53.537
+un resultado positivo confirma el diagnóstico.
+
+01:53.537 --> 01:59.588
+SnNOut: con una prueba muy sensible, un resultado negativo lo descarta.
+
+01:59.588 --> 02:03.678
+Por eso, para descartar un infarto en Urgencias,
+
+02:03.678 --> 02:07.087
+se buscan puntos de corte muy sensibles:
+
+02:07.087 --> 02:12.200
+un negativo permite enviar al paciente a casa con seguridad.
+
+02:12.800 --> 02:17.259
+La curva ROC muestra todos los puntos de corte a la vez.
+
+02:17.259 --> 02:20.045
+Cada punto de la curva es un corte,
+
+02:20.045 --> 02:24.026
+con su sensibilidad y su tasa de falsos positivos.
+
+02:24.026 --> 02:27.768
+El área bajo la curva es la probabilidad de que
+
+02:27.768 --> 02:31.272
+un enfermo tenga un valor mayor que un sano.
+
+02:31.272 --> 02:36.129
+Un área de cero coma cinco es el azar; de uno, la perfección.
+
+02:36.129 --> 02:42.100
+Pero el corte se elige según la finalidad clínica y el coste de cada error.
+
+02:42.700 --> 02:47.577
+Ahora te toca a ti. Abre el cuaderno del tema ciento sesenta,
+
+02:47.577 --> 02:53.173
+construye la tabla de dos por dos y dibuja la curva ROC del NT-proBNP.
+
+02:53.173 --> 02:57.650
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:57.650 --> 03:00.847
+los índices de una tabla de dos por dos,
+
+03:00.847 --> 03:05.164
+un punto de corte de troponina para descartar infarto,
+
+03:05.164 --> 03:08.522
+y el área bajo la curva comprobada a mano.
+
+03:08.522 --> 03:11.400
+Nos vemos en el tema ciento setenta.

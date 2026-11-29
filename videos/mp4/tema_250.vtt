@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:05.570
+Hola. En este tema vas a comparar medias con las pruebas t.
+
+00:05.570 --> 00:11.800
+Hay tres, y el diseño del estudio, no los datos, decide cuál usar.
+
+00:12.400 --> 00:18.134
+En la cohorte, el colesterol HDL medio es de unos cuarenta y nueve miligramos
+
+00:18.134 --> 00:23.422
+por decilitro en los hombres y de unos cincuenta y ocho en las mujeres.
+
+00:23.422 --> 00:27.368
+Antes de proponer puntos de corte distintos por sexo,
+
+00:27.368 --> 00:30.571
+el equipo quiere saber si esa diferencia es
+
+00:30.571 --> 00:33.549
+real en la población y de qué tamaño es.
+
+00:33.549 --> 00:38.539
+Son dos grupos distintos de pacientes: se usa la prueba t de Welch,
+
+00:38.539 --> 00:42.635
+y se comunica la diferencia de medias con su intervalo,
+
+00:42.635 --> 00:45.167
+el valor p y el tamaño del efecto.
+
+00:45.767 --> 00:49.353
+Hay tres pruebas t. La de una muestra compara
+
+00:49.353 --> 00:52.302
+una media con un valor de referencia.
+
+00:52.302 --> 00:57.323
+La de dos muestras independientes compara dos grupos distintos,
+
+00:57.323 --> 01:01.548
+como hombres y mujeres. Y la de muestras relacionadas
+
+01:01.548 --> 01:05.453
+compara a los mismos pacientes medidos dos veces,
+
+01:05.453 --> 01:09.119
+por ejemplo antes y después de un tratamiento.
+
+01:09.119 --> 01:12.467
+El diseño, no los datos, decide la prueba.
+
+01:13.067 --> 01:16.612
+Una enfermera mide la presión arterial a treinta
+
+01:16.612 --> 01:19.788
+hipertensos antes y después de un programa.
+
+01:19.788 --> 01:23.111
+La presión varía mucho de un paciente a otro,
+
+01:23.111 --> 01:26.804
+pero el cambio dentro de cada paciente varía poco.
+
+01:26.804 --> 01:29.980
+La prueba apareada calcula la diferencia de
+
+01:29.980 --> 01:33.008
+cada paciente y analiza esas diferencias.
+
+01:33.008 --> 01:37.440
+Así elimina la variabilidad entre pacientes y gana potencia.
+
+01:37.440 --> 01:42.167
+En realidad, es una t de una muestra aplicada a las diferencias.
+
+01:42.767 --> 01:46.233
+Antes de aplicar una t, comprueba tres cosas.
+
+01:46.233 --> 01:49.469
+Que las observaciones sean independientes,
+
+01:49.469 --> 01:52.935
+o que el apareamiento esté bien identificado.
+
+01:52.935 --> 01:58.713
+Que la variable sea aproximadamente normal o que la muestra sea suficiente:
+
+01:58.713 --> 02:01.794
+con un tamaño moderado, la t es robusta.
+
+02:01.794 --> 02:06.725
+Y que, si las varianzas son distintas, uses la versión de Welch.
+
+02:06.725 --> 02:12.733
+Con muestras pequeñas y muy asimétricas, logaritmos o pruebas no paramétricas.
+
+02:13.333 --> 02:17.107
+El valor p no dice si la diferencia es grande.
+
+02:17.107 --> 02:19.978
+Para eso está el tamaño del efecto.
+
+02:19.978 --> 02:25.884
+La d de Cohen divide la diferencia de medias entre la desviación típica.
+
+02:25.884 --> 02:29.411
+Como orientación, cero coma dos es pequeño,
+
+02:29.411 --> 02:33.677
+cero coma cinco es medio y cero coma ocho es grande.
+
+02:33.677 --> 02:38.845
+Mira cuánto se solapan las curvas incluso con un efecto grande.
+
+02:38.845 --> 02:44.833
+Y recuerda: un antes y después sin grupo control no demuestra causalidad.
+
+02:45.433 --> 02:50.485
+Ahora te toca a ti. Abre el cuaderno del tema doscientos cincuenta y
+
+02:50.485 --> 02:55.610
+aplica las tres pruebas t a la cohorte y al programa de la enfermera.
+
+02:55.610 --> 03:01.256
+Después, en la app Bioestadística, tienes tres misiones: elegir la prueba t,
+
+03:01.256 --> 03:06.159
+comparar el índice de masa corporal de diabéticos y no diabéticos,
+
+03:06.159 --> 03:11.062
+y descubrir si un ensayo antes y después usó la prueba equivocada.
+
+03:11.062 --> 03:14.033
+Nos vemos en el tema doscientos sesenta.

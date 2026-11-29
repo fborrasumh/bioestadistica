@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00.000 --> 00:04.758
+Hola. En este tema vas a ampliar Python con módulos científicos,
+
+00:04.758 --> 00:08.996
+vas a usar el azar de forma reproducible para aleatorizar
+
+00:08.996 --> 00:13.233
+un ensayo y vas a dibujar tus primeros gráficos clínicos.
+
+00:13.833 --> 00:17.615
+Python trae de serie unas pocas herramientas.
+
+00:17.615 --> 00:20.220
+El resto llega con los módulos.
+
+00:20.220 --> 00:23.245
+Math y statistics vienen con Python.
+
+00:23.245 --> 00:29.548
+Numpy y matplotlib son librerías científicas que Colab ya tiene instaladas.
+
+00:29.548 --> 00:34.170
+Un módulo se importa una vez, al principio, con import.
+
+00:34.170 --> 00:38.792
+Después se usan sus funciones con el nombre del módulo,
+
+00:38.792 --> 00:41.733
+un punto y el nombre de la función.
+
+00:42.333 --> 00:45.484
+El ordenador no genera azar verdadero.
+
+00:45.484 --> 00:51.536
+Genera números pseudoaleatorios a partir de un valor inicial, la semilla.
+
+00:51.536 --> 00:56.427
+Con la misma semilla se obtiene siempre la misma secuencia.
+
+00:56.427 --> 00:58.997
+En ciencia esto es una ventaja:
+
+00:58.997 --> 01:05.132
+una aleatorización o una simulación con la semilla fija son reproducibles,
+
+01:05.132 --> 01:08.033
+y otra persona las puede comprobar.
+
+01:08.633 --> 01:11.640
+¿Por qué aleatorizar un ensayo clínico?
+
+01:11.640 --> 01:17.035
+Si el médico elige quién recibe el fármaco, puede dárselo, sin querer,
+
+01:17.035 --> 01:19.888
+a los pacientes con mejor pronóstico.
+
+01:19.888 --> 01:23.665
+El azar reparte por igual entre los grupos lo que
+
+01:23.665 --> 01:27.210
+se ha medido y también lo que no se ha medido.
+
+01:27.210 --> 01:29.754
+Eso evita el sesgo de asignación.
+
+01:29.754 --> 01:33.994
+En el cuaderno asignarás veinte pacientes a dos pautas,
+
+01:33.994 --> 01:37.000
+barajando la lista con la semilla fija.
+
+01:37.600 --> 01:41.549
+Un buen gráfico clínico se entiende sin explicarlo.
+
+01:41.549 --> 01:44.259
+Tiene un título que dice qué se ve,
+
+01:44.259 --> 01:48.672
+ejes con sus unidades y una leyenda si hay varias series.
+
+01:48.672 --> 01:52.078
+Cuando ayuda, incluye la referencia clínica,
+
+01:52.078 --> 01:57.885
+por ejemplo una línea en treinta y ocho grados en una curva de temperatura.
+
+01:57.885 --> 02:02.453
+Y cada pregunta tiene su gráfico: líneas para la evolución,
+
+02:02.453 --> 02:05.783
+barras para categorías, histograma para una
+
+02:05.783 --> 02:09.267
+distribución y dispersión para dos variables.
+
+02:09.867 --> 02:15.006
+Un gráfico también puede engañar, aunque los datos sean correctos.
+
+02:15.006 --> 02:20.769
+El caso más frecuente es un gráfico de barras cuyo eje no empieza en cero:
+
+02:20.769 --> 02:23.651
+una diferencia pequeña parece enorme.
+
+02:23.651 --> 02:28.946
+Otros son los ejes sin unidades o dos paneles con escalas distintas.
+
+02:28.946 --> 02:32.529
+Cuando leas un gráfico, mira primero los ejes.
+
+02:32.529 --> 02:36.267
+Cuando lo dibujes, piensa en quien lo va a leer.
+
+02:36.867 --> 02:41.088
+Ahora te toca a ti. Abre el cuaderno del tema sesenta,
+
+02:41.088 --> 02:45.310
+aleatoriza un ensayo y dibuja la curva de temperatura,
+
+02:45.310 --> 02:50.157
+las barras de ingresos y el histograma de la presión arterial.
+
+02:50.157 --> 02:54.534
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:54.534 --> 02:58.756
+elegir el gráfico adecuado para cada pregunta clínica,
+
+02:58.756 --> 03:02.196
+aleatorizar treinta pacientes en tres brazos
+
+03:02.196 --> 03:05.166
+y dibujar la evolución de la glucemia.
+
+03:05.166 --> 03:07.433
+Nos vemos en el tema setenta.

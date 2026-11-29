@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00.000 --> 00:05.348
+Hola. El valor p aparece en casi todos los artículos médicos,
+
+00:05.348 --> 00:08.767
+y casi todo el mundo lo interpreta mal.
+
+00:08.767 --> 00:12.888
+En este tema vas a ver qué significa de verdad,
+
+00:12.888 --> 00:19.200
+qué errores puedes cometer y por qué el intervalo de confianza dice más.
+
+00:19.800 --> 00:22.731
+Un ensayo con cuarenta pacientes por grupo
+
+00:22.731 --> 00:25.941
+compara un nuevo antihipertensivo con placebo.
+
+00:25.941 --> 00:30.686
+La sistólica baja ocho milímetros con el fármaco y tres con placebo:
+
+00:30.686 --> 00:34.454
+cinco de diferencia, con una p de cero coma cero tres.
+
+00:34.454 --> 00:37.943
+¿Qué significa? Supón que el fármaco no hace nada.
+
+00:37.943 --> 00:42.828
+Si repartes al azar a los pacientes entre los dos grupos muchas veces,
+
+00:42.828 --> 00:48.411
+solo un tres por ciento de los repartos da una diferencia así de grande o mayor.
+
+00:48.411 --> 00:49.667
+Eso es el valor p.
+
+00:50.267 --> 00:53.173
+Todo contraste sigue los mismos pasos.
+
+00:53.173 --> 00:58.068
+Planteas la hipótesis nula, que no hay efecto, y la alternativa.
+
+00:58.068 --> 01:00.362
+Supones que la nula es cierta.
+
+01:00.362 --> 01:05.027
+Calculas cuán compatibles son tus datos con ella: el valor p.
+
+01:05.027 --> 01:11.146
+Y lo comparas con un nivel fijado de antemano, normalmente cero coma cero cinco.
+
+01:11.146 --> 01:16.729
+Un valor p pequeño indica que los datos son poco compatibles con la nula.
+
+01:16.729 --> 01:20.400
+No es la probabilidad de que la nula sea cierta.
+
+01:21.000 --> 01:23.677
+Puedes equivocarte de dos maneras.
+
+01:23.677 --> 01:28.560
+El error de tipo uno, alfa, es rechazar la nula siendo cierta:
+
+01:28.560 --> 01:31.709
+un falso positivo. El error de tipo dos,
+
+01:31.709 --> 01:35.017
+beta, es no detectar un efecto que existe:
+
+01:35.017 --> 01:38.403
+un falso negativo. La potencia es uno menos
+
+01:38.403 --> 01:41.867
+beta, la probabilidad de detectar el efecto.
+
+01:41.867 --> 01:46.828
+Aumenta con el tamaño de la muestra y con el tamaño del efecto.
+
+01:46.828 --> 01:50.687
+Por eso un p mayor que cero coma cero cinco en un
+
+01:50.687 --> 01:54.467
+estudio pequeño no demuestra que no haya efecto.
+
+01:55.067 --> 01:58.343
+El intervalo de confianza de la diferencia
+
+01:58.343 --> 02:01.307
+da la misma decisión que el contraste:
+
+02:01.307 --> 02:06.689
+si no contiene el cero, el valor p es menor que cero coma cero cinco.
+
+02:06.689 --> 02:09.809
+Pero además dice la magnitud del efecto.
+
+02:09.809 --> 02:11.915
+Mira estos cuatro estudios.
+
+02:11.915 --> 02:16.361
+Dos son significativos, pero uno tiene un efecto trivial.
+
+02:16.361 --> 02:22.055
+Otro no es significativo, pero es compatible con un beneficio importante.
+
+02:22.055 --> 02:26.033
+Significación estadística no es relevancia clínica.
+
+02:26.633 --> 02:29.062
+Tres frases que no debes decir.
+
+02:29.062 --> 02:32.431
+Primera: con p igual a cero coma cero tres,
+
+02:32.431 --> 02:37.836
+hay un tres por ciento de probabilidad de que el fármaco no funcione.
+
+02:37.836 --> 02:43.790
+Falso. Segunda: como p es mayor que cero coma cero cinco, no hay diferencia.
+
+02:43.790 --> 02:46.062
+Falso: puede faltar potencia.
+
+02:46.062 --> 02:50.684
+Tercera: es muy significativo, así que el efecto es grande.
+
+02:50.684 --> 02:55.933
+Falso: con muchos pacientes, un efecto pequeño da un p muy pequeño.
+
+02:56.533 --> 03:01.044
+Ahora te toca a ti. Abre el cuaderno del tema doscientos
+
+03:01.044 --> 03:05.716
+diez y contrasta la diferencia del ensayo por permutación,
+
+03:05.716 --> 03:11.354
+sin fórmulas. Después, en la app Bioestadística, tienes tres misiones:
+
+03:11.354 --> 03:15.623
+interpretaciones correctas e incorrectas del valor p,
+
+03:15.623 --> 03:18.926
+una diferencia de HbA1c entre dos pautas,
+
+03:18.926 --> 03:23.759
+y el tamaño muestral de un ensayo comprobado por simulación.
+
+03:23.759 --> 03:26.900
+Nos vemos en el tema doscientos veinte.

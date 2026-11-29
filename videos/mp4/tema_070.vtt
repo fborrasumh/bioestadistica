@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.000 --> 00:04.122
+Hola. Los datos clínicos viajan entre el hospital,
+
+00:04.122 --> 00:09.068
+el laboratorio y los registros de investigación en ficheros.
+
+00:09.068 --> 00:15.250
+En este tema vas a leer y escribir los dos formatos más usados, CSV y JSON,
+
+00:15.250 --> 00:18.300
+sin perder información por el camino.
+
+00:18.900 --> 00:23.854
+Un grupo de investigación envía cada mes los datos de un
+
+00:23.854 --> 00:28.542
+registro de insuficiencia cardiaca en un fichero CSV.
+
+00:28.542 --> 00:33.762
+Un mes, alguien lo abre y todo aparece en una sola columna,
+
+00:33.762 --> 00:40.308
+las cifras con coma no son números y las tildes salen como símbolos raros.
+
+00:40.308 --> 00:42.519
+Los datos no estaban mal.
+
+00:42.519 --> 00:46.942
+Se leyeron mal. El fichero usaba punto y coma como
+
+00:46.942 --> 00:50.923
+separador, coma decimal y codificación UTF-8,
+
+00:50.923 --> 00:53.400
+y nadie lo indicó al leerlo.
+
+00:54.000 --> 00:57.252
+Un CSV es una tabla escrita como texto.
+
+00:57.252 --> 01:03.005
+Cada línea es un paciente y los campos van separados por un carácter,
+
+01:03.005 --> 01:07.174
+normalmente la coma o, en España, el punto y coma.
+
+01:07.174 --> 01:13.260
+La primera línea suele ser la cabecera, con los nombres de las variables.
+
+01:13.260 --> 01:17.096
+Un campo vacío es un dato ausente, no un cero.
+
+01:17.096 --> 01:20.848
+Y recuerda: al leerlo, todo llega como texto,
+
+01:20.848 --> 01:25.100
+y hay que comprobar el separador y la coma decimal.
+
+01:25.700 --> 01:29.565
+En Python, un fichero se abre con with open,
+
+01:29.565 --> 01:33.079
+indicando siempre la codificación UTF-8.
+
+01:33.079 --> 01:35.890
+El modo decide qué haces con él.
+
+01:35.890 --> 01:39.756
+Con r lo lees. Con a añades líneas al final.
+
+01:39.756 --> 01:46.520
+Con w lo escribes desde cero, y cuidado, porque w borra lo que hubiera antes.
+
+01:46.520 --> 01:51.967
+Un error de modo puede hacer desaparecer el trabajo de un mes.
+
+01:52.567 --> 01:55.965
+El laboratorio entrega sus resultados en JSON,
+
+01:55.965 --> 01:59.289
+siguiendo el estándar internacional HL7 FHIR.
+
+01:59.289 --> 02:04.977
+Un JSON guarda datos anidados: diccionarios dentro de diccionarios, y listas.
+
+02:04.977 --> 02:09.557
+Es el formato de la historia clínica electrónica y de las API,
+
+02:09.557 --> 02:12.660
+también de las de inteligencia artificial.
+
+02:12.660 --> 02:17.314
+Para llegar a un dato, sigues el camino de claves, por ejemplo,
+
+02:17.314 --> 02:20.933
+el valor dentro de la cantidad de la observación.
+
+02:21.533 --> 02:26.274
+Después de leer un fichero, comprueba siempre lo que has leído.
+
+02:26.274 --> 02:30.112
+¿Tiene el número de filas y columnas que esperabas?
+
+02:30.112 --> 02:33.272
+¿Son números las columnas que deben serlo?
+
+02:33.272 --> 02:35.379
+¿Cuántos datos ausentes hay?
+
+02:35.379 --> 02:39.668
+Estas tres preguntas detectan casi todos los problemas de
+
+02:39.668 --> 02:44.333
+lectura antes de que se conviertan en un resultado equivocado.
+
+02:44.933 --> 02:49.451
+Ahora te toca a ti. Abre el cuaderno del tema setenta y lee
+
+02:49.451 --> 02:53.969
+el CSV a la española y el resultado de laboratorio en FHIR.
+
+02:53.969 --> 02:59.252
+Después, en la app Bioestadística, tienes tres misiones: separadores,
+
+02:59.252 --> 03:02.315
+coma decimal y datos ausentes en un CSV;
+
+03:02.315 --> 03:05.608
+leer un registro de insuficiencia cardiaca;
+
+03:05.608 --> 03:09.513
+y extraer los datos de un recurso FHIR Observation.
+
+03:09.513 --> 03:11.733
+Nos vemos en el tema ochenta.

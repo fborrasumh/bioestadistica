@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00.000 --> 00:04.527
+Hola. Los datos de un paciente casi nunca están en una sola tabla.
+
+00:04.527 --> 00:09.603
+En este tema vas a unir varias fuentes sin perder pacientes por el camino,
+
+00:09.603 --> 00:14.267
+y vas a construir tablas de frecuencias con el denominador correcto.
+
+00:14.867 --> 00:18.255
+La coordinadora quiere saber qué proporción
+
+00:18.255 --> 00:21.722
+de pacientes con diabetes tiene mal control,
+
+00:21.722 --> 00:25.740
+una HbA1c de ocho por ciento o más, en cada centro.
+
+00:25.740 --> 00:29.601
+Y si los centros rurales difieren de los urbanos.
+
+00:29.601 --> 00:33.856
+El problema es que la información está en tres sitios:
+
+00:33.856 --> 00:36.535
+la cohorte con los datos clínicos,
+
+00:36.535 --> 00:41.184
+las analíticas del laboratorio y una tabla con los centros.
+
+00:41.184 --> 00:43.391
+Se relacionan por una clave:
+
+00:43.391 --> 00:47.567
+el identificador del paciente o el nombre del centro.
+
+00:48.167 --> 00:50.911
+Antes de unir, comprueba las claves.
+
+00:50.911 --> 00:54.037
+¿Cada identificador aparece una sola vez?
+
+00:54.037 --> 00:57.315
+¿Hay pacientes de la cohorte sin analítica?
+
+00:57.315 --> 01:01.584
+¿Hay analíticas de pacientes que no están en la cohorte?
+
+01:01.584 --> 01:05.319
+Un diagrama de los identificadores lo deja claro.
+
+01:05.319 --> 01:08.064
+Y después de unir, cuenta las filas.
+
+01:08.064 --> 01:13.400
+Si una clave está duplicada, la unión multiplica pacientes sin avisar.
+
+01:14.000 --> 01:16.113
+Hay tres uniones principales.
+
+01:16.113 --> 01:21.431
+La unión interna conserva solo los pacientes que están en las dos tablas.
+
+01:21.431 --> 01:25.730
+La unión por la izquierda conserva todos los de la cohorte,
+
+01:25.730 --> 01:29.737
+tengan o no analítica. La unión externa conserva todos.
+
+01:29.737 --> 01:33.525
+La elección cambia el número de pacientes y, con él,
+
+01:33.525 --> 01:36.221
+los denominadores de tus porcentajes.
+
+01:36.221 --> 01:41.467
+Para describir la cohorte, normalmente usarás la unión por la izquierda.
+
+01:42.067 --> 01:47.664
+Una tabla de frecuencias cuenta cuántos pacientes hay en cada categoría.
+
+01:47.664 --> 01:50.619
+La frecuencia absoluta es el recuento.
+
+01:50.619 --> 01:54.040
+La relativa es la proporción sobre el total.
+
+01:54.040 --> 01:57.227
+Una variable cuantitativa, como la HbA1c,
+
+01:57.227 --> 02:02.825
+se puede pasar a categorías con puntos de corte clínicos para tabularla.
+
+02:02.825 --> 02:08.423
+Y una regla para todo el curso: cada porcentaje necesita su denominador.
+
+02:08.423 --> 02:09.433
+Dilo siempre.
+
+02:10.033 --> 02:14.419
+Una tabla de contingencia cruza dos variables cualitativas,
+
+02:14.419 --> 02:17.764
+por ejemplo el centro y el control glucémico,
+
+02:17.764 --> 02:20.961
+y cuenta los pacientes de cada combinación.
+
+02:20.961 --> 02:24.678
+Los porcentajes por fila responden a una pregunta:
+
+02:24.678 --> 02:28.246
+qué proporción de cada centro tiene mal control.
+
+02:28.246 --> 02:33.375
+Los porcentajes por columna responden a otra: de los mal controlados,
+
+02:33.375 --> 02:35.383
+cuántos son de cada centro.
+
+02:35.383 --> 02:37.167
+Elige según la pregunta.
+
+02:37.767 --> 02:42.131
+Ahora te toca a ti. Abre el cuaderno del tema ciento diez,
+
+02:42.131 --> 02:47.023
+une las tres fuentes y responde a la pregunta de la coordinadora.
+
+02:47.023 --> 02:51.237
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:51.237 --> 02:54.021
+predecir cuántas filas da cada unión,
+
+02:54.021 --> 02:59.138
+unir la cohorte con las analíticas y tabular el filtrado glomerular,
+
+02:59.138 --> 03:02.600
+y construir la Tabla 1 de la cohorte por sexo.
+
+03:02.600 --> 03:05.233
+Nos vemos en el tema ciento veinte.

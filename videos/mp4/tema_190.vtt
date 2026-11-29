@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00.000 --> 00:05.307
+Hola. Este tema es el puente entre la probabilidad y la inferencia.
+
+00:05.307 --> 00:09.030
+Vas a simular miles de muestras en el ordenador
+
+00:09.030 --> 00:12.198
+para ver algo que no se ve con una sola:
+
+00:12.198 --> 00:16.000
+cuánto varía un resultado de una muestra a otra.
+
+00:16.600 --> 00:21.416
+Dos residentes estudian la estancia de los pacientes con neumonía.
+
+00:21.416 --> 00:24.481
+Cada uno revisa al azar treinta historias.
+
+00:24.481 --> 00:29.078
+El primero obtiene una media de seis coma dos días; el segundo,
+
+00:29.078 --> 00:32.435
+de siete coma nueve. ¿Se ha equivocado alguno?
+
+00:32.435 --> 00:37.105
+No necesariamente. Cada muestra es distinta, y también su media.
+
+00:37.105 --> 00:42.942
+Si cien residentes repitieran el estudio, sus medias formarían una distribución:
+
+00:42.942 --> 00:44.767
+la distribución muestral.
+
+00:45.367 --> 00:48.692
+El método de Monte Carlo consiste en repetir
+
+00:48.692 --> 00:51.489
+muchas veces un experimento simulado.
+
+00:51.489 --> 00:57.384
+Defines un modelo, simulas una muestra, calculas lo que te interesa y repites,
+
+00:57.384 --> 00:59.500
+por ejemplo, diez mil veces.
+
+00:59.500 --> 01:04.186
+La proporción de veces que ocurre algo estima su probabilidad,
+
+01:04.186 --> 01:06.151
+sin necesidad de fórmulas.
+
+01:06.151 --> 01:09.628
+Y cuando la simulación coincide con la teoría,
+
+01:09.628 --> 01:12.500
+tienes una comprobación de tu cálculo.
+
+01:13.100 --> 01:16.925
+Un ejemplo clásico es el tablero de Galton.
+
+01:16.925 --> 01:23.330
+Cada bola cae rebotando a izquierda o derecha en muchos clavos, al azar.
+
+01:23.330 --> 01:26.088
+Ninguna bola sigue una campana,
+
+01:26.088 --> 01:31.069
+pero al acumular miles de bolas aparece la curva normal.
+
+01:31.069 --> 01:36.674
+Es una suma de muchos efectos pequeños e independientes, y eso,
+
+01:36.674 --> 01:42.100
+como verás ahora, es la clave del teorema central del límite.
+
+01:42.700 --> 01:47.826
+La desviación típica de la distribución muestral tiene nombre propio:
+
+01:47.826 --> 01:50.351
+el error estándar. Para una media,
+
+01:50.351 --> 01:53.843
+es la desviación típica de la variable dividida
+
+01:53.843 --> 01:56.740
+entre la raíz del tamaño de la muestra.
+
+01:56.740 --> 02:02.609
+Si la presión sistólica de los pacientes tiene una desviación típica de quince,
+
+02:02.609 --> 02:06.546
+las medias de muestras de treinta varían mucho menos.
+
+02:06.546 --> 02:11.300
+Con muestras más grandes, el error estándar baja, pero despacio.
+
+02:11.900 --> 02:15.806
+Y llegamos al resultado más importante del curso.
+
+02:15.806 --> 02:19.951
+Aunque la variable sea asimétrica, como la estancia,
+
+02:19.951 --> 02:25.053
+la media de muestras grandes se distribuye casi como una normal.
+
+02:25.053 --> 02:27.684
+Es el teorema central del límite.
+
+02:27.684 --> 02:33.583
+Por eso, alrededor del noventa y cinco por ciento de las medias muestrales
+
+02:33.583 --> 02:39.482
+está a menos de uno coma noventa y seis errores estándar de la media real.
+
+02:39.482 --> 02:43.867
+Es la base del intervalo de confianza del próximo tema.
+
+02:44.467 --> 02:48.467
+Ahora te toca a ti. Abre el cuaderno del tema ciento noventa
+
+02:48.467 --> 02:52.133
+y simula miles de muestras de la estancia hospitalaria.
+
+02:52.133 --> 02:55.867
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:55.867 --> 02:58.733
+el error estándar de medias y proporciones,
+
+02:58.733 --> 03:02.667
+la distribución muestral de la prevalencia de hipertensión,
+
+03:02.667 --> 03:06.600
+y veinte respuestas de un modelo de IA a la misma pregunta.
+
+03:06.600 --> 03:08.733
+Nos vemos en el tema doscientos.

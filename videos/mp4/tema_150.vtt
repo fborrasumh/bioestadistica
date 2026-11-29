@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00.000 --> 00:03.908
+Hola. En este tema vas a aprender a responder una
+
+00:03.908 --> 00:07.735
+de las preguntas más importantes de la consulta:
+
+00:07.735 --> 00:09.968
+si una prueba sale positiva,
+
+00:09.968 --> 00:14.275
+¿qué probabilidad hay de que el paciente esté enfermo?
+
+00:14.275 --> 00:18.900
+Parece fácil. No lo es, y equivocarse tiene consecuencias.
+
+00:19.500 --> 00:22.596
+Empecemos con Lucía. Tiene cincuenta años,
+
+00:22.596 --> 00:26.945
+no tiene síntomas y su mamografía de cribado sale positiva.
+
+00:26.945 --> 00:30.041
+Sabemos tres cosas: en mujeres de su edad,
+
+00:30.041 --> 00:32.915
+el uno por ciento tiene cáncer de mama;
+
+00:32.915 --> 00:37.338
+la mamografía detecta el noventa por ciento de los cánceres;
+
+00:37.338 --> 00:43.235
+y en las mujeres sanas da un falso positivo en el nueve por ciento de los casos.
+
+00:43.235 --> 00:45.962
+Antes de seguir, piensa tu respuesta.
+
+00:45.962 --> 00:49.500
+¿Qué probabilidad hay de que Lucía tenga cáncer?
+
+00:50.100 --> 00:53.124
+Mucha gente responde noventa por ciento.
+
+00:53.124 --> 00:56.375
+Es un error tan frecuente que tiene nombre.
+
+00:56.375 --> 01:01.969
+El noventa por ciento es la probabilidad de dar positivo si tienes cáncer.
+
+01:01.969 --> 01:04.842
+Pero a Lucía le interesa lo contrario:
+
+01:04.842 --> 01:08.773
+la probabilidad de tener cáncer si ha dado positivo.
+
+01:08.773 --> 01:14.065
+Condicionar es cambiar el universo: ya no miramos a todas las mujeres,
+
+01:14.065 --> 01:16.559
+solo a las que han dado positivo.
+
+01:16.559 --> 01:21.700
+Y dar la vuelta a una probabilidad condicionada cambia el resultado.
+
+01:22.300 --> 01:25.753
+Hagámoslo con personas en lugar de fórmulas.
+
+01:25.753 --> 01:28.185
+Imagina mil mujeres como Lucía.
+
+01:28.185 --> 01:32.266
+Diez tienen cáncer, y la mamografía detecta a nueve.
+
+01:32.266 --> 01:35.562
+Las otras novecientas noventa están sanas,
+
+01:35.562 --> 01:39.015
+pero ochenta y nueve dan positivo por error.
+
+01:39.015 --> 01:44.194
+En total hay noventa y ocho positivas, y solo nueve tienen cáncer.
+
+01:44.194 --> 01:47.176
+Eso es alrededor del nueve por ciento.
+
+01:47.176 --> 01:52.669
+No el noventa. Esto es exactamente lo que calcula el teorema de Bayes,
+
+01:52.669 --> 01:56.200
+y las frecuencias naturales lo hacen visible.
+
+01:56.800 --> 02:00.674
+En la clínica se usa otra forma de decir lo mismo:
+
+02:00.674 --> 02:03.695
+las odds y el cociente de probabilidad.
+
+02:03.695 --> 02:07.336
+Multiplicas las odds previas por el cociente de
+
+02:07.336 --> 02:11.830
+probabilidad de la prueba y obtienes las odds posteriores.
+
+02:11.830 --> 02:14.541
+El gráfico enseña la lección clave:
+
+02:14.541 --> 02:19.964
+el mismo resultado vale mucho cuando la sospecha previa es intermedia,
+
+02:19.964 --> 02:25.000
+y poco cuando la enfermedad es rara, como en el cribado de Lucía.
+
+02:25.600 --> 02:30.035
+Ignorar la prevalencia se llama falacia de la tasa base.
+
+02:30.035 --> 02:33.600
+La cometen pacientes, profesionales y también
+
+02:33.600 --> 02:36.926
+los asistentes de inteligencia artificial.
+
+02:36.926 --> 02:42.074
+Por eso, en este tema no basta con pedirle la respuesta a una IA:
+
+02:42.074 --> 02:44.371
+tienes que saber comprobarla.
+
+02:44.371 --> 02:49.836
+Un truco sencillo es rehacer el cálculo con mil personas imaginarias.
+
+02:49.836 --> 02:52.767
+Si los números no cuadran, desconfía.
+
+02:53.367 --> 02:56.873
+Ahora te toca a ti. Abre el cuaderno del tema ciento
+
+02:56.873 --> 03:00.042
+cincuenta y repite el caso de Lucía con Python.
+
+03:00.042 --> 03:03.616
+Después, en la app Bioestadística, tienes tres retos:
+
+03:03.616 --> 03:05.773
+Bayes con frecuencias naturales,
+
+03:05.773 --> 03:10.359
+la probabilidad posprueba de una trombosis con un dímero D positivo,
+
+03:10.359 --> 03:14.067
+y un último reto en el que decidirás si un asistente de
+
+03:14.067 --> 03:17.978
+inteligencia artificial cae en la falacia de la tasa base.
+
+03:17.978 --> 03:19.933
+Nos vemos en el próximo tema.

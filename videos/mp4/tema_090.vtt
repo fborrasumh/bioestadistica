@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.000 --> 00:05.436
+Hola. Un asistente de inteligencia artificial escribe código en segundos.
+
+00:05.436 --> 00:10.723
+En este tema vas a aprender a convertir esa velocidad en código fiable,
+
+00:10.723 --> 00:14.000
+con un método: el ciclo de mejora recursiva.
+
+00:14.600 --> 00:18.377
+Urgencias quiere que la historia clínica calcule
+
+00:18.377 --> 00:21.919
+la escala CURB-65 de gravedad de la neumonía.
+
+00:21.919 --> 00:24.516
+Se pide el código a un asistente.
+
+00:24.516 --> 00:28.451
+Se ejecuta sin errores y da resultados razonables.
+
+00:28.451 --> 00:32.149
+Pero se equivoca en las fronteras: por ejemplo,
+
+00:32.149 --> 00:36.478
+con una frecuencia respiratoria de exactamente treinta,
+
+00:36.478 --> 00:39.153
+o con sesenta y cinco años justos.
+
+00:39.153 --> 00:42.616
+Solo lo descubre quien tiene casos de prueba
+
+00:42.616 --> 00:46.000
+escritos a partir de la definición clínica.
+
+00:46.600 --> 00:52.192
+El orden importa. Primero escribes la especificación: qué recibe la función,
+
+00:52.192 --> 00:55.135
+qué devuelve y qué dice la guía clínica.
+
+00:55.135 --> 00:57.857
+Después escribes los casos de prueba,
+
+00:57.857 --> 01:01.168
+con atención especial a los valores frontera.
+
+01:01.168 --> 01:04.479
+Y solo entonces pides el código al asistente.
+
+01:04.479 --> 01:08.084
+Si escribes las pruebas después de ver el código,
+
+01:08.084 --> 01:12.867
+acabarás probando lo que el código hace, no lo que debería hacer.
+
+01:13.467 --> 01:15.694
+El ciclo tiene cuatro pasos.
+
+01:15.694 --> 01:17.841
+El modelo genera el código.
+
+01:17.841 --> 01:20.306
+Tú lo ejecutas con las pruebas.
+
+01:20.306 --> 01:25.794
+Si alguna falla, devuelves el fallo al modelo y le pides que corrija.
+
+01:25.794 --> 01:29.850
+Y repites. El ciclo termina cuando se superan todas
+
+01:29.850 --> 01:34.145
+las pruebas o cuando se agotan los intentos previstos.
+
+01:34.145 --> 01:37.883
+El modelo propone; tú decides la especificación
+
+01:37.883 --> 01:40.667
+y cuándo el resultado es aceptable.
+
+01:41.267 --> 01:46.952
+Hay una trampa, la ley de Goodhart: cuando una medida se convierte en objetivo,
+
+01:46.952 --> 01:49.038
+deja de ser una buena medida.
+
+01:49.038 --> 01:52.421
+Si corriges mirando siempre las mismas pruebas,
+
+01:52.421 --> 01:57.170
+el código acaba ajustado a ellas, y puede fallar con casos nuevos.
+
+01:57.170 --> 02:02.351
+La solución es guardar pruebas reservadas, que no se usan para corregir,
+
+02:02.351 --> 02:05.733
+y medir con ellas el rendimiento real al final.
+
+02:06.333 --> 02:08.518
+Y una cuestión de seguridad.
+
+02:08.518 --> 02:14.293
+El código generado por inteligencia artificial se lee antes de ejecutarlo.
+
+02:14.293 --> 02:20.303
+Se ejecuta en un entorno aislado, como Colab, y nunca con datos de pacientes.
+
+02:20.303 --> 02:22.644
+Si el código instala paquetes,
+
+02:22.644 --> 02:27.560
+borra ficheros o se conecta a internet sin que lo hayas pedido,
+
+02:27.560 --> 02:29.433
+para y pregunta por qué.
+
+02:30.033 --> 02:34.183
+Ahora te toca a ti. Abre el cuaderno del tema noventa y
+
+02:34.183 --> 02:38.709
+completa un ciclo de mejora recursiva con la escala CURB-65.
+
+02:38.709 --> 02:42.934
+Después, en la app Bioestadística, tienes tres misiones:
+
+02:42.934 --> 02:47.310
+encontrar los valores frontera que faltan en unas pruebas,
+
+02:47.310 --> 02:50.780
+escribir la especificación y las pruebas de la
+
+02:50.780 --> 02:54.552
+escala de Wells para la trombosis venosa profunda,
+
+02:54.552 --> 02:57.872
+y un ciclo de mejora con pruebas reservadas.
+
+02:57.872 --> 02:59.833
+Nos vemos en el tema cien.

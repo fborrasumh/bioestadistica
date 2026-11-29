@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00.000 --> 00:04.672
+Hola. Usas asistentes de inteligencia artificial casi a diario.
+
+00:04.672 --> 00:09.937
+En este tema vas a ver cómo generan el texto, por qué a veces inventan,
+
+00:09.937 --> 00:13.200
+y cómo usarlos desde Python de forma segura.
+
+00:13.800 --> 00:18.857
+Un estudiante prepara una sesión clínica sobre hiponatremia.
+
+00:18.857 --> 00:24.757
+Pide a un asistente las cinco referencias más importantes, con su DOI.
+
+00:24.757 --> 00:29.898
+Recibe al instante cinco artículos perfectamente formateados.
+
+00:29.898 --> 00:32.342
+Al buscarlos, dos no existen.
+
+00:32.342 --> 00:36.219
+Los autores son reales y las revistas también,
+
+00:36.219 --> 00:39.591
+pero esos artículos nunca se publicaron.
+
+00:39.591 --> 00:42.962
+No es un fallo raro. Es una consecuencia
+
+00:42.962 --> 00:46.333
+directa de cómo funcionan estos modelos.
+
+00:46.933 --> 00:51.202
+Un modelo de lenguaje de gran tamaño hace una sola cosa:
+
+00:51.202 --> 00:56.386
+predice la siguiente palabra, o más exactamente, el siguiente token.
+
+00:56.386 --> 01:00.350
+Asigna una probabilidad a cada continuación posible,
+
+01:00.350 --> 01:02.637
+elige una y repite el proceso.
+
+01:02.637 --> 01:05.686
+No consulta una base de datos de hechos.
+
+01:05.686 --> 01:11.251
+Por eso una referencia inventada pero plausible tiene mucha probabilidad:
+
+01:11.251 --> 01:14.300
+se parece a miles de referencias reales.
+
+01:14.900 --> 01:19.708
+La temperatura controla cómo se elige la siguiente palabra.
+
+01:19.708 --> 01:25.494
+Con una temperatura baja, el modelo elige casi siempre la más probable,
+
+01:25.494 --> 01:27.939
+y las respuestas son estables.
+
+01:27.939 --> 01:32.339
+Con una temperatura alta, reparte más la probabilidad,
+
+01:32.339 --> 01:36.332
+y hay más variedad y más riesgo de incoherencias.
+
+01:36.332 --> 01:40.488
+Para tareas clínicas o de código, temperatura baja.
+
+01:40.488 --> 01:45.867
+Pero ninguna temperatura garantiza que la respuesta sea verdadera.
+
+01:46.467 --> 01:49.492
+Hay seis limitaciones que debes conocer.
+
+01:49.492 --> 01:53.348
+Las alucinaciones, como las referencias inventadas.
+
+01:53.348 --> 01:56.600
+La fecha de corte: el modelo no sabe lo que
+
+01:56.600 --> 01:59.550
+se publicó después de su entrenamiento.
+
+01:59.550 --> 02:04.541
+La variabilidad: la misma pregunta puede dar respuestas distintas.
+
+02:04.541 --> 02:08.020
+Los sesgos de los textos con los que aprendió.
+
+02:08.020 --> 02:11.120
+La complacencia: tiende a darte la razón.
+
+02:11.120 --> 02:16.414
+Y el cálculo poco fiable: un modelo de lenguaje no es una calculadora.
+
+02:16.414 --> 02:20.800
+Todas llevan a la misma norma: toda respuesta se verifica.
+
+02:21.400 --> 02:25.922
+Desde Python, hablas con el modelo a través de una API.
+
+02:25.922 --> 02:31.267
+Tu programa envía una petición con el texto y tu clave de acceso,
+
+02:31.267 --> 02:36.858
+y recibe la respuesta en JSON, con el texto y los tokens consumidos.
+
+02:36.858 --> 02:39.736
+Cada llamada cuesta dinero o cuota.
+
+02:39.736 --> 02:42.778
+Y lo que envías sale de tu ordenador.
+
+02:42.778 --> 02:48.533
+Por eso la clave va en Secretos, y nunca se envían datos de pacientes.
+
+02:49.133 --> 02:52.662
+Ahora te toca a ti. Abre el cuaderno del tema ochenta,
+
+02:52.662 --> 02:55.473
+construye un modelo de juguete que elige la
+
+02:55.473 --> 02:58.871
+siguiente palabra y haz tu primera llamada a la API.
+
+02:58.871 --> 03:02.531
+Después, en la app Bioestadística, tienes tres misiones:
+
+03:02.531 --> 03:05.929
+la temperatura y las distribuciones de probabilidad,
+
+03:05.929 --> 03:11.157
+verificar las clasificaciones de índice de masa corporal que devuelve un modelo,
+
+03:11.157 --> 03:13.771
+y verificar las referencias que propone.
+
+03:13.771 --> 03:15.667
+Nos vemos en el tema noventa.
