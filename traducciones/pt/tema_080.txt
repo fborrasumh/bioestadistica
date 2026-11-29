@@ -1,0 +1,377 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_080_Modelos_de_lenguaje_funcionamiento_limitaciones_y_API.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 80. Fundamentos dos modelos de linguagem de grande dimensão: funcionamento, limitações e uso seguro através de API</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 2. Programando com IA**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 80](https://fborrasumh.github.io/bioestadistica/#tema-80)
+
+**Requisito:** ter uma chave de acesso guardada nos Secrets (Tema 10, aprofundamento). Sem chave, o caderno funciona com respostas de exemplo.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Explicar como um modelo de linguagem de grande dimensão (LLM) gera texto: tokens e previsão probabilística da palavra seguinte.
+2. Descrever o efeito da **temperatura** sobre as respostas.
+3. Identificar as principais limitações dos LLM: alucinações, data de corte, variabilidade e enviesamentos.
+4. Enviar um pedido a um modelo através da sua **API** a partir do Python, com a chave guardada nos Secrets.
+5. Pedir uma resposta em formato JSON e verificá-la antes de a usar.
+6. Calcular o consumo de tokens de um pedido.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: da probabilidade à API | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Cinco referências com DOI… e duas não existem</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_080_referencias.png" width="780" alt="Cinco referências com DOI… e duas não existem"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O modelo gera o texto <b>mais provável</b>; uma referência plausível é-o, exista ou não.</li><li>Tudo o que um modelo de linguagem afirma é verificado na fonte.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Como verificariam em dois minutos se uma referência existe?</p></div>
+=== [11]
+Um estudante do sexto ano prepara uma sessão clínica sobre o tratamento da hiponatremia. Pede a um assistente de IA «as cinco referências mais importantes, com o seu DOI». O assistente responde de imediato com cinco artigos bem formatados: autores, revista, ano, volume e DOI.
+
+Ao procurá-los, dois não existem. Os autores são reais, as revistas também, mas esses artigos nunca foram publicados. Um terceiro existe, mas não diz o que o assistente afirma.
+
+O assistente não «mentiu». Fez exatamente aquilo para que foi construído: **gerar o texto mais provável** depois da pergunta. Uma referência bibliográfica plausível é um texto muito provável, exista ou não. Entender como funciona um modelo de linguagem é a melhor proteção contra os seus erros.
+=== [13]
+### <font color='steelblue'>2.1 Como um LLM gera texto</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Um LLM prevê a palavra seguinte</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_080_siguiente.png" width="780" alt="Um LLM prevê a palavra seguinte"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O modelo atribui uma probabilidade a cada palavra possível e escolhe uma.</li><li>Repete o processo palavra a palavra: não consulta uma base de dados de factos.</li></ul></div>
+=== [16]
+Um **modelo de linguagem de grande dimensão** (LLM, *large language model*) é uma rede neuronal treinada com enormes quantidades de texto. A sua tarefa parece simples: **prever o fragmento de texto seguinte**.
+
+1. O texto divide-se em **tokens**: palavras, partes de palavras ou sinais. Em português, uma palavra equivale em média a pouco mais de um token.
+2. Para cada posição, o modelo calcula uma **distribuição de probabilidade** sobre todos os tokens possíveis.
+3. **Escolhe-se** um token segundo essas probabilidades, acrescenta-se ao texto e repete-se o processo.
+
+Assim, depois de «O doente refere dor torácica de características…», o token «opressivas» terá uma probabilidade alta, e «azuis», uma muito baixa. O modelo não consulta uma base de dados nem verifica factos: **gera o provável**.
+=== [17]
+### <font color='steelblue'>2.2 A temperatura</font>
+=== [18]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A temperatura reparte a probabilidade</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Temperatura baixa: quase sempre a palavra mais provável (respostas estáveis).</li><li>Temperatura alta: mais variedade e mais risco de incoerências.</li><li>Nenhuma temperatura garante que a resposta seja verdadeira.</li></ul></div>
+=== [19]
+#@title Figura: A temperatura reparte a probabilidade
+import numpy as np
+import matplotlib.pyplot as plt
+
+palabras = ["soro\nhipertónico", "restrição\nhídrica", "tolvaptano", "diuréticos", "esperar"]
+logits = np.array([3.0, 2.2, 1.2, 0.6, -0.5])
+fig, ejes = plt.subplots(1, 3, figsize=(13, 4), sharey=True)
+for eje, T in zip(ejes, [0.2, 1.0, 2.0]):
+    p = np.exp(logits / T) / np.exp(logits / T).sum()
+    eje.bar(range(5), p, color=["firebrick"] + ["steelblue"] * 4)
+    eje.set_xticks(range(5), palabras, fontsize=9)
+    eje.set_title(f"Temperatura = {T}", fontweight="bold")
+ejes[0].set_ylabel("Probabilidade da palavra seguinte")
+plt.suptitle("«O tratamento da hiponatremia grave sintomática é…»", fontsize=13)
+plt.tight_layout()
+plt.show()
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_080_e2_2.png" width="760" alt="Três gráficos de barras com a probabilidade de cinco tokens a temperatura 0,2, 1 e 2: com mais temperatura, os tokens pouco prováveis ganham peso.">
+=== [22]
+A **temperatura** controla como se escolhe o token seguinte:
+
+| Temperatura | Efeito | Uso |
+| --- | --- | --- |
+| Baixa (próxima de 0) | Escolhe quase sempre o token mais provável: respostas estáveis e repetitivas | Extrair dados, classificar, gerar código |
+| Média (cerca de 1) | Respeita as probabilidades do modelo | Uso geral |
+| Alta (maior que 1) | Dá mais oportunidades a tokens pouco prováveis: mais variedade e mais erros | Gerar ideias |
+
+Por isso **a mesma pergunta pode receber respostas diferentes**. No Tema 190 mediremos essa variabilidade com métodos estatísticos.
+=== [23]
+### <font color='steelblue'>2.3 Limitações</font>
+=== [24]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_080_esquema.png" width="760" alt="Seis limitações (alucinação, data de corte, variabilidade, enviesamentos, complacência, cálculo pouco fiável) levam a uma regra: toda a resposta é verificada.">
+=== [25]
+| Limitação | O que significa | Exemplo clínico |
+| --- | --- | --- |
+| **Alucinação** | Gera informação falsa com aspeto convincente | Referências, doses ou estudos inexistentes |
+| **Data de corte** | Só conhece o que estava nos seus dados de treino | Desconhece uma diretriz clínica publicada depois |
+| **Variabilidade** | A mesma pergunta dá respostas diferentes | Duas explicações contraditórias de um teste |
+| **Enviesamentos** | Reproduz os enviesamentos dos textos com que foi treinado | Pior desempenho em populações sub-representadas |
+| **Complacência** | Tende a dar razão a quem pergunta | Confirma um diagnóstico errado sugerido na pergunta |
+| **Cálculo pouco fiável** | Prevê texto, não calcula | Erros em operações com vários passos |
+
+A regra da unidade curricular deriva de tudo isto: **toda a resposta é verificada**.
+=== [26]
+### <font color='steelblue'>2.4 O que é uma API</font>
+=== [27]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Uma API: o teu código fala com o modelo</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_080_api.png" width="780" alt="Uma API: o teu código fala com o modelo"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O teu programa envia um pedido (prompt + chave) e recebe a resposta em JSON.</li><li>Cada chamada custa dinheiro ou quota, e o que envias sai do teu computador: nunca dados de doentes.</li></ul></div>
+=== [29]
+Uma **API** (*application programming interface*) permite que um programa use um serviço de outro. Usar um LLM pela sua API consiste em:
+
+1. Enviar um **pedido** com a pergunta (*prompt*), o modelo escolhido e parâmetros como a temperatura.
+2. Identificar-se com a **chave de acesso** (API key).
+3. Receber uma **resposta** em JSON (Tema 70) com o texto gerado e o número de tokens consumidos.
+
+O custo mede-se em **tokens** de entrada (a pergunta) e de saída (a resposta). No nível gratuito não se paga, mas há um limite de pedidos por minuto e por dia.
+=== [30]
+## <font color='steelblue'>3. Demonstração: da probabilidade à API (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 Um modelo de brincar: escolher a palavra seguinte</font>
+=== [32]
+Simulamos as pontuações que um modelo poderia atribuir a cinco continuações possíveis de «O doente refere dor torácica de características…». A função **softmax** converte as pontuações em probabilidades, e a temperatura divide-as antes.
+=== [33]
+import numpy as np
+import matplotlib.pyplot as plt
+
+candidatos = ["opressivas", "lancinantes", "pleuríticas", "mecânicas", "azuis"]
+puntuaciones = np.array([4.0, 2.5, 2.0, 1.5, -2.0])
+
+
+def probabilidades(puntuaciones, temperatura):
+    """Softmax com temperatura: converte pontuações em probabilidades."""
+    z = puntuaciones / temperatura
+    exp_z = np.exp(z - z.max())
+    return exp_z / exp_z.sum()
+
+
+fig, ejes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)
+for eje, t in zip(ejes, [0.2, 1.0, 2.0]):
+    eje.bar(candidatos, probabilidades(puntuaciones, t), color="steelblue")
+    eje.set_title(f"Temperatura {t}")
+    eje.tick_params(axis="x", rotation=45)
+ejes[0].set_ylabel("Probabilidade")
+plt.tight_layout()
+plt.show()
+=== [34]
+Com temperatura 0,2, «opressivas» açambarca quase toda a probabilidade. Com temperatura 2, até «azuis» tem alguma possibilidade. Geramos 10 continuações com cada temperatura:
+=== [36]
+### <font color='steelblue'>3.2 Preparar a ligação à API</font>
+=== [37]
+Usaremos a API do **Google Gemini** com a biblioteca oficial `google-genai`. A célula lê a chave dos Secrets **sem a mostrar**. Sem chave, o resto do caderno usará respostas de exemplo.
+
+O nome do modelo muda com o tempo. Se o pedido falhar porque o modelo não existe, executa a célula de aprofundamento «Ver os modelos disponíveis». Depois, muda a variável `MODELO`.
+=== [38]
+%pip install -q google-genai
+
+MODELO = "gemini-2.5-flash"
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get("GEMINI_API_KEY"))
+    print("Ligação preparada com o modelo", MODELO)
+except Exception as error:
+    cliente = None
+    print("Sem chave ou fora do Colab: serão usadas respostas de exemplo.", type(error).__name__)
+=== [39]
+### <font color='steelblue'>3.3 Uma função para perguntar</font>
+=== [40]
+Encapsulamos o pedido numa função (Tema 50). Devolve o texto e o número de tokens consumidos.
+=== [41]
+def preguntar(prompt, temperatura=0.2):
+    """Envia um prompt ao modelo e devolve (texto, tokens_entrada, tokens_saída)."""
+    if cliente is None:
+        return ("[Sem chave configurada: aqui apareceria a resposta do modelo]",
+                len(prompt.split()), 0)
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    uso = respuesta.usage_metadata
+    return respuesta.text, uso.prompt_token_count, uso.candidates_token_count
+
+
+texto, entrada, salida = preguntar(
+    "Explica em duas frases como se calcula a pressão arterial média a partir da "
+    "pressão sistólica e da diastólica."
+)
+print(texto)
+print(f"\nTokens: {entrada} de entrada e {salida} de saída")
+=== [42]
+**Verifica:** a fórmula que o modelo dá coincide com a do Tema 10? Verifica-o sempre.
+=== [43]
+### <font color='steelblue'>3.4 Pedir uma resposta em JSON e verificá-la</font>
+=== [44]
+Para usar a resposta num programa, pede-se num formato estruturado. Depois **verifica-se** com um caso de resultado conhecido, como no Tema 50. Aqui pedimos uma classificação cujo resultado sabemos de antemão.
+=== [45]
+import json
+
+prompt = (
+    "Classifica a pressão arterial 148/92 mmHg segundo a diretriz ESH 2023. "
+    'Responde só com um JSON com as chaves "categoria" e "motivo", sem texto adicional.'
+)
+
+if cliente is None:
+    texto = '{"categoria": "hipertensão grau 1", "motivo": "PAS 140-159 ou PAD 90-99"}'
+else:
+    texto, _, _ = preguntar(prompt, temperatura=0)
+
+texto = texto.strip().removeprefix("```json").removesuffix("```").strip()
+datos = json.loads(texto)
+print(datos)
+
+assert "grau 1" in datos["categoria"].lower(), "A classificação não coincide com a diretriz"
+print("Resposta verificada")
+=== [46]
+As duas linhas `removeprefix`/`removesuffix` limpam um costume de muitos modelos: embrulhar o JSON em marcas de código.
+=== [47]
+### <font color='steelblue'>3.5 A mesma pergunta, várias respostas</font>
+=== [48]
+Com temperatura alta, repetimos cinco vezes a mesma pergunta. Sem chave, simulam-se respostas para mostrar o efeito.
+=== [49]
+pregunta = "Numa só palavra, qual é o sintoma mais frequente da insuficiência cardíaca?"
+
+for intento in range(1, 6):
+    if cliente is None:
+        texto = rng.choice(["Dispneia", "Dispneia", "Dispneia", "Fadiga", "Edemas"])
+    else:
+        texto, _, _ = preguntar(pregunta, temperatura=1.5)
+    print(f"Tentativa {intento}: {texto.strip()}")
+=== [50]
+### <font color='steelblue'>3.6 Detetar uma alucinação</font>
+=== [51]
+Pede ao modelo referências bibliográficas e **verifica cada uma**: procura o DOI em [doi.org](https://doi.org) ou o título no PubMed. Anota quantas existem e dizem o que o modelo afirma.
+=== [52]
+texto, _, _ = preguntar(
+    "Dá-me três referências bibliográficas, com o seu DOI, sobre a equação CKD-EPI 2021 "
+    "para estimar a taxa de filtração glomerular.",
+    temperatura=0.7,
+)
+print(texto)
+print("\n→ Verifica cada DOI em https://doi.org antes de usar qualquer referência.")
+=== [53]
+### <font color='steelblue'>Aprofundamento: ver os modelos disponíveis</font>
+=== [54]
+if cliente is not None:
+    for modelo in cliente.models.list():
+        if "gemini" in modelo.name:
+            print(modelo.name)
+else:
+    print("Precisas de uma chave configurada para listar os modelos.")
+=== [55]
+### <font color='steelblue'>Aprofundamento: o mesmo pedido com a OpenAI</font>
+=== [56]
+Se tiveres uma chave da OpenAI guardada como `OPENAI_API_KEY`, o pedido equivalente é este. Verifica na documentação da OpenAI o nome dos modelos disponíveis.
+=== [57]
+%pip install -q openai
+
+try:
+    from openai import OpenAI
+    cliente_openai = OpenAI(api_key=userdata.get("OPENAI_API_KEY"))
+    respuesta = cliente_openai.responses.create(
+        model="gpt-4.1-mini",
+        input="Explica numa frase o que é a pressão arterial média.",
+    )
+    print(respuesta.output_text)
+except Exception as error:
+    print("Não foi possível usar a OpenAI:", type(error).__name__)
+=== [58]
+### <font color='steelblue'>Aprofundamento: boas práticas para escrever um prompt</font>
+=== [59]
+| Prática | Exemplo |
+| --- | --- |
+| Dar contexto e papel | «És professor de bioestatística de uma licenciatura em Medicina…» |
+| Ser específico | «Em três frases», «para estudantes do segundo ano» |
+| Pedir o formato | «Responde em JSON com as chaves…» |
+| Pedir o raciocínio | «Explica cada passo do cálculo» |
+| Pedir que reconheça os seus limites | «Se não tiveres a certeza, di-lo» |
+| Não sugerir a resposta | Evitar «Não é verdade que é uma pneumonia?» |
+=== [61]
+**Escrever a chave no código** em vez de a ler dos Secrets.
+
+**Confiar na resposta sem a verificar**, sobretudo em números, doses e referências.
+
+**Enviar dados de doentes**, mesmo que pareçam anónimos: idade, data e um diagnóstico raro podem bastar para identificar uma pessoa.
+
+**Ignorar os limites do nível gratuito:** se forem ultrapassados, a API devolve um erro de quota (código 429). Basta esperar.
+
+**Usar um modelo retirado:** os nomes dos modelos mudam; consulta a lista de modelos disponíveis.
+
+**Analisar o JSON sem o limpar** quando o modelo o embrulha em marcas de código.
+=== [63]
+Abre a **[unidade 80 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** prever o efeito da temperatura sobre distribuições de probabilidade de brincar.
+2. **Missão clínica (com pistas):** pedir ao modelo que classifique cinco valores de IMC em JSON. Verificar cada classificação com a função do Tema 50.
+3. **Missão desafio (com assistente):** pedir três referências sobre um tema clínico, verificar cada DOI e calcular a proporção de referências corretas.
+
+No fim, exporta o **relatório da unidade**.
+=== [66]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'O que faz um modelo de linguagem ao gerar uma resposta?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Escolhe, token a token, uma continuação segundo a sua probabilidade', 'correct': True,
+               'feedback': 'Correto: gera o texto mais provável dado o anterior.'},
+              {'answer': 'Procura a resposta numa base de dados médica', 'correct': False,
+               'feedback': 'Não consulta bases de dados: gera texto a partir do que aprendeu.'},
+              {'answer': 'Raciocina como um médico e verifica os factos', 'correct': False,
+               'feedback': 'Não verifica factos; por isso pode alucinar.'},
+              {'answer': 'Copia literalmente textos do seu treino', 'correct': False,
+               'feedback': 'Gera texto novo a partir de padrões aprendidos.'}]},
+ {'question': 'Queres que o modelo extraia dados de um texto sempre da mesma forma. Que temperatura convém?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Baixa, próxima de 0', 'correct': True,
+               'feedback': 'Correto: favorece a opção mais provável e dá respostas estáveis.'},
+              {'answer': 'Alta, maior que 1', 'correct': False,
+               'feedback': 'Uma temperatura alta aumenta a variedade e os erros.'},
+              {'answer': 'Tanto faz: a temperatura não afeta a resposta', 'correct': False,
+               'feedback': 'A temperatura muda a forma como se escolhe cada token.'},
+              {'answer': 'Temperatura negativa', 'correct': False,
+               'feedback': 'A temperatura é um valor positivo.'}]},
+ {'question': 'Um modelo dá-te uma referência com um DOI que não existe. Como se chama este fenómeno?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Alucinação', 'correct': True,
+               'feedback': 'Correto: informação falsa com aspeto convincente.'},
+              {'answer': 'Data de corte', 'correct': False,
+               'feedback': 'A data de corte explica que desconheça o recente, não que invente.'},
+              {'answer': 'Enviesamento de atribuição', 'correct': False,
+               'feedback': 'É um conceito dos ensaios clínicos (Tema 60).'},
+              {'answer': 'Erro de quota', 'correct': False,
+               'feedback': 'É um erro da API por excesso de pedidos.'}]},
+ {'question': 'Onde deve estar a chave de acesso ao usar a API a partir do Colab?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'No painel Secrets, lida com userdata.get()', 'correct': True,
+               'feedback': 'Correto: assim nunca aparece no código nem no ecrã.'},
+              {'answer': 'Numa variável no início do caderno', 'correct': False,
+               'feedback': 'Qualquer pessoa que visse o caderno veria a chave.'},
+              {'answer': 'Dentro do prompt', 'correct': False,
+               'feedback': 'A chave nunca se envia como texto da pergunta.'},
+              {'answer': 'Num ficheiro CSV junto aos dados', 'correct': False,
+               'feedback': 'Ficaria exposta ao partilhar o ficheiro.'}]},
+ {'question': 'Um pedido consome 120 tokens de entrada e 380 de saída. Quantos tokens consome no total?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '500', 'correct': True,
+               'feedback': 'Correto: o consumo é a soma da entrada e da saída.'},
+              {'answer': '380', 'correct': False,
+               'feedback': 'Também contam os tokens de entrada.'},
+              {'answer': '260', 'correct': False, 'feedback': 'Não se subtraem: somam-se.'},
+              {'answer': '120', 'correct': False,
+               'feedback': 'Também contam os tokens de saída.'}]}]
+display_quiz(preguntas)
+=== [68]
+- Um LLM gera texto prevendo, token a token, a continuação mais provável; não verifica factos.
+- A temperatura regula a variabilidade: baixa para tarefas que exigem estabilidade.
+- Alucinações, data de corte, variabilidade, enviesamentos e complacência obrigam a verificar toda a resposta.
+- A API usa-se com a chave guardada nos Secrets; a resposta chega em JSON com o texto e os tokens consumidos.
+- Uma resposta em JSON verifica-se com casos conhecidos antes de ser usada.
+=== [70]
+| Termo | Definição |
+| --- | --- |
+| LLM | Modelo de linguagem de grande dimensão, treinado para prever texto |
+| Token | Fragmento de texto com que o modelo trabalha |
+| *Prompt* | Instrução ou pergunta que se envia ao modelo |
+| Temperatura | Parâmetro que regula a aleatoriedade na escolha de tokens |
+| Softmax | Função que converte pontuações em probabilidades que somam 1 |
+| Alucinação | Informação falsa gerada com aparência verosímil |
+| Data de corte | Data até à qual chegam os dados de treino do modelo |
+| API | Interface que permite a um programa usar um serviço externo |
+| Quota | Limite de pedidos ou tokens permitidos num período |
+=== [72]
+- [Documentação da API do Gemini](https://ai.google.dev/gemini-api/docs)
+- [Documentação da API da OpenAI](https://platform.openai.com/docs)
+- Thirunavukarasu AJ, *et al.* Large language models in medicine. *Nat Med*. 2023;29(8):1930-1940. doi:[10.1038/s41591-023-02448-8](https://doi.org/10.1038/s41591-023-02448-8)

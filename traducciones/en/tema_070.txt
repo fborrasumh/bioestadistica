@@ -1,0 +1,335 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_070_Ficheros_y_formatos_de_datos_sanitarios_CSV_y_JSON.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 70. File management and health data exchange formats: CSV and JSON</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 2. Programming with AI**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 70](https://fborrasumh.github.io/bioestadistica/#tema-70)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Create, read and extend text files from Python.
+2. Save and read a table of patients in **CSV** format.
+3. Recognise the usual problems of Spanish-style CSV files: separator, decimal comma and encoding.
+4. Convert Python data to **JSON** and back, and extract information from a nested JSON.
+5. Recognise the structure of a resource of the **HL7 FHIR** health standard.
+6. Understand the response of an API, which arrives in JSON format.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: files, CSV and JSON | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The CSV that opened wrongly</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_070_csv_roto.png" width="780" alt="The CSV that opened wrongly"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>«;» separator, decimal comma and accents in UTF-8: if they are not stated when reading, the data get corrupted.</li><li>Data travel in <b>file formats</b>; knowing them prevents information from being lost.</li></ul></div>
+=== [11]
+A hospital research group takes part in a **multicentre registry** of heart failure. Every month it must send its patients' (pseudonymised) data in a **CSV** file. At the same time, the hospital laboratory delivers lab results to the health record system in **JSON**, following the international **HL7 FHIR** standard.
+
+A resident opens the CSV in a spreadsheet. All the columns appear together in a single one. The weights have lost their decimals. The accented letters show up as strange symbols.
+
+Data are not transmitted in a vacuum: they travel in **file formats**. Knowing them prevents information from being lost along the way. They are also essential for Topic 80, where an AI model will answer in JSON.
+=== [13]
+### <font color='steelblue'>2.1 Text files</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_070_esquema.png" width="760" alt="Modes of open: &quot;r&quot; reads, &quot;a&quot; appends at the end and &quot;w&quot; deletes what was there. In Colab, files are deleted when the session closes.">
+=== [15]
+A file is opened with `open(name, mode, encoding="utf-8")`:
+
+| Mode | Meaning | Careful |
+| --- | --- | --- |
+| `"r"` | Read | Error if the file does not exist |
+| `"w"` | Write | **Deletes** the previous content |
+| `"a"` | Append at the end | Keeps what was there |
+
+It is always used with `with`, which closes the file automatically at the end. The **UTF-8** encoding correctly represents accents, «ñ» and symbols such as «µ» or «°».
+
+In Colab, files you create are saved in a temporary folder visible in the **Files** panel and **are deleted when the session closes**. To keep them, download them or save them to Drive.
+=== [16]
+### <font color='steelblue'>2.2 CSV</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">CSV: a table written as text</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_070_csv.png" width="780" alt="CSV: a table written as text"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>One line per patient; fields separated by a character.</li><li>The first line is usually the header with the variable names.</li><li>An empty field is a missing value, not a zero.</li></ul></div>
+=== [19]
+**CSV** (*comma-separated values*) is a table in plain text: one row per line and the columns separated by a character. It is the most widely used format for exchanging tabular data.
+
+```
+codigo,edad,sexo,peso_kg,fevi_pct
+IC-001,72,M,81.5,35
+IC-002,68,F,64.0,
+```
+
+(`codigo` patient code, `edad` age, `sexo` sex, `peso_kg` weight, `fevi_pct` left ventricular ejection fraction.) In Spain, many spreadsheets use the **semicolon** as separator and the **comma** as decimal separator. That is why you should always know which separator a file has before reading it. An empty cell indicates a **missing value**.
+=== [20]
+### <font color='steelblue'>2.3 JSON</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">JSON: nested data, like an HL7 FHIR lab result</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_070_json.png" width="780" alt="JSON: nested data, like an HL7 FHIR lab result"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Dictionaries inside dictionaries, and lists: the format of APIs and of the electronic health record.</li><li>To reach an item, follow the path of keys: obs["valueQuantity"]["value"].</li></ul></div>
+=== [23]
+**JSON** (*JavaScript Object Notation*) represents structured data as text. Its syntax is almost the same as Python's dictionaries and lists. It allows **nested** data: dictionaries inside lists inside dictionaries.
+
+| JSON | Python |
+| --- | --- |
+| object `{ }` | dictionary `dict` |
+| array `[ ]` | list `list` |
+| `"text"` | `str` |
+| `12`, `12.5` | `int`, `float` |
+| `true` / `false` | `True` / `False` |
+| `null` | `None` |
+
+It is the format of web **APIs** and of AI models. It is also that of the **HL7 FHIR** health standard, which exchanges health records, lab results and prescriptions.
+=== [24]
+## <font color='steelblue'>3. Demonstration: files, CSV and JSON (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 Writing and reading a text file</font>
+=== [26]
+informe = """DISCHARGE REPORT (synthetic patient IC-001)
+Main diagnosis: heart failure with reduced ejection fraction.
+Treatment on discharge: sacubitril/valsartan, bisoprolol, dapagliflozin.
+Follow-up in the Cardiology clinic in 4 weeks.
+"""
+
+with open("informe_alta.txt", "w", encoding="utf-8") as fichero:
+    fichero.write(informe)
+
+with open("informe_alta.txt", "r", encoding="utf-8") as fichero:
+    contenido = fichero.read()
+
+print(contenido)
+=== [27]
+With mode `"a"` a line is added without deleting what was there. Reading with `.readlines()` returns a list with one line per element.
+=== [28]
+with open("informe_alta.txt", "a", encoding="utf-8") as fichero:
+    fichero.write("Allergies: none known.\n")
+
+with open("informe_alta.txt", "r", encoding="utf-8") as fichero:
+    lineas = fichero.readlines()
+
+print("Number of lines:", len(lineas))
+print("Last line:", lineas[-1].strip())
+=== [29]
+### <font color='steelblue'>3.2 Searching for information in the text</font>
+=== [30]
+texto = contenido.lower()
+for farmaco in ["bisoprolol", "furosemide", "dapagliflozin"]:
+    print(f"{farmaco}: {'does' if farmaco in texto else 'does not'} appear in the report")
+=== [31]
+### <font color='steelblue'>3.3 Saving a table as CSV</font>
+=== [32]
+The `csv` module writes a list of dictionaries as a table. `DictWriter` uses the keys as column names.
+=== [34]
+Notice that IC-002's missing value is left as an empty cell.
+=== [35]
+### <font color='steelblue'>3.4 Reading a CSV</font>
+=== [36]
+`DictReader` reads each row as a dictionary. **Everything arrives as text**: numbers must be converted and empty cells handled.
+=== [37]
+with open("registro_ic.csv", encoding="utf-8") as fichero:
+    lector = csv.DictReader(fichero)
+    for fila in lector:
+        edad = int(fila["edad"])
+        fevi = float(fila["fevi_pct"]) if fila["fevi_pct"] != "" else None
+        print(fila["codigo"], edad, "years · LVEF:", fevi)
+=== [38]
+### <font color='steelblue'>3.5 The «Spanish-style» CSV</font>
+=== [39]
+This is what a CSV exported from a spreadsheet set up in Spanish looks like: semicolon as separator and decimal comma.
+=== [41]
+If it were read with the default separator (the comma), each line would be split at the decimal comma and the data would be jumbled. In Topic 100, Pandas will solve this with two parameters: `sep=";"` and `decimal=","`.
+=== [42]
+### <font color='steelblue'>3.6 JSON: from Python to text and back</font>
+=== [44]
+Notice the translation: `True` becomes `true` and `None` becomes `null`. With `json.loads()` the dictionary is recovered.
+=== [46]
+=
+=== [47]
+### <font color='steelblue'>3.7 A lab result in HL7 FHIR</font>
+=== [48]
+FHIR organises clinical information into **resources** (Patient, Observation, MedicationRequest…). This is a simplified *Observation* resource with a glucose result, coded with the international **LOINC** system. To reach the value you have to go down the levels of nesting.
+=== [49]
+observacion_fhir = """
+{
+  "resourceType": "Observation",
+  "status": "final",
+  "code": {
+    "coding": [{"system": "http://loinc.org", "code": "2339-0",
+                "display": "Glucose [Mass/volume] in Blood"}]
+  },
+  "subject": {"reference": "Patient/IC-001"},
+  "effectiveDateTime": "2027-10-04T08:15:00+02:00",
+  "valueQuantity": {"value": 112, "unit": "mg/dL"}
+}
+"""
+
+obs = json.loads(observacion_fhir)
+codigo = obs["code"]["coding"][0]
+print("Test:", codigo["display"], f"(LOINC {codigo['code']})")
+print("Patient:", obs["subject"]["reference"])
+print("Result:", obs["valueQuantity"]["value"], obs["valueQuantity"]["unit"])
+=== [50]
+### <font color='steelblue'>3.8 The response of an API</font>
+=== [51]
+When, in Topic 80, we send a question to an AI model, the response will arrive as a JSON similar to this one (simplified). What matters is at the deepest level: the generated text and the number of tokens used, which determines the cost.
+=== [52]
+respuesta_api = json.loads("""
+{
+  "modelo": "modelo-ejemplo",
+  "candidatos": [
+    {"contenido": {"texto": "A BMI of 25.6 kg/m² corresponds to overweight according to the WHO."},
+     "motivo_fin": "STOP"}
+  ],
+  "uso": {"tokens_entrada": 18, "tokens_salida": 16}
+}
+""")
+
+print(respuesta_api["candidatos"][0]["contenido"]["texto"])
+uso = respuesta_api["uso"]
+print("Total tokens:", uso["tokens_entrada"] + uso["tokens_salida"])
+=== [53]
+### <font color='steelblue'>Going further: uploading files and using Google Drive</font>
+=== [54]
+To work with a file from your computer:
+
+```python
+from google.colab import files
+subidos = files.upload()      # opens a dialog to choose the file
+```
+
+To read from and save to your Google Drive, so that files are not deleted when the session closes:
+
+```python
+from google.colab import drive
+drive.mount("/content/drive")
+# Your files are in /content/drive/MyDrive/
+```
+
+Remember: **never** upload files with real patient data to Colab.
+=== [56]
+**Opening in `"w"` mode a file you wanted to keep:** its content is deleted without warning.
+
+**Forgetting `encoding="utf-8"`:** accented letters are read as strange symbols (for example, «Ã³» instead of «ó»).
+
+**Not stating the correct separator** when reading a semicolon CSV.
+
+**Using CSV values without converting them:** `"72" + "5"` is `"725"`, not `77`.
+
+**Confusing `json.dumps()` and `json.dump()`:** the first returns a text; the second writes to a file.
+
+**`FileNotFoundError`:** the file does not exist in the current folder, or the session restarted and the temporary files were deleted.
+=== [57]
+### <font color='steelblue'>Going further: managing folders and files with os</font>
+=== [58]
+The `os` module creates folders, lists their contents, checks whether a file exists and deletes it. It is useful when there are many files: for example, one report per patient.
+
+Use `os.path.join()` to build paths. That way the code works the same on Windows, macOS and Linux.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 100. Modules for handling files](https://colab.research.google.com/drive/1q9hZcqKVktdQi5eDZGycieGFHDVABz2i), section 1.
+=== [59]
+import os
+
+os.makedirs("informes", exist_ok=True)        # no error if it already exists
+for codigo in ["P01", "P02", "P03"]:
+    ruta = os.path.join("informes", f"{codigo}.txt")
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(f"Patient {codigo}: report pending review\n")
+
+print("Contents:", sorted(os.listdir("informes")))
+print("Does P02 exist?", os.path.exists(os.path.join("informes", "P02.txt")))
+
+os.remove(os.path.join("informes", "P03.txt"))
+print("After deleting P03:", sorted(os.listdir("informes")))
+=== [60]
+`os.remove()` deletes the file without going through the recycle bin. Before deleting in a loop, print the list of files and check it.
+=== [62]
+Open **[unit 70 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** identify the separator, the decimal comma and the missing values in several CSV files.
+2. **Clinical mission (with hints):** read a CSV from a synthetic registry. Calculate the mean age and the number of patients without a recorded LVEF.
+3. **Challenge mission (with assistant):** extract the value, unit and date from a FHIR *Observation* resource. Check the code the assistant suggests against a second, different resource.
+
+When you finish, export the **unit report**.
+=== [65]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'You open a file that already contains data with open("datos.csv", "w"). What happens to the previous content?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It is deleted', 'correct': True,
+               'feedback': 'Correct: mode "w" creates the file anew. To append, use "a".'},
+              {'answer': 'It is kept and the new content is added at the end', 'correct': False,
+               'feedback': 'That is what mode "a" does.'},
+              {'answer': 'An error is raised', 'correct': False,
+               'feedback': 'There is no error; it is simply overwritten.'},
+              {'answer': 'A backup copy is created', 'correct': False,
+               'feedback': 'Python does not make automatic copies.'}]},
+ {'question': 'When reading a CSV with csv.DictReader, age appears as "72". What type is it?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'str', 'correct': True,
+               'feedback': 'Correct: everything read from a CSV arrives as text and must be converted.'},
+              {'answer': 'int', 'correct': False,
+               'feedback': 'It must be converted with int() to become an integer.'},
+              {'answer': 'float', 'correct': False,
+               'feedback': 'csv does not convert numbers automatically.'},
+              {'answer': 'dict', 'correct': False,
+               'feedback': 'The whole row is a dictionary; each value is text.'}]},
+ {'question': 'What does the value null of a JSON become when read with json.loads()?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'None', 'correct': True,
+               'feedback': 'Correct: null is JSON\'s null value and is equivalent to None.'},
+              {'answer': '0', 'correct': False, 'feedback': 'null is not a zero.'},
+              {'answer': '"null"', 'correct': False,
+               'feedback': 'json.loads translates it into None, not into a text.'},
+              {'answer': 'False', 'correct': False,
+               'feedback': 'null and false are different values in JSON.'}]},
+ {'question': 'A CSV exported from a Spanish spreadsheet contains the line IC-004;77;68,4. What do you need when reading it?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Semicolon separator and converting the decimal comma into a point', 'correct': True,
+               'feedback': 'Correct: the separator is ; and the decimals come with a comma.'},
+              {'answer': 'Nothing: csv detects it automatically', 'correct': False,
+               'feedback': 'By default csv uses the comma as separator.'},
+              {'answer': 'Comma separator', 'correct': False,
+               'feedback': 'It would split the weight 68,4 into two columns.'},
+              {'answer': 'encoding="latin-1"', 'correct': False,
+               'feedback': 'The encoding affects accents, not the separator.'}]},
+ {'question': 'In the FHIR resource of section 3.7, which expression gets the unit of the result?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'obs["valueQuantity"]["unit"]', 'correct': True,
+               'feedback': 'Correct: the unit is inside valueQuantity.'},
+              {'answer': 'obs["unit"]', 'correct': False,
+               'feedback': 'unit is not at the first level of the resource.'},
+              {'answer': 'obs["code"]["unit"]', 'correct': False,
+               'feedback': 'code describes the test, not the result.'},
+              {'answer': 'obs.unit', 'correct': False,
+               'feedback': 'Dictionaries are accessed with square brackets and the key.'}]}]
+display_quiz(preguntas)
+=== [67]
+- Files are opened with `with open(..., encoding="utf-8")`; mode `"w"` overwrites.
+- CSV is the format for tables; everything is read as text, and the separator and decimal comma must be checked.
+- JSON is the format for structured, nested data, for APIs and for the HL7 FHIR standard.
+- To reach an item in a nested JSON, keys and indices are chained.
+=== [69]
+| Term | Definition |
+| --- | --- |
+| Encoding (UTF-8) | Way of representing characters, including accents and symbols |
+| CSV | Plain-text table format with columns separated by a character |
+| Separator | Character that separates the columns of a CSV (comma, semicolon, tab) |
+| JSON | Text format for structured, nested data |
+| Serialise | Convert Python data into text (for example, JSON) to save or send it |
+| HL7 FHIR | International standard for exchanging health information |
+| LOINC | International coding system for lab tests and clinical observations |
+| Pseudonymise | Replace identifying data with a code, such as IC-001 |
+=== [71]
+- [Python tutorial: reading and writing files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files)
+- [Documentation of the csv module](https://docs.python.org/3/library/csv.html)
+- [Documentation of the json module](https://docs.python.org/3/library/json.html)
+- [HL7 FHIR specification](https://hl7.org/fhir/)
+- SIMUSTAT Unidigital UMH. [Tema 100. Módulos para el tratamiento de ficheros](https://colab.research.google.com/drive/1q9hZcqKVktdQi5eDZGycieGFHDVABz2i). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

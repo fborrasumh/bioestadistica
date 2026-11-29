@@ -1,0 +1,375 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_060_Modulos_aleatoriedad_y_visualizacion_con_Matplotlib.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 60. Módulos científicos, geração de números aleatórios e visualização básica com Matplotlib</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 2. Programando com IA**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 60](https://fborrasumh.github.io/bioestadistica/#tema-60)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Importar módulos do Python e usar as suas funções (`math`, `statistics`, `random`, `numpy`).
+2. Gerar números aleatórios de forma **reprodutível** com uma semente.
+3. Aleatorizar a atribuição de doentes aos braços de um ensaio clínico.
+4. Simular medições clínicas com uma distribuição normal.
+5. Construir com Matplotlib gráficos de linhas, barras, histogramas e dispersão corretamente legendados.
+6. Reconhecer os erros mais frequentes que fazem um gráfico enganar.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: acaso e gráficos | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+Um serviço de Pneumologia desenha um **ensaio clínico** para comparar dois esquemas de fisioterapia respiratória em doentes com DPOC. Vão participar 20 doentes. A comissão de ética exige que a atribuição a cada esquema seja **aleatória**: nem o investigador nem o doente a escolhem.
+
+Porquê? Se o investigador escolhesse, tenderia sem querer a dar o esquema novo a quem acha que vai responder melhor. Então a comparação ficaria **enviesada**. O acaso reparte por igual, em média, todas as características dos doentes, também as que não foram medidas.
+
+Além disso, quando terminarem o estudo vão querer ver a evolução de cada doente num relance. Hoje aprenderemos a usar o acaso de forma controlada e reprodutível, e a representar dados clínicos com gráficos.
+=== [11]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Um gráfico que mudou os hospitais</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nightingale-mortality.jpg?width=1000" width="820" alt="Um gráfico que mudou os hospitais"><p style="font-size:13px;color:#667;margin:4px 0 0 0">Florence Nightingale (1858). <i>Diagram of the causes of mortality in the army in the East</i>. Domínio público, via Wikimedia Commons.</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A azul, as mortes por doenças evitáveis; a vermelho, por ferimentos: a maioria morria das primeiras.</li><li>Com este gráfico Nightingale conseguiu reformas sanitárias nos hospitais militares.</li><li>Um bom gráfico clínico entende-se sem ser explicado.</li></ul></div>
+=== [12]
+### <font color='steelblue'>2.1 Módulos</font>
+=== [13]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_060_esquema.png" width="760" alt="Módulos que se importam: math, statistics e random vêm com o Python; numpy e matplotlib são externos e o Colab já os traz.">
+=== [14]
+Um **módulo** é um ficheiro com funções prontas a usar. O Python inclui muitos de origem e podem instalar-se outros. Para os usar é preciso **importá-los**:
+
+| Forma | Exemplo | Uso posterior |
+| --- | --- | --- |
+| Importar o módulo | `import math` | `math.sqrt(16)` |
+| Importar com um alias | `import numpy as np` | `np.mean(datos)` |
+| Importar uma função | `from statistics import median` | `median(datos)` |
+
+| Módulo | Para que o usaremos |
+| --- | --- |
+| `math` | Funções matemáticas: raízes, logaritmos, exponenciais |
+| `statistics` | Estatísticas básicas: média, mediana, desvio-padrão |
+| `random` | Números aleatórios simples |
+| `numpy` | Cálculo numérico com muitos dados e geração aleatória avançada |
+| `matplotlib` | Gráficos |
+
+O Colab já traz todos estes instalados. Um módulo externo que não esteja instalado instala-se com `%pip install nome`.
+=== [15]
+### <font color='steelblue'>2.2 Aleatoriedade e semente</font>
+=== [16]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Acaso reprodutível: a semente</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_060_semilla.png" width="780" alt="Acaso reprodutível: a semente"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O computador gera números <b>pseudoaleatórios</b> a partir de uma semente.</li><li>Mesma semente → mesma sequência: a aleatorização pode ser auditada e repetida.</li><li>Num ensaio, o acaso reparte por igual o que se mediu e o que não se mediu.</li></ul></div>
+=== [18]
+Os computadores geram números **pseudoaleatórios**: parecem aleatórios, mas saem de um cálculo que parte de um valor inicial, a **semente**. Com a mesma semente obtém-se sempre a mesma sequência.
+
+Em ciência, isto é uma vantagem. Com a semente fixa, uma simulação ou uma aleatorização são **reprodutíveis**: outra pessoa pode verificá-las.
+=== [19]
+### <font color='steelblue'>2.3 Um bom gráfico clínico</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">O que não pode faltar num gráfico clínico</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_060_buen_grafico.png" width="780" alt="O que não pode faltar num gráfico clínico"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Título que diga o que se vê; eixos com <b>unidades</b>; legenda se houver várias séries.</li><li>Referências clínicas (limiares) quando ajudam a interpretar.</li></ul></div>
+=== [22]
+- Título que diga o que se mostra.
+- Eixos legendados **com as suas unidades**.
+- Legenda se houver mais de uma série.
+- Nos gráficos de barras, o eixo vertical começa em **zero**.
+- O tipo de gráfico adequado ao tipo de variável:
+
+| Gráfico | Quando se usa | Exemplo |
+| --- | --- | --- |
+| Linhas | Evolução no tempo | Curva de temperatura |
+| Barras | Comparar frequências de categorias | Internamentos por serviço |
+| Histograma | Distribuição de uma variável quantitativa | Pressão arterial de uma amostra |
+| Dispersão | Relação entre duas variáveis quantitativas | Peso em função da altura |
+=== [23]
+## <font color='steelblue'>3. Demonstração: acaso e gráficos (20 min)</font>
+=== [24]
+### <font color='steelblue'>3.1 O módulo math</font>
+=== [25]
+import math
+
+print("Raiz quadrada de 3,08:", math.sqrt(3.08))
+print("Logaritmo natural de 10:", math.log(10))
+print("Número e:", math.e)
+=== [26]
+Aplicação: a fração de fármaco que resta ao fim de um tempo *t* com uma constante de eliminação *k* é $e^{-kt}$.
+=== [27]
+k_por_hora = 0.1155          # corresponde a uma semivida de cerca de 6 horas
+horas = 12
+fraccion_restante = math.exp(-k_por_hora * horas)
+print(f"Resta {fraccion_restante:.0%} do fármaco às {horas} h")
+=== [28]
+### <font color='steelblue'>3.2 O módulo statistics</font>
+=== [29]
+from statistics import mean, median, stdev
+
+estancias_dias = [3, 5, 4, 2, 21, 6, 4, 3, 5]
+print("Média:", round(mean(estancias_dias), 1), "dias")
+print("Mediana:", median(estancias_dias), "dias")
+print("Desvio-padrão:", round(stdev(estancias_dias), 1), "dias")
+=== [30]
+A média (5,9 dias) está muito acima da mediana (4 dias) por causa de um só doente com 21 dias de internamento. No Tema 120 veremos quando convém cada medida.
+=== [31]
+### <font color='steelblue'>3.3 Aleatorizar um ensaio clínico</font>
+=== [32]
+Para atribuir 10 doentes a cada esquema, cria uma lista com 10 etiquetas «A» e 10 «B». Depois, **baralha-a** com `random.shuffle()`. A semente faz com que a atribuição possa ser reproduzida e auditada.
+=== [33]
+import random
+
+random.seed(1964)
+
+asignaciones = ["A"] * 10 + ["B"] * 10
+random.shuffle(asignaciones)
+
+for numero, pauta in enumerate(asignaciones, start=1):
+    print(f"Doente {numero:02d}: esquema {pauta}")
+=== [34]
+Volta a executar a célula: sai a mesma atribuição, porque a semente é a mesma. Muda a semente e obterás outra diferente.
+
+Outras funções úteis do módulo `random`:
+=== [35]
+random.seed(2027)
+print("Número decimal entre 0 e 1:", random.random())
+print("Inteiro entre 1 e 6:", random.randint(1, 6))
+print("Escolha ao acaso:", random.choice(["Cardiologia", "Pneumologia", "Gastrenterologia"]))
+print("Amostra de 3 sem repetição:", random.sample(range(1, 101), 3))
+=== [36]
+### <font color='steelblue'>3.4 Simular medições com numpy</font>
+=== [37]
+Para simular muitas medições usa-se o gerador do `numpy`. A pressão arterial sistólica de uma população adulta pode aproximar-se por uma **distribuição normal** com uma média e um desvio-padrão dados. Estudá-la-emos no Tema 180.
+=== [38]
+import numpy as np
+
+rng = np.random.default_rng(seed=1964)
+pas_mmHg = rng.normal(loc=130, scale=15, size=500)
+
+print("Primeiras cinco:", pas_mmHg[:5].round())
+print(f"Média simulada: {pas_mmHg.mean():.1f} mmHg")
+print(f"Doentes com PAS ≥ 140: {(pas_mmHg >= 140).sum()} de {len(pas_mmHg)}")
+=== [39]
+### <font color='steelblue'>3.5 Gráfico de linhas: a curva de temperatura</font>
+=== [40]
+import matplotlib.pyplot as plt
+
+horas = [0, 4, 8, 12, 16, 20, 24, 28, 32]
+temperatura_c = [38.9, 39.2, 38.6, 38.1, 37.8, 37.4, 37.1, 36.9, 36.8]
+
+plt.figure(figsize=(7, 4))
+plt.plot(horas, temperatura_c, marker="o", label="Temperatura")
+plt.axhline(38, color="red", linestyle="--", label="Limiar de febre (38 °C)")
+plt.xlabel("Horas desde o início do antibiótico")
+plt.ylabel("Temperatura (°C)")
+plt.title("Doente sintético 017: resposta ao tratamento antibiótico")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()
+=== [41]
+### <font color='steelblue'>3.6 Gráfico de barras: internamentos por serviço</font>
+=== [42]
+servicios = ["Medicina Interna", "Cardiologia", "Pneumologia", "Gastrenterologia", "Neurologia"]
+ingresos = [142, 98, 87, 64, 51]
+
+plt.figure(figsize=(7, 4))
+plt.bar(servicios, ingresos, color="steelblue")
+plt.ylabel("Número de internamentos")
+plt.title("Internamentos por serviço em janeiro (dados sintéticos)")
+plt.xticks(rotation=30, ha="right")
+plt.show()
+=== [43]
+### <font color='steelblue'>3.7 Histograma: distribuição da pressão arterial</font>
+=== [44]
+plt.figure(figsize=(7, 4))
+plt.hist(pas_mmHg, bins=25, color="steelblue", edgecolor="white")
+plt.axvline(140, color="red", linestyle="--", label="140 mmHg")
+plt.xlabel("Pressão arterial sistólica (mmHg)")
+plt.ylabel("Número de doentes")
+plt.title("Distribuição da PAS em 500 doentes sintéticos")
+plt.legend()
+plt.show()
+=== [45]
+### <font color='steelblue'>3.8 Gráfico de dispersão: peso e altura</font>
+=== [46]
+talla_m = rng.normal(1.70, 0.09, size=200)
+peso_kg = 22 * talla_m ** 2 + rng.normal(0, 8, size=200)
+
+plt.figure(figsize=(6, 5))
+plt.scatter(talla_m, peso_kg, alpha=0.6)
+plt.xlabel("Altura (m)")
+plt.ylabel("Peso (kg)")
+plt.title("Relação entre altura e peso (200 adultos sintéticos)")
+plt.show()
+=== [47]
+### <font color='steelblue'>Aprofundamento: guardar um gráfico</font>
+=== [48]
+Um gráfico guarda-se como imagem com `plt.savefig()` antes de `plt.show()`. O ficheiro aparece no painel **Ficheiros** da barra lateral, de onde se descarrega. Os ficheiros dessa pasta apagam-se ao fechar a sessão.
+=== [49]
+plt.figure(figsize=(6, 4))
+plt.bar(servicios, ingresos)
+plt.ylabel("Número de internamentos")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+plt.savefig("ingresos_por_servicio.png", dpi=200)
+plt.show()
+=== [50]
+### <font color='steelblue'>Aprofundamento: como um gráfico engana</font>
+=== [51]
+Os mesmos dados podem contar histórias muito diferentes conforme se desenham. Se o eixo vertical de um gráfico de barras não começar em zero, uma diferença pequena parece enorme.
+=== [52]
+tratamientos = ["Fármaco A", "Fármaco B"]
+curacion_pct = [78, 81]
+
+fig, ejes = plt.subplots(1, 2, figsize=(9, 3.5))
+ejes[0].bar(tratamientos, curacion_pct)
+ejes[0].set_ylim(76, 82)
+ejes[0].set_title("Eixo cortado: parece uma grande diferença")
+ejes[0].set_ylabel("Cura (%)")
+ejes[1].bar(tratamientos, curacion_pct)
+ejes[1].set_ylim(0, 100)
+ejes[1].set_title("Eixo desde zero: diferença de 3 pontos")
+plt.tight_layout()
+plt.show()
+=== [54]
+**Esquecer de importar o módulo.** Usar `math.sqrt()` sem `import math` produz `NameError`.
+
+**Não fixar a semente.** Sem semente, cada execução dá resultados diferentes que não podem ser reproduzidos nem revistos.
+
+**Eixos sem unidades.** «Temperatura» não chega: graus Celsius ou Fahrenheit?
+
+**Escolher mal o gráfico.** Unir com linhas categorias sem ordem (serviços hospitalares) sugere uma evolução que não existe.
+
+**Cortar o eixo** de um gráfico de barras, como no exemplo anterior.
+=== [55]
+### <font color='steelblue'>Aprofundamento: uma imagem médica é uma matriz de NumPy</font>
+=== [56]
+Uma imagem em escala de cinzentos é uma **matriz 2D**: cada elemento é um píxel. Numa tomografia computorizada (TC), cada valor está em **unidades Hounsfield** (UH). O ar vale −1000, a água 0 e o osso cortical cerca de 700 ou mais.
+
+Uma TC completa é uma **matriz 3D**: uma pilha de cortes. A sua forma é `(cortes, linhas, colunas)`.
+
+A **janela** decide que valores se veem. Os valores abaixo da janela saem pretos e os de cima saem brancos. Com `np.clip()` aplica-se uma janela a toda a matriz numa só operação.
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 140. Processamento de imagens 2D com NumPy](https://colab.research.google.com/drive/1quCl69jOeY89qRlmjrMjFC-k-8s-8NMT), secção 2. [Tema 150. Processamento de imagens 3D com NumPy](https://colab.research.google.com/drive/1eyZmZuo3DvMjGsdQ7m6W947P-v25a0z0), secção 2 (as TC).
+=== [57]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Corte sintético de tórax: ar, tecido mole, dois pulmões e uma costela
+filas, columnas = np.mgrid[0:200, 0:200]
+corte = np.full((200, 200), -1000.0)                                     # ar
+cuerpo = ((filas - 100) / 80) ** 2 + ((columnas - 100) / 95) ** 2 < 1
+corte[cuerpo] = 40                                                       # tecido mole
+for centro in (60, 140):
+    pulmon = ((filas - 95) / 50) ** 2 + ((columnas - centro) / 28) ** 2 < 1
+    corte[pulmon] = -800                                                 # pulmão
+anillo = np.abs(np.sqrt((filas - 100) ** 2 + (columnas - 100) ** 2) - 76) < 3
+corte[anillo & cuerpo] = 700                                             # costela
+for f, col in [(70, 50), (90, 70), (115, 55), (75, 150), (100, 130), (120, 148)]:
+    corte[(filas - f) ** 2 + (columnas - col) ** 2 < 12] = -600          # vasos pulmonares
+corte[(filas - 105) ** 2 + (columnas - 140) ** 2 < 30] = 40              # nódulo
+
+print("Forma do corte:", corte.shape, "| mínimo:", corte.min(), "UH | máximo:", corte.max(), "UH")
+
+def ventana(imagen, centro, anchura):
+    return np.clip(imagen, centro - anchura / 2, centro + anchura / 2)
+
+fig, ejes = plt.subplots(1, 2, figsize=(9, 4.5))
+for eje, (nombre, c_v, a_v) in zip(ejes, [("Janela pulmonar", -600, 1500), ("Janela de mediastino", 40, 400)]):
+    eje.imshow(ventana(corte, c_v, a_v), cmap="gray")
+    eje.set_title(f"{nombre} (C {c_v}, L {a_v})")
+    eje.axis("off")
+plt.tight_layout()
+plt.show()
+
+tac = np.stack([corte] * 30)          # 30 cortes iguais: um volume 3D
+print("Forma do volume:", tac.shape)
+=== [58]
+A mesma matriz dá duas imagens diferentes. A janela pulmonar distingue os vasos dentro do pulmão. A de mediastino deixa o pulmão a preto, mas o nódulo e o tecido mole veem-se a cinzento. Os dados não mudam: muda a forma como se apresentam.
+=== [60]
+Abre a **[unidade 60 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** escolher o gráfico adequado para cada pergunta clínica.
+2. **Missão clínica (com pistas):** aleatorizar 30 doentes em três braços com uma semente e verificar que cada braço tem 10.
+3. **Missão desafio (com assistente):** pedir ao assistente o gráfico da evolução da glicemia de um doente. Verificar que cumpre todas as regras de um bom gráfico clínico.
+
+No fim, exporta o **relatório da unidade**.
+=== [63]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Para que se fixa uma semente ao aleatorizar os doentes de um ensaio?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Para que a atribuição seja reprodutível e possa ser auditada', 'correct': True,
+               'feedback': 'Correto: com a mesma semente obtém-se a mesma sequência.'},
+              {'answer': 'Para que a atribuição deixe de ser aleatória', 'correct': False,
+               'feedback': 'Continua a ser aleatória em relação às características dos doentes.'},
+              {'answer': 'Para que saiam mais doentes no braço do tratamento novo', 'correct': False,
+               'feedback': 'A semente não muda as proporções.'},
+              {'answer': 'Porque o Python não gera números aleatórios sem semente', 'correct': False,
+               'feedback': 'Sem semente também os gera, mas diferentes em cada execução.'}]},
+ {'question': 'Que gráfico é o mais adequado para mostrar a distribuição da glicemia em 300 doentes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Histograma', 'correct': True,
+               'feedback': 'Correto: mostra como se distribui uma variável quantitativa.'},
+              {'answer': 'Gráfico de linhas', 'correct': False,
+               'feedback': 'As linhas mostram evolução no tempo.'},
+              {'answer': 'Gráfico de barras de cada doente', 'correct': False,
+               'feedback': '300 barras não permitem ver a distribuição.'},
+              {'answer': 'Gráfico circular', 'correct': False,
+               'feedback': 'Os setores representam proporções de categorias.'}]},
+ {'question': 'Depois de import numpy as np, como se chama a função mean?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'np.mean(datos)', 'correct': True,
+               'feedback': 'Correto: o alias np substitui o nome do módulo.'},
+              {'answer': 'mean(datos)', 'correct': False,
+               'feedback': 'Sem importar a função diretamente, é preciso antepor o módulo.'},
+              {'answer': 'numpy.mean(datos)', 'correct': False,
+               'feedback': 'Ao usar um alias, o nome que fica disponível é np.'},
+              {'answer': 'np(mean, datos)', 'correct': False,
+               'feedback': 'A sintaxe é módulo.função(argumentos).'}]},
+ {'question': 'Os internamentos de 9 doentes são de 3, 5, 4, 2, 21, 6, 4, 3 e 5 dias. Que medida representa melhor o internamento típico?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A mediana, porque o valor extremo de 21 dias não a desloca', 'correct': True,
+               'feedback': 'Correto: a mediana (4 dias) não é afetada por um valor atípico.'},
+              {'answer': 'A média, porque usa todos os dados', 'correct': False,
+               'feedback': 'Precisamente por usar todos os dados, o valor de 21 desloca-a.'},
+              {'answer': 'O desvio-padrão', 'correct': False,
+               'feedback': 'Mede a dispersão, não o valor típico.'},
+              {'answer': 'O valor máximo', 'correct': False,
+               'feedback': 'O máximo é o caso extremo, não o típico.'}]},
+ {'question': 'Um gráfico de barras compara curas de 78 % e de 81 % com o eixo vertical entre 76 e 82. Que problema tem?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Exagera visualmente uma diferença de 3 pontos', 'correct': True,
+               'feedback': 'Correto: em barras, o eixo deve começar em zero.'},
+              {'answer': 'Nenhum: assim vê-se melhor a diferença', 'correct': False,
+               'feedback': 'Vê-se melhor à custa de distorcer a sua magnitude.'},
+              {'answer': 'Deveria ser um gráfico de linhas', 'correct': False,
+               'feedback': 'As barras são adequadas; o problema é o eixo.'},
+              {'answer': 'Falta-lhe a semente', 'correct': False,
+               'feedback': 'A semente não tem a ver com os gráficos.'}]}]
+display_quiz(preguntas)
+=== [65]
+- Os módulos ampliam o Python: importam-se com `import` e usam-se com `módulo.função()`.
+- Os números aleatórios do computador dependem de uma semente: fixá-la torna os resultados reprodutíveis.
+- A aleatorização evita o enviesamento de atribuição nos ensaios clínicos.
+- Cada tipo de variável tem o seu gráfico; os eixos levam sempre unidades e as barras começam em zero.
+=== [67]
+| Termo | Definição |
+| --- | --- |
+| Módulo | Ficheiro de Python com funções que podem ser importadas |
+| Alias | Nome curto com que se importa um módulo (`np`, `plt`) |
+| Número pseudoaleatório | Número gerado por um cálculo que imita o acaso |
+| Semente | Valor inicial que determina a sequência de números pseudoaleatórios |
+| Aleatorização | Atribuição ao acaso dos participantes aos grupos de um estudo |
+| Enviesamento de atribuição | Distorção dos resultados por escolher quem recebe cada tratamento |
+| Histograma | Gráfico da distribuição de uma variável quantitativa |
+=== [69]
+- [Documentação do módulo random](https://docs.python.org/pt-br/3/library/random.html)
+- [Documentação do módulo statistics](https://docs.python.org/pt-br/3/library/statistics.html)
+- [Galeria de exemplos do Matplotlib](https://matplotlib.org/stable/gallery/index.html)
+- SIMUSTAT Unidigital UMH. [Tema 140. Procesado de imágenes 2D con NumPy](https://colab.research.google.com/drive/1quCl69jOeY89qRlmjrMjFC-k-8s-8NMT). Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 150. Procesado de imágenes 3D con NumPy](https://colab.research.google.com/drive/1eyZmZuo3DvMjGsdQ7m6W947P-v25a0z0). Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

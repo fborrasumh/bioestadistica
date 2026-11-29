@@ -1,0 +1,375 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_060_Modulos_aleatoriedad_y_visualizacion_con_Matplotlib.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 60. Scientific modules, random number generation and basic visualisation with Matplotlib</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 2. Programming with AI**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 60](https://fborrasumh.github.io/bioestadistica/#tema-60)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Import Python modules and use their functions (`math`, `statistics`, `random`, `numpy`).
+2. Generate random numbers **reproducibly** with a seed.
+3. Randomise the allocation of patients to the arms of a clinical trial.
+4. Simulate clinical measurements with a normal distribution.
+5. Build correctly labelled line charts, bar charts, histograms and scatter plots with Matplotlib.
+6. Recognise the most common errors that make a chart misleading.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: chance and charts | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+A Respiratory Medicine department designs a **clinical trial** to compare two respiratory physiotherapy regimens in patients with COPD. Twenty patients will take part. The ethics committee requires allocation to each regimen to be **random**: neither the investigator nor the patient chooses it.
+
+Why? If the investigator chose, they would unintentionally tend to give the new regimen to those they believe will respond better. The comparison would then be **biased**. Chance spreads all patient characteristics equally, on average, including those that have not been measured.
+
+Also, when the study ends they will want to see each patient's progress at a glance. Today we will learn to use chance in a controlled, reproducible way, and to represent clinical data with charts.
+=== [11]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A chart that changed hospitals</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nightingale-mortality.jpg?width=1000" width="820" alt="A chart that changed hospitals"><p style="font-size:13px;color:#667;margin:4px 0 0 0">Florence Nightingale (1858). <i>Diagram of the causes of mortality in the army in the East</i>. Public domain, via Wikimedia Commons.</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>In blue, deaths from preventable diseases; in red, from wounds: most died of the former.</li><li>With this chart Nightingale won health reforms in military hospitals.</li><li>A good clinical chart can be understood without explanation.</li></ul></div>
+=== [12]
+### <font color='steelblue'>2.1 Modules</font>
+=== [13]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_060_esquema.png" width="760" alt="Modules to import: math, statistics and random come with Python; numpy and matplotlib are external and Colab already has them.">
+=== [14]
+A **module** is a file with ready-to-use functions. Python includes many as standard and others can be installed. To use them you have to **import** them:
+
+| Form | Example | Later use |
+| --- | --- | --- |
+| Import the module | `import math` | `math.sqrt(16)` |
+| Import with an alias | `import numpy as np` | `np.mean(datos)` |
+| Import a function | `from statistics import median` | `median(datos)` |
+
+| Module | What we will use it for |
+| --- | --- |
+| `math` | Mathematical functions: roots, logarithms, exponentials |
+| `statistics` | Basic statistics: mean, median, standard deviation |
+| `random` | Simple random numbers |
+| `numpy` | Numerical computation with lots of data and advanced random generation |
+| `matplotlib` | Charts |
+
+Colab already has all of these installed. An external module that is not installed is installed with `%pip install name`.
+=== [15]
+### <font color='steelblue'>2.2 Randomness and the seed</font>
+=== [16]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Reproducible chance: the seed</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_060_semilla.png" width="780" alt="Reproducible chance: the seed"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The computer generates <b>pseudorandom</b> numbers from a seed.</li><li>Same seed → same sequence: the randomisation can be audited and repeated.</li><li>In a trial, chance spreads equally what has been measured and what has not.</li></ul></div>
+=== [18]
+Computers generate **pseudorandom** numbers: they look random, but they come from a calculation that starts from an initial value, the **seed**. With the same seed you always get the same sequence.
+
+In science this is an advantage. With the seed fixed, a simulation or a randomisation is **reproducible**: someone else can check it.
+=== [19]
+### <font color='steelblue'>2.3 A good clinical chart</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">What a clinical chart must never lack</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_060_buen_grafico.png" width="780" alt="What a clinical chart must never lack"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A title that says what is shown; axes with <b>units</b>; a legend if there are several series.</li><li>Clinical references (thresholds) when they help interpretation.</li></ul></div>
+=== [22]
+- A title that says what is shown.
+- Axes labelled **with their units**.
+- A legend if there is more than one series.
+- In bar charts, the vertical axis starts at **zero**.
+- The right type of chart for the type of variable:
+
+| Chart | When it is used | Example |
+| --- | --- | --- |
+| Line | Change over time | Temperature curve |
+| Bar | Comparing frequencies of categories | Admissions by department |
+| Histogram | Distribution of a quantitative variable | Blood pressure in a sample |
+| Scatter | Relationship between two quantitative variables | Weight against height |
+=== [23]
+## <font color='steelblue'>3. Demonstration: chance and charts (20 min)</font>
+=== [24]
+### <font color='steelblue'>3.1 The math module</font>
+=== [25]
+import math
+
+print("Square root of 3.08:", math.sqrt(3.08))
+print("Natural logarithm of 10:", math.log(10))
+print("Number e:", math.e)
+=== [26]
+Application: the fraction of drug left after a time *t* with an elimination constant *k* is $e^{-kt}$.
+=== [27]
+k_por_hora = 0.1155          # corresponds to a half-life of about 6 hours
+horas = 12
+fraccion_restante = math.exp(-k_por_hora * horas)
+print(f"{fraccion_restante:.0%} of the drug remains at {horas} h")
+=== [28]
+### <font color='steelblue'>3.2 The statistics module</font>
+=== [29]
+from statistics import mean, median, stdev
+
+estancias_dias = [3, 5, 4, 2, 21, 6, 4, 3, 5]
+print("Mean:", round(mean(estancias_dias), 1), "days")
+print("Median:", median(estancias_dias), "days")
+print("Standard deviation:", round(stdev(estancias_dias), 1), "days")
+=== [30]
+The mean (5.9 days) is well above the median (4 days) because of a single patient with a 21-day stay. In Topic 120 we will see when each measure is preferable.
+=== [31]
+### <font color='steelblue'>3.3 Randomising a clinical trial</font>
+=== [32]
+To allocate 10 patients to each regimen, create a list with 10 «A» labels and 10 «B» labels. Then **shuffle** it with `random.shuffle()`. The seed makes the allocation reproducible and auditable.
+=== [33]
+import random
+
+random.seed(1964)
+
+asignaciones = ["A"] * 10 + ["B"] * 10
+random.shuffle(asignaciones)
+
+for numero, pauta in enumerate(asignaciones, start=1):
+    print(f"Patient {numero:02d}: regimen {pauta}")
+=== [34]
+Run the cell again: the same allocation comes out, because the seed is the same. Change the seed and you will get a different one.
+
+Other useful functions of the `random` module:
+=== [35]
+random.seed(2027)
+print("Decimal number between 0 and 1:", random.random())
+print("Integer between 1 and 6:", random.randint(1, 6))
+print("Random choice:", random.choice(["Cardiology", "Respiratory Medicine", "Gastroenterology"]))
+print("Sample of 3 without repetition:", random.sample(range(1, 101), 3))
+=== [36]
+### <font color='steelblue'>3.4 Simulating measurements with numpy</font>
+=== [37]
+To simulate many measurements, use the `numpy` generator. Systolic blood pressure in an adult population can be approximated by a **normal distribution** with a given mean and standard deviation. We will study it in Topic 180.
+=== [38]
+import numpy as np
+
+rng = np.random.default_rng(seed=1964)
+pas_mmHg = rng.normal(loc=130, scale=15, size=500)
+
+print("First five:", pas_mmHg[:5].round())
+print(f"Simulated mean: {pas_mmHg.mean():.1f} mmHg")
+print(f"Patients with SBP ≥ 140: {(pas_mmHg >= 140).sum()} of {len(pas_mmHg)}")
+=== [39]
+### <font color='steelblue'>3.5 Line chart: the temperature curve</font>
+=== [40]
+import matplotlib.pyplot as plt
+
+horas = [0, 4, 8, 12, 16, 20, 24, 28, 32]
+temperatura_c = [38.9, 39.2, 38.6, 38.1, 37.8, 37.4, 37.1, 36.9, 36.8]
+
+plt.figure(figsize=(7, 4))
+plt.plot(horas, temperatura_c, marker="o", label="Temperature")
+plt.axhline(38, color="red", linestyle="--", label="Fever threshold (38 °C)")
+plt.xlabel("Hours since starting the antibiotic")
+plt.ylabel("Temperature (°C)")
+plt.title("Synthetic patient 017: response to antibiotic treatment")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()
+=== [41]
+### <font color='steelblue'>3.6 Bar chart: admissions by department</font>
+=== [42]
+servicios = ["Internal Medicine", "Cardiology", "Respiratory", "Gastroenterology", "Neurology"]
+ingresos = [142, 98, 87, 64, 51]
+
+plt.figure(figsize=(7, 4))
+plt.bar(servicios, ingresos, color="steelblue")
+plt.ylabel("Number of admissions")
+plt.title("Admissions by department in January (synthetic data)")
+plt.xticks(rotation=30, ha="right")
+plt.show()
+=== [43]
+### <font color='steelblue'>3.7 Histogram: distribution of blood pressure</font>
+=== [44]
+plt.figure(figsize=(7, 4))
+plt.hist(pas_mmHg, bins=25, color="steelblue", edgecolor="white")
+plt.axvline(140, color="red", linestyle="--", label="140 mmHg")
+plt.xlabel("Systolic blood pressure (mmHg)")
+plt.ylabel("Number of patients")
+plt.title("Distribution of SBP in 500 synthetic patients")
+plt.legend()
+plt.show()
+=== [45]
+### <font color='steelblue'>3.8 Scatter plot: weight and height</font>
+=== [46]
+talla_m = rng.normal(1.70, 0.09, size=200)
+peso_kg = 22 * talla_m ** 2 + rng.normal(0, 8, size=200)
+
+plt.figure(figsize=(6, 5))
+plt.scatter(talla_m, peso_kg, alpha=0.6)
+plt.xlabel("Height (m)")
+plt.ylabel("Weight (kg)")
+plt.title("Relationship between height and weight (200 synthetic adults)")
+plt.show()
+=== [47]
+### <font color='steelblue'>Going further: saving a chart</font>
+=== [48]
+A chart is saved as an image with `plt.savefig()` before `plt.show()`. The file appears in the **Files** panel of the sidebar, from where it can be downloaded. Files in that folder are deleted when the session closes.
+=== [49]
+plt.figure(figsize=(6, 4))
+plt.bar(servicios, ingresos)
+plt.ylabel("Number of admissions")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+plt.savefig("ingresos_por_servicio.png", dpi=200)
+plt.show()
+=== [50]
+### <font color='steelblue'>Going further: how a chart misleads</font>
+=== [51]
+The same data can tell very different stories depending on how they are drawn. If the vertical axis of a bar chart does not start at zero, a small difference looks huge.
+=== [52]
+tratamientos = ["Drug A", "Drug B"]
+curacion_pct = [78, 81]
+
+fig, ejes = plt.subplots(1, 2, figsize=(9, 3.5))
+ejes[0].bar(tratamientos, curacion_pct)
+ejes[0].set_ylim(76, 82)
+ejes[0].set_title("Truncated axis: looks like a big difference")
+ejes[0].set_ylabel("Cure (%)")
+ejes[1].bar(tratamientos, curacion_pct)
+ejes[1].set_ylim(0, 100)
+ejes[1].set_title("Axis from zero: a 3-point difference")
+plt.tight_layout()
+plt.show()
+=== [54]
+**Forgetting to import the module.** Using `math.sqrt()` without `import math` raises `NameError`.
+
+**Not fixing the seed.** Without a seed, each run gives different results that cannot be reproduced or checked.
+
+**Axes without units.** «Temperature» is not enough: degrees Celsius or Fahrenheit?
+
+**Choosing the wrong chart.** Joining unordered categories (hospital departments) with lines suggests a trend that does not exist.
+
+**Truncating the axis** of a bar chart, as in the previous example.
+=== [55]
+### <font color='steelblue'>Going further: a medical image is a NumPy array</font>
+=== [56]
+A greyscale image is a **2D array**: each element is a pixel. In a computed tomography (CT) scan, each value is in **Hounsfield units** (HU). Air is −1000, water 0 and cortical bone about 700 or more.
+
+A full CT scan is a **3D array**: a stack of slices. Its shape is `(slices, rows, columns)`.
+
+The **window** decides which values are visible. Values below the window come out black and those above come out white. With `np.clip()` a window is applied to the whole array in a single operation.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 140. 2D image processing with NumPy](https://colab.research.google.com/drive/1quCl69jOeY89qRlmjrMjFC-k-8s-8NMT), section 2. [Topic 150. 3D image processing with NumPy](https://colab.research.google.com/drive/1eyZmZuo3DvMjGsdQ7m6W947P-v25a0z0), section 2 (CT scans).
+=== [57]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Synthetic chest slice: air, soft tissue, two lungs and a rib
+filas, columnas = np.mgrid[0:200, 0:200]
+corte = np.full((200, 200), -1000.0)                                     # air
+cuerpo = ((filas - 100) / 80) ** 2 + ((columnas - 100) / 95) ** 2 < 1
+corte[cuerpo] = 40                                                       # soft tissue
+for centro in (60, 140):
+    pulmon = ((filas - 95) / 50) ** 2 + ((columnas - centro) / 28) ** 2 < 1
+    corte[pulmon] = -800                                                 # lung
+anillo = np.abs(np.sqrt((filas - 100) ** 2 + (columnas - 100) ** 2) - 76) < 3
+corte[anillo & cuerpo] = 700                                             # rib
+for f, col in [(70, 50), (90, 70), (115, 55), (75, 150), (100, 130), (120, 148)]:
+    corte[(filas - f) ** 2 + (columnas - col) ** 2 < 12] = -600          # pulmonary vessels
+corte[(filas - 105) ** 2 + (columnas - 140) ** 2 < 30] = 40              # nodule
+
+print("Slice shape:", corte.shape, "| minimum:", corte.min(), "HU | maximum:", corte.max(), "HU")
+
+def ventana(imagen, centro, anchura):
+    return np.clip(imagen, centro - anchura / 2, centro + anchura / 2)
+
+fig, ejes = plt.subplots(1, 2, figsize=(9, 4.5))
+for eje, (nombre, c_v, a_v) in zip(ejes, [("Lung window", -600, 1500), ("Mediastinal window", 40, 400)]):
+    eje.imshow(ventana(corte, c_v, a_v), cmap="gray")
+    eje.set_title(f"{nombre} (L {c_v}, W {a_v})")
+    eje.axis("off")
+plt.tight_layout()
+plt.show()
+
+tac = np.stack([corte] * 30)          # 30 identical slices: a 3D volume
+print("Volume shape:", tac.shape)
+=== [58]
+The same array gives two different images. The lung window distinguishes the vessels inside the lung. The mediastinal window leaves the lung black, but the nodule and the soft tissue appear grey. The data do not change: what changes is how they are presented.
+=== [60]
+Open **[unit 60 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** choose the right chart for each clinical question.
+2. **Clinical mission (with hints):** randomise 30 patients into three arms with a seed and check that each arm has 10.
+3. **Challenge mission (with assistant):** ask the assistant for the chart of a patient's glucose over time. Check that it follows all the rules of a good clinical chart.
+
+When you finish, export the **unit report**.
+=== [63]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'Why is a seed fixed when randomising the patients of a trial?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'So that the allocation is reproducible and can be audited', 'correct': True,
+               'feedback': 'Correct: the same seed gives the same sequence.'},
+              {'answer': 'So that the allocation stops being random', 'correct': False,
+               'feedback': 'It is still random with respect to the patients\' characteristics.'},
+              {'answer': 'So that more patients end up in the new treatment arm', 'correct': False,
+               'feedback': 'The seed does not change the proportions.'},
+              {'answer': 'Because Python does not generate random numbers without a seed', 'correct': False,
+               'feedback': 'Without a seed it generates them too, but different ones on each run.'}]},
+ {'question': 'Which chart is most suitable for showing the distribution of glucose in 300 patients?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Histogram', 'correct': True,
+               'feedback': 'Correct: it shows how a quantitative variable is distributed.'},
+              {'answer': 'Line chart', 'correct': False,
+               'feedback': 'Lines show change over time.'},
+              {'answer': 'Bar chart of each patient', 'correct': False,
+               'feedback': '300 bars do not let you see the distribution.'},
+              {'answer': 'Pie chart', 'correct': False,
+               'feedback': 'Pie charts represent proportions of categories.'}]},
+ {'question': 'After import numpy as np, how is the function mean called?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'np.mean(datos)', 'correct': True,
+               'feedback': 'Correct: the alias np replaces the module name.'},
+              {'answer': 'mean(datos)', 'correct': False,
+               'feedback': 'Unless the function is imported directly, the module must go in front.'},
+              {'answer': 'numpy.mean(datos)', 'correct': False,
+               'feedback': 'When an alias is used, the name available is np.'},
+              {'answer': 'np(mean, datos)', 'correct': False,
+               'feedback': 'The syntax is module.function(arguments).'}]},
+ {'question': 'The stays of 9 patients are 3, 5, 4, 2, 21, 6, 4, 3 and 5 days. Which measure best represents the typical stay?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The median, because the extreme value of 21 days does not shift it', 'correct': True,
+               'feedback': 'Correct: the median (4 days) is not affected by an outlier.'},
+              {'answer': 'The mean, because it uses all the data', 'correct': False,
+               'feedback': 'Precisely because it uses all the data, the value of 21 shifts it.'},
+              {'answer': 'The standard deviation', 'correct': False,
+               'feedback': 'It measures spread, not the typical value.'},
+              {'answer': 'The maximum value', 'correct': False,
+               'feedback': 'The maximum is the extreme case, not the typical one.'}]},
+ {'question': 'A bar chart compares cure rates of 78 % and 81 % with the vertical axis between 76 and 82. What is wrong with it?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It visually exaggerates a 3-point difference', 'correct': True,
+               'feedback': 'Correct: in bar charts, the axis must start at zero.'},
+              {'answer': 'Nothing: that way the difference is easier to see', 'correct': False,
+               'feedback': 'It is easier to see at the cost of distorting its size.'},
+              {'answer': 'It should be a line chart', 'correct': False,
+               'feedback': 'Bars are suitable; the problem is the axis.'},
+              {'answer': 'It is missing the seed', 'correct': False,
+               'feedback': 'The seed has nothing to do with charts.'}]}]
+display_quiz(preguntas)
+=== [65]
+- Modules extend Python: they are imported with `import` and used with `module.function()`.
+- The computer's random numbers depend on a seed: fixing it makes results reproducible.
+- Randomisation prevents allocation bias in clinical trials.
+- Each type of variable has its chart; axes always carry units and bars start at zero.
+=== [67]
+| Term | Definition |
+| --- | --- |
+| Module | Python file with functions that can be imported |
+| Alias | Short name under which a module is imported (`np`, `plt`) |
+| Pseudorandom number | Number generated by a calculation that imitates chance |
+| Seed | Initial value that determines the sequence of pseudorandom numbers |
+| Randomisation | Random allocation of participants to the groups of a study |
+| Allocation bias | Distortion of results from choosing who gets each treatment |
+| Histogram | Chart of the distribution of a quantitative variable |
+=== [69]
+- [Documentation of the random module](https://docs.python.org/3/library/random.html)
+- [Documentation of the statistics module](https://docs.python.org/3/library/statistics.html)
+- [Matplotlib example gallery](https://matplotlib.org/stable/gallery/index.html)
+- SIMUSTAT Unidigital UMH. [Tema 140. Procesado de imágenes 2D con NumPy](https://colab.research.google.com/drive/1quCl69jOeY89qRlmjrMjFC-k-8s-8NMT). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 150. Procesado de imágenes 3D con NumPy](https://colab.research.google.com/drive/1eyZmZuo3DvMjGsdQ7m6W947P-v25a0z0). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

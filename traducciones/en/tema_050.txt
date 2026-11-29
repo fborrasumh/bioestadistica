@@ -1,0 +1,404 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_050_Funciones_indices_y_escalas_clinicas.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 50. Python functions for implementing clinical indices and scores</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 2. Programming with AI**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 50](https://fborrasumh.github.io/bioestadistica/#tema-50)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Define functions with `def`, parameters and a return value.
+2. Document a function so that someone else knows what it does, what it takes and what it returns.
+3. Implement clinical indices and scores as reusable functions.
+4. Use parameters with default values and calls by name.
+5. Check a function with **test cases** (`assert`) before trusting it, whether it is yours or the AI assistant's.
+6. Reject impossible input values instead of returning an absurd result.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: clinical scores as functions | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Rosa: atrial fibrillation, two calculations repeated every day</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_050_caja.png" width="780" alt="Rosa: atrial fibrillation, two calculations repeated every day"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>CHA₂DS₂-VASc guides anticoagulation; creatinine clearance, the dose.</li><li>A <b>function</b> takes the patient's data and returns the result: written once, used always.</li><li>A badly written function gets every patient wrong: it must be tested.</li></ul></div>
+=== [11]
+**Rosa**, aged 78 (a synthetic patient), comes to the Emergency Department with palpitations. The electrocardiogram shows previously unknown **atrial fibrillation**. She has hypertension and diabetes, with no previous stroke or vascular disease. She weighs 58 kg and her serum creatinine is 1.3 mg/dL.
+
+The doctor needs two calculations to decide on treatment:
+
+1. The **CHA₂DS₂-VASc** score, which estimates stroke risk and guides anticoagulation.
+2. **Creatinine clearance**, because the dose of several anticoagulants depends on kidney function.
+
+These calculations are repeated every day with hundreds of patients. Writing them once, checking them well and reusing them is exactly what a **function** allows. And if the AI assistant writes the function for us, we need a way to **check** that it has written it correctly.
+=== [13]
+### <font color='steelblue'>2.1 What a function is</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Anatomy of a function</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_050_anatomia.png" width="780" alt="Anatomy of a function"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li><b>def</b>, name and parameters; the indented body; <b>return</b> hands back the result.</li><li>Without return, the function calculates but the caller receives None.</li></ul></div>
+=== [16]
+A **function** is a named block of code. It takes data (**parameters**), performs a calculation and returns a result (**return value**). You have already used Python functions: `print()`, `len()`, `round()`, `max()`. Now you will write your own.
+
+```python
+def function_name(parameter_1, parameter_2):
+    """Explanation of what the function does."""
+    result = ...
+    return result
+```
+
+| Part | What it is for |
+| --- | --- |
+| `def` | Says that a function is being defined |
+| Parameters | The data it needs, in parentheses |
+| *Docstring* (between triple quotes) | Documents what it does, what it takes and what it returns |
+| `return` | Hands the result back to whoever called the function |
+
+Defining a function **does not run it**: it only stores it. It runs when it is **called**: `imc(68, 1.63)`.
+=== [17]
+### <font color='steelblue'>2.2 Why use functions</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_050_e2_2.png" width="760" alt="A function cha2ds2_vasc is used in the clinic, in the discharge report and in the tests; a change is fixed in a single place.">
+=== [19]
+- **A single source of truth:** if the formula changes, it is fixed in one place only.
+- **Readability:** `cha2ds2_vasc(...)` is easier to understand than ten lines of sums.
+- **Verification:** a function can be tested with cases whose result is known.
+=== [20]
+### <font color='steelblue'>2.3 Test cases</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Test cases come from the clinical guideline, not from the code</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_050_pruebas.png" width="780" alt="Test cases come from the clinical guideline, not from the code"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>For each case: input data and expected result, worked out by hand.</li><li>Boundary values (75 years, 65 years) are the ones that uncover errors.</li></ul></div>
+=== [23]
+A **test case** compares the function's result with a known value. That value is worked out by hand or taken from a reliable source. The instruction `assert condition` does nothing if the condition is true and stops the program with `AssertionError` if it is false.
+
+```python
+assert round(imc(68, 1.63), 1) == 25.6
+```
+
+It is the central tool of this module: **no function, your own or AI-generated, is accepted until it passes its test cases**.
+=== [24]
+## <font color='steelblue'>3. Demonstration: clinical scores as functions (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 A first function: BMI</font>
+=== [26]
+def imc(peso_kg, talla_m):
+    """Calculates body mass index.
+
+    Parameters:
+        peso_kg: weight in kilograms.
+        talla_m: height in metres.
+    Returns:
+        BMI in kg/m².
+    """
+    return peso_kg / talla_m ** 2
+
+
+print(f"{imc(68, 1.63):.1f} kg/m²")
+print(f"{imc(92, 1.80):.1f} kg/m²")
+=== [27]
+A function's documentation is shown with `help()`:
+=== [29]
+### <font color='steelblue'>3.2 Functions that use other functions</font>
+=== [30]
+def categoria_imc(valor_imc):
+    """Returns the WHO category for an adult BMI."""
+    if valor_imc < 18.5:
+        return "underweight"
+    elif valor_imc < 25:
+        return "normal"
+    elif valor_imc < 30:
+        return "overweight"
+    else:
+        return "obesity"
+
+
+def informe_peso(peso_kg, talla_m):
+    """Returns a text with the BMI and its category."""
+    valor = imc(peso_kg, talla_m)
+    return f"BMI {valor:.1f} kg/m² ({categoria_imc(valor)})"
+
+
+print(informe_peso(58, 1.55))
+=== [31]
+### <font color='steelblue'>3.3 Test cases</font>
+=== [32]
+Test cases are chosen to check **the calculation** and **the limits between categories**. If the cell shows nothing except the final message, all tests have passed.
+=== [33]
+assert round(imc(68, 1.63), 1) == 25.6
+assert categoria_imc(18.4) == "underweight"
+assert categoria_imc(18.5) == "normal"
+assert categoria_imc(24.9) == "normal"
+assert categoria_imc(25.0) == "overweight"
+assert categoria_imc(30.0) == "obesity"
+print("All tests passed")
+=== [34]
+### <font color='steelblue'>3.4 The CHA₂DS₂-VASc score</font>
+=== [35]
+| Criterion | Points |
+| --- | --- |
+| **C**: congestive heart failure | 1 |
+| **H**: hypertension | 1 |
+| **A₂**: age ≥ 75 years | 2 |
+| **D**: diabetes mellitus | 1 |
+| **S₂**: previous stroke or transient ischaemic attack | 2 |
+| **V**: vascular disease (previous myocardial infarction, peripheral artery disease, aortic plaque) | 1 |
+| **A**: age 65 to 74 years | 1 |
+| **Sc**: female sex | 1 |
+
+The 2024 European atrial fibrillation guideline proposes a version without the sex criterion (CHA₂DS₂-VA). Here we program the classic one, still widely cited; in practice it is adapted in one line.
+
+Absent criteria have the default value `False`. So, when calling the function, give only those present, **by name**.
+=== [36]
+def cha2ds2_vasc(edad, mujer, insuficiencia_cardiaca=False, hipertension=False,
+                 diabetes=False, ictus_previo=False, enfermedad_vascular=False):
+    """Calculates the CHA2DS2-VASc stroke risk score in atrial fibrillation.
+
+    edad = age, mujer = woman, insuficiencia_cardiaca = heart failure, hipertension,
+    diabetes, ictus_previo = previous stroke, enfermedad_vascular = vascular disease.
+    """
+    puntos = 0
+    puntos += insuficiencia_cardiaca
+    puntos += hipertension
+    puntos += diabetes
+    puntos += 2 * ictus_previo
+    puntos += enfermedad_vascular
+    puntos += mujer
+    if edad >= 75:
+        puntos += 2
+    elif edad >= 65:
+        puntos += 1
+    return puntos
+
+
+# Rosa: 78 years old, woman, hypertensive and diabetic
+print("Rosa's CHA2DS2-VASc:", cha2ds2_vasc(78, mujer=True, hipertension=True, diabetes=True))
+=== [37]
+Rosa scores 5 points: 2 for age, 1 for hypertension, 1 for diabetes and 1 for being a woman. We check the function with cases worked out by hand, including the age limits:
+=== [38]
+assert cha2ds2_vasc(50, mujer=False) == 0
+assert cha2ds2_vasc(64, mujer=False) == 0
+assert cha2ds2_vasc(65, mujer=False) == 1
+assert cha2ds2_vasc(75, mujer=False) == 2
+assert cha2ds2_vasc(78, mujer=True, hipertension=True, diabetes=True) == 5
+assert cha2ds2_vasc(80, mujer=True, insuficiencia_cardiaca=True, hipertension=True,
+                    diabetes=True, ictus_previo=True, enfermedad_vascular=True) == 9
+print("All tests passed")
+=== [39]
+### <font color='steelblue'>3.5 Creatinine clearance and data validation</font>
+=== [40]
+The **Cockcroft-Gault** formula estimates creatinine clearance:
+
+$$\text{CrCl (mL/min)} = \frac{(140 - \text{age}) \times \text{weight (kg)}}{72 \times \text{creatinine (mg/dL)}} \times 0.85 \text{ if female}$$
+
+A clinical function should not return an absurd result when it receives an impossible value. With `raise ValueError(...)` the function **refuses to calculate** and explains why.
+=== [41]
+def cockcroft_gault(edad, peso_kg, creatinina_mg_dl, mujer):
+    """Creatinine clearance (mL/min) by Cockcroft-Gault."""
+    if creatinina_mg_dl <= 0:
+        raise ValueError("Creatinine must be greater than 0 mg/dL")
+    if not 18 <= edad <= 120:
+        raise ValueError("The formula is validated in adults")
+    aclaramiento = (140 - edad) * peso_kg / (72 * creatinina_mg_dl)
+    if mujer:
+        aclaramiento *= 0.85
+    return aclaramiento
+
+
+print(f"Rosa's clearance: {cockcroft_gault(78, 58, 1.3, mujer=True):.0f} mL/min")
+=== [42]
+assert round(cockcroft_gault(60, 72, 1.0, mujer=False)) == 80
+assert round(cockcroft_gault(60, 72, 1.0, mujer=True)) == 68
+
+try:
+    cockcroft_gault(70, 70, 0, mujer=False)
+except ValueError as error:
+    print("Value rejected:", error)
+=== [43]
+**Checking the first case by hand:** (140 − 60) × 72 / (72 × 1.0) = 80 mL/min. In a woman, 80 × 0.85 = 68 mL/min.
+=== [44]
+### <font color='steelblue'>3.6 Checking a function written by the assistant</font>
+=== [45]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_050_esquema.png" width="760" alt="Flow: the assistant's function gives 100 for 120/80; the expected value is 93.3; it is fixed with pad + (pas − pad) / 3.">
+=== [46]
+Suppose you ask the AI assistant: *«Write a Python function that calculates mean arterial pressure from the systolic and diastolic values»* and it gives you this:
+=== [47]
+def presion_arterial_media(pas, pad):
+    """Mean arterial pressure (version suggested by an assistant)."""
+    return (pas + pad) / 2
+=== [48]
+The code runs without errors, but is it correct? We check it with a known case: with 120/80 mmHg, the approximate MAP is 80 + (120 − 80) / 3 = 93.3 mmHg. Remove the `#` from the last line to run the test.
+=== [49]
+resultado = presion_arterial_media(120, 80)
+print(f"Result of the function: {resultado:.1f} mmHg")
+# assert round(resultado, 1) == 93.3
+=== [50]
+The function returns 100 mmHg. It calculates the **arithmetic mean** of the two values, not the physiological mean arterial pressure. The physiological one gives more weight to the diastolic value, because the heart spends more time in diastole. **The code ran without errors and the result was clinically wrong.** Only the test case uncovered it. The correct version:
+=== [51]
+def presion_arterial_media(pas, pad):
+    """Approximate mean arterial pressure: DBP + (SBP - DBP) / 3."""
+    return pad + (pas - pad) / 3
+
+
+assert round(presion_arterial_media(120, 80), 1) == 93.3
+print("Test passed")
+=== [52]
+### <font color='steelblue'>Going further: estimated glomerular filtration rate (CKD-EPI 2021)</font>
+=== [53]
+The 2021 CKD-EPI equation, with no race coefficient, is the one currently recommended for estimating glomerular filtration rate:
+
+$$\text{eGFR} = 142 \times \min\left(\frac{Cr}{\kappa}, 1\right)^{\alpha} \times \max\left(\frac{Cr}{\kappa}, 1\right)^{-1.200} \times 0.9938^{\text{age}} \times 1.012 \text{ if female}$$
+
+with κ = 0.7 and α = −0.241 in women, and κ = 0.9 and α = −0.302 in men. Creatinine (Cr) is expressed in mg/dL and the result in mL/min/1.73 m².
+=== [54]
+def fge_ckd_epi_2021(creatinina_mg_dl, edad, mujer):
+    """Estimated glomerular filtration rate (mL/min/1.73 m²), CKD-EPI 2021 equation."""
+    kappa = 0.7 if mujer else 0.9
+    alfa = -0.241 if mujer else -0.302
+    cociente = creatinina_mg_dl / kappa
+    fge = 142 * min(cociente, 1) ** alfa * max(cociente, 1) ** -1.200 * 0.9938 ** edad
+    if mujer:
+        fge *= 1.012
+    return fge
+
+
+print(f"Rosa's eGFR: {fge_ckd_epi_2021(1.3, 78, mujer=True):.0f} mL/min/1.73 m²")
+=== [55]
+If there are no published reference values, check **properties** the function must satisfy. For example: more creatinine, less filtration; older age, less filtration.
+=== [56]
+assert fge_ckd_epi_2021(2.0, 60, mujer=False) < fge_ckd_epi_2021(1.0, 60, mujer=False)
+assert fge_ckd_epi_2021(1.0, 80, mujer=False) < fge_ckd_epi_2021(1.0, 40, mujer=False)
+print("Properties checked")
+=== [58]
+**Forgetting `return`.** A function without `return` returns `None`; the error appears later, when that `None` is used in a calculation.
+
+**Confusing `print` with `return`.** `print` shows a value on screen; `return` hands it over so it can be used in other calculations.
+
+**Swapping the order of the parameters.** `imc(1.63, 68)` gives 0.0004 kg/m² with no error. Calling by name (`imc(peso_kg=68, talla_m=1.63)`) prevents it.
+
+**Local variables.** Variables created inside a function do not exist outside it.
+
+**Trusting code that «works».** A function running without errors does not mean it is correct, as we saw with mean arterial pressure.
+=== [59]
+### <font color='steelblue'>Going further: local variables and mutable objects</font>
+=== [60]
+A variable created **inside** a function is **local**: it only exists while the function runs. If there is another variable with the same name outside, the function does not change it.
+
+Lists and dictionaries are different. They are **mutable** objects: if the function modifies them, the original changes. Numbers, texts and tuples are **immutable**: a function cannot change them.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 110. Defining functions I](https://colab.research.google.com/drive/1O6LhqoSghAkw55UWJRhejZOFiROFAqB5), section 4. [Topic 120. Defining functions II](https://colab.research.google.com/drive/1kbhZnG7MAZft4-hQFFGxk-gyH3_1D_Z7), section 3.
+=== [61]
+dosis_mg = 500
+
+def ajustar_insuficiencia_renal(dosis_mg):
+    dosis_mg = dosis_mg / 2          # local variable: only exists in here
+    return dosis_mg
+
+print("Adjusted dose:", ajustar_insuficiencia_renal(dosis_mg), "mg")
+print("Outside variable, unchanged:", dosis_mg, "mg")
+
+def anotar(glucemias, valor):
+    glucemias.append(valor)          # modifies the original list
+
+glucemias = [110, 98]
+anotar(glucemias, 65)
+print("Original list, modified:", glucemias)
+
+copia = glucemias.copy()             # a copy protects the original
+anotar(copia, 240)
+print("Original:", glucemias, "| Copy:", copia)
+=== [62]
+**Rule of thumb:** if a function must not change the patient's data, give it a copy (`.copy()`). And return the result with `return`; do not leave it in a global variable.
+=== [64]
+Open **[unit 50 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** complete the Mosteller body surface area function and write its test cases.
+2. **Clinical mission (with hints):** program the CURB-65 score as a function and check its boundary values.
+3. **Challenge mission (with assistant):** ask the assistant for the Glasgow scale as a function. Write the test cases yourself and fix whatever fails.
+
+When you finish, export the **unit report**.
+=== [67]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'What does a function return if it calculates a result and shows it with print, but has no return?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'None', 'correct': True,
+               'feedback': 'Correct: without return, a function returns None even if it has shown something on screen.'},
+              {'answer': 'The last value calculated', 'correct': False,
+               'feedback': 'Python does not automatically return the last calculation.'},
+              {'answer': 'The text shown by print', 'correct': False,
+               'feedback': 'print only shows; it does not hand over the value.'},
+              {'answer': 'An error', 'correct': False,
+               'feedback': 'There is no error when calling it; the problem appears when the result is used.'}]},
+ {'question': 'A 70-year-old man has hypertension and had a stroke two years ago. What is his CHA₂DS₂-VASc?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '4', 'correct': True,
+               'feedback': 'Correct: 1 for age (65 to 74), 1 for hypertension and 2 for the previous stroke.'},
+              {'answer': '3', 'correct': False, 'feedback': 'A previous stroke adds 2 points, not 1.'},
+              {'answer': '5', 'correct': False,
+               'feedback': 'At 70 years, age adds 1 point, not 2.'},
+              {'answer': '2', 'correct': False, 'feedback': 'Check how many criteria he meets.'}]},
+ {'question': 'What happens when assert round(imc(68, 1.63), 1) == 25.6 is run if the function is correct?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Nothing: execution continues with no messages', 'correct': True,
+               'feedback': 'Correct: assert only interrupts when the condition is false.'},
+              {'answer': 'True is shown', 'correct': False,
+               'feedback': 'assert shows nothing if the condition is met.'},
+              {'answer': 'The BMI is shown', 'correct': False,
+               'feedback': 'assert does not print the value checked.'},
+              {'answer': 'An AssertionError is raised', 'correct': False,
+               'feedback': 'That only happens if the condition is false.'}]},
+ {'question': 'The assistant suggests a function that runs without errors. What must you do before using it?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Check it with test cases whose result is known', 'correct': True,
+               'feedback': 'Correct: running does not mean the calculation is correct.'},
+              {'answer': 'Nothing: if there are no errors it is correct', 'correct': False,
+               'feedback': 'The mean arterial pressure function in section 3.6 ran without errors and was wrong.'},
+              {'answer': 'Ask the assistant to confirm that it is correct', 'correct': False,
+               'feedback': 'The assistant can confidently confirm an error.'},
+              {'answer': 'Run it twice', 'correct': False,
+               'feedback': 'Running it again gives the same result, correct or not.'}]},
+ {'question': 'Why should cockcroft_gault() raise a ValueError if creatinine is 0?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'To avoid returning an absurd result from an impossible value', 'correct': True,
+               'feedback': 'Correct: it is better to stop and explain the problem than to calculate something meaningless.'},
+              {'answer': 'Because Python does not allow division by small numbers', 'correct': False,
+               'feedback': 'The problem is dividing by zero, and the value is also clinically impossible.'},
+              {'answer': 'To make the function faster', 'correct': False,
+               'feedback': 'Validation has nothing to do with speed.'},
+              {'answer': 'Because assert does not work with zeros', 'correct': False,
+               'feedback': 'assert and raise are different tools.'}]}]
+display_quiz(preguntas)
+=== [69]
+- A function encapsulates a clinical calculation: it is written once, documented and reused.
+- `return` hands over the result; `print` only shows it.
+- Parameters with default values and calls by name make scores more readable and safer.
+- **No function is used until it passes its test cases**, even less so if an AI assistant wrote it.
+- Faced with impossible data, the function must refuse to calculate.
+=== [71]
+| Term | Definition |
+| --- | --- |
+| Function | Named block of code that takes parameters and returns a result |
+| Parameter | Data a function receives |
+| Return value | Result a function hands over with `return` |
+| *Docstring* | Documentation text at the start of a function |
+| Default value | Value a parameter takes if it is not given when calling the function |
+| Test case | Check that a function gives the expected result in a known case |
+| `assert` | Instruction that stops the program if a condition is false |
+| `raise` | Instruction that raises an error deliberately |
+=== [73]
+- [Python tutorial: defining functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
+- Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16(1):31-41. doi:[10.1159/000180580](https://doi.org/10.1159/000180580)
+- Inker LA, *et al.* New creatinine- and cystatin C-based equations to estimate GFR without race. *N Engl J Med*. 2021;385(19):1737-1749. doi:[10.1056/NEJMoa2102953](https://doi.org/10.1056/NEJMoa2102953)
+- Lip GY, *et al.* Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach: the Euro Heart Survey on Atrial Fibrillation. *Chest*. 2010;137(2):263-272. doi:[10.1378/chest.09-1584](https://doi.org/10.1378/chest.09-1584)
+- SIMUSTAT Unidigital UMH. [Tema 110. Definición de funciones I](https://colab.research.google.com/drive/1O6LhqoSghAkw55UWJRhejZOFiROFAqB5). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 120. Definición de funciones II](https://colab.research.google.com/drive/1kbhZnG7MAZft4-hQFFGxk-gyH3_1D_Z7). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
