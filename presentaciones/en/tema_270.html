@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 270. Simple and multiple linear regression models · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 270. Simple and multiple linear regression models</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 270</span>Simple and multiple linear regression models</h1>
+<p class="mod">Module 5. Generalising conclusions</p>
+<p class="ev"><b>Assessment:</b> the Module 5 exam is done <strong>with Colab</strong>. Practise running and interpreting each analysis.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-270" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Fit a simple linear regression model and interpret its slope, its confidence interval and its R².</li>
+<li>Fit a <strong>multiple</strong> linear regression model with quantitative and qualitative variables, and interpret each coefficient <strong>adjusted</strong> for the others.</li>
+<li>Recognise <strong>confounding</strong> and use multiple regression to control for it.</li>
+<li>Check the conditions of the model with residual analysis.</li>
+<li>Recognise the limits of statistical adjustment: residual confounding and confounding by indication.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: from the line to the multiple model <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_270.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_270.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">SBP and creatinine: or is it age?</p><figure><img src="../../figuras/en/tema_270_confusion.png" alt="SBP and creatinine: or is it age?" loading="lazy"></figure><ul class='puntos'><li>Across the whole cohort, higher SBP is associated with higher creatinine.</li><li>Within each age group, the relationship almost disappears: age was confounding the association.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>In the cardiovascular cohort, the patients with the highest systolic pressure also have the highest creatinine. A resident interprets this as proof that hypertension damages these patients' kidneys. He proposes intensifying antihypertensive treatment to protect kidney function.</p>
+<p>Before accepting this, we must ask: is there <strong>another variable</strong> that raises both SBP and creatinine? Age is the obvious candidate: with the years blood pressure rises and kidney function declines (Topic 130). If age explains the association, among patients of <strong>the same age</strong> SBP and creatinine should not be related.</p>
+<p><strong>Multiple linear regression</strong> makes that «same age» comparison possible and estimates the effect of each variable <strong>adjusted</strong> for the others.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Simple linear regression</h3><p class="lema">The regression line</p><figure><img src="../../figuras/en/tema_270_recta.png" alt="The regression line" loading="lazy"></figure><ul class='puntos'><li>Slope: mean change in Y for each unit of X.</li><li>Least squares: the line that minimises the sum of squared residuals.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>$$Y = \beta_0 + \beta_1 X + \varepsilon$$</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Meaning</th>
+<th>In SBP = β₀ + β₁ · age</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>β₀ (intercept)</td>
+<td>Mean value of <em>Y</em> when <em>X</em> = 0</td>
+<td>SBP at age 0: no clinical meaning, outside the range of the data</td>
+</tr>
+<tr>
+<td>β₁ (slope)</td>
+<td>Mean change in <em>Y</em> for each unit of <em>X</em></td>
+<td>mmHg that SBP rises for each year</td>
+</tr>
+<tr>
+<td>ε (error or residual)</td>
+<td>What the model does not explain</td>
+<td>Variability between patients of the same age</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Proportion of the variability of <em>Y</em> explained by the model</td>
+<td>Between 0 and 1</td>
+</tr>
+</tbody>
+</table>
+<p>It is estimated by <strong>least squares</strong>: the line that minimises the sum of squared residuals. For β₁ a 95 % CI and a test of $H_0$: β₁ = 0 are calculated. Topic 130 covered correlation; regression also quantifies how much <em>Y</em> changes.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Multiple linear regression</h3><figure><img src="../../figuras/en/tema_270_e2_2.png" alt="Points of SBP against age by sex with two parallel lines from the adjusted model; the distance between them is the coefficient for women." loading="lazy"></figure><p>$$Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_k X_k + \varepsilon$$</p>
+<p>Each coefficient $\beta_j$ is the mean change in <em>Y</em> per unit of $X_j$ <strong>holding the other variables in the model constant</strong>. It is an <strong>adjusted</strong> effect.</p>
+<p><strong>Qualitative</strong> variables enter as indicator variables (0/1). With <code>sexo</code>, the coefficient for «Mujer» (woman) is the mean difference between women and men (the reference category), with the other variables held equal.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Confounding</h3><figure><img src="../../figuras/en/tema_270_e2_3.png" alt="Causal diagram in which age causes SBP and creatinine, and bars of the crude and age-adjusted SBP coefficient." loading="lazy"></figure><p>A variable is a <strong>confounder</strong> if it is associated with the exposure and with the outcome, and is not an intermediate step between them. It distorts the observed association.</p>
+<pre><code>           Age
+         ↙      ↘
+      SBP   ···?···   Creatinine
+</code></pre>
+<p>Sign of confounding: the coefficient of the exposure <strong>changes a lot</strong> when the variable is added to the model (as a guide, by more than 10 %).</p>
+<p>Adjustment only controls the variables that are <strong>measured and included</strong>. There can always be <strong>residual confounding</strong> from unmeasured or poorly measured variables. That is why observational studies, even adjusted ones, do not prove causation. The randomised clinical trial remains the reference: randomisation also balances the factors that have not been measured.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 Conditions of the model</h3><p class="lema">Look at the residuals</p><figure><img src="../../figuras/en/tema_270_residuos.png" alt="Look at the residuals" loading="lazy"></figure><ul class='puntos'><li>A cloud with no pattern: the model is adequate.</li><li>A curve indicates lack of linearity; a funnel, non-constant variance.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>How to check it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearity</td>
+<td>Residuals against fitted values: no curved pattern</td>
+</tr>
+<tr>
+<td>Independence of observations</td>
+<td>From the design</td>
+</tr>
+<tr>
+<td>Constant variance of the residuals (homoscedasticity)</td>
+<td>Residuals against fitted values: no funnel shape</td>
+</tr>
+<tr>
+<td>Normality of the residuals</td>
+<td>Q-Q plot of the residuals (matters little with large <em>n</em>)</td>
+</tr>
+<tr>
+<td>No extreme collinearity between predictors</td>
+<td>Correlation between the predictors</td>
+</tr>
+</tbody>
+</table></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">In the model SBP = 92 + 0.56 · age, what does 0.56 mean?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is the slope.">Mean SBP rises 0.56 mmHg for each year of age</button><button type="button" class="op" data-ok="0" data-fb="The slope is not the correlation.">The correlation between SBP and age is 0.56</button><button type="button" class="op" data-ok="0" data-fb="That interpretation would correspond to R², and it would not be causal either.">56 % of SBP is due to age</button><button type="button" class="op" data-ok="0" data-fb="That would be the intercept, which has no clinical meaning here.">The SBP of a newborn</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 270 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: from the line to the multiple model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: from the line to the multiple model</h2><h3>3.1 Simple regression: SBP and age</h3><p class="colab-cta">▶ In your notebook: <b>3.1 Simple regression: SBP and age</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+
+cohorte = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv&quot;)
+
+simple = smf.ols(&quot;pas_mmHg ~ edad&quot;, data=cohorte).fit()
+b0, b1 = simple.params
+li, ls = simple.conf_int().loc[&quot;edad&quot;]
+print(f&quot;SBP = {b0:.1f} + {b1:.3f} · age&quot;)
+print(f&quot;Slope: {b1:.3f} mmHg per year (95 % CI: {li:.3f} to {ls:.3f}), p = {simple.pvalues[&#x27;edad&#x27;]:.1e}&quot;)
+print(f&quot;Per 10 years: {10 * b1:.1f} mmHg more&quot;)
+print(f&quot;R² = {simple.rsquared:.3f} · n = {int(simple.nobs)}&quot;)</code></pre><pre class="code"><code class="language-python">x = np.linspace(cohorte[&quot;edad&quot;].min(), cohorte[&quot;edad&quot;].max(), 100)
+prediccion = simple.get_prediction(pd.DataFrame({&quot;edad&quot;: x})).summary_frame(alpha=0.05)
+
+plt.figure(figsize=(7, 4.5))
+plt.scatter(cohorte[&quot;edad&quot;], cohorte[&quot;pas_mmHg&quot;], alpha=0.35, s=15)
+plt.plot(x, prediccion[&quot;mean&quot;], color=&quot;firebrick&quot;, label=&quot;Fitted line&quot;)
+plt.fill_between(x, prediccion[&quot;mean_ci_lower&quot;], prediccion[&quot;mean_ci_upper&quot;], color=&quot;firebrick&quot;, alpha=0.25,
+                 label=&quot;95 % CI of the mean&quot;)
+plt.fill_between(x, prediccion[&quot;obs_ci_lower&quot;], prediccion[&quot;obs_ci_upper&quot;], color=&quot;gray&quot;, alpha=0.12,
+                 label=&quot;95 % prediction interval (patients)&quot;)
+plt.xlabel(&quot;Age (years)&quot;)
+plt.ylabel(&quot;SBP (mmHg)&quot;)
+plt.legend()
+plt.show()</code></pre><p>There are two different bands. The <strong>CI of the mean</strong> (narrow) says where the mean SBP of patients of each age lies. The <strong>prediction interval</strong> (wide) says where the SBP of <strong>a particular patient</strong> will lie. Age explains about a quarter of the variability in SBP. It is an important predictor, but a patient's age does not let you guess their blood pressure.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: from the line to the multiple model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: from the line to the multiple model</h2><h3>3.2 Multiple regression: SBP, age, BMI, sex and diabetes</h3><p class="colab-cta">▶ In your notebook: <b>3.2 Multiple regression: SBP, age, BMI, sex and diabetes</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">multiple = smf.ols(&quot;pas_mmHg ~ edad + imc + sexo + diabetes&quot;, data=cohorte).fit()
+tabla = pd.DataFrame({
+    &quot;Coefficient&quot;: multiple.params,
+    &quot;95 % CI low&quot;: multiple.conf_int()[0],
+    &quot;95 % CI high&quot;: multiple.conf_int()[1],
+    &quot;p&quot;: multiple.pvalues,
+}).round(3)
+print(f&quot;n = {int(multiple.nobs)} · R² = {multiple.rsquared:.3f} · adjusted R² = {multiple.rsquared_adj:.3f}&quot;)
+tabla</code></pre><p><strong>Interpreting the coefficients:</strong></p>
+<ul>
+<li><strong>Age:</strong> with BMI, sex and diabetes held equal, each additional year is associated with a mean SBP about 0.55 mmHg higher.</li>
+<li><strong>BMI:</strong> with age, sex and diabetes held equal, each additional kg/m² is associated with about 0.85 mmHg more SBP. That is about 4 mmHg per 5 kg/m².</li>
+<li><strong>Sex and diabetes:</strong> their CIs include 0; with these data there is no evidence of differences in SBP with the other variables held equal.</li>
+</ul>
+<p>Notice that the model is fitted with 380 patients, not 400: those with any missing data are excluded. The <em>n</em> of the model must always be reported.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: from the line to the multiple model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: from the line to the multiple model</h2><h3>3.3 Confounding: SBP and creatinine</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Confounding: SBP and creatinine</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">analiticas = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/analiticas.csv&quot;)
+renal = cohorte.merge(analiticas, on=&quot;id&quot;).dropna(subset=[&quot;creatinina_mg_dl&quot;])
+
+cruda = smf.ols(&quot;creatinina_mg_dl ~ pas_mmHg&quot;, data=renal).fit()
+ajustada = smf.ols(&quot;creatinina_mg_dl ~ pas_mmHg + edad&quot;, data=renal).fit()
+
+for nombre, m in [(&quot;Unadjusted&quot;, cruda), (&quot;Adjusted for age&quot;, ajustada)]:
+    b = m.params[&quot;pas_mmHg&quot;] * 10
+    li, ls = m.conf_int().loc[&quot;pas_mmHg&quot;] * 10
+    print(f&quot;{nombre:&gt;18}: {b:.3f} mg/dL per 10 mmHg (95 % CI: {li:.3f} to {ls:.3f}), p = {m.pvalues[&#x27;pas_mmHg&#x27;]:.3f}&quot;)
+
+cambio = 1 - ajustada.params[&quot;pas_mmHg&quot;] / cruda.params[&quot;pas_mmHg&quot;]
+print(f&quot;The SBP coefficient falls by {cambio:.0%} when adjusting for age&quot;)</code></pre><p>When comparing patients of the same age, the association between SBP and creatinine falls by more than two thirds and is no longer significant. Much of the crude association was due to age: older patients have both higher SBP and higher creatinine. In this cohort, the adjusted association is small. This does <strong>not</strong> prove that hypertension does not damage the kidney (it does, in the long term). It shows that the crude association was not valid as proof.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: from the line to the multiple model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: from the line to the multiple model</h2><h3>3.4 Model diagnostics: the residuals</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Model diagnostics: the residuals</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import scipy.stats as stats
+
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4))
+ejes[0].scatter(multiple.fittedvalues, multiple.resid, alpha=0.4, s=15)
+ejes[0].axhline(0, color=&quot;black&quot;, linestyle=&quot;--&quot;)
+ejes[0].set_xlabel(&quot;SBP fitted by the model (mmHg)&quot;)
+ejes[0].set_ylabel(&quot;Residual (mmHg)&quot;)
+ejes[0].set_title(&quot;Residuals against fitted values&quot;)
+stats.probplot(multiple.resid, plot=ejes[1])
+ejes[1].set_title(&quot;Q-Q plot of the residuals&quot;)
+plt.tight_layout()
+plt.show()</code></pre><p>The residuals are spread evenly around 0, with no curves or funnel shape. In addition, they roughly follow the line of the Q-Q plot: the linear model is adequate.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: from the line to the multiple model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: from the line to the multiple model</h2><h3>3.5 A trap: confounding by indication</h3><p class="colab-cta">▶ In your notebook: <b>3.5 A trap: confounding by indication</b>. Before running, write down what you expect to get.</p><figure><img src="../../figuras/en/tema_270_esquema.png" alt="Diagram: high SBP leads to treatment, not the other way round; a difficult case leads to using the assistant and to a worse course." loading="lazy"></figure><pre class="code"><code class="language-python">indicacion = smf.ols(&quot;pas_mmHg ~ edad + imc + hta_tratada&quot;, data=cohorte).fit()
+b = indicacion.params[&quot;hta_tratada[T.Sí]&quot;]
+li, ls = indicacion.conf_int().loc[&quot;hta_tratada[T.Sí]&quot;]
+print(f&quot;Coefficient of antihypertensive treatment: {b:+.1f} mmHg (95 % CI: {li:.1f} to {ls:.1f})&quot;)</code></pre><p>The model says that treated patients have an SBP <strong>about 17 mmHg higher</strong>. Do antihypertensives raise blood pressure? No: those with high blood pressure are the ones who get treated. The treatment is a <strong>consequence</strong> of high SBP, not its cause. This is <strong>confounding by indication</strong>, the most common bias when evaluating treatments with observational data. That is why a drug's efficacy is demonstrated with randomised trials.</p>
+<p>The same happens when evaluating AI tools with data from the clinical record. If doctors use the assistant more in difficult cases, the cases with the assistant do worse. And that happens even if the assistant does no harm.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: predicting with the model</h3><pre class="code"><code class="language-python">pacientes = pd.DataFrame({&quot;edad&quot;: [45, 70], &quot;imc&quot;: [24, 33], &quot;sexo&quot;: [&quot;Mujer&quot;, &quot;Hombre&quot;], &quot;diabetes&quot;: [&quot;No&quot;, &quot;Sí&quot;]})
+pred = multiple.get_prediction(pacientes).summary_frame(alpha=0.05)
+for i, fila in pacientes.iterrows():
+    print(f&quot;{fila[&#x27;sexo&#x27;]}, aged {fila[&#x27;edad&#x27;]}, BMI {fila[&#x27;imc&#x27;]}, diabetes {fila[&#x27;diabetes&#x27;]}: &quot;
+          f&quot;expected SBP {pred.loc[i, &#x27;mean&#x27;]:.0f} mmHg (95 % prediction interval: &quot;
+          f&quot;{pred.loc[i, &#x27;obs_ci_lower&#x27;]:.0f} to {pred.loc[i, &#x27;obs_ci_upper&#x27;]:.0f})&quot;)</code></pre><p>Predictive models are covered in Topic 290. Their limit can already be seen here: even if the model estimates the mean well, an individual patient can be very far from it.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Interpreting an adjusted coefficient as causal.</strong></p>
+<p><strong>Adjusting for an intermediate variable</strong> on the causal path. For example, adjusting the effect of obesity on events for SBP. This removes part of the effect you want to measure.</p>
+<p><strong>Extrapolating outside the range of the data.</strong> The intercept (age 0) makes no sense.</p>
+<p><strong>Confusing the CI of the mean with the prediction interval.</strong></p>
+<p><strong>Including too many variables for the sample size.</strong> As a guide, at least 10 to 20 observations per predictor.</p>
+<p><strong>Selecting variables by their p-value.</strong> Choose them on clinical grounds, before seeing the data.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: comparing and choosing models</h3><p>A <strong>nested</strong> model is the same model with fewer variables. There are three ways to compare it with the full model:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What it measures</th>
+<th>How it is read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Partial F-test</strong></td>
+<td>whether the removed variables add anything</td>
+<td><em>p</em> &lt; 0.05: the full model is better</td>
+</tr>
+<tr>
+<td><strong>Adjusted R²</strong></td>
+<td>variability explained, penalising each variable</td>
+<td>higher is better</td>
+</tr>
+<tr>
+<td><strong>AIC</strong></td>
+<td>fit penalised for complexity</td>
+<td>lower is better</td>
+</tr>
+</tbody>
+</table>
+<p>Both models must be fitted <strong>with the same patients</strong>. That is why missing values in all the variables must be removed first.</p>
+<p><strong>In the SIMUSTAT materials (in Spanish):</strong> <a href="https://colab.research.google.com/drive/1grLb-PnvbVToKJwhFBmElP4TwH4D4Na5" target="_blank" rel="noopener">Topic 440. Multiple linear regression models</a>, section 4.</p><pre class="code"><code class="language-python">from statsmodels.stats.anova import anova_lm
+
+variables = [&quot;pas_mmHg&quot;, &quot;edad&quot;, &quot;imc&quot;, &quot;sexo&quot;, &quot;diabetes&quot;]
+mismos = cohorte.dropna(subset=variables)
+completo = smf.ols(&quot;pas_mmHg ~ edad + imc + sexo + diabetes&quot;, data=mismos).fit()
+anidado = smf.ols(&quot;pas_mmHg ~ edad + imc + sexo&quot;, data=mismos).fit()
+
+print(anova_lm(anidado, completo).round(3))
+for nombre, m in [(&quot;Nested (no diabetes)&quot;, anidado), (&quot;Full&quot;, completo)]:
+    print(f&quot;{nombre:24} adjusted R² = {m.rsquared_adj:.3f}   AIC = {m.aic:.1f}&quot;)</code></pre><p>If the F-test is not significant and the AIC barely changes, the simpler model is enough. But the final choice is also clinical. A known confounder is kept in the model, even if it is not significant (Topic 280).</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 270 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> interpret the coefficients of four published models and decide which are adjusted.</li>
+<li><strong>Clinical mission (with hints):</strong> estimate the association between BMI and HDL, crude and adjusted for sex, and decide whether there is confounding.</li>
+<li><strong>Challenge mission (with assistant):</strong> ask the assistant for a model of «the effect of antihypertensive treatment» with the cohort data. Detect the confounding by indication and write up why the result is not valid.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q21-0"><p class="qq">In the model SBP = 92 + 0.56 · age, what does 0.56 mean?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is the slope.">Mean SBP rises 0.56 mmHg for each year of age</button><button type="button" class="op" data-ok="0" data-fb="The slope is not the correlation.">The correlation between SBP and age is 0.56</button><button type="button" class="op" data-ok="0" data-fb="That interpretation would correspond to R², and it would not be causal either.">56 % of SBP is due to age</button><button type="button" class="op" data-ok="0" data-fb="That would be the intercept, which has no clinical meaning here.">The SBP of a newborn</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">In a multiple model, the coefficient for BMI is 0.85 mmHg per kg/m². How is it interpreted?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is an adjusted effect.">For each additional kg/m², mean SBP is 0.85 mmHg higher with the other variables in the model held equal</button><button type="button" class="op" data-ok="0" data-fb="It is an observational average association, not an individual causal effect.">Losing 1 kg/m² reduces SBP by 0.85 mmHg in any patient</button><button type="button" class="op" data-ok="0" data-fb="The coefficient is not a proportion explained.">BMI explains 85 % of SBP</button><button type="button" class="op" data-ok="0" data-fb="In a multiple model the coefficient is adjusted.">It is the unadjusted effect of BMI</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">When age is added to the model, the coefficient of SBP on creatinine goes from 0.11 to 0.03. What does this indicate?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the coefficient changes a lot on adjustment.">That age was confounding much of the association between SBP and creatinine</button><button type="button" class="op" data-ok="0" data-fb="Age is a confounder.">That age is a measurement error</button><button type="button" class="op" data-ok="0" data-fb="The coefficient is still positive, though smaller.">That SBP protects the kidney</button><button type="button" class="op" data-ok="0" data-fb="It is the expected result if there is confounding.">That the model is badly fitted</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">Patients receiving statins have more cardiovascular events than those who do not, even after adjusting for age. What is the most likely explanation?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the treatment is a marker of baseline risk.">Confounding by indication: statins are prescribed to the patients at highest risk</button><button type="button" class="op" data-ok="0" data-fb="Randomised trials show the opposite.">Statins cause cardiovascular events</button><button type="button" class="op" data-ok="0" data-fb="The problem is one of design, not size.">The model has too few patients</button><button type="button" class="op" data-ok="0" data-fb="That does not explain the direction of the effect.">The residuals are not normal</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">Which interval do you use to say between what values the SBP of a particular patient will lie, according to the model?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it includes individual variability as well as the uncertainty of the mean.">The prediction interval</button><button type="button" class="op" data-ok="0" data-fb="That interval is for the mean SBP of patients with those characteristics.">The 95 % CI of the mean</button><button type="button" class="op" data-ok="0" data-fb="That interval is for the coefficient.">The 95 % CI of the slope</button><button type="button" class="op" data-ok="0" data-fb="R² is not an interval.">The R²</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>The slope is the mean change in <em>Y</em> per unit of <em>X</em>; R², the proportion of variability explained.</li>
+<li>In multiple regression, each coefficient is adjusted for the other variables in the model.</li>
+<li>Confounding is detected when the coefficient changes a lot on adjustment.</li>
+<li>Adjustment does not remove residual confounding or confounding by indication.</li>
+<li>Check the residuals and always report the <em>n</em> of the model.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple linear regression</td>
+<td>Model that relates a quantitative variable to a predictor by means of a straight line</td>
+</tr>
+<tr>
+<td>Slope (β₁)</td>
+<td>Mean change in the response per unit of the predictor</td>
+</tr>
+<tr>
+<td>Least squares</td>
+<td>Method that estimates the coefficients by minimising the sum of squared residuals</td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>Difference between the observed value and the value fitted by the model</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Proportion of the variability of the response explained by the model</td>
+</tr>
+<tr>
+<td>Multiple linear regression</td>
+<td>Model with several predictors, whose coefficients are adjusted for each other</td>
+</tr>
+<tr>
+<td>Indicator variable</td>
+<td>0/1 variable that represents a category of a qualitative variable</td>
+</tr>
+<tr>
+<td>Confounding</td>
+<td>Distortion of an association by a third variable associated with the exposure and the outcome</td>
+</tr>
+<tr>
+<td>Residual confounding</td>
+<td>Confounding that persists after adjustment, due to unmeasured or poorly measured variables</td>
+</tr>
+<tr>
+<td>Confounding by indication</td>
+<td>Confounding due to treatment being indicated according to the patient's prognosis</td>
+</tr>
+<tr>
+<td>Prediction interval</td>
+<td>Interval for the value of a new individual</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Schneider A, Hommel G, Blettner M. Linear regression analysis: part 14 of a series on evaluation of scientific publications. <em>Dtsch Arztebl Int</em>. 2010;107(44):776-782. doi:<a href="https://doi.org/10.3238/arztebl.2010.0776" target="_blank" rel="noopener">10.3238/arztebl.2010.0776</a></li>
+<li>Kyriacou DN, Lewis RJ. Confounding by indication in clinical research. <em>JAMA</em>. 2016;316(17):1818-1819. doi:<a href="https://doi.org/10.1001/jama.2016.16435" target="_blank" rel="noopener">10.1001/jama.2016.16435</a></li>
+<li>Hernán MA, Robins JM. <em>Causal Inference: What If</em>. Boca Raton: Chapman &amp; Hall/CRC; 2020. Freely available at: <a href="https://miguelhernan.org/whatifbook" target="_blank" rel="noopener">miguelhernan.org/whatifbook</a>.</li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1grLb-PnvbVToKJwhFBmElP4TwH4D4Na5" target="_blank" rel="noopener">Tema 440. Modelos de regresión lineal múltiple</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_blank" rel="noopener">Topic 270 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-270" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=270">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_260.html">← Topic 260</a><a class="btn ghost" href="tema_280.html">→ Topic 280</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

@@ -131,7 +131,7 @@ def main():
     html = sustituye(html, "${esc(t('Unidad {0}', u.u))}", "${esc(t('Módulo {0}', u.u))}")
     html = sustituye(html, '<a href="${x.cuaderno}" target="_blank" rel="noopener">${esc(t(\'Cuaderno de Colab\'))}', '<a href="${txt(x.cuaderno)}" target="_blank" rel="noopener">${esc(t(\'Cuaderno de Colab\'))}')
     html = sustituye(html, """<a href="${videoUrl(x.video)}" target="_blank" rel="noopener">${esc(t('Vídeo'))} ↗</a>""",
-                     """<a href="presentaciones/tema_${String(x.n).padStart(3, '0')}.html" target="_blank" rel="noopener">${esc(t('Presentación'))} ↗</a> · <a href="videos/ver.html?t=${x.n}" target="_blank" rel="noopener">${esc(t('Vídeo'))} ↗</a>""")
+                     """<a href="presentaciones/${LANG === 'es' ? '' : LANG + '/'}tema_${String(x.n).padStart(3, '0')}.html" target="_blank" rel="noopener">${esc(t('Presentación'))} ↗</a> · <a href="videos/ver.html?t=${x.n}" target="_blank" rel="noopener">${esc(t('Vídeo'))} ↗</a>""")
     html = re.sub(r"const REFUERZO = \{.*?\};", "const REFUERZO = refuerzos();", html, count=1)
     html = re.sub(r"const REF_ERR = \{.*?\};",
                   "const REF_ERR = {SyntaxError: 'm20-2', IndentationError: 'm40-2', NameError: 'm20-2', TypeError: 'm20-2', IndexError: 'm40-2', KeyError: 'm20-2'};", html, count=1)

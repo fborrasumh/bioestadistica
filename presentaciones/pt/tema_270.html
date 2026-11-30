@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 270. Modelos de regressão linear simples e múltipla · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 270. Modelos de regressão linear simples e múltipla</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 270</span>Modelos de regressão linear simples e múltipla</h1>
+<p class="mod">Módulo 5. Generalização de conclusões</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 5 faz-se <strong>com o Colab</strong>. Pratica executando e interpretando cada análise.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-270" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Ajustar um modelo de regressão linear simples e interpretar o seu declive, o seu intervalo de confiança e o seu R².</li>
+<li>Ajustar um modelo de regressão linear <strong>múltipla</strong> com variáveis quantitativas e qualitativas, e interpretar cada coeficiente <strong>ajustado</strong> para as restantes.</li>
+<li>Reconhecer o <strong>confundimento</strong> e usar a regressão múltipla para o controlar.</li>
+<li>Verificar as condições do modelo com a análise dos resíduos.</li>
+<li>Reconhecer os limites do ajuste estatístico: confundimento residual e confundimento por indicação.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: da reta ao modelo múltiplo <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_270.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_270.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">PAS e creatinina: ou é a idade?</p><figure><img src="../../figuras/pt/tema_270_confusion.png" alt="PAS e creatinina: ou é a idade?" loading="lazy"></figure><ul class='puntos'><li>Em toda a coorte, mais PAS associa-se a mais creatinina.</li><li>Dentro de cada grupo etário, a relação quase desaparece: a idade confundia a associação.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Na coorte cardiovascular, os doentes com a pressão sistólica mais alta têm também a creatinina mais alta. Um interno interpreta-o como prova de que a hipertensão lesa o rim destes doentes. Propõe intensificar o tratamento anti-hipertensor para proteger a função renal.</p>
+<p>Antes de o aceitar, é preciso perguntar: há <strong>outra variável</strong> que eleve ao mesmo tempo a PAS e a creatinina? A idade é a candidata evidente: com os anos sobe a tensão arterial e diminui a função renal (Tema 130). Se a idade explicar a associação, entre doentes <strong>da mesma idade</strong> a PAS e a creatinina não deveriam estar relacionadas.</p>
+<p>A <strong>regressão linear múltipla</strong> permite fazer essa comparação «em igualdade de idade» e estimar o efeito de cada variável <strong>ajustado</strong> para as restantes.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 A regressão linear simples</h3><p class="lema">A reta de regressão</p><figure><img src="../../figuras/pt/tema_270_recta.png" alt="A reta de regressão" loading="lazy"></figure><ul class='puntos'><li>Declive: mudança média de Y por cada unidade de X.</li><li>Mínimos quadrados: a reta que torna mínima a soma dos resíduos ao quadrado.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>$$Y = \beta_0 + \beta_1 X + \varepsilon$$</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Significado</th>
+<th>Em PAS = β₀ + β₁ · idade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>β₀ (ordenada na origem)</td>
+<td>Valor médio de <em>Y</em> quando <em>X</em> = 0</td>
+<td>PAS aos 0 anos: sem sentido clínico, fora do intervalo dos dados</td>
+</tr>
+<tr>
+<td>β₁ (declive)</td>
+<td>Mudança média de <em>Y</em> por cada unidade de <em>X</em></td>
+<td>mmHg que a PAS aumenta por cada ano</td>
+</tr>
+<tr>
+<td>ε (erro ou resíduo)</td>
+<td>O que o modelo não explica</td>
+<td>Variabilidade entre doentes da mesma idade</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Proporção da variabilidade de <em>Y</em> explicada pelo modelo</td>
+<td>Entre 0 e 1</td>
+</tr>
+</tbody>
+</table>
+<p>Estima-se por <strong>mínimos quadrados</strong>: a reta que torna mínima a soma dos resíduos ao quadrado. Para β₁ calcula-se um IC 95 % e um teste de $H_0$: β₁ = 0. O Tema 130 viu a correlação; a regressão, além disso, quantifica quanto muda <em>Y</em>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 A regressão linear múltipla</h3><figure><img src="../../figuras/pt/tema_270_e2_2.png" alt="Pontos de PAS face à idade por sexo com duas retas paralelas do modelo ajustado; a distância entre elas é o coeficiente de mulher." loading="lazy"></figure><p>$$Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_k X_k + \varepsilon$$</p>
+<p>Cada coeficiente $\beta_j$ é a mudança média de <em>Y</em> por unidade de $X_j$ <strong>mantendo constantes as restantes variáveis do modelo</strong>. É um efeito <strong>ajustado</strong>.</p>
+<p>As variáveis <strong>qualitativas</strong> entram como variáveis indicadoras (0/1). Com <code>sexo</code>, o coeficiente de «Mujer» (mulher) é a diferença média entre mulheres e homens (a categoria de referência), em igualdade das restantes variáveis.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Confundimento</h3><figure><img src="../../figuras/pt/tema_270_e2_3.png" alt="Esquema causal em que a idade causa a PAS e a creatinina, e barras do coeficiente da PAS bruto e ajustado para a idade." loading="lazy"></figure><p>Uma variável é <strong>de confundimento</strong> se estiver associada à exposição e ao resultado, e não for um passo intermédio entre ambas. Distorce a associação observada.</p>
+<pre><code>           Idade
+         ↙      ↘
+      PAS   ···?···   Creatinina
+</code></pre>
+<p>Sinal de confundimento: o coeficiente da exposição <strong>muda muito</strong> ao acrescentar a variável ao modelo (como orientação, mais de 10 %).</p>
+<p>O ajuste só controla as variáveis <strong>medidas e incluídas</strong>. Pode sempre ficar <strong>confundimento residual</strong> por variáveis não medidas ou mal medidas. Por isso os estudos observacionais, mesmo ajustados, não demonstram causalidade. O ensaio clínico aleatorizado continua a ser a referência: a aleatorização distribui por igual também os fatores que não foram medidos.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 Condições do modelo</h3><p class="lema">Olhar para os resíduos</p><figure><img src="../../figuras/pt/tema_270_residuos.png" alt="Olhar para os resíduos" loading="lazy"></figure><ul class='puntos'><li>Uma nuvem sem padrão: o modelo é adequado.</li><li>Uma curva indica falta de linearidade; um funil, variância não constante.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Como verificá-la</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearidade</td>
+<td>Resíduos face aos valores ajustados: sem padrão curvo</td>
+</tr>
+<tr>
+<td>Independência das observações</td>
+<td>Pelo desenho</td>
+</tr>
+<tr>
+<td>Variância constante dos resíduos (homocedasticidade)</td>
+<td>Resíduos face aos ajustados: sem forma de funil</td>
+</tr>
+<tr>
+<td>Normalidade dos resíduos</td>
+<td>Gráfico Q-Q dos resíduos (importa pouco com <em>n</em> grande)</td>
+</tr>
+<tr>
+<td>Sem colinearidade extrema entre preditores</td>
+<td>Correlação entre os preditores</td>
+</tr>
+</tbody>
+</table></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">No modelo PAS = 92 + 0,56 · idade, o que significa 0,56?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é o declive.">A PAS média aumenta 0,56 mmHg por cada ano de idade</button><button type="button" class="op" data-ok="0" data-fb="O declive não é a correlação.">A correlação entre PAS e idade é 0,56</button><button type="button" class="op" data-ok="0" data-fb="Essa interpretação corresponderia ao R², e também não seria causal.">56 % da PAS deve-se à idade</button><button type="button" class="op" data-ok="0" data-fb="Isso seria a ordenada na origem, sem sentido clínico aqui.">A PAS de um recém-nascido</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 270.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da reta ao modelo múltiplo" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da reta ao modelo múltiplo</h2><h3>3.1 Regressão simples: PAS e idade</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Regressão simples: PAS e idade</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+
+cohorte = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv&quot;)
+
+simple = smf.ols(&quot;pas_mmHg ~ edad&quot;, data=cohorte).fit()
+b0, b1 = simple.params
+li, ls = simple.conf_int().loc[&quot;edad&quot;]
+print(f&quot;PAS = {b0:.1f} + {b1:.3f} · idade&quot;)
+print(f&quot;Declive: {b1:.3f} mmHg por ano (IC 95 %: {li:.3f} a {ls:.3f}), p = {simple.pvalues[&#x27;edad&#x27;]:.1e}&quot;)
+print(f&quot;Por cada 10 anos: mais {10 * b1:.1f} mmHg&quot;)
+print(f&quot;R² = {simple.rsquared:.3f} · n = {int(simple.nobs)}&quot;)</code></pre><pre class="code"><code class="language-python">x = np.linspace(cohorte[&quot;edad&quot;].min(), cohorte[&quot;edad&quot;].max(), 100)
+prediccion = simple.get_prediction(pd.DataFrame({&quot;edad&quot;: x})).summary_frame(alpha=0.05)
+
+plt.figure(figsize=(7, 4.5))
+plt.scatter(cohorte[&quot;edad&quot;], cohorte[&quot;pas_mmHg&quot;], alpha=0.35, s=15)
+plt.plot(x, prediccion[&quot;mean&quot;], color=&quot;firebrick&quot;, label=&quot;Reta ajustada&quot;)
+plt.fill_between(x, prediccion[&quot;mean_ci_lower&quot;], prediccion[&quot;mean_ci_upper&quot;], color=&quot;firebrick&quot;, alpha=0.25,
+                 label=&quot;IC 95 % da média&quot;)
+plt.fill_between(x, prediccion[&quot;obs_ci_lower&quot;], prediccion[&quot;obs_ci_upper&quot;], color=&quot;gray&quot;, alpha=0.12,
+                 label=&quot;Intervalo de predição 95 % (doentes)&quot;)
+plt.xlabel(&quot;Idade (anos)&quot;)
+plt.ylabel(&quot;PAS (mmHg)&quot;)
+plt.legend()
+plt.show()</code></pre><p>Há duas faixas diferentes. O <strong>IC da média</strong> (estreito) diz onde está a PAS média dos doentes de cada idade. O <strong>intervalo de predição</strong> (largo) diz onde estará a PAS de <strong>um doente concreto</strong>. A idade explica cerca de um quarto da variabilidade da PAS. É um preditor importante, mas com a idade de um doente não se pode adivinhar a sua pressão.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da reta ao modelo múltiplo" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da reta ao modelo múltiplo</h2><h3>3.2 Regressão múltipla: PAS, idade, IMC, sexo e diabetes</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Regressão múltipla: PAS, idade, IMC, sexo e diabetes</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">multiple = smf.ols(&quot;pas_mmHg ~ edad + imc + sexo + diabetes&quot;, data=cohorte).fit()
+tabla = pd.DataFrame({
+    &quot;Coeficiente&quot;: multiple.params,
+    &quot;IC 95 % inf.&quot;: multiple.conf_int()[0],
+    &quot;IC 95 % sup.&quot;: multiple.conf_int()[1],
+    &quot;p&quot;: multiple.pvalues,
+}).round(3)
+print(f&quot;n = {int(multiple.nobs)} · R² = {multiple.rsquared:.3f} · R² ajustado = {multiple.rsquared_adj:.3f}&quot;)
+tabla</code></pre><p><strong>Interpretação dos coeficientes:</strong></p>
+<ul>
+<li><strong>Idade:</strong> em igualdade de IMC, sexo e diabetes, cada ano a mais associa-se a uma PAS média cerca de 0,55 mmHg maior.</li>
+<li><strong>IMC:</strong> em igualdade de idade, sexo e diabetes, cada kg/m² a mais associa-se a cerca de 0,85 mmHg mais de PAS. São cerca de 4 mmHg por cada 5 kg/m².</li>
+<li><strong>Sexo e diabetes:</strong> os seus IC incluem o 0; com estes dados não há evidência de diferenças de PAS em igualdade das restantes variáveis.</li>
+</ul>
+<p>Repara que o modelo se ajusta com 380 doentes, não com 400: os que têm algum dado em falta são excluídos. É preciso indicar sempre o <em>n</em> do modelo.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da reta ao modelo múltiplo" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da reta ao modelo múltiplo</h2><h3>3.3 Confundimento: PAS e creatinina</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Confundimento: PAS e creatinina</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">analiticas = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/analiticas.csv&quot;)
+renal = cohorte.merge(analiticas, on=&quot;id&quot;).dropna(subset=[&quot;creatinina_mg_dl&quot;])
+
+cruda = smf.ols(&quot;creatinina_mg_dl ~ pas_mmHg&quot;, data=renal).fit()
+ajustada = smf.ols(&quot;creatinina_mg_dl ~ pas_mmHg + edad&quot;, data=renal).fit()
+
+for nombre, m in [(&quot;Sem ajustar&quot;, cruda), (&quot;Ajustado para idade&quot;, ajustada)]:
+    b = m.params[&quot;pas_mmHg&quot;] * 10
+    li, ls = m.conf_int().loc[&quot;pas_mmHg&quot;] * 10
+    print(f&quot;{nombre:&gt;19}: {b:.3f} mg/dL por cada 10 mmHg (IC 95 %: {li:.3f} a {ls:.3f}), p = {m.pvalues[&#x27;pas_mmHg&#x27;]:.3f}&quot;)
+
+cambio = 1 - ajustada.params[&quot;pas_mmHg&quot;] / cruda.params[&quot;pas_mmHg&quot;]
+print(f&quot;O coeficiente da PAS reduz-se {cambio:.0%} ao ajustar para a idade&quot;)</code></pre><p>Ao comparar doentes da mesma idade, a associação entre PAS e creatinina desce mais de dois terços e deixa de ser significativa. Boa parte da associação bruta devia-se à idade: os doentes mais velhos têm ao mesmo tempo a PAS e a creatinina mais altas. Nesta coorte, a associação ajustada é pequena. Isto <strong>não</strong> demonstra que a hipertensão não lese o rim (lesa, a longo prazo). Demonstra que a associação bruta não servia como prova.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da reta ao modelo múltiplo" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da reta ao modelo múltiplo</h2><h3>3.4 Diagnóstico do modelo: os resíduos</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Diagnóstico do modelo: os resíduos</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">import scipy.stats as stats
+
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4))
+ejes[0].scatter(multiple.fittedvalues, multiple.resid, alpha=0.4, s=15)
+ejes[0].axhline(0, color=&quot;black&quot;, linestyle=&quot;--&quot;)
+ejes[0].set_xlabel(&quot;PAS ajustada pelo modelo (mmHg)&quot;)
+ejes[0].set_ylabel(&quot;Resíduo (mmHg)&quot;)
+ejes[0].set_title(&quot;Resíduos face aos ajustados&quot;)
+stats.probplot(multiple.resid, plot=ejes[1])
+ejes[1].set_title(&quot;Gráfico Q-Q dos resíduos&quot;)
+plt.tight_layout()
+plt.show()</code></pre><p>Os resíduos distribuem-se de forma homogénea à volta de 0, sem curvas nem forma de funil. Além disso, seguem aproximadamente a reta do gráfico Q-Q: o modelo linear é adequado.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da reta ao modelo múltiplo" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da reta ao modelo múltiplo</h2><h3>3.5 Uma armadilha: o confundimento por indicação</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Uma armadilha: o confundimento por indicação</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_270_esquema.png" alt="Esquema: a PAS elevada leva ao tratamento, e não o contrário; um caso difícil leva a usar o assistente e a pior evolução." loading="lazy"></figure><pre class="code"><code class="language-python">indicacion = smf.ols(&quot;pas_mmHg ~ edad + imc + hta_tratada&quot;, data=cohorte).fit()
+b = indicacion.params[&quot;hta_tratada[T.Sí]&quot;]
+li, ls = indicacion.conf_int().loc[&quot;hta_tratada[T.Sí]&quot;]
+print(f&quot;Coeficiente do tratamento anti-hipertensor: {b:+.1f} mmHg (IC 95 %: {li:.1f} a {ls:.1f})&quot;)</code></pre><p>O modelo diz que os doentes tratados têm uma PAS <strong>cerca de 17 mmHg maior</strong>. Os anti-hipertensores sobem a pressão? Não: tratam-se os que têm a pressão alta. O tratamento é uma <strong>consequência</strong> da PAS elevada, não a sua causa. É o <strong>confundimento por indicação</strong>, o viés mais frequente ao avaliar tratamentos com dados observacionais. Por isso a eficácia de um fármaco demonstra-se com ensaios aleatorizados.</p>
+<p>O mesmo acontece ao avaliar ferramentas de IA com dados do processo clínico. Se os médicos usarem mais o assistente nos casos difíceis, os casos com assistente evoluem pior. E isso acontece mesmo que o assistente não cause dano.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: prever com o modelo</h3><pre class="code"><code class="language-python">pacientes = pd.DataFrame({&quot;edad&quot;: [45, 70], &quot;imc&quot;: [24, 33], &quot;sexo&quot;: [&quot;Mujer&quot;, &quot;Hombre&quot;], &quot;diabetes&quot;: [&quot;No&quot;, &quot;Sí&quot;]})
+pred = multiple.get_prediction(pacientes).summary_frame(alpha=0.05)
+for i, fila in pacientes.iterrows():
+    print(f&quot;{fila[&#x27;sexo&#x27;]} de {fila[&#x27;edad&#x27;]} anos, IMC {fila[&#x27;imc&#x27;]}, diabetes {fila[&#x27;diabetes&#x27;]}: &quot;
+          f&quot;PAS esperada {pred.loc[i, &#x27;mean&#x27;]:.0f} mmHg (intervalo de predição 95 %: &quot;
+          f&quot;{pred.loc[i, &#x27;obs_ci_lower&#x27;]:.0f} a {pred.loc[i, &#x27;obs_ci_upper&#x27;]:.0f})&quot;)</code></pre><p>Os modelos preditivos tratam-se no Tema 290. Já se vê aqui o seu limite: mesmo que o modelo estime bem a média, um doente individual pode estar muito longe dela.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Interpretar um coeficiente ajustado como causal.</strong></p>
+<p><strong>Ajustar para uma variável intermédia</strong> do caminho causal. Por exemplo, ajustar para a PAS o efeito da obesidade sobre os eventos. Assim elimina-se parte do efeito que se quer medir.</p>
+<p><strong>Extrapolar fora do intervalo dos dados.</strong> A ordenada na origem (idade 0) não faz sentido.</p>
+<p><strong>Confundir o IC da média com o intervalo de predição.</strong></p>
+<p><strong>Incluir demasiadas variáveis para o tamanho amostral.</strong> Como orientação, pelo menos 10 a 20 observações por preditor.</p>
+<p><strong>Selecionar as variáveis pelo seu valor p.</strong> Escolhe-as pelo conhecimento clínico, antes de ver os dados.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: comparar e escolher modelos</h3><p>Um modelo <strong>encaixado</strong> é o mesmo modelo com menos variáveis. Há três formas de o comparar com o modelo completo:</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>O que mede</th>
+<th>Como se lê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Teste F parcial</strong></td>
+<td>se as variáveis retiradas acrescentam algo</td>
+<td><em>p</em> &lt; 0,05: o modelo completo é melhor</td>
+</tr>
+<tr>
+<td><strong>R² ajustado</strong></td>
+<td>variabilidade explicada, penalizando cada variável</td>
+<td>maior é melhor</td>
+</tr>
+<tr>
+<td><strong>AIC</strong></td>
+<td>ajuste penalizado pela complexidade</td>
+<td>menor é melhor</td>
+</tr>
+</tbody>
+</table>
+<p>Os dois modelos devem ser ajustados <strong>com os mesmos doentes</strong>. Por isso, retira antes os valores em falta de todas as variáveis.</p>
+<p><strong>Nos materiais SIMUSTAT (em espanhol):</strong> <a href="https://colab.research.google.com/drive/1grLb-PnvbVToKJwhFBmElP4TwH4D4Na5" target="_blank" rel="noopener">Tema 440. Modelos de regresión lineal múltiple</a>, secção 4.</p><pre class="code"><code class="language-python">from statsmodels.stats.anova import anova_lm
+
+variables = [&quot;pas_mmHg&quot;, &quot;edad&quot;, &quot;imc&quot;, &quot;sexo&quot;, &quot;diabetes&quot;]
+mismos = cohorte.dropna(subset=variables)
+completo = smf.ols(&quot;pas_mmHg ~ edad + imc + sexo + diabetes&quot;, data=mismos).fit()
+anidado = smf.ols(&quot;pas_mmHg ~ edad + imc + sexo&quot;, data=mismos).fit()
+
+print(anova_lm(anidado, completo).round(3))
+for nombre, m in [(&quot;Encaixado (sem diabetes)&quot;, anidado), (&quot;Completo&quot;, completo)]:
+    print(f&quot;{nombre:24} R² ajustado = {m.rsquared_adj:.3f}   AIC = {m.aic:.1f}&quot;)</code></pre><p>Se o teste F não for significativo e o AIC quase não mudar, o modelo mais simples é suficiente. Mas a escolha final é também clínica. Uma variável de confundimento conhecida mantém-se no modelo, mesmo que não seja significativa (Tema 280).</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 270 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> interpretar os coeficientes de quatro modelos publicados e decidir quais são ajustados.</li>
+<li><strong>Missão clínica (com pistas):</strong> estimar a associação entre o IMC e o HDL, bruta e ajustada para o sexo, e decidir se há confundimento.</li>
+<li><strong>Missão desafio (com assistente):</strong> pedir ao assistente um modelo para «o efeito do tratamento anti-hipertensor» com os dados da coorte. Detetar o confundimento por indicação e redigir porque é que o resultado não é válido.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q21-0"><p class="qq">No modelo PAS = 92 + 0,56 · idade, o que significa 0,56?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é o declive.">A PAS média aumenta 0,56 mmHg por cada ano de idade</button><button type="button" class="op" data-ok="0" data-fb="O declive não é a correlação.">A correlação entre PAS e idade é 0,56</button><button type="button" class="op" data-ok="0" data-fb="Essa interpretação corresponderia ao R², e também não seria causal.">56 % da PAS deve-se à idade</button><button type="button" class="op" data-ok="0" data-fb="Isso seria a ordenada na origem, sem sentido clínico aqui.">A PAS de um recém-nascido</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">Num modelo múltiplo, o coeficiente do IMC é 0,85 mmHg por kg/m². Como se interpreta?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é um efeito ajustado.">Por cada kg/m² a mais, a PAS média é 0,85 mmHg maior em igualdade das restantes variáveis do modelo</button><button type="button" class="op" data-ok="0" data-fb="É uma associação média observacional, não um efeito causal individual.">Baixar 1 kg/m² reduz a PAS 0,85 mmHg em qualquer doente</button><button type="button" class="op" data-ok="0" data-fb="O coeficiente não é uma proporção explicada.">O IMC explica 85 % da PAS</button><button type="button" class="op" data-ok="0" data-fb="Num modelo múltiplo o coeficiente está ajustado.">É o efeito sem ajustar do IMC</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">Ao acrescentar a idade ao modelo, o coeficiente da PAS sobre a creatinina passa de 0,11 para 0,03. O que indica?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o coeficiente muda muito ao ajustar.">Que a idade confundia boa parte da associação entre PAS e creatinina</button><button type="button" class="op" data-ok="0" data-fb="A idade é uma variável de confundimento.">Que a idade é um erro de medição</button><button type="button" class="op" data-ok="0" data-fb="O coeficiente continua positivo, embora menor.">Que a PAS protege o rim</button><button type="button" class="op" data-ok="0" data-fb="É o resultado esperável se houver confundimento.">Que o modelo está mal ajustado</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">Os doentes que recebem estatinas têm mais eventos cardiovasculares do que os que não as recebem, mesmo ajustando para a idade. Qual é a explicação mais provável?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o tratamento é um marcador do risco basal.">Confundimento por indicação: as estatinas prescrevem-se aos doentes de maior risco</button><button type="button" class="op" data-ok="0" data-fb="Os ensaios aleatorizados demonstram o contrário.">As estatinas causam eventos cardiovasculares</button><button type="button" class="op" data-ok="0" data-fb="O problema é de desenho, não de tamanho.">O modelo tem poucos doentes</button><button type="button" class="op" data-ok="0" data-fb="Não explica a direção do efeito.">Falta normalidade nos resíduos</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">Que intervalo usas para dizer entre que valores estará a PAS de um doente concreto segundo o modelo?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: inclui a variabilidade individual além da incerteza da média.">O intervalo de predição</button><button type="button" class="op" data-ok="0" data-fb="Esse intervalo é para a PAS média dos doentes com essas características.">O IC 95 % da média</button><button type="button" class="op" data-ok="0" data-fb="Esse intervalo é para o coeficiente.">O IC 95 % do declive</button><button type="button" class="op" data-ok="0" data-fb="O R² não é um intervalo.">O R²</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>O declive é a mudança média de <em>Y</em> por unidade de <em>X</em>; o R², a proporção de variabilidade explicada.</li>
+<li>Na regressão múltipla, cada coeficiente está ajustado para as restantes variáveis do modelo.</li>
+<li>O confundimento deteta-se quando o coeficiente muda muito ao ajustar.</li>
+<li>O ajuste não elimina o confundimento residual nem o confundimento por indicação.</li>
+<li>Verifica os resíduos e indica sempre o <em>n</em> do modelo.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regressão linear simples</td>
+<td>Modelo que relaciona uma variável quantitativa com um preditor através de uma reta</td>
+</tr>
+<tr>
+<td>Declive (β₁)</td>
+<td>Mudança média da resposta por unidade do preditor</td>
+</tr>
+<tr>
+<td>Mínimos quadrados</td>
+<td>Método que estima os coeficientes minimizando a soma dos resíduos ao quadrado</td>
+</tr>
+<tr>
+<td>Resíduo</td>
+<td>Diferença entre o valor observado e o valor ajustado pelo modelo</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Proporção da variabilidade da resposta explicada pelo modelo</td>
+</tr>
+<tr>
+<td>Regressão linear múltipla</td>
+<td>Modelo com vários preditores, cujos coeficientes estão ajustados entre si</td>
+</tr>
+<tr>
+<td>Variável indicadora</td>
+<td>Variável 0/1 que representa uma categoria de uma variável qualitativa</td>
+</tr>
+<tr>
+<td>Confundimento</td>
+<td>Distorção de uma associação por uma terceira variável associada à exposição e ao resultado</td>
+</tr>
+<tr>
+<td>Confundimento residual</td>
+<td>Confundimento que persiste depois do ajuste, por variáveis não medidas ou mal medidas</td>
+</tr>
+<tr>
+<td>Confundimento por indicação</td>
+<td>Confundimento devido a o tratamento ser indicado segundo o prognóstico do doente</td>
+</tr>
+<tr>
+<td>Intervalo de predição</td>
+<td>Intervalo para o valor de um indivíduo novo</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Schneider A, Hommel G, Blettner M. Linear regression analysis: part 14 of a series on evaluation of scientific publications. <em>Dtsch Arztebl Int</em>. 2010;107(44):776-782. doi:<a href="https://doi.org/10.3238/arztebl.2010.0776" target="_blank" rel="noopener">10.3238/arztebl.2010.0776</a></li>
+<li>Kyriacou DN, Lewis RJ. Confounding by indication in clinical research. <em>JAMA</em>. 2016;316(17):1818-1819. doi:<a href="https://doi.org/10.1001/jama.2016.16435" target="_blank" rel="noopener">10.1001/jama.2016.16435</a></li>
+<li>Hernán MA, Robins JM. <em>Causal Inference: What If</em>. Boca Raton: Chapman &amp; Hall/CRC; 2020. Disponível gratuitamente em: <a href="https://miguelhernan.org/whatifbook" target="_blank" rel="noopener">miguelhernan.org/whatifbook</a>.</li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1grLb-PnvbVToKJwhFBmElP4TwH4D4Na5" target="_blank" rel="noopener">Tema 440. Modelos de regresión lineal múltiple</a>. Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_blank" rel="noopener">Caderno do Tema 270 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-270" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=270">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_260.html">← Tema 260</a><a class="btn ghost" href="tema_280.html">→ Tema 280</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

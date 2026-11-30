@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 80. Fundamentos dos modelos de linguagem de grande dimensão: funcionamento, limitações e uso seguro através de API · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 80. Fundamentos dos modelos de linguagem de grande dimensão: funcionamento, limitações e uso seguro através de API</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 80</span>Fundamentos dos modelos de linguagem de grande dimensão: funcionamento, limitações e uso seguro através de API</h1>
+<p class="mod">Módulo 2. Programando com IA</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_080_Modelos_de_lenguaje_funcionamiento_limitaciones_y_API.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-80" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Explicar como um modelo de linguagem de grande dimensão (LLM) gera texto: tokens e previsão probabilística da palavra seguinte.</li>
+<li>Descrever o efeito da <strong>temperatura</strong> sobre as respostas.</li>
+<li>Identificar as principais limitações dos LLM: alucinações, data de corte, variabilidade e enviesamentos.</li>
+<li>Enviar um pedido a um modelo através da sua <strong>API</strong> a partir do Python, com a chave guardada nos Secrets.</li>
+<li>Pedir uma resposta em formato JSON e verificá-la antes de a usar.</li>
+<li>Calcular o consumo de tokens de um pedido.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: da probabilidade à API <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_080.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_080.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Cinco referências com DOI… e duas não existem</p><figure><img src="../../figuras/pt/tema_080_referencias.png" alt="Cinco referências com DOI… e duas não existem" loading="lazy"></figure><ul class='puntos'><li>O modelo gera o texto <b>mais provável</b>; uma referência plausível é-o, exista ou não.</li><li>Tudo o que um modelo de linguagem afirma é verificado na fonte.</li></ul><p class="pregunta"><b>Pergunta para a turma:</b> Como verificariam em dois minutos se uma referência existe?</p></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Um estudante do sexto ano prepara uma sessão clínica sobre o tratamento da hiponatremia. Pede a um assistente de IA «as cinco referências mais importantes, com o seu DOI». O assistente responde de imediato com cinco artigos bem formatados: autores, revista, ano, volume e DOI.</p>
+<p>Ao procurá-los, dois não existem. Os autores são reais, as revistas também, mas esses artigos nunca foram publicados. Um terceiro existe, mas não diz o que o assistente afirma.</p>
+<p>O assistente não «mentiu». Fez exatamente aquilo para que foi construído: <strong>gerar o texto mais provável</strong> depois da pergunta. Uma referência bibliográfica plausível é um texto muito provável, exista ou não. Entender como funciona um modelo de linguagem é a melhor proteção contra os seus erros.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Como um LLM gera texto</h3><p class="lema">Um LLM prevê a palavra seguinte</p><figure><img src="../../figuras/pt/tema_080_siguiente.png" alt="Um LLM prevê a palavra seguinte" loading="lazy"></figure><ul class='puntos'><li>O modelo atribui uma probabilidade a cada palavra possível e escolhe uma.</li><li>Repete o processo palavra a palavra: não consulta uma base de dados de factos.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Um <strong>modelo de linguagem de grande dimensão</strong> (LLM, <em>large language model</em>) é uma rede neuronal treinada com enormes quantidades de texto. A sua tarefa parece simples: <strong>prever o fragmento de texto seguinte</strong>.</p>
+<ol>
+<li>O texto divide-se em <strong>tokens</strong>: palavras, partes de palavras ou sinais. Em português, uma palavra equivale em média a pouco mais de um token.</li>
+<li>Para cada posição, o modelo calcula uma <strong>distribuição de probabilidade</strong> sobre todos os tokens possíveis.</li>
+<li><strong>Escolhe-se</strong> um token segundo essas probabilidades, acrescenta-se ao texto e repete-se o processo.</li>
+</ol>
+<p>Assim, depois de «O doente refere dor torácica de características…», o token «opressivas» terá uma probabilidade alta, e «azuis», uma muito baixa. O modelo não consulta uma base de dados nem verifica factos: <strong>gera o provável</strong>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 A temperatura</h3><p class="lema">A temperatura reparte a probabilidade</p><ul class='puntos'><li>Temperatura baixa: quase sempre a palavra mais provável (respostas estáveis).</li><li>Temperatura alta: mais variedade e mais risco de incoerências.</li><li>Nenhuma temperatura garante que a resposta seja verdadeira.</li></ul><figure><img src="../../figuras/pt/tema_080_e2_2.png" alt="Três gráficos de barras com a probabilidade de cinco tokens a temperatura 0,2, 1 e 2: com mais temperatura, os tokens pouco prováveis ganham peso." loading="lazy"></figure></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>A <strong>temperatura</strong> controla como se escolhe o token seguinte:</p>
+<table>
+<thead>
+<tr>
+<th>Temperatura</th>
+<th>Efeito</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baixa (próxima de 0)</td>
+<td>Escolhe quase sempre o token mais provável: respostas estáveis e repetitivas</td>
+<td>Extrair dados, classificar, gerar código</td>
+</tr>
+<tr>
+<td>Média (cerca de 1)</td>
+<td>Respeita as probabilidades do modelo</td>
+<td>Uso geral</td>
+</tr>
+<tr>
+<td>Alta (maior que 1)</td>
+<td>Dá mais oportunidades a tokens pouco prováveis: mais variedade e mais erros</td>
+<td>Gerar ideias</td>
+</tr>
+</tbody>
+</table>
+<p>Por isso <strong>a mesma pergunta pode receber respostas diferentes</strong>. No Tema 190 mediremos essa variabilidade com métodos estatísticos.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Limitações</h3><figure><img src="../../figuras/pt/tema_080_esquema.png" alt="Seis limitações (alucinação, data de corte, variabilidade, enviesamentos, complacência, cálculo pouco fiável) levam a uma regra: toda a resposta é verificada." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Limitação</th>
+<th>O que significa</th>
+<th>Exemplo clínico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alucinação</strong></td>
+<td>Gera informação falsa com aspeto convincente</td>
+<td>Referências, doses ou estudos inexistentes</td>
+</tr>
+<tr>
+<td><strong>Data de corte</strong></td>
+<td>Só conhece o que estava nos seus dados de treino</td>
+<td>Desconhece uma diretriz clínica publicada depois</td>
+</tr>
+<tr>
+<td><strong>Variabilidade</strong></td>
+<td>A mesma pergunta dá respostas diferentes</td>
+<td>Duas explicações contraditórias de um teste</td>
+</tr>
+<tr>
+<td><strong>Enviesamentos</strong></td>
+<td>Reproduz os enviesamentos dos textos com que foi treinado</td>
+<td>Pior desempenho em populações sub-representadas</td>
+</tr>
+<tr>
+<td><strong>Complacência</strong></td>
+<td>Tende a dar razão a quem pergunta</td>
+<td>Confirma um diagnóstico errado sugerido na pergunta</td>
+</tr>
+<tr>
+<td><strong>Cálculo pouco fiável</strong></td>
+<td>Prevê texto, não calcula</td>
+<td>Erros em operações com vários passos</td>
+</tr>
+</tbody>
+</table>
+<p>A regra da unidade curricular deriva de tudo isto: <strong>toda a resposta é verificada</strong>.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 O que é uma API</h3><p class="lema">Uma API: o teu código fala com o modelo</p><figure><img src="../../figuras/pt/tema_080_api.png" alt="Uma API: o teu código fala com o modelo" loading="lazy"></figure><ul class='puntos'><li>O teu programa envia um pedido (prompt + chave) e recebe a resposta em JSON.</li><li>Cada chamada custa dinheiro ou quota, e o que envias sai do teu computador: nunca dados de doentes.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Uma <strong>API</strong> (<em>application programming interface</em>) permite que um programa use um serviço de outro. Usar um LLM pela sua API consiste em:</p>
+<ol>
+<li>Enviar um <strong>pedido</strong> com a pergunta (<em>prompt</em>), o modelo escolhido e parâmetros como a temperatura.</li>
+<li>Identificar-se com a <strong>chave de acesso</strong> (API key).</li>
+<li>Receber uma <strong>resposta</strong> em JSON (Tema 70) com o texto gerado e o número de tokens consumidos.</li>
+</ol>
+<p>O custo mede-se em <strong>tokens</strong> de entrada (a pergunta) e de saída (a resposta). No nível gratuito não se paga, mas há um limite de pedidos por minuto e por dia.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">O que faz um modelo de linguagem ao gerar uma resposta?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: gera o texto mais provável dado o anterior.">Escolhe, token a token, uma continuação segundo a sua probabilidade</button><button type="button" class="op" data-ok="0" data-fb="Não consulta bases de dados: gera texto a partir do que aprendeu.">Procura a resposta numa base de dados médica</button><button type="button" class="op" data-ok="0" data-fb="Não verifica factos; por isso pode alucinar.">Raciocina como um médico e verifica os factos</button><button type="button" class="op" data-ok="0" data-fb="Gera texto novo a partir de padrões aprendidos.">Copia literalmente textos do seu treino</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 80.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_080_Modelos_de_lenguaje_funcionamiento_limitaciones_y_API.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da probabilidade à API" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da probabilidade à API</h2><h3>3.1 Um modelo de brincar: escolher a palavra seguinte</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Um modelo de brincar: escolher a palavra seguinte</b>. Antes de executar, escreve o que esperas obter.</p><p>Simulamos as pontuações que um modelo poderia atribuir a cinco continuações possíveis de «O doente refere dor torácica de características…». A função <strong>softmax</strong> converte as pontuações em probabilidades, e a temperatura divide-as antes.</p><pre class="code"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+candidatos = [&quot;opressivas&quot;, &quot;lancinantes&quot;, &quot;pleuríticas&quot;, &quot;mecânicas&quot;, &quot;azuis&quot;]
+puntuaciones = np.array([4.0, 2.5, 2.0, 1.5, -2.0])
+
+
+def probabilidades(puntuaciones, temperatura):
+    &quot;&quot;&quot;Softmax com temperatura: converte pontuações em probabilidades.&quot;&quot;&quot;
+    z = puntuaciones / temperatura
+    exp_z = np.exp(z - z.max())
+    return exp_z / exp_z.sum()
+
+
+fig, ejes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)
+for eje, t in zip(ejes, [0.2, 1.0, 2.0]):
+    eje.bar(candidatos, probabilidades(puntuaciones, t), color=&quot;steelblue&quot;)
+    eje.set_title(f&quot;Temperatura {t}&quot;)
+    eje.tick_params(axis=&quot;x&quot;, rotation=45)
+ejes[0].set_ylabel(&quot;Probabilidade&quot;)
+plt.tight_layout()
+plt.show()</code></pre><p>Com temperatura 0,2, «opressivas» açambarca quase toda a probabilidade. Com temperatura 2, até «azuis» tem alguma possibilidade. Geramos 10 continuações com cada temperatura:</p><pre class="code"><code class="language-python">rng = np.random.default_rng(seed=80)
+for t in [0.2, 1.0, 2.0]:
+    elegidas = rng.choice(candidatos, size=10, p=probabilidades(puntuaciones, t))
+    print(f&quot;T = {t}: {&#x27;, &#x27;.join(elegidas)}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da probabilidade à API" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da probabilidade à API</h2><h3>3.2 Preparar a ligação à API</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Preparar a ligação à API</b>. Antes de executar, escreve o que esperas obter.</p><p>Usaremos a API do <strong>Google Gemini</strong> com a biblioteca oficial <code>google-genai</code>. A célula lê a chave dos Secrets <strong>sem a mostrar</strong>. Sem chave, o resto do caderno usará respostas de exemplo.</p>
+<p>O nome do modelo muda com o tempo. Se o pedido falhar porque o modelo não existe, executa a célula de aprofundamento «Ver os modelos disponíveis». Depois, muda a variável <code>MODELO</code>.</p><pre class="code"><code class="language-python">%pip install -q google-genai
+
+MODELO = &quot;gemini-2.5-flash&quot;
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get(&quot;GEMINI_API_KEY&quot;))
+    print(&quot;Ligação preparada com o modelo&quot;, MODELO)
+except Exception as error:
+    cliente = None
+    print(&quot;Sem chave ou fora do Colab: serão usadas respostas de exemplo.&quot;, type(error).__name__)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da probabilidade à API" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da probabilidade à API</h2><h3>3.3 Uma função para perguntar</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Uma função para perguntar</b>. Antes de executar, escreve o que esperas obter.</p><p>Encapsulamos o pedido numa função (Tema 50). Devolve o texto e o número de tokens consumidos.</p><pre class="code"><code class="language-python">def preguntar(prompt, temperatura=0.2):
+    &quot;&quot;&quot;Envia um prompt ao modelo e devolve (texto, tokens_entrada, tokens_saída).&quot;&quot;&quot;
+    if cliente is None:
+        return (&quot;[Sem chave configurada: aqui apareceria a resposta do modelo]&quot;,
+                len(prompt.split()), 0)
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    uso = respuesta.usage_metadata
+    return respuesta.text, uso.prompt_token_count, uso.candidates_token_count
+
+
+texto, entrada, salida = preguntar(
+    &quot;Explica em duas frases como se calcula a pressão arterial média a partir da &quot;
+    &quot;pressão sistólica e da diastólica.&quot;
+)
+print(texto)
+print(f&quot;\nTokens: {entrada} de entrada e {salida} de saída&quot;)</code></pre><p><strong>Verifica:</strong> a fórmula que o modelo dá coincide com a do Tema 10? Verifica-o sempre.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da probabilidade à API" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da probabilidade à API</h2><h3>3.4 Pedir uma resposta em JSON e verificá-la</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Pedir uma resposta em JSON e verificá-la</b>. Antes de executar, escreve o que esperas obter.</p><p>Para usar a resposta num programa, pede-se num formato estruturado. Depois <strong>verifica-se</strong> com um caso de resultado conhecido, como no Tema 50. Aqui pedimos uma classificação cujo resultado sabemos de antemão.</p><pre class="code"><code class="language-python">import json
+
+prompt = (
+    &quot;Classifica a pressão arterial 148/92 mmHg segundo a diretriz ESH 2023. &quot;
+    &#x27;Responde só com um JSON com as chaves &quot;categoria&quot; e &quot;motivo&quot;, sem texto adicional.&#x27;
+)
+
+if cliente is None:
+    texto = &#x27;{&quot;categoria&quot;: &quot;hipertensão grau 1&quot;, &quot;motivo&quot;: &quot;PAS 140-159 ou PAD 90-99&quot;}&#x27;
+else:
+    texto, _, _ = preguntar(prompt, temperatura=0)
+
+texto = texto.strip().removeprefix(&quot;```json&quot;).removesuffix(&quot;```&quot;).strip()
+datos = json.loads(texto)
+print(datos)
+
+assert &quot;grau 1&quot; in datos[&quot;categoria&quot;].lower(), &quot;A classificação não coincide com a diretriz&quot;
+print(&quot;Resposta verificada&quot;)</code></pre><p>As duas linhas <code>removeprefix</code>/<code>removesuffix</code> limpam um costume de muitos modelos: embrulhar o JSON em marcas de código.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da probabilidade à API" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da probabilidade à API</h2><h3>3.5 A mesma pergunta, várias respostas</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 A mesma pergunta, várias respostas</b>. Antes de executar, escreve o que esperas obter.</p><p>Com temperatura alta, repetimos cinco vezes a mesma pergunta. Sem chave, simulam-se respostas para mostrar o efeito.</p><pre class="code"><code class="language-python">pregunta = &quot;Numa só palavra, qual é o sintoma mais frequente da insuficiência cardíaca?&quot;
+
+for intento in range(1, 6):
+    if cliente is None:
+        texto = rng.choice([&quot;Dispneia&quot;, &quot;Dispneia&quot;, &quot;Dispneia&quot;, &quot;Fadiga&quot;, &quot;Edemas&quot;])
+    else:
+        texto, _, _ = preguntar(pregunta, temperatura=1.5)
+    print(f&quot;Tentativa {intento}: {texto.strip()}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: da probabilidade à API" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: da probabilidade à API</h2><h3>3.6 Detetar uma alucinação</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 Detetar uma alucinação</b>. Antes de executar, escreve o que esperas obter.</p><p>Pede ao modelo referências bibliográficas e <strong>verifica cada uma</strong>: procura o DOI em <a href="https://doi.org" target="_blank" rel="noopener">doi.org</a> ou o título no PubMed. Anota quantas existem e dizem o que o modelo afirma.</p><pre class="code"><code class="language-python">texto, _, _ = preguntar(
+    &quot;Dá-me três referências bibliográficas, com o seu DOI, sobre a equação CKD-EPI 2021 &quot;
+    &quot;para estimar a taxa de filtração glomerular.&quot;,
+    temperatura=0.7,
+)
+print(texto)
+print(&quot;\n→ Verifica cada DOI em https://doi.org antes de usar qualquer referência.&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: ver os modelos disponíveis</h3><pre class="code"><code class="language-python">if cliente is not None:
+    for modelo in cliente.models.list():
+        if &quot;gemini&quot; in modelo.name:
+            print(modelo.name)
+else:
+    print(&quot;Precisas de uma chave configurada para listar os modelos.&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: o mesmo pedido com a OpenAI</h3><p>Se tiveres uma chave da OpenAI guardada como <code>OPENAI_API_KEY</code>, o pedido equivalente é este. Verifica na documentação da OpenAI o nome dos modelos disponíveis.</p><pre class="code"><code class="language-python">%pip install -q openai
+
+try:
+    from openai import OpenAI
+    cliente_openai = OpenAI(api_key=userdata.get(&quot;OPENAI_API_KEY&quot;))
+    respuesta = cliente_openai.responses.create(
+        model=&quot;gpt-4.1-mini&quot;,
+        input=&quot;Explica numa frase o que é a pressão arterial média.&quot;,
+    )
+    print(respuesta.output_text)
+except Exception as error:
+    print(&quot;Não foi possível usar a OpenAI:&quot;, type(error).__name__)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: boas práticas para escrever um prompt</h3><table>
+<thead>
+<tr>
+<th>Prática</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dar contexto e papel</td>
+<td>«És professor de bioestatística de uma licenciatura em Medicina…»</td>
+</tr>
+<tr>
+<td>Ser específico</td>
+<td>«Em três frases», «para estudantes do segundo ano»</td>
+</tr>
+<tr>
+<td>Pedir o formato</td>
+<td>«Responde em JSON com as chaves…»</td>
+</tr>
+<tr>
+<td>Pedir o raciocínio</td>
+<td>«Explica cada passo do cálculo»</td>
+</tr>
+<tr>
+<td>Pedir que reconheça os seus limites</td>
+<td>«Se não tiveres a certeza, di-lo»</td>
+</tr>
+<tr>
+<td>Não sugerir a resposta</td>
+<td>Evitar «Não é verdade que é uma pneumonia?»</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Escrever a chave no código</strong> em vez de a ler dos Secrets.</p>
+<p><strong>Confiar na resposta sem a verificar</strong>, sobretudo em números, doses e referências.</p>
+<p><strong>Enviar dados de doentes</strong>, mesmo que pareçam anónimos: idade, data e um diagnóstico raro podem bastar para identificar uma pessoa.</p>
+<p><strong>Ignorar os limites do nível gratuito:</strong> se forem ultrapassados, a API devolve um erro de quota (código 429). Basta esperar.</p>
+<p><strong>Usar um modelo retirado:</strong> os nomes dos modelos mudam; consulta a lista de modelos disponíveis.</p>
+<p><strong>Analisar o JSON sem o limpar</strong> quando o modelo o embrulha em marcas de código.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 80 da app Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> prever o efeito da temperatura sobre distribuições de probabilidade de brincar.</li>
+<li><strong>Missão clínica (com pistas):</strong> pedir ao modelo que classifique cinco valores de IMC em JSON. Verificar cada classificação com a função do Tema 50.</li>
+<li><strong>Missão desafio (com assistente):</strong> pedir três referências sobre um tema clínico, verificar cada DOI e calcular a proporção de referências corretas.</li>
+</ol>
+<p>No fim, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q23-0"><p class="qq">O que faz um modelo de linguagem ao gerar uma resposta?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: gera o texto mais provável dado o anterior.">Escolhe, token a token, uma continuação segundo a sua probabilidade</button><button type="button" class="op" data-ok="0" data-fb="Não consulta bases de dados: gera texto a partir do que aprendeu.">Procura a resposta numa base de dados médica</button><button type="button" class="op" data-ok="0" data-fb="Não verifica factos; por isso pode alucinar.">Raciocina como um médico e verifica os factos</button><button type="button" class="op" data-ok="0" data-fb="Gera texto novo a partir de padrões aprendidos.">Copia literalmente textos do seu treino</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">Queres que o modelo extraia dados de um texto sempre da mesma forma. Que temperatura convém?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: favorece a opção mais provável e dá respostas estáveis.">Baixa, próxima de 0</button><button type="button" class="op" data-ok="0" data-fb="Uma temperatura alta aumenta a variedade e os erros.">Alta, maior que 1</button><button type="button" class="op" data-ok="0" data-fb="A temperatura muda a forma como se escolhe cada token.">Tanto faz: a temperatura não afeta a resposta</button><button type="button" class="op" data-ok="0" data-fb="A temperatura é um valor positivo.">Temperatura negativa</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">Um modelo dá-te uma referência com um DOI que não existe. Como se chama este fenómeno?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: informação falsa com aspeto convincente.">Alucinação</button><button type="button" class="op" data-ok="0" data-fb="A data de corte explica que desconheça o recente, não que invente.">Data de corte</button><button type="button" class="op" data-ok="0" data-fb="É um conceito dos ensaios clínicos (Tema 60).">Enviesamento de atribuição</button><button type="button" class="op" data-ok="0" data-fb="É um erro da API por excesso de pedidos.">Erro de quota</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">Onde deve estar a chave de acesso ao usar a API a partir do Colab?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: assim nunca aparece no código nem no ecrã.">No painel Secrets, lida com userdata.get()</button><button type="button" class="op" data-ok="0" data-fb="Qualquer pessoa que visse o caderno veria a chave.">Numa variável no início do caderno</button><button type="button" class="op" data-ok="0" data-fb="A chave nunca se envia como texto da pergunta.">Dentro do prompt</button><button type="button" class="op" data-ok="0" data-fb="Ficaria exposta ao partilhar o ficheiro.">Num ficheiro CSV junto aos dados</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">Um pedido consome 120 tokens de entrada e 380 de saída. Quantos tokens consome no total?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o consumo é a soma da entrada e da saída.">500</button><button type="button" class="op" data-ok="0" data-fb="Também contam os tokens de entrada.">380</button><button type="button" class="op" data-ok="0" data-fb="Não se subtraem: somam-se.">260</button><button type="button" class="op" data-ok="0" data-fb="Também contam os tokens de saída.">120</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Um LLM gera texto prevendo, token a token, a continuação mais provável; não verifica factos.</li>
+<li>A temperatura regula a variabilidade: baixa para tarefas que exigem estabilidade.</li>
+<li>Alucinações, data de corte, variabilidade, enviesamentos e complacência obrigam a verificar toda a resposta.</li>
+<li>A API usa-se com a chave guardada nos Secrets; a resposta chega em JSON com o texto e os tokens consumidos.</li>
+<li>Uma resposta em JSON verifica-se com casos conhecidos antes de ser usada.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>Modelo de linguagem de grande dimensão, treinado para prever texto</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Fragmento de texto com que o modelo trabalha</td>
+</tr>
+<tr>
+<td><em>Prompt</em></td>
+<td>Instrução ou pergunta que se envia ao modelo</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>Parâmetro que regula a aleatoriedade na escolha de tokens</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>Função que converte pontuações em probabilidades que somam 1</td>
+</tr>
+<tr>
+<td>Alucinação</td>
+<td>Informação falsa gerada com aparência verosímil</td>
+</tr>
+<tr>
+<td>Data de corte</td>
+<td>Data até à qual chegam os dados de treino do modelo</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Interface que permite a um programa usar um serviço externo</td>
+</tr>
+<tr>
+<td>Quota</td>
+<td>Limite de pedidos ou tokens permitidos num período</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Documentação da API do Gemini</a></li>
+<li><a href="https://platform.openai.com/docs" target="_blank" rel="noopener">Documentação da API da OpenAI</a></li>
+<li>Thirunavukarasu AJ, <em>et al.</em> Large language models in medicine. <em>Nat Med</em>. 2023;29(8):1930-1940. doi:<a href="https://doi.org/10.1038/s41591-023-02448-8" target="_blank" rel="noopener">10.1038/s41591-023-02448-8</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_080_Modelos_de_lenguaje_funcionamiento_limitaciones_y_API.ipynb" target="_blank" rel="noopener">Caderno do Tema 80 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-80" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=80">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_070.html">← Tema 70</a><a class="btn ghost" href="tema_090.html">→ Tema 90</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

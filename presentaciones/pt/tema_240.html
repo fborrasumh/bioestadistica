@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 240. Análise de dados emparelhados e de concordância: teste de McNemar e índice kappa de Cohen · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 240. Análise de dados emparelhados e de concordância: teste de McNemar e índice kappa de Cohen</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 240</span>Análise de dados emparelhados e de concordância: teste de McNemar e índice kappa de Cohen</h1>
+<p class="mod">Módulo 5. Generalização de conclusões</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 5 faz-se <strong>com o Colab</strong>. Pratica executando e interpretando cada análise.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_240_Datos_apareados_y_concordancia_McNemar_y_kappa_de_Cohen.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-240" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Reconhecer quando duas proporções provêm de dados <strong>emparelhados</strong> (os mesmos doentes, as mesmas perguntas ou pares emparelhados).</li>
+<li>Aplicar e interpretar o <strong>teste de McNemar</strong> para comparar duas proporções emparelhadas.</li>
+<li>Distinguir <strong>associação</strong>, <strong>acordo</strong> e <strong>concordância para lá do acaso</strong>.</li>
+<li>Calcular e interpretar o <strong>índice kappa de Cohen</strong> e a sua versão ponderada para escalas ordinais.</li>
+<li>Reconhecer as limitações do kappa quando a prevalência é extrema.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: McNemar e kappa <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_240.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_240.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Dois modelos de IA, os mesmos 200 casos</p><figure><img src="../../figuras/pt/tema_240_caso.png" alt="Dois modelos de IA, os mesmos 200 casos" loading="lazy"></figure><ul class='puntos'><li>Os casos em que os dois acertam (ou falham) não dizem qual é melhor.</li><li>McNemar só compara os <b>pares discordantes</b>: 22 face a 8.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>O serviço de Urgência avalia um assistente de IA que propõe o nível de triagem a partir do motivo de consulta e dos sinais vitais. Colocam-se duas perguntas:</p>
+<ol>
+<li><strong>O modelo novo é melhor do que o anterior?</strong> Os dois são testados com <strong>os mesmos 200 casos</strong> clínicos, dos quais se conhece a triagem correta estabelecida por um painel de peritos. O novo acerta 81 % e o anterior 74 %.</li>
+<li><strong>O assistente coincide com a enfermeira de triagem?</strong> Em 150 doentes reais, os dois atribuem um nível de prioridade. Coincidem em 78 % dos casos.</li>
+</ol>
+<p>A primeira pergunta não se responde com o teste <em>z</em> de duas proporções independentes (Tema 220). <strong>Os casos são os mesmos</strong>: é preciso usar o teste de McNemar. A segunda não é uma comparação, mas uma medida de <strong>concordância</strong>. Uma coincidência de 78 % pode ser menos do que parece se grande parte se dever ao acaso. Para isso existe o índice kappa.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Dados emparelhados</h3><figure><img src="../../figuras/pt/tema_240_e2_1.png" alt="Dois gráficos de pontos: grupos independentes face a dados emparelhados, onde uma linha une cada doente consigo próprio." loading="lazy"></figure><p>Os dados são emparelhados quando cada observação de um grupo tem um par natural no outro:</p>
+<ul>
+<li>O mesmo doente <strong>antes e depois</strong> de uma intervenção.</li>
+<li>Dois testes diagnósticos aplicados aos <strong>mesmos</strong> doentes.</li>
+<li>Dois modelos de IA avaliados com as <strong>mesmas</strong> perguntas.</li>
+<li>Casos e controlos <strong>emparelhados</strong> por idade e sexo.</li>
+</ul>
+<p>Analisá-los como independentes desperdiça informação e dá resultados incorretos.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 O teste de McNemar</h3><figure><img src="../../figuras/pt/tema_240_esquema.png" alt="Tabela de pares: a e d não informam; McNemar usa só b e c." loading="lazy"></figure><p>Com dois resultados binários emparelhados, a tabela constrói-se com os <strong>pares</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Modelo B acerta</th>
+<th>Modelo B falha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modelo A acerta</strong></td>
+<td><em>a</em> (ambos acertam)</td>
+<td><strong><em>b</em></strong> (só A acerta)</td>
+</tr>
+<tr>
+<td><strong>Modelo A falha</strong></td>
+<td><strong><em>c</em></strong> (só B acerta)</td>
+<td><em>d</em> (ambos falham)</td>
+</tr>
+</tbody>
+</table>
+<p>Os pares concordantes (<em>a</em> e <em>d</em>) não dizem nada sobre qual é melhor. O teste só usa os <strong>pares discordantes</strong> <em>b</em> e <em>c</em>. Se $H_0$ for verdadeira (as duas proporções são iguais), <em>b</em> e <em>c</em> deveriam ser parecidos:</p>
+<p>$$\chi^2_{McNemar} = \frac{(b - c)^2}{b + c}$$</p>
+<p>Com poucos pares discordantes (<em>b</em> + <em>c</em> &lt; 25), usa a versão <strong>exata</strong>. É um teste binomial de <em>b</em> em <em>b</em> + <em>c</em> com <em>p</em> = 0,5.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Acordo e concordância: o índice kappa</h3><p class="lema">Kappa: o acordo que não se deve ao acaso</p><figure><img src="../../figuras/pt/tema_240_kappa.png" alt="Kappa: o acordo que não se deve ao acaso" loading="lazy"></figure><ul class='puntos'><li>Kappa = (acordo observado − acordo esperado por acaso) / (1 − acordo esperado).</li><li>Em escalas ordinais (níveis de triagem), kappa ponderado.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Dois observadores podem coincidir por acaso. Se ambos classificarem 90 % dos doentes como «não urgente», coincidirão muitas vezes mesmo que escolham ao acaso. O <strong>índice kappa de Cohen</strong> corrige o acordo observado pelo esperado por acaso:</p>
+<p>$$\kappa = \frac{P_o - P_e}{1 - P_e}$$</p>
+<p>onde $P_o$ é a proporção de acordo observado e $P_e$ a esperada por acaso, calculada com as frequências marginais de cada observador.</p>
+<table>
+<thead>
+<tr>
+<th>κ</th>
+<th>Grau de concordância (Landis e Koch)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 0</td>
+<td>Pior do que o acaso</td>
+</tr>
+<tr>
+<td>0,00 a 0,20</td>
+<td>Insignificante</td>
+</tr>
+<tr>
+<td>0,21 a 0,40</td>
+<td>Fraca</td>
+</tr>
+<tr>
+<td>0,41 a 0,60</td>
+<td>Moderada</td>
+</tr>
+<tr>
+<td>0,61 a 0,80</td>
+<td>Substancial</td>
+</tr>
+<tr>
+<td>0,81 a 1,00</td>
+<td>Quase perfeita</td>
+</tr>
+</tbody>
+</table>
+<p>Para escalas <strong>ordinais</strong>, como os cinco níveis de triagem, usa o <strong>kappa ponderado</strong>. Penaliza menos um desacordo de um nível do que um de quatro.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 Associação não é concordância</h3><p class="lema">Associação perfeita, concordância nula</p><figure><img src="../../figuras/pt/tema_240_asociacion.png" alt="Associação perfeita, concordância nula" loading="lazy"></figure><ul class='puntos'><li>Se um observador pontuar sempre um nível acima de outro, estão perfeitamente associados e nunca coincidem.</li><li>O qui-quadrado mede associação; o kappa, concordância.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Supõe que a enfermeira atribui sempre um nível mais grave do que o assistente. As duas classificações estarão perfeitamente <strong>associadas</strong> (o qui-quadrado será muito significativo). Mas <strong>nunca coincidirão</strong>. O qui-quadrado mede associação; o kappa mede concordância.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Dois testes de rastreio aplicam-se aos mesmos 300 doentes. Como comparas a sua sensibilidade?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: são proporções emparelhadas.">Com o teste de McNemar</button><button type="button" class="op" data-ok="0" data-fb="Os doentes são os mesmos.">Com o teste z de duas proporções independentes</button><button type="button" class="op" data-ok="0" data-fb="O kappa mede concordância, não compara proporções.">Com o índice kappa</button><button type="button" class="op" data-ok="0" data-fb="O Fisher é para amostras independentes.">Com o teste exato de Fisher</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 240.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_240_Datos_apareados_y_concordancia_McNemar_y_kappa_de_Cohen.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: McNemar e kappa" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: McNemar e kappa</h2><h3>3.1 Dois modelos com os mesmos 200 casos</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Dois modelos com os mesmos 200 casos</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+from scipy import stats
+
+rng = np.random.default_rng(seed=240)
+n = 200
+# Resultado de cada caso (True = acerto). Pares: 140 acertam ambos, 22 só o novo,
+# 8 só o anterior e 30 falham ambos
+nuevo = np.array([True] * 140 + [True] * 22 + [False] * 8 + [False] * 30)
+anterior = np.array([True] * 140 + [False] * 22 + [True] * 8 + [False] * 30)
+
+etiqueta = {True: &quot;Sim&quot;, False: &quot;Não&quot;}
+tabla = pd.crosstab(pd.Series(nuevo, name=&quot;Novo acerta&quot;).map(etiqueta),
+                    pd.Series(anterior, name=&quot;Anterior acerta&quot;).map(etiqueta))
+tabla = tabla.loc[[&quot;Sim&quot;, &quot;Não&quot;], [&quot;Sim&quot;, &quot;Não&quot;]]
+print(tabla, &quot;\n&quot;)
+print(f&quot;Exatidão: novo {nuevo.mean():.1%} · anterior {anterior.mean():.1%}&quot;)</code></pre><pre class="code"><code class="language-python">from statsmodels.stats.contingency_tables import mcnemar
+
+b = tabla.loc[&quot;Sim&quot;, &quot;Não&quot;]   # só acerta o novo
+c_ = tabla.loc[&quot;Não&quot;, &quot;Sim&quot;]  # só acerta o anterior
+print(f&quot;Pares discordantes: só o novo acerta {b} · só o anterior acerta {c_}&quot;)
+
+exacta = mcnemar(tabla.to_numpy(), exact=True)
+asintotica = mcnemar(tabla.to_numpy(), exact=False, correction=True)
+print(f&quot;McNemar exato: p = {exacta.pvalue:.4f}&quot;)
+print(f&quot;McNemar qui-quadrado (com correção de continuidade): χ² = {asintotica.statistic:.2f}, p = {asintotica.pvalue:.4f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: McNemar e kappa" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: McNemar e kappa</h2><h3>3.2 O erro de ignorar o emparelhamento</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 O erro de ignorar o emparelhamento</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">from statsmodels.stats.proportion import proportions_ztest
+
+z, p_indep = proportions_ztest([nuevo.sum(), anterior.sum()], [n, n])
+print(f&quot;Teste z como se fossem independentes: p = {p_indep:.4f}&quot;)
+print(f&quot;Teste de McNemar (correto):           p = {exacta.pvalue:.4f}&quot;)</code></pre><p>Se os dados forem tratados como independentes, o valor p sai muito maior. O teste <em>z</em> trata como «ruído» a variabilidade entre casos fáceis e difíceis. No desenho emparelhado essa variabilidade anula-se, porque <strong>cada caso se compara consigo próprio</strong>. O desenho emparelhado é mais potente, desde que se analise como tal.</p>
+<p><strong>Como se comunica:</strong> «O modelo novo acertou em 81 % dos casos e o anterior em 74 % (<em>n</em> = 200 casos comuns). Dos 30 casos em que discordaram, o novo acertou em 22 e o anterior em 8 (McNemar exato, <em>p</em> = 0,016)».</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: McNemar e kappa" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: McNemar e kappa</h2><h3>3.3 Acordo entre a enfermeira e o assistente</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Acordo entre a enfermeira e o assistente</b>. Antes de executar, escreve o que esperas obter.</p><p>Simulamos 150 doentes com duas classificações: «urgente» ou «não urgente».</p><pre class="code"><code class="language-python">from sklearn.metrics import cohen_kappa_score
+
+urgente_real = rng.random(150) &lt; 0.25
+enfermera = np.where(rng.random(150) &lt; 0.88, urgente_real, ~urgente_real)
+asistente = np.where(rng.random(150) &lt; 0.86, urgente_real, ~urgente_real)
+
+tabla_acuerdo = pd.crosstab(pd.Series(enfermera, name=&quot;Enfermeira: urgente&quot;),
+                            pd.Series(asistente, name=&quot;Assistente: urgente&quot;))
+print(tabla_acuerdo, &quot;\n&quot;)
+
+po = (enfermera == asistente).mean()
+pe = enfermera.mean() * asistente.mean() + (1 - enfermera.mean()) * (1 - asistente.mean())
+kappa_manual = (po - pe) / (1 - pe)
+
+print(f&quot;Acordo observado Po = {po:.3f}&quot;)
+print(f&quot;Acordo esperado por acaso Pe = {pe:.3f}&quot;)
+print(f&quot;Kappa à mão = {kappa_manual:.3f} · com scikit-learn = {cohen_kappa_score(enfermera, asistente):.3f}&quot;)</code></pre><p>Com as prevalências de cada classificador, o acaso explicaria por si só 59 % de coincidências. Os 78 % de acordo convertem-se em κ = 0,47: concordância apenas <strong>moderada</strong>. Em 33 de 150 doentes, o assistente e a enfermeira discordam sobre se o caso é urgente.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: McNemar e kappa" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: McNemar e kappa</h2><h3>3.4 Kappa com o seu intervalo de confiança</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Kappa com o seu intervalo de confiança</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">from statsmodels.stats.inter_rater import cohens_kappa
+
+resultado = cohens_kappa(tabla_acuerdo.to_numpy())
+print(f&quot;κ = {resultado.kappa:.3f} (IC 95 %: {resultado.kappa_low:.3f} a {resultado.kappa_upp:.3f})&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: McNemar e kappa" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: McNemar e kappa</h2><h3>3.5 Kappa ponderado: os cinco níveis de triagem</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Kappa ponderado: os cinco níveis de triagem</b>. Antes de executar, escreve o que esperas obter.</p><p>O Sistema Espanhol de Triagem e o de Manchester usam cinco níveis (1 = reanimação, 5 = não urgente). Um desacordo entre os níveis 2 e 3 é menos grave do que um entre 1 e 5.</p><pre class="code"><code class="language-python">nivel_real = rng.choice([1, 2, 3, 4, 5], size=150, p=[0.03, 0.12, 0.35, 0.35, 0.15])
+
+def clasificar(nivel, error):
+    salto = rng.choice([-1, 0, 1], size=len(nivel), p=[error / 2, 1 - error, error / 2])
+    return np.clip(nivel + salto, 1, 5)
+
+enfermera_n = clasificar(nivel_real, 0.30)
+asistente_n = clasificar(nivel_real, 0.35)
+
+print(pd.crosstab(pd.Series(enfermera_n, name=&quot;Enfermeira&quot;), pd.Series(asistente_n, name=&quot;Assistente&quot;)), &quot;\n&quot;)
+print(f&quot;Acordo exato: {(enfermera_n == asistente_n).mean():.1%}&quot;)
+print(f&quot;Kappa sem ponderar:          {cohen_kappa_score(enfermera_n, asistente_n):.3f}&quot;)
+print(f&quot;Kappa ponderado linear:      {cohen_kappa_score(enfermera_n, asistente_n, weights=&#x27;linear&#x27;):.3f}&quot;)
+print(f&quot;Kappa ponderado quadrático:  {cohen_kappa_score(enfermera_n, asistente_n, weights=&#x27;quadratic&#x27;):.3f}&quot;)</code></pre><p>Quase todos os desacordos são de um só nível, por isso o kappa ponderado é muito maior do que o simples. Em escalas ordinais deve dar-se o <strong>ponderado</strong> e indicar o tipo de ponderação.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: o paradoxo do kappa</h3><p>Com uma prevalência muito extrema, o kappa pode ser baixo mesmo que o acordo seja altíssimo:</p><pre class="code"><code class="language-python"># 200 radiografias; quase todas normais
+paradoja = np.array([[2, 4],
+                     [5, 189]])
+acuerdo = np.trace(paradoja) / paradoja.sum()
+print(f&quot;Acordo observado: {acuerdo:.1%}&quot;)
+print(f&quot;κ = {cohens_kappa(paradoja).kappa:.3f}&quot;)</code></pre><p>Com 95,5 % de acordo, o kappa é apenas fraco, porque quase todo o acordo era esperado por acaso, sendo quase todas normais. Por isso convém publicar a <strong>tabela completa</strong> e o acordo observado, além do kappa. Avalia também o acordo em separado nos positivos e nos negativos.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: McNemar antes e depois</h3><p>Em 120 hipertensos regista-se se têm a <strong>tensão arterial controlada</strong> (sim/não) antes e 6 meses depois de uma intervenção educativa de enfermagem.</p><pre class="code"><code class="language-python">#                    Depois: controlado   Depois: não controlado
+antes_despues = np.array([[48, 6],      # Antes: controlado
+                          [23, 43]])    # Antes: não controlado
+r = mcnemar(antes_despues, exact=True)
+print(f&quot;Controlados antes: {antes_despues[0].sum() / 120:.1%} · depois: {antes_despues[:, 0].sum() / 120:.1%}&quot;)
+print(f&quot;Melhoram: {antes_despues[1, 0]} · pioram: {antes_despues[0, 1]} · McNemar exato: p = {r.pvalue:.4f}&quot;)</code></pre><p>Atenção: sem grupo de controlo, a melhoria pode ter três causas. A intervenção, a <strong>regressão à média</strong> (Tema 130) ou outras mudanças do período. O McNemar diz que a mudança não é atribuível ao acaso, não que seja causada pela intervenção.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Comparar proporções emparelhadas com o qui-quadrado ou o <em>z</em> de independentes.</strong></p>
+<p><strong>Medir a concordância com a percentagem de acordo ou com o qui-quadrado.</strong> Usa o kappa.</p>
+<p><strong>Usar kappa simples em escalas ordinais.</strong> Usa o ponderado.</p>
+<p><strong>Dar o kappa sem a tabela</strong>, quando a prevalência é extrema.</p>
+<p><strong>Confundir concordância com validade:</strong> dois observadores podem coincidir muito e enganar-se os dois. A validade mede-se face a um padrão de referência (Tema 160).</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 240 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> decidir se seis desenhos produzem dados emparelhados ou independentes, e calcular à mão um kappa.</li>
+<li><strong>Missão clínica (com pistas):</strong> comparar com McNemar dois testes de rastreio aplicados aos mesmos doentes e medir a sua concordância.</li>
+<li><strong>Missão desafio (com assistente):</strong> usar os relatórios das unidades anteriores. Comparar com McNemar o teu acerto na primeira tentativa e depois da pista do assistente.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q21-0"><p class="qq">Dois testes de rastreio aplicam-se aos mesmos 300 doentes. Como comparas a sua sensibilidade?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: são proporções emparelhadas.">Com o teste de McNemar</button><button type="button" class="op" data-ok="0" data-fb="Os doentes são os mesmos.">Com o teste z de duas proporções independentes</button><button type="button" class="op" data-ok="0" data-fb="O kappa mede concordância, não compara proporções.">Com o índice kappa</button><button type="button" class="op" data-ok="0" data-fb="O Fisher é para amostras independentes.">Com o teste exato de Fisher</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">Numa tabela de McNemar, a = 60, b = 15, c = 5, d = 20. Que células usa o teste?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: χ² = (15 − 5)² / (15 + 5) = 5.">Só b e c, os pares discordantes</button><button type="button" class="op" data-ok="0" data-fb="Os pares concordantes não informam sobre a diferença.">Só a e d</button><button type="button" class="op" data-ok="0" data-fb="O teste só usa os discordantes.">As quatro</button><button type="button" class="op" data-ok="0" data-fb="Revê que pares indicam diferença entre os testes.">a e b</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">Dois radiologistas coincidem em 85 % das radiografias; o acordo esperado por acaso é de 70 %. Quanto vale o kappa?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: (0,85 − 0,70) / (1 − 0,70) = 0,15 / 0,30 = 0,50.">0,50</button><button type="button" class="op" data-ok="0" data-fb="Esse é o acordo observado.">0,85</button><button type="button" class="op" data-ok="0" data-fb="Essa é a diferença, sem dividir por 1 − Pe.">0,15</button><button type="button" class="op" data-ok="0" data-fb="Revê a fórmula.">0,21</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">Um médico classifica sempre um nível acima de outro numa escala de 1 a 5. O que acontece?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: nunca coincidem, embora um preveja perfeitamente o outro.">Há associação perfeita mas concordância nula</button><button type="button" class="op" data-ok="0" data-fb="O kappa seria 1 se coincidissem sempre.">O kappa é 1</button><button type="button" class="op" data-ok="0" data-fb="A associação é perfeita.">O qui-quadrado não será significativo</button><button type="button" class="op" data-ok="0" data-fb="Não coincidem em nenhum caso.">Há concordância perfeita</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">Para medir a concordância entre dois observadores numa escala de gravidade de cinco níveis, o que usas?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: tem em conta que os desacordos de um nível são menos graves.">Kappa ponderado</button><button type="button" class="op" data-ok="0" data-fb="Trata igual um desacordo de um nível e um de quatro.">Kappa simples</button><button type="button" class="op" data-ok="0" data-fb="Não desconta o acaso.">Percentagem de acordo</button><button type="button" class="op" data-ok="0" data-fb="O McNemar compara proporções emparelhadas.">Teste de McNemar</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Mesmos doentes ou mesmas perguntas: dados emparelhados.</li>
+<li>O McNemar compara duas proporções emparelhadas usando só os pares discordantes.</li>
+<li>O emparelhamento aumenta a potência, mas só se for analisado como tal.</li>
+<li>O kappa mede a concordância corrigida pelo acaso; em escalas ordinais, kappa ponderado.</li>
+<li>Associação não é concordância, e concordância não é validade.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dados emparelhados</td>
+<td>Observações em que cada valor de um grupo tem um par no outro</td>
+</tr>
+<tr>
+<td>Pares discordantes</td>
+<td>Pares em que os dois resultados diferem</td>
+</tr>
+<tr>
+<td>Teste de McNemar</td>
+<td>Teste de duas proporções emparelhadas baseado nos pares discordantes</td>
+</tr>
+<tr>
+<td>Acordo observado ($P_o$)</td>
+<td>Proporção de casos em que duas classificações coincidem</td>
+</tr>
+<tr>
+<td>Acordo esperado ($P_e$)</td>
+<td>Proporção de coincidências que se esperaria por acaso</td>
+</tr>
+<tr>
+<td>Índice kappa de Cohen</td>
+<td>Medida de concordância entre dois observadores corrigida pelo acaso</td>
+</tr>
+<tr>
+<td>Kappa ponderado</td>
+<td>Versão do kappa que pondera os desacordos segundo a sua distância numa escala ordinal</td>
+</tr>
+<tr>
+<td>Paradoxo do kappa</td>
+<td>Valor baixo do kappa com acordo alto, quando a prevalência é extrema</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>McNemar Q. Note on the sampling error of the difference between correlated proportions or percentages. <em>Psychometrika</em>. 1947;12(2):153-157. doi:<a href="https://doi.org/10.1007/BF02295996" target="_blank" rel="noopener">10.1007/BF02295996</a></li>
+<li>Landis JR, Koch GG. The measurement of observer agreement for categorical data. <em>Biometrics</em>. 1977;33(1):159-174. doi:<a href="https://doi.org/10.2307/2529310" target="_blank" rel="noopener">10.2307/2529310</a></li>
+<li>Feinstein AR, Cicchetti DV. High agreement but low kappa: I. The problems of two paradoxes. <em>J Clin Epidemiol</em>. 1990;43(6):543-549. doi:<a href="https://doi.org/10.1016/0895-4356%2890%2990158-L" target="_blank" rel="noopener">10.1016/0895-4356(90)90158-L</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_240_Datos_apareados_y_concordancia_McNemar_y_kappa_de_Cohen.ipynb" target="_blank" rel="noopener">Caderno do Tema 240 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-240" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=240">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_230.html">← Tema 230</a><a class="btn ghost" href="tema_250.html">→ Tema 250</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

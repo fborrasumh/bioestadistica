@@ -40,6 +40,9 @@ def tarjeta(n, titulo, fichero, diapos):
         if os.path.exists(os.path.join(AQUI, "..", "cuadernos", l, fichero)):
             presenta += (f'<a class="btn ghost" href="https://colab.research.google.com/github/{REPO}/blob/main/cuadernos/{l}/{fichero}" '
                          f'target="_blank" rel="noopener" lang="{l}">Colab · {nombre} ↗</a>')
+        if os.path.exists(os.path.join(AQUI, "..", "presentaciones", l, f"tema_{n:03d}.html")):
+            presenta += (f'<a class="btn ghost" href="presentaciones/{l}/tema_{n:03d}.html" target="_blank" rel="noopener" '
+                         f'lang="{l}">{"Slides" if l == "en" else "Apresentação"} · {nombre} ↗</a>')
     return f"""<article class="card" data-busca="{html.escape(f'tema {n} {titulo}'.lower())}">
   <p class="num">Tema {n}</p>
   <h3>{html.escape(titulo)}</h3>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 120. Univariate descriptive statistics: measures of central tendency, dispersion and shape · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 120. Univariate descriptive statistics: measures of central tendency, dispersion and shape</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 120</span>Univariate descriptive statistics: measures of central tendency, dispersion and shape</h1>
+<p class="mod">Module 3. Initial data processing</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_120_Estadistica_descriptiva_univariante.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-120" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Calculate and interpret the mean, median and mode.</li>
+<li>Calculate and interpret the range, variance, standard deviation, interquartile range and coefficient of variation.</li>
+<li>Describe the shape of a distribution: symmetry and skewness.</li>
+<li>Choose the right summary according to the shape of the distribution: mean and standard deviation, or median and interquartile range.</li>
+<li>Represent a quantitative variable with a histogram and a box plot.</li>
+<li>Write the description of a variable as in the «Table 1» of a paper.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: describing clinical variables <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_120.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_120.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eleven pneumonia stays: mean or median?</p><ul class='puntos'><li>The mean shifts towards the extreme value; the median does not.</li><li>To plan beds, the «typical stay» is better described by the median with its spread.</li></ul><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+estancias = [3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32]
+plt.figure(figsize=(12, 3.6))
+y = [0.1 * sum(1 for e in estancias[:i] if e == x) for i, x in enumerate(estancias)]
+plt.scatter(estancias, y, s=220, color=[&quot;firebrick&quot; if e == 32 else &quot;steelblue&quot; for e in estancias], zorder=3)
+plt.axvline(np.mean(estancias), color=&quot;darkorange&quot;, lw=3, label=f&quot;Mean = {np.mean(estancias):.1f} days&quot;)
+plt.axvline(np.median(estancias), color=&quot;seagreen&quot;, lw=3, label=f&quot;Median = {np.median(estancias):.0f} days&quot;)
+plt.yticks([]); plt.ylim(-0.2, 0.6); plt.xlabel(&quot;Length of stay (days)&quot;)
+plt.title(&quot;A single patient with complications shifts the mean&quot;, fontweight=&quot;bold&quot;)
+plt.legend(loc=&quot;upper center&quot;)
+plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A hospital wants to know the <strong>length of stay</strong> of patients admitted with pneumonia. It reviews 11 admissions (synthetic) and obtains, in days:</p>
+<p><strong>3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32</strong></p>
+<p>The patient with 32 days had complications and spent time in the ICU. The mean is 7.7 days; the median, 5 days.</p>
+<p>The management wants to use the figure to plan beds. If it says «the mean stay is almost 8 days», it overestimates what happens to most patients. If it says «the typical stay is 5 days» and adds its spread, it describes reality better.</p>
+<p>Choosing the right <strong>summary</strong> for a variable is not a technical detail: it changes the decisions made with it.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Central tendency</h3><figure><img src="../../figuras/en/tema_120_esquema.png" alt="Decision: if the variable is symmetric with no extreme values, mean ± SD; otherwise, median [Q1–Q3]." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Definition</th>
+<th>Advantage</th>
+<th>Drawback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mean</strong> $\bar{x}$</td>
+<td>Sum of the values divided by their number</td>
+<td>Uses all the information</td>
+<td>Very sensitive to extreme values</td>
+</tr>
+<tr>
+<td><strong>Median</strong></td>
+<td>Central value of the ordered data (50th percentile)</td>
+<td>Robust to extreme values</td>
+<td>Ignores the size of the extremes</td>
+</tr>
+<tr>
+<td><strong>Mode</strong></td>
+<td>Most frequent value</td>
+<td>Useful in categorical variables</td>
+<td>May not be unique</td>
+</tr>
+</tbody>
+</table>
+<p>$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Dispersion</h3><p class="lema">The box plot summarises the distribution</p><figure><img src="../../figuras/en/tema_120_caja.png" alt="The box plot summarises the distribution" loading="lazy"></figure><ul class='puntos'><li>The box goes from the first to the third quartile: it contains the central 50 % (IQR).</li><li>Points beyond 1.5 IQR are flagged as possible outliers: they must be reviewed, not deleted.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Definition</th>
+<th>Goes with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td>Maximum − minimum</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Variance</strong> $s^2$</td>
+<td>Mean of the squared deviations from the mean (dividing by $n-1$)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Standard deviation</strong> $s$</td>
+<td>Square root of the variance; in the units of the variable</td>
+<td>Mean</td>
+</tr>
+<tr>
+<td><strong>Interquartile range</strong> (IQR)</td>
+<td>Q3 − Q1: width of the central 50 % of the data</td>
+<td>Median</td>
+</tr>
+<tr>
+<td>Coefficient of variation</td>
+<td>$s / \bar{x}$, as a percentage: relative dispersion</td>
+<td>Comparing variables with different units</td>
+</tr>
+</tbody>
+</table>
+<p>$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$</p>
+<p>We divide by $n-1$, not by $n$, for a reason. In a sample, the mean is calculated from the same data. So the deviations from it tend to be somewhat smaller than those from the true population mean.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Shape</h3><p class="lema">Shape decides the summary</p><figure><img src="../../figuras/en/tema_120_forma.png" alt="Shape decides the summary" loading="lazy"></figure><ul class='puntos'><li>Symmetric: mean ≈ median → mean and SD.</li><li>Skewed: the mean moves towards the tail → median and IQR.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Relationship between mean and median</th>
+<th>Clinical example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symmetric</td>
+<td>Mean ≈ median</td>
+<td>Systolic blood pressure, height</td>
+</tr>
+<tr>
+<td>Right-skewed (positive)</td>
+<td>Mean &gt; median</td>
+<td>Length of hospital stay, creatinine, triglycerides</td>
+</tr>
+<tr>
+<td>Left-skewed (negative)</td>
+<td>Mean &lt; median</td>
+<td>Age in a geriatrics unit, Apgar score</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule for a paper's Table 1:</strong></p>
+<ul>
+<li>Approximately symmetric variable: <strong>mean ± standard deviation</strong>.</li>
+<li>Skewed variable or one with extreme values: <strong>median [Q1–Q3]</strong>, that is, median and interquartile range.</li>
+</ul></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">The stays of 5 patients are 2, 3, 3, 4 and 18 days. What is the median?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is the central value of the ordered data.">3 days</button><button type="button" class="op" data-ok="0" data-fb="That is the mean, which is pulled by the 18-day value.">6 days</button><button type="button" class="op" data-ok="0" data-fb="4 is the fourth value, not the central one.">4 days</button><button type="button" class="op" data-ok="0" data-fb="That is the range.">16 days</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 120 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_120_Estadistica_descriptiva_univariante.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: describing clinical variables" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: describing clinical variables</h2><h3>3.1 Calculation by hand and check</h3><p class="colab-cta">▶ In your notebook: <b>3.1 Calculation by hand and check</b>. Before running, write down what you expect to get.</p><p>With the 11 stays from the case, we calculate step by step and check with Python.</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+
+estancias = pd.Series([3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32])
+
+n = len(estancias)
+media = estancias.sum() / n
+desviaciones = estancias - media
+varianza = (desviaciones ** 2).sum() / (n - 1)
+desviacion_tipica = varianza ** 0.5
+
+print(f&quot;n = {n}&quot;)
+print(f&quot;Mean: {media:.2f} days&quot;)
+print(f&quot;Variance: {varianza:.2f} days²&quot;)
+print(f&quot;Standard deviation: {desviacion_tipica:.2f} days&quot;)</code></pre><pre class="code"><code class="language-python">print(f&quot;Pandas → mean {estancias.mean():.2f}, standard deviation {estancias.std():.2f}&quot;)
+print(f&quot;Median: {estancias.median()} days · Mode: {estancias.mode().tolist()} days&quot;)</code></pre><p>The median is the sixth of the 11 ordered values: 5 days. The mode is also 5: it appears three times.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: describing clinical variables" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: describing clinical variables</h2><h3>3.2 Quartiles, interquartile range and the effect of the extreme value</h3><p class="colab-cta">▶ In your notebook: <b>3.2 Quartiles, interquartile range and the effect of the extreme value</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">q1, q3 = estancias.quantile([0.25, 0.75])
+print(f&quot;Q1 = {q1} · Q3 = {q3} · IQR = {q3 - q1} days&quot;)
+print(f&quot;Range: {estancias.min()} to {estancias.max()} days&quot;)
+
+sin_extremo = estancias[estancias &lt; 32]
+print(f&quot;\nWithout the 32-day patient: mean {sin_extremo.mean():.2f} · median {sin_extremo.median()}&quot;)
+print(f&quot;With them:                  mean {estancias.mean():.2f} · median {estancias.median()}&quot;)</code></pre><p>A single patient shifts the mean by more than 2 days; the median hardly changes. That is why, in variables with extreme values, the median and the IQR describe the typical better.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: describing clinical variables" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: describing clinical variables</h2><h3>3.3 Describing a variable from the registry</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Describing a variable from the registry</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">DATOS = &quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/&quot;
+cohorte = pd.read_csv(DATOS + &quot;cohorte_limpia.csv&quot;)
+analiticas = pd.read_csv(DATOS + &quot;analiticas.csv&quot;)
+datos = cohorte.merge(analiticas, on=&quot;id&quot;, how=&quot;left&quot;)
+
+
+def describir(serie, unidad):
+    &quot;&quot;&quot;Complete descriptive summary of a quantitative variable.&quot;&quot;&quot;
+    q1, q3 = serie.quantile([0.25, 0.75])
+    return pd.Series({
+        &quot;n&quot;: serie.notna().sum(),
+        &quot;mean&quot;: serie.mean(),
+        &quot;standard deviation&quot;: serie.std(),
+        &quot;median&quot;: serie.median(),
+        &quot;Q1&quot;: q1,
+        &quot;Q3&quot;: q3,
+        &quot;minimum&quot;: serie.min(),
+        &quot;maximum&quot;: serie.max(),
+        &quot;CV (%)&quot;: serie.std() / serie.mean() * 100,
+        &quot;skewness&quot;: serie.skew(),
+    }, name=f&quot;{serie.name} ({unidad})&quot;).round(2)
+
+
+pd.concat([
+    describir(datos[&quot;pas_mmHg&quot;], &quot;mmHg&quot;),
+    describir(datos[&quot;creatinina_mg_dl&quot;], &quot;mg/dL&quot;),
+    describir(datos[&quot;glucemia_mg_dl&quot;], &quot;mg/dL&quot;),
+], axis=1)</code></pre><p>The <strong>skewness</strong> coefficient is close to 0 in symmetric distributions. It is positive if there is a tail to the right and negative if the tail is to the left. SBP is almost symmetric (mean ≈ median); creatinine and glucose are right-skewed (mean &gt; median).</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: describing clinical variables" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: describing clinical variables</h2><h3>3.4 Histogram with mean and median</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Histogram with mean and median</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+
+fig, ejes = plt.subplots(1, 2, figsize=(11, 4))
+for eje, variable, unidad in zip(ejes, [&quot;pas_mmHg&quot;, &quot;creatinina_mg_dl&quot;], [&quot;mmHg&quot;, &quot;mg/dL&quot;]):
+    serie = datos[variable].dropna()
+    eje.hist(serie, bins=25, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+    eje.axvline(serie.mean(), color=&quot;firebrick&quot;, label=f&quot;Mean {serie.mean():.2f}&quot;)
+    eje.axvline(serie.median(), color=&quot;black&quot;, linestyle=&quot;--&quot;, label=f&quot;Median {serie.median():.2f}&quot;)
+    eje.set_xlabel(f&quot;{variable} ({unidad})&quot;)
+    eje.set_ylabel(&quot;Number of patients&quot;)
+    eje.legend()
+ejes[0].set_title(&quot;Symmetric distribution&quot;)
+ejes[1].set_title(&quot;Right-skewed distribution&quot;)
+plt.tight_layout()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: describing clinical variables" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: describing clinical variables</h2><h3>3.5 Box plot</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Box plot</b>. Before running, write down what you expect to get.</p><p>The <strong>box plot</strong> summarises the distribution in five numbers. The box goes from Q1 to Q3 and the line inside is the median. The whiskers reach the last value within 1.5 × IQR. Isolated points are outliers according to Tukey's criterion (Topic 100).</p><pre class="code"><code class="language-python">plt.figure(figsize=(6, 4))
+plt.boxplot(datos[&quot;creatinina_mg_dl&quot;].dropna(), widths=0.5)
+plt.ylabel(&quot;Serum creatinine (mg/dL)&quot;)
+plt.xticks([])
+plt.title(&quot;Box plot of creatinine&quot;)
+plt.show()</code></pre><p>Comparing groups with box plots is very effective:</p><pre class="code"><code class="language-python">grupos = [datos.loc[datos[&quot;centro&quot;] == centro, &quot;pas_mmHg&quot;].dropna() for centro in [&quot;CS Norte&quot;, &quot;CS Sur&quot;, &quot;CS Centro&quot;]]
+plt.figure(figsize=(7, 4))
+plt.boxplot(grupos)
+plt.xticks([1, 2, 3], [&quot;CS Norte&quot;, &quot;CS Sur&quot;, &quot;CS Centro&quot;])
+plt.ylabel(&quot;Systolic blood pressure (mmHg)&quot;)
+plt.title(&quot;SBP by health centre&quot;)
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: describing clinical variables" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: describing clinical variables</h2><h3>3.6 The description for Table 1</h3><p class="colab-cta">▶ In your notebook: <b>3.6 The description for Table 1</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">def tabla1(serie, unidad, decimales=1):
+    &quot;&quot;&quot;Returns mean ± SD if the variable is approximately symmetric, and median [Q1-Q3] otherwise.&quot;&quot;&quot;
+    s = serie.dropna()
+    if abs(s.skew()) &lt; 0.5:
+        return f&quot;{s.mean():.{decimales}f} ± {s.std():.{decimales}f} {unidad}&quot;
+    q1, q3 = s.quantile([0.25, 0.75])
+    return f&quot;{s.median():.{decimales}f} [{q1:.{decimales}f}–{q3:.{decimales}f}] {unidad}&quot;
+
+
+for variable, unidad, d in [(&quot;edad&quot;, &quot;years&quot;, 1), (&quot;pas_mmHg&quot;, &quot;mmHg&quot;, 1),
+                            (&quot;imc&quot;, &quot;kg/m²&quot;, 1), (&quot;creatinina_mg_dl&quot;, &quot;mg/dL&quot;, 2)]:
+    print(f&quot;{variable:&gt;18}: {tabla1(datos[variable], unidad, d)}&quot;)</code></pre><p>The threshold of 0.5 for the skewness coefficient is a <strong>rule of thumb</strong>, not a universal criterion. The final decision is also taken by looking at the histogram and with clinical judgement.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: the numpy standard deviation trap</h3><p>Pandas divides by $n - 1$ (<strong>sample</strong> standard deviation), but <code>numpy.std()</code> divides by $n$ by default (population). With small samples the difference shows. An AI assistant may use either without warning.</p><pre class="code"><code class="language-python">print(f&quot;pandas .std():          {estancias.std():.3f}&quot;)
+print(f&quot;numpy np.std():         {np.std(estancias):.3f}   ← divides by n&quot;)
+print(f&quot;numpy np.std(ddof=1):   {np.std(estancias, ddof=1):.3f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: the mean ± 2 standard deviations rule</h3><p>In an <strong>approximately normal</strong> distribution, about 95 % of the values lie between the mean − 2 SD and the mean + 2 SD. In a skewed distribution this rule fails, and sometimes gives impossible limits:</p><pre class="code"><code class="language-python">print(f&quot;Stays: mean − 2 SD = {estancias.mean() - 2 * estancias.std():.1f} days  ← a negative stay does not exist&quot;)</code></pre><p>Watch out for «mean ± SD» in a variable that cannot be negative. If the SD is more than half the mean, the distribution is skewed. That summary is not the appropriate one.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Describing a clearly skewed variable with mean ± SD</strong>, such as length of stay or creatinine.</p>
+<p><strong>Confusing the standard deviation with the standard error.</strong> The SD describes the spread of the patients; the standard error, the precision of the mean. We will see it in Topic 200.</p>
+<p><strong>Removing real extreme values so that the mean «looks better».</strong></p>
+<p><strong>Comparing the dispersion of variables with different units</strong> with the SD instead of the coefficient of variation.</p>
+<p><strong>Giving too many decimals:</strong> a mean blood pressure of 127.4183 mmHg suggests a precision the measurement does not have.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: kurtosis</h3><p>Skewness says which side the tail is on. <strong>Kurtosis</strong> says how much weight the tails carry: how many extreme values there are compared with a normal distribution.</p>
+<p>pandas calculates the <strong>excess kurtosis</strong> (<code>.kurt()</code>). It is 0 in a normal distribution. If it is positive, there are more extreme values than in a normal one (heavy tails). If it is negative, there are fewer (light tails).</p>
+<p><strong>In the SIMUSTAT materials (in Spanish):</strong> <a href="https://colab.research.google.com/drive/1dfJOHT5wc2pnlZKbkqWTzqOQ0fLK7kdN" target="_blank" rel="noopener">Topic 200. Descriptive analysis of variables</a>, section 5 (measures of shape).</p><pre class="code"><code class="language-python">for variable in [&quot;pas_mmHg&quot;, &quot;glucemia_mg_dl&quot;, &quot;hdl_mg_dl&quot;]:
+    x = cohorte[variable].dropna()
+    print(f&quot;{variable:16}  skewness = {x.skew():5.2f}   excess kurtosis = {x.kurt():5.2f}&quot;)</code></pre><p>A high kurtosis warns that there are extreme values. In that case, check whether they are errors (Topic 100). If they are real, the mean and SD summarise the variable poorly: use the median and IQR.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 120 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> calculate by hand the mean, median and standard deviation of 7 haemoglobin values.</li>
+<li><strong>Clinical mission (with hints):</strong> describe LDL cholesterol and HbA1c in the cohort and decide the appropriate summary for each.</li>
+<li><strong>Challenge mission (with assistant):</strong> ask the assistant for the description of four variables, check whether it uses $n$ or $n-1$ and correct the inappropriate summaries.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q22-0"><p class="qq">The stays of 5 patients are 2, 3, 3, 4 and 18 days. What is the median?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is the central value of the ordered data.">3 days</button><button type="button" class="op" data-ok="0" data-fb="That is the mean, which is pulled by the 18-day value.">6 days</button><button type="button" class="op" data-ok="0" data-fb="4 is the fourth value, not the central one.">4 days</button><button type="button" class="op" data-ok="0" data-fb="That is the range.">16 days</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-1"><p class="qq">How should creatinine be described in a cohort with clear right skew?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the median and IQR are robust to the tail of high values.">Median [Q1–Q3]</button><button type="button" class="op" data-ok="0" data-fb="In skewed variables, the mean and SD describe the typical poorly.">Mean ± standard deviation</button><button type="button" class="op" data-ok="0" data-fb="The mode alone does not describe the spread.">Mode</button><button type="button" class="op" data-ok="0" data-fb="The range depends only on the two extreme values.">Minimum and maximum</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-2"><p class="qq">In a sample, the mean is 7.7 and the median 5. What shape does the distribution probably have?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: a few high values raise the mean above the median.">Right-skewed</button><button type="button" class="op" data-ok="0" data-fb="In a symmetric distribution the mean and median are similar.">Symmetric</button><button type="button" class="op" data-ok="0" data-fb="In that case the mean would be lower than the median.">Left-skewed</button><button type="button" class="op" data-ok="0" data-fb="The relationship between mean and median is a good indication of the shape.">Nothing can be known</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-3"><p class="qq">Why does the sample standard deviation divide by n − 1?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: dividing by n − 1 corrects that underestimation.">Because deviations from the sample mean tend to be smaller than from the population mean</button><button type="button" class="op" data-ok="0" data-fb="It has nothing to do with whole numbers.">So that the result is always a whole number</button><button type="button" class="op" data-ok="0" data-fb="All the values are used.">Because the maximum value is excluded</button><button type="button" class="op" data-ok="0" data-fb="It has a statistical justification: correcting the bias.">It is a convention with no justification</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-4"><p class="qq">You want to compare the variability of weight (kg) and glucose (mg/dL) in the cohort. Which measure do you use?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is a relative measure, with no units.">The coefficient of variation</button><button type="button" class="op" data-ok="0" data-fb="It is in the units of each variable and they are not comparable.">The standard deviation</button><button type="button" class="op" data-ok="0" data-fb="It has squared units: even less comparable.">The variance</button><button type="button" class="op" data-ok="0" data-fb="It depends on the units and on the extremes.">The range</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>The mean uses all the data but is pulled by extremes; the median is robust.</li>
+<li>The standard deviation goes with the mean; the interquartile range, with the median.</li>
+<li>The shape of the distribution decides the summary: mean ± SD if symmetric, median [Q1–Q3] if skewed.</li>
+<li>The histogram and the box plot show what the numbers summarise.</li>
+<li>Always check whether the standard deviation calculation divides by $n$ or $n-1$.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>Sum of the values divided by their number</td>
+</tr>
+<tr>
+<td>Median</td>
+<td>Value that leaves half of the data below and half above</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Most frequent value</td>
+</tr>
+<tr>
+<td>Percentile</td>
+<td>Value below which a given percentage of the data lies</td>
+</tr>
+<tr>
+<td>Quartiles</td>
+<td>25th (Q1), 50th (Q2, the median) and 75th (Q3) percentiles</td>
+</tr>
+<tr>
+<td>Variance</td>
+<td>Mean of the squared deviations from the mean</td>
+</tr>
+<tr>
+<td>Standard deviation</td>
+<td>Square root of the variance</td>
+</tr>
+<tr>
+<td>Coefficient of variation</td>
+<td>Standard deviation divided by the mean</td>
+</tr>
+<tr>
+<td>Skewness</td>
+<td>Degree to which a distribution departs from symmetry</td>
+</tr>
+<tr>
+<td>Box plot</td>
+<td>Chart that summarises the distribution with the median, quartiles and outliers</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Altman DG, Bland JM. Quartiles, quintiles, centiles, and other quantiles. <em>BMJ</em>. 1994;309(6960):996. doi:<a href="https://doi.org/10.1136/bmj.309.6960.996" target="_blank" rel="noopener">10.1136/bmj.309.6960.996</a></li>
+<li>Altman DG, Bland JM. Standard deviations and standard errors. <em>BMJ</em>. 2005;331(7521):903. doi:<a href="https://doi.org/10.1136/bmj.331.7521.903" target="_blank" rel="noopener">10.1136/bmj.331.7521.903</a></li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/basics.html#descriptive-statistics" target="_blank" rel="noopener">Pandas: descriptive statistics</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1dfJOHT5wc2pnlZKbkqWTzqOQ0fLK7kdN" target="_blank" rel="noopener">Tema 200. Análisis descriptivo de variables</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_120_Estadistica_descriptiva_univariante.ipynb" target="_blank" rel="noopener">Topic 120 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-120" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=120">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_110.html">← Topic 110</a><a class="btn ghost" href="tema_130.html">→ Topic 130</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 180. Variáveis aleatórias contínuas e distribuição normal: intervalos de referência clínicos · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 180. Variáveis aleatórias contínuas e distribuição normal: intervalos de referência clínicos</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 180</span>Variáveis aleatórias contínuas e distribuição normal: intervalos de referência clínicos</h1>
+<p class="mod">Módulo 4. Probabilidade</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 4 faz-se <strong>à mão</strong>, com a tabela da normal padrão. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_180_Variables_continuas_distribucion_normal_e_intervalos_de_referencia.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-180" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Explicar o que é uma variável aleatória contínua e porque é que a sua probabilidade se calcula como uma área.</li>
+<li>Descrever as propriedades da distribuição normal e a regra 68-95-99,7.</li>
+<li><strong>Padronizar</strong> um valor clínico e calcular probabilidades com a tabela da normal.</li>
+<li>Calcular percentis de uma distribuição normal.</li>
+<li>Construir um <strong>intervalo de referência</strong> de 95 %, com o método paramétrico ou com percentis, consoante a forma dos dados.</li>
+<li>Verificar se uns dados se aproximam da normal com um gráfico quantil-quantil.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: a normal na clínica <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_180.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_180.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Javier, saudável, com dois valores «fora do intervalo»</p><figure><img src="../../figuras/pt/tema_180_intervalo.png" alt="Javier, saudável, com dois valores «fora do intervalo»" loading="lazy"></figure><ul class='puntos'><li>O intervalo de referência contém os 95 % centrais dos <b>saudáveis</b>: 5 % dos saudáveis ficam de fora.</li><li>Fora do intervalo significa «pouco frequente em saudáveis», não «doente».</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>O <strong>Javier</strong>, de 35 anos, faz umas análises de medicina do trabalho. Está assintomático e sente-se bem. O relatório do laboratório marca a negrito dois dos 20 parâmetros: a bilirrubina total e o volume corpuscular médio. Ambos estão ligeiramente acima do <strong>intervalo de referência</strong>.</p>
+<p>O Javier está preocupado. Está doente?</p>
+<p>O primeiro passo é perceber o que é um intervalo de referência. Por convenção, o laboratório define-o como o intervalo onde se encontram os <strong>95 % centrais das pessoas saudáveis</strong>. Ou seja, <strong>uma em cada 20 pessoas saudáveis</strong> terá cada parâmetro fora do intervalo. Com 20 parâmetros independentes, o raro seria o Javier tê-los <strong>todos</strong> dentro.</p>
+<p>A distribuição normal explica como se constroem os intervalos de referência. Também explica porque é que um valor «fora do intervalo» não equivale a doença.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Variáveis contínuas e função densidade</h3><figure><img src="../../figuras/pt/tema_180_e2_1.png" alt="Curva de densidade da PAS com a área entre 120 e 140 mmHg sombreada; a probabilidade de um valor exato é 0." loading="lazy"></figure><p>Uma variável contínua (peso, glicemia, tensão arterial) pode tomar qualquer valor num intervalo. O seu comportamento descreve-se com uma <strong>função densidade</strong> <em>f</em>(<em>x</em>):</p>
+<ul>
+<li>A probabilidade de a variável estar entre <em>a</em> e <em>b</em> é a <strong>área sob a curva</strong> entre esses valores.</li>
+<li>A área total sob a curva é 1.</li>
+<li>A probabilidade de um valor <strong>exato</strong> é 0: P(peso = 70,000… kg) = 0. Só fazem sentido as probabilidades de intervalos.</li>
+</ul></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 A distribuição normal</h3><p class="lema">A regra 68 – 95 – 99,7</p><figure><img src="../../figuras/pt/tema_180_regla.png" alt="A regra 68 – 95 – 99,7" loading="lazy"></figure><ul class='puntos'><li>A normal fica definida pela sua média μ e pelo seu desvio padrão σ.</li><li>μ ± 1,96 σ contém 95 % dos valores.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>A distribuição <strong>normal</strong> ou de Gauss, $N(\mu, \sigma)$, tem forma de sino:</p>
+<ul>
+<li>É simétrica em relação à média μ; média, mediana e moda coincidem.</li>
+<li>A sua largura depende do desvio padrão σ.</li>
+<li><strong>Regra 68-95-99,7:</strong> entre μ ± σ ficam 68 % dos valores. Entre μ ± 2σ ficam 95 % (exatamente, μ ± 1,96σ). Entre μ ± 3σ ficam 99,7 %.</li>
+</ul>
+<p>Muitas variáveis biológicas aproximam-se da normal: estatura, tensão arterial, hemoglobina numa população saudável. Mas muitas outras <strong>não</strong>: creatinina, triglicerídeos, duração do internamento. A normal é, além disso, central na inferência, como veremos no Tema 190.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Padronização</h3><p class="lema">Padronizar: a quantos desvios da média está?</p><figure><img src="../../figuras/pt/tema_180_z.png" alt="Padronizar: a quantos desvios da média está?" loading="lazy"></figure><ul class='puntos'><li>z = (x − μ) / σ coloca na mesma escala variáveis com unidades diferentes.</li><li>|z| > 1,96 → fora dos 95 % centrais.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Qualquer normal se converte na <strong>normal padrão</strong> $Z \sim N(0, 1)$ subtraindo a média e dividindo pelo desvio padrão:</p>
+<p>$$z = \frac{x - \mu}{\sigma}$$</p>
+<p>O valor <em>z</em> indica a quantos desvios padrão está <em>x</em> da média. As probabilidades de <em>Z</em> estão na <strong>tabela da normal padrão</strong>, que se usa no exame.</p>
+<table>
+<thead>
+<tr>
+<th><em>z</em></th>
+<th>P(Z ≤ <em>z</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,500</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0,841</td>
+</tr>
+<tr>
+<td>1,645</td>
+<td>0,950</td>
+</tr>
+<tr>
+<td>1,96</td>
+<td>0,975</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,977</td>
+</tr>
+<tr>
+<td>2,576</td>
+<td>0,995</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0,999</td>
+</tr>
+</tbody>
+</table>
+<p>Por simetria, P(Z ≤ −<em>z</em>) = 1 − P(Z ≤ <em>z</em>).</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 Intervalos de referência</h3><p class="lema">20 parâmetros: o raro é tudo sair normal</p><figure><img src="../../figuras/pt/tema_180_veinte.png" alt="20 parâmetros: o raro é tudo sair normal" loading="lazy"></figure><ul class='puntos'><li>Com 20 parâmetros independentes, P(pelo menos um fora) = 1 − 0,95²⁰ ≈ 64 %.</li><li>Por isso um valor isolado e ligeiramente alterado num saudável costuma não ter importância.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Quando</th>
+<th>Cálculo do intervalo de 95 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paramétrico</td>
+<td>A variável é aproximadamente normal em saudáveis</td>
+<td>$\bar{x} \pm 1{,}96\, s$</td>
+</tr>
+<tr>
+<td>Não paramétrico</td>
+<td>A variável é assimétrica, ou não há certeza sobre a sua forma</td>
+<td>Percentis 2,5 e 97,5 dos saudáveis</td>
+</tr>
+<tr>
+<td>Transformado</td>
+<td>A variável é normal depois de aplicar o logaritmo</td>
+<td>Calcula-se na escala logarítmica e desfaz-se com a exponencial</td>
+</tr>
+</tbody>
+</table>
+<p>As normas internacionais recomendam pelo menos 120 pessoas saudáveis por grupo para estimar os percentis 2,5 e 97,5 com um método não paramétrico.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">A PAS de uma população segue uma N(125, 15). Que proporção tem uma PAS superior a 155 mmHg?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: z = (155 − 125) / 15 = 2, e P(Z &gt; 2) ≈ 0,023.">Cerca de 2,3 %</button><button type="button" class="op" data-ok="0" data-fb="Isso corresponderia a z = 1,645.">Cerca de 5 %</button><button type="button" class="op" data-ok="0" data-fb="Isso corresponderia a z = 1.">Cerca de 16 %</button><button type="button" class="op" data-ok="0" data-fb="Isso corresponderia a z ≈ 3.">Cerca de 0,1 %</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 180.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_180_Variables_continuas_distribucion_normal_e_intervalos_de_referencia.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.1 Probabilidades da normal à mão</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Probabilidades da normal à mão</b>. Antes de executar, escreve o que esperas obter.</p><p>A estatura dos homens adultos de uma população segue aproximadamente uma normal com μ = 175 cm e σ = 7 cm.</p>
+<p><strong>Que proporção mede mais de 190 cm?</strong> À mão:</p>
+<p>$$z = \frac{190 - 175}{7} = 2{,}14 \qquad P(X &gt; 190) = P(Z &gt; 2{,}14) = 1 - 0{,}984 = 0{,}016$$</p>
+<p><strong>E entre 168 e 182 cm?</strong> É μ ± σ: aproximadamente 68 %.</p><pre class="code"><code class="language-python">from scipy import stats
+import numpy as np
+
+talla = stats.norm(loc=175, scale=7)
+print(f&quot;P(estatura &gt; 190) = {talla.sf(190):.3f}&quot;)
+print(f&quot;P(168 &lt; estatura &lt; 182) = {talla.cdf(182) - talla.cdf(168):.3f}&quot;)
+print(f&quot;z de 190 cm: {(190 - 175) / 7:.2f}&quot;)</code></pre><table>
+<thead>
+<tr>
+<th>Método de <code>scipy.stats.norm</code></th>
+<th>Calcula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.cdf(x)</code></td>
+<td>P(X ≤ <em>x</em>)</td>
+</tr>
+<tr>
+<td><code>.sf(x)</code></td>
+<td>P(X &gt; <em>x</em>)</td>
+</tr>
+<tr>
+<td><code>.ppf(q)</code></td>
+<td>O valor que deixa abaixo a proporção <em>q</em> (percentil)</td>
+</tr>
+<tr>
+<td><code>.pdf(x)</code></td>
+<td>A altura da curva de densidade em <em>x</em></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.2 A área sob a curva</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 A área sob a curva</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+
+x = np.linspace(145, 205, 400)
+plt.figure(figsize=(8, 4))
+plt.plot(x, talla.pdf(x), color=&quot;black&quot;)
+for k, alfa in [(3, 0.15), (2, 0.25), (1, 0.4)]:
+    zona = (x &gt;= 175 - k * 7) &amp; (x &lt;= 175 + k * 7)
+    plt.fill_between(x[zona], talla.pdf(x[zona]), alpha=alfa, color=&quot;steelblue&quot;,
+                     label=f&quot;μ ± {k}σ: {talla.cdf(175 + k*7) - talla.cdf(175 - k*7):.1%}&quot;)
+plt.xlabel(&quot;Estatura (cm)&quot;)
+plt.ylabel(&quot;Densidade&quot;)
+plt.title(&quot;Estatura de homens adultos: N(175, 7)&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.3 Percentis: da probabilidade ao valor</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Percentis: da probabilidade ao valor</b>. Antes de executar, escreve o que esperas obter.</p><p><strong>A partir de que estatura estão os 5 % mais altos?</strong> À mão: o percentil 95 de <em>Z</em> é 1,645, portanto <em>x</em> = 175 + 1,645 × 7 ≈ 186,5 cm.</p><pre class="code"><code class="language-python">print(f&quot;Percentil 95: {talla.ppf(0.95):.1f} cm&quot;)
+print(f&quot;Percentis 2,5 e 97,5: {talla.ppf(0.025):.1f} e {talla.ppf(0.975):.1f} cm&quot;)</code></pre><p>As <strong>curvas de crescimento</strong> de Pediatria usam esta ideia. Uma criança no percentil 3 de estatura está cerca de 1,88 desvios padrão abaixo da média para a sua idade e sexo.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.4 Os dados são normais? O gráfico quantil-quantil</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Os dados são normais? O gráfico quantil-quantil</b>. Antes de executar, escreve o que esperas obter.</p><p>O <strong>gráfico quantil-quantil</strong> (Q-Q) compara os quantis dos dados com os de uma normal. Se os pontos seguirem a reta, os dados aproximam-se da normal. Comparamos a estatura dos homens da coorte com a creatinina.</p><pre class="code"><code class="language-python">import pandas as pd
+
+DATOS = &quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/&quot;
+datos = pd.read_csv(DATOS + &quot;cohorte_limpia.csv&quot;).merge(pd.read_csv(DATOS + &quot;analiticas.csv&quot;), on=&quot;id&quot;, how=&quot;left&quot;)
+talla_hombres = datos.loc[datos[&quot;sexo&quot;] == &quot;Hombre&quot;, &quot;talla_cm&quot;].dropna()
+creatinina = datos[&quot;creatinina_mg_dl&quot;].dropna()
+
+fig, ejes = plt.subplots(1, 2, figsize=(11, 4))
+stats.probplot(talla_hombres, dist=&quot;norm&quot;, plot=ejes[0])
+ejes[0].set_title(&quot;Estatura dos homens: ajusta-se à reta&quot;)
+stats.probplot(creatinina, dist=&quot;norm&quot;, plot=ejes[1])
+ejes[1].set_title(&quot;Creatinina: curva-se (assimetria à direita)&quot;)
+plt.tight_layout()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.5 Intervalo de referência de uma variável normal</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Intervalo de referência de uma variável normal</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">media, de = talla_hombres.mean(), talla_hombres.std()
+print(f&quot;Estatura dos homens: média {media:.1f} cm, DP {de:.1f} cm (n = {len(talla_hombres)})&quot;)
+print(f&quot;Intervalo de referência paramétrico:    {media - 1.96 * de:.1f} a {media + 1.96 * de:.1f} cm&quot;)
+print(f&quot;Intervalo pelos percentis 2,5 e 97,5:   {talla_hombres.quantile(0.025):.1f} a {talla_hombres.quantile(0.975):.1f} cm&quot;)</code></pre><p>Numa variável normal, os dois métodos dão resultados muito parecidos.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.6 Intervalo de referência de uma variável assimétrica</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 Intervalo de referência de uma variável assimétrica</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_180_esquema.png" alt="Fluxo: amostra de saudáveis; se a variável for normal, média ± 1,96 DP; se não, percentis 2,5 e 97,5." loading="lazy"></figure><pre class="code"><code class="language-python">media, de = creatinina.mean(), creatinina.std()
+p025, p975 = creatinina.quantile([0.025, 0.975])
+log_c = np.log(creatinina)
+li_log, ls_log = np.exp(log_c.mean() - 1.96 * log_c.std()), np.exp(log_c.mean() + 1.96 * log_c.std())
+
+print(f&quot;Paramétrico (incorreto aqui):  {media - 1.96 * de:.2f} a {media + 1.96 * de:.2f} mg/dL&quot;)
+print(f&quot;Percentis 2,5 e 97,5:          {p025:.2f} a {p975:.2f} mg/dL&quot;)
+print(f&quot;Transformação logarítmica:     {li_log:.2f} a {ls_log:.2f} mg/dL&quot;)</code></pre><p>Se se aplicar o método paramétrico a uma variável assimétrica, o limite inferior sai demasiado baixo, até impossível. Além disso, deixa fora do «normal» uma proporção diferente de 5 %. Verificamos que percentagem da coorte fica fora de cada intervalo:</p><pre class="code"><code class="language-python">for nombre, (li, ls) in {&quot;Paramétrico&quot;: (media - 1.96 * de, media + 1.96 * de),
+                         &quot;Percentis&quot;: (p025, p975),
+                         &quot;Logarítmico&quot;: (li_log, ls_log)}.items():
+    fuera = ((creatinina &lt; li) | (creatinina &gt; ls)).mean()
+    print(f&quot;{nombre:&gt;12}: {fuera:.1%} fora · abaixo {(creatinina &lt; li).mean():.1%} · acima {(creatinina &gt; ls).mean():.1%}&quot;)</code></pre><p><strong>Atenção:</strong> a coorte não é formada só por pessoas saudáveis; inclui doentes com doença renal. Por isso, nenhum destes intervalos serve como intervalo de referência de um laboratório. Para o construir é preciso selecionar uma amostra de <strong>indivíduos de referência saudáveis</strong>.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: a normal na clínica" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: a normal na clínica</h2><h3>3.7 O caso do Javier: muitos testes, algum resultado fora do intervalo</h3><p class="colab-cta">▶ No teu caderno: <b>3.7 O caso do Javier: muitos testes, algum resultado fora do intervalo</b>. Antes de executar, escreve o que esperas obter.</p><p>Supõe 20 parâmetros independentes; cada um deixa de fora 5 % dos saudáveis. Pelo complementar (Tema 140), a probabilidade de uma pessoa saudável ter <strong>pelo menos um</strong> fora do intervalo é:</p>
+<p>$$1 - 0{,}95^{20} \approx 0{,}64$$</p><pre class="code"><code class="language-python">for n_pruebas in [1, 5, 10, 20, 40]:
+    print(f&quot;{n_pruebas:&gt;2} testes: P(pelo menos um fora do intervalo num saudável) = {1 - 0.95 ** n_pruebas:.2f}&quot;)</code></pre><p><strong>Quase duas em cada três pessoas saudáveis</strong> com umas análises de 20 parâmetros terão algum resultado «anormal». Interpreta um valor ligeiramente fora do intervalo num doente assintomático segundo o seu contexto clínico. Muitas vezes convém repeti-lo antes de pedir mais exames. É o mesmo problema das <strong>comparações múltiplas</strong> que veremos no Tema 260.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: outras distribuições contínuas</h3><table>
+<thead>
+<tr>
+<th>Distribuição</th>
+<th>Uso clínico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log-normal</td>
+<td>Variáveis positivas e assimétricas: creatinina, triglicerídeos, concentrações de fármacos</td>
+</tr>
+<tr>
+<td>Exponencial</td>
+<td>Tempo até um acontecimento quando a taxa é constante, como o tempo entre chegadas à Urgência</td>
+</tr>
+<tr>
+<td><em>t</em> de Student</td>
+<td>Inferência sobre médias com amostras pequenas (Tema 250)</td>
+</tr>
+<tr>
+<td>Qui-quadrado</td>
+<td>Análise de tabelas de contingência (Tema 230)</td>
+</tr>
+</tbody>
+</table><pre class="code"><code class="language-python">espera = stats.expon(scale=12)       # tempo médio entre chegadas: 12 minutos
+print(f&quot;P(mais de 30 min sem nenhuma chegada) = {espera.sf(30):.3f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Assumir que toda a variável clínica é normal.</strong> Olha sempre para o histograma e para o gráfico Q-Q.</p>
+<p><strong>Calcular um intervalo de referência com média ± 1,96 DP</strong> numa variável assimétrica.</p>
+<p><strong>Interpretar um valor fora do intervalo de referência como doença.</strong> 5 % dos saudáveis estão fora, por definição.</p>
+<p><strong>Confundir o intervalo de referência com o intervalo de confiança</strong> (Tema 200). O de referência diz onde estão 95 % dos indivíduos saudáveis. O de confiança exprime a precisão de uma estimativa.</p>
+<p><strong>Ler a tabela no sentido errado:</strong> P(Z &gt; <em>z</em>) = 1 − P(Z ≤ <em>z</em>).</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: a distribuição exponencial</h3><p>A <strong>distribuição exponencial</strong> descreve o tempo até um acontecimento quando a taxa é constante. É o par contínuo da Poisson (Tema 170). Se chegarem λ doentes por unidade de tempo, o tempo entre chegadas é exponencial com média 1/λ.</p>
+<ul>
+<li>Probabilidade de esperar mais de <em>t</em>: $P(T &gt; t) = e^{-t/\mu}$, com μ = tempo médio.</li>
+<li><strong>Falta de memória:</strong> ter já esperado 10 minutos não altera a probabilidade de esperar mais 5.</li>
+</ul>
+<p><strong>Exemplo:</strong> à Urgência chega em média um doente a cada 6 minutos (10 por hora).</p>
+<p><strong>Nos materiais SIMUSTAT (em espanhol):</strong> <a href="https://colab.research.google.com/drive/1ZEHacTllQDLH3cAQhLf7x6l0WIk98clg" target="_blank" rel="noopener">Tema 300. Variables aleatorias continuas</a>, secção 3.</p><pre class="code"><code class="language-python">T = stats.expon(scale=6)                # tempo médio = 6 minutos
+print(f&quot;P(T &gt; 15 min) = {T.sf(15):.3f}&quot;)
+print(f&quot;P(T ≤ 2 min)  = {T.cdf(2):.3f}&quot;)
+print(f&quot;Mediana = {T.median():.1f} min (menor do que a média: a distribuição é assimétrica)&quot;)
+print(f&quot;Falta de memória: P(T &gt; 15 | T &gt; 10) = {T.sf(15) / T.sf(10):.3f} = P(T &gt; 5) = {T.sf(5):.3f}&quot;)
+
+t = np.linspace(0, 30, 300)
+plt.plot(t, T.pdf(t), color=&quot;steelblue&quot;)
+plt.fill_between(t[t &gt; 15], T.pdf(t[t &gt; 15]), color=&quot;orange&quot;, alpha=0.6, label=&quot;P(T &gt; 15)&quot;)
+plt.xlabel(&quot;Minutos até ao doente seguinte&quot;)
+plt.ylabel(&quot;Densidade&quot;)
+plt.legend()
+plt.show()</code></pre><p>A taxa de chegadas à Urgência não é constante ao longo do dia. Por isso o modelo exponencial vale para períodos curtos com um fluxo estável, não para as 24 horas.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 180 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> calcular à mão, com a tabela da normal, probabilidades e percentis da hemoglobina em mulheres saudáveis.</li>
+<li><strong>Missão clínica (com pistas):</strong> construir o intervalo de referência da TSH numa amostra sintética de saudáveis. Decidir que método é o adequado.</li>
+<li><strong>Missão desafio (com assistente):</strong> pedir ao assistente o intervalo de referência dos triglicerídeos. Verificar se teve em conta a assimetria e corrigi-lo se não.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde à mão, com a tabela da normal, sem assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q23-0"><p class="qq">A PAS de uma população segue uma N(125, 15). Que proporção tem uma PAS superior a 155 mmHg?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: z = (155 − 125) / 15 = 2, e P(Z &gt; 2) ≈ 0,023.">Cerca de 2,3 %</button><button type="button" class="op" data-ok="0" data-fb="Isso corresponderia a z = 1,645.">Cerca de 5 %</button><button type="button" class="op" data-ok="0" data-fb="Isso corresponderia a z = 1.">Cerca de 16 %</button><button type="button" class="op" data-ok="0" data-fb="Isso corresponderia a z ≈ 3.">Cerca de 0,1 %</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">Numa variável contínua, quanto vale P(glicemia = 100,000… mg/dL exatamente)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: numa variável contínua só os intervalos têm probabilidade.">0</button><button type="button" class="op" data-ok="0" data-fb="A altura da densidade não é uma probabilidade.">A altura da curva em 100</button><button type="button" class="op" data-ok="0" data-fb="Não se calcula assim.">1/100</button><button type="button" class="op" data-ok="0" data-fb="Em qualquer variável contínua a probabilidade de um valor exato é 0.">Depende do desvio padrão</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">Que intervalo de referência é adequado para uma variável claramente assimétrica?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: não depende da forma da distribuição.">Os percentis 2,5 e 97,5 de uma amostra de saudáveis</button><button type="button" class="op" data-ok="0" data-fb="Só é adequado se a variável for aproximadamente normal.">Média ± 1,96 desvios padrão</button><button type="button" class="op" data-ok="0" data-fb="Incluiria só os 68 % centrais, mesmo numa normal.">Média ± 1 desvio padrão</button><button type="button" class="op" data-ok="0" data-fb="Dependeria dos dois valores extremos da amostra.">Mínimo e máximo dos saudáveis</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">Uma pessoa saudável faz 10 testes independentes, cada um com um intervalo de referência de 95 %. Que probabilidade tem de todos saírem dentro do intervalo?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: todos dentro é a interseção de 10 acontecimentos independentes.">0,95¹⁰ ≈ 0,60</button><button type="button" class="op" data-ok="0" data-fb="Essa é a probabilidade para um só teste.">0,95</button><button type="button" class="op" data-ok="0" data-fb="Revê o cálculo: 0,95¹⁰ ≈ 0,60.">0,50</button><button type="button" class="op" data-ok="0" data-fb="Não se podem subtrair assim probabilidades de acontecimentos compatíveis.">1 − 10 × 0,05 = 0,50</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">Uma criança tem uma estatura com z = −2 para a sua idade e sexo. Em que percentil aproximado está?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: P(Z ≤ −2) ≈ 0,023.">No percentil 2</button><button type="button" class="op" data-ok="0" data-fb="z = −2 está muito mais abaixo.">No percentil 20</button><button type="button" class="op" data-ok="0" data-fb="Os percentis vão de 0 a 100.">No percentil −2</button><button type="button" class="op" data-ok="0" data-fb="Esse corresponderia a z = +2.">No percentil 98</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Numa variável contínua, a probabilidade é a área sob a curva de densidade.</li>
+<li>A normal é simétrica; 95 % dos valores estão entre μ ± 1,96σ.</li>
+<li>Padronizar ($z = (x - μ) / σ$) permite usar uma única tabela para qualquer normal.</li>
+<li>Por definição, o intervalo de referência deixa de fora 5 % dos saudáveis. Calcula-se com média ± 1,96 DP só se a variável for normal.</li>
+<li>Com muitos testes, quase toda a gente tem algum resultado «fora do intervalo».</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variável contínua</td>
+<td>Variável que pode tomar qualquer valor num intervalo</td>
+</tr>
+<tr>
+<td>Função densidade</td>
+<td>Curva cuja área entre dois valores é a probabilidade desse intervalo</td>
+</tr>
+<tr>
+<td>Distribuição normal</td>
+<td>Distribuição contínua e simétrica com forma de sino</td>
+</tr>
+<tr>
+<td>Normal padrão</td>
+<td>Normal com média 0 e desvio padrão 1</td>
+</tr>
+<tr>
+<td>Padronizar</td>
+<td>Transformar um valor em <em>z</em>: número de desvios padrão em relação à média</td>
+</tr>
+<tr>
+<td>Percentil</td>
+<td>Valor que deixa abaixo uma dada percentagem da distribuição</td>
+</tr>
+<tr>
+<td>Intervalo de referência</td>
+<td>Intervalo que contém os 95 % centrais dos valores de indivíduos saudáveis</td>
+</tr>
+<tr>
+<td>Gráfico quantil-quantil</td>
+<td>Gráfico que compara os quantis de uns dados com os de uma distribuição teórica</td>
+</tr>
+<tr>
+<td>Distribuição log-normal</td>
+<td>Distribuição de uma variável cujo logaritmo segue uma normal</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Altman DG, Bland JM. The normal distribution. <em>BMJ</em>. 1995;310(6975):298. doi:<a href="https://doi.org/10.1136/bmj.310.6975.298" target="_blank" rel="noopener">10.1136/bmj.310.6975.298</a></li>
+<li>Clinical and Laboratory Standards Institute. <em>Defining, establishing, and verifying reference intervals in the clinical laboratory</em>. Norma EP28-A3c. CLSI; 2010. Disponível em: <a href="https://clsi.org/shop/standards/ep28/" target="_blank" rel="noopener">clsi.org</a>.</li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html" target="_blank" rel="noopener">Documentação de scipy.stats.norm</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1ZEHacTllQDLH3cAQhLf7x6l0WIk98clg" target="_blank" rel="noopener">Tema 300. Variables aleatorias continuas</a>. Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_180_Variables_continuas_distribucion_normal_e_intervalos_de_referencia.ipynb" target="_blank" rel="noopener">Caderno do Tema 180 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-180" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=180">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_170.html">← Tema 170</a><a class="btn ghost" href="tema_190.html">→ Tema 190</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

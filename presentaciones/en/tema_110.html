@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 110. Integrating clinical data sources and building frequency tables · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 110. Integrating clinical data sources and building frequency tables</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 110</span>Integrating clinical data sources and building frequency tables</h1>
+<p class="mod">Module 3. Initial data processing</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-110" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Join tables from different sources by a common identifier and check the result of the join.</li>
+<li>Choose the right type of join (inner, left or full) according to the clinical question.</li>
+<li>Summarise data by groups with <code>groupby</code>.</li>
+<li>Build tables of absolute, relative and cumulative frequencies.</li>
+<li>Group a quantitative variable into clinical categories.</li>
+<li>Build and interpret contingency tables with row or column percentages.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: joining and counting <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_110.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_110.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">The information is spread over three tables</p><figure><img src="../../figuras/en/tema_110_fuentes.png" alt="The information is spread over three tables" loading="lazy"></figure><ul class='puntos'><li>The cohort, the lab tests and the centres are related by a <b>key</b>: id or centre.</li><li>Before joining, check the keys: are there patients with no lab tests? lab tests with no patient?</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>The cardiovascular registry from Topic 100 is clean. Now the coordinator wants to know what proportion of patients with diabetes have <strong>poor glycaemic control</strong> (HbA1c ≥ 8 %) in each centre. She also wants to know whether rural centres differ from urban ones.</p>
+<p>The problem is that the information is spread over three places:</p>
+<ul>
+<li>The <strong>cohort</strong>, with each patient's clinical data.</li>
+<li>The <strong>lab tests</strong> (<code>analiticas</code>) sent by the laboratory, with HbA1c, creatinine and LDL. Not every patient has lab tests, and the laboratory has sent two results for patients who are not in the cohort.</li>
+<li>The table of <strong>centres</strong> (<code>centros</code>), with the type of centre (urban or rural) and its population.</li>
+</ul>
+<p>The three sources must be <strong>integrated</strong> without losing or duplicating patients, and then <strong>counted</strong>. Frequency tables are the first result of any clinical study: the «Table 1» of papers.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Joining tables</h3><p class="lema">Three ways of joining two tables</p><figure><img src="../../figuras/en/tema_110_joins.png" alt="Three ways of joining two tables" loading="lazy"></figure><ul class='puntos'><li><b>inner</b>: only those in both. <b>left</b>: everyone on the left. <b>outer</b>: everyone.</li><li>The join chosen changes the number of patients, and with it the denominators.</li></ul><p class="pregunta"><b>Question for the class:</b> If you want the percentage of diabetics with HbA1c ≥ 8 %, which join would you use?</p></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Two tables are joined by a <strong>key</strong>: a column that identifies each patient in both, such as the code <code>id</code>. With <code>pd.merge()</code> you choose which rows to keep:</p>
+<table>
+<thead>
+<tr>
+<th>Type (<code>how=</code>)</th>
+<th>Keeps</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"inner"</code></td>
+<td>Only patients present in <strong>both</strong> tables</td>
+<td>Analysis that needs data from both sources</td>
+</tr>
+<tr>
+<td><code>"left"</code></td>
+<td><strong>All</strong> those in the left table; those missing on the right get <code>NaN</code></td>
+<td>Keeping the whole cohort</td>
+</tr>
+<tr>
+<td><code>"outer"</code></td>
+<td>Everyone in <strong>either</strong> of the two</td>
+<td>Reviewing discrepancies between sources</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After every join, check the number of rows.</strong> If the key is repeated in one of the tables, the join multiplies rows without warning.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Frequencies</h3><figure><img src="../../figuras/en/tema_110_e2_2.png" alt="Bars of absolute and relative frequency of the cohort&#x27;s BMI categories, with the cumulative frequency as a line." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Frequency</th>
+<th>Definition</th>
+<th>Example with 400 patients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute (<em>n</em>)</td>
+<td>Number of cases in each category</td>
+<td>74 diabetics</td>
+</tr>
+<tr>
+<td>Relative (<em>f</em>)</td>
+<td>Proportion: <em>n</em> / total</td>
+<td>74 / 400 = 0.185</td>
+</tr>
+<tr>
+<td>Percentage</td>
+<td>Relative × 100</td>
+<td>18.5 %</td>
+</tr>
+<tr>
+<td>Cumulative</td>
+<td>Sum of the previous ones in <strong>ordinal</strong> variables</td>
+<td>Patients with BMI up to «overweight»</td>
+</tr>
+</tbody>
+</table>
+<p>Cumulative frequencies only make sense if the categories have an order.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Contingency tables</h3><p class="lema">Contingency table: two qualitative variables</p><figure><img src="../../figuras/en/tema_110_contingencia.png" alt="Contingency table: two qualitative variables" loading="lazy"></figure><ul class='puntos'><li>It crosses two variables and counts the patients in each combination.</li><li>Row percentages answer «what proportion of each centre…?».</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A <strong>contingency table</strong> crosses two categorical variables. Percentages can be calculated over the total of each <strong>row</strong> or of each <strong>column</strong>, and they answer different questions:</p>
+<ul>
+<li><strong>Row</strong> percentage (row = smoking): «Of the smokers, what percentage had an event?»</li>
+<li><strong>Column</strong> percentage (column = event): «Of those who had an event, what percentage smoked?»</li>
+</ul>
+<p>Confusing them is one of the most common mistakes when reading papers.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">A cohort has 400 patients and the lab-test table has 360 of them plus 2 who are not in the cohort. How many rows does merge(cohorte, analiticas, on=&quot;id&quot;, how=&quot;left&quot;) give?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: everyone in the cohort is kept; the 40 with no lab tests get NaN.">400</button><button type="button" class="op" data-ok="0" data-fb="That is what how=&quot;inner&quot; would give.">360</button><button type="button" class="op" data-ok="0" data-fb="That is what how=&quot;outer&quot; would give.">402</button><button type="button" class="op" data-ok="0" data-fb="Those are the rows of the lab-test table.">362</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 110 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.1 Loading the three sources</h3><p class="colab-cta">▶ In your notebook: <b>3.1 Loading the three sources</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import pandas as pd
+
+DATOS = &quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/&quot;
+cohorte = pd.read_csv(DATOS + &quot;cohorte_limpia.csv&quot;)
+analiticas = pd.read_csv(DATOS + &quot;analiticas.csv&quot;)
+centros = pd.read_csv(DATOS + &quot;centros.csv&quot;)
+
+print(&quot;Cohort:&quot;, cohorte.shape, &quot;· Lab tests:&quot;, analiticas.shape, &quot;· Centres:&quot;, centros.shape)
+analiticas.head()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.2 Checking the keys before joining</h3><p class="colab-cta">▶ In your notebook: <b>3.2 Checking the keys before joining</b>. Before running, write down what you expect to get.</p><figure><img src="../../figuras/en/tema_110_esquema.png" alt="Venn diagram of the ids: no lab tests, in both tables and outside the cohort." loading="lazy"></figure><pre class="code"><code class="language-python">print(&quot;Is id unique in the cohort?&quot;, cohorte[&quot;id&quot;].is_unique)
+print(&quot;Is id unique in the lab tests?&quot;, analiticas[&quot;id&quot;].is_unique)
+
+sin_analitica = set(cohorte[&quot;id&quot;]) - set(analiticas[&quot;id&quot;])
+fuera_de_cohorte = set(analiticas[&quot;id&quot;]) - set(cohorte[&quot;id&quot;])
+print(&quot;Cohort patients with no lab tests:&quot;, len(sin_analitica))
+print(&quot;Lab tests of patients not in the cohort:&quot;, sorted(fuera_de_cohorte))</code></pre><p>Python sets (Topic 20) let you subtract lists of identifiers to find the discrepancies.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.3 Three types of join</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Three types of join</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">for tipo in [&quot;inner&quot;, &quot;left&quot;, &quot;outer&quot;]:
+    unida = pd.merge(cohorte, analiticas, on=&quot;id&quot;, how=tipo)
+    print(f&quot;{tipo:&gt;5}: {len(unida)} rows&quot;)</code></pre><ul>
+<li><code>inner</code> keeps only the 360 patients present in both tables.</li>
+<li><code>left</code> keeps the 400 of the cohort; the 40 with no lab tests will have <code>NaN</code> in HbA1c.</li>
+<li><code>outer</code> also adds the 2 orphan lab tests: useful for alerting the laboratory, not for the analysis.</li>
+</ul>
+<p>For the study we want the whole cohort, so we use <code>left</code>. The parameter <code>indicator=True</code> adds a column saying where each row comes from. <code>validate="one_to_one"</code> stops the join if the key is repeated.</p><pre class="code"><code class="language-python">datos = pd.merge(cohorte, analiticas, on=&quot;id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;one_to_one&quot;)
+print(datos[&quot;_merge&quot;].value_counts())
+datos = datos.drop(columns=&quot;_merge&quot;)
+
+datos = pd.merge(datos, centros, on=&quot;centro&quot;, how=&quot;left&quot;, validate=&quot;many_to_one&quot;)
+print(&quot;Final rows:&quot;, len(datos))
+datos[[&quot;id&quot;, &quot;centro&quot;, &quot;tipo&quot;, &quot;diabetes&quot;, &quot;hba1c_pct&quot;]].head()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.4 Summarising by groups</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Summarising by groups</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">datos.groupby(&quot;centro&quot;).agg(
+    pacientes=(&quot;id&quot;, &quot;count&quot;),
+    edad_media=(&quot;edad&quot;, &quot;mean&quot;),
+    pas_media=(&quot;pas_mmHg&quot;, &quot;mean&quot;),
+    eventos=(&quot;evento_cv_5a&quot;, &quot;sum&quot;),
+).round(1)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.5 Frequency table of one variable</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Frequency table of one variable</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">n = datos[&quot;diabetes&quot;].value_counts()
+f = datos[&quot;diabetes&quot;].value_counts(normalize=True)
+
+pd.DataFrame({&quot;n&quot;: n, &quot;%&quot;: (f * 100).round(1)})</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.6 From quantitative to categorical: HbA1c</h3><p class="colab-cta">▶ In your notebook: <b>3.6 From quantitative to categorical: HbA1c</b>. Before running, write down what you expect to get.</p><p><code>pd.cut()</code> groups a quantitative variable into intervals. With <code>right=False</code>, each interval includes its lower limit and excludes the upper one: [7, 8) means «7 or more and less than 8».</p><pre class="code"><code class="language-python">diabeticos = datos[datos[&quot;diabetes&quot;] == &quot;Sí&quot;].copy()
+
+diabeticos[&quot;control&quot;] = pd.cut(
+    diabeticos[&quot;hba1c_pct&quot;],
+    bins=[0, 7, 8, 20],
+    labels=[&quot;&lt; 7 %&quot;, &quot;7 to 7.9 %&quot;, &quot;≥ 8 %&quot;],
+    right=False,
+)
+
+tabla = diabeticos[&quot;control&quot;].value_counts().sort_index().to_frame(&quot;n&quot;)
+tabla[&quot;%&quot;] = (tabla[&quot;n&quot;] / tabla[&quot;n&quot;].sum() * 100).round(1)
+tabla[&quot;cumulative %&quot;] = tabla[&quot;%&quot;].cumsum().round(1)
+tabla</code></pre><p>The percentages are calculated over diabetics <strong>with HbA1c available</strong>. The denominator must always be stated:</p><pre class="code"><code class="language-python">print(&quot;Diabetics:&quot;, len(diabeticos), &quot;· with HbA1c:&quot;, diabeticos[&quot;hba1c_pct&quot;].notna().sum())</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.7 Contingency table</h3><p class="colab-cta">▶ In your notebook: <b>3.7 Contingency table</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">pd.crosstab(datos[&quot;fumador&quot;], datos[&quot;evento_cv_5a&quot;], margins=True, margins_name=&quot;Total&quot;)</code></pre><p><strong>Row</strong> percentages: of the smokers and of the non-smokers, what percentage had a cardiovascular event within five years.</p><pre class="code"><code class="language-python">(pd.crosstab(datos[&quot;fumador&quot;], datos[&quot;evento_cv_5a&quot;], normalize=&quot;index&quot;) * 100).round(1)</code></pre><p><strong>Column</strong> percentages: of those who had an event and of those who did not, what percentage smoked.</p><pre class="code"><code class="language-python">(pd.crosstab(datos[&quot;fumador&quot;], datos[&quot;evento_cv_5a&quot;], normalize=&quot;columns&quot;) * 100).round(1)</code></pre><p>Both tables are correct, but they answer different questions. To study whether smoking is associated with more events, the natural question is the first. It compares the <strong>risk</strong> of an event between smokers and non-smokers. In Topic 230 we will quantify it with the relative risk.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: joining and counting" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: joining and counting</h2><h3>3.8 The question of the case</h3><p class="colab-cta">▶ In your notebook: <b>3.8 The question of the case</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">diabeticos[&quot;mal_control&quot;] = diabeticos[&quot;hba1c_pct&quot;] &gt;= 8
+
+resumen = diabeticos.dropna(subset=[&quot;hba1c_pct&quot;]).groupby(&quot;tipo&quot;)[&quot;mal_control&quot;].agg([&quot;sum&quot;, &quot;count&quot;, &quot;mean&quot;])
+resumen.columns = [&quot;poor control (n)&quot;, &quot;diabetics with HbA1c (n)&quot;, &quot;proportion&quot;]
+resumen[&quot;proportion&quot;] = (resumen[&quot;proportion&quot;] * 100).round(1).astype(str) + &quot; %&quot;
+resumen</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: stacking rows from several centres</h3><p>If each centre sent its own file with the same columns, they would be stacked with <code>pd.concat()</code>:</p><pre class="code"><code class="language-python">norte = cohorte[cohorte[&quot;centro&quot;] == &quot;CS Norte&quot;]
+sur = cohorte[cohorte[&quot;centro&quot;] == &quot;CS Sur&quot;]
+apilado = pd.concat([norte, sur], ignore_index=True)
+print(len(norte), &quot;+&quot;, len(sur), &quot;=&quot;, len(apilado))</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: wide format and long format</h3><p>Repeated measurements can be stored in <strong>wide format</strong> (one column per visit) or in <strong>long format</strong> (one row per patient and visit). Many analyses and charts need the long format; <code>melt()</code> and <code>pivot()</code> convert between the two.</p><pre class="code"><code class="language-python">ancho = pd.DataFrame({&quot;id&quot;: [&quot;CV-0001&quot;, &quot;CV-0002&quot;], &quot;pas_basal&quot;: [148, 136], &quot;pas_6m&quot;: [138, 131], &quot;pas_12m&quot;: [132, 128]})
+largo = ancho.melt(id_vars=&quot;id&quot;, var_name=&quot;visita&quot;, value_name=&quot;pas_mmHg&quot;)
+print(largo)
+print(largo.pivot(index=&quot;id&quot;, columns=&quot;visita&quot;, values=&quot;pas_mmHg&quot;))</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Not checking the number of rows after a join.</strong> A repeated key multiplies the rows; a misspelt key loses them.</p>
+<p><strong>Using <code>inner</code> without realising it:</strong> it is the default value of <code>merge()</code>. It removes, without warning, the patients with no data in the second table.</p>
+<p><strong>Keys in different formats:</strong> <code>"CV-0001"</code> and <code>"cv-0001"</code>, or the number 1 and the text <code>"0001"</code>, do not match.</p>
+<p><strong>Not stating the denominator</strong> of a percentage.</p>
+<p><strong>Confusing row and column percentages.</strong></p>
+<p><strong>Calculating cumulative frequencies in nominal variables</strong>, which have no order.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 110 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> predict the number of rows each type of join will give between two small tables.</li>
+<li><strong>Clinical mission (with hints):</strong> join the cohort with the lab tests and build the frequency table of glomerular filtration rate by categories.</li>
+<li><strong>Challenge mission (with assistant):</strong> build the cohort's «Table 1» by sex with the assistant. Check three of its figures by hand.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q23-0"><p class="qq">A cohort has 400 patients and the lab-test table has 360 of them plus 2 who are not in the cohort. How many rows does merge(cohorte, analiticas, on=&quot;id&quot;, how=&quot;left&quot;) give?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: everyone in the cohort is kept; the 40 with no lab tests get NaN.">400</button><button type="button" class="op" data-ok="0" data-fb="That is what how=&quot;inner&quot; would give.">360</button><button type="button" class="op" data-ok="0" data-fb="That is what how=&quot;outer&quot; would give.">402</button><button type="button" class="op" data-ok="0" data-fb="Those are the rows of the lab-test table.">362</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">After joining two tables, the result has more rows than either. What is the most likely cause?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: each repetition multiplies rows. validate=&quot;one_to_one&quot; detects it.">The key is repeated in one of the tables</button><button type="button" class="op" data-ok="0" data-fb="left never gives more rows than the left table if the key is unique.">how=&quot;left&quot; was used</button><button type="button" class="op" data-ok="0" data-fb="NaN values do not multiply rows.">There are missing values</button><button type="button" class="op" data-ok="0" data-fb="The join worked, but with a non-unique key.">The join failed</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">In a contingency table of smoking (rows) by event (columns), which percentage answers «of the smokers, how many had an event»?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the denominator is the total of each row, that is, of smokers.">The row percentage</button><button type="button" class="op" data-ok="0" data-fb="That answers «of those who had an event, how many smoked».">The column percentage</button><button type="button" class="op" data-ok="0" data-fb="That gives the proportion of smokers with an event among all patients.">The percentage over the table total</button><button type="button" class="op" data-ok="0" data-fb="The proportion is read directly from the table.">None: a statistical test is needed</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">For which variable does it make sense to calculate cumulative frequencies?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is ordinal; its categories have an order.">Glycaemic control category (&lt; 7 %, 7 to 7.9 %, ≥ 8 %)</button><button type="button" class="op" data-ok="0" data-fb="It is nominal: it has no order.">Health centre</button><button type="button" class="op" data-ok="0" data-fb="It is nominal: it has no order.">Blood group</button><button type="button" class="op" data-ok="0" data-fb="It is nominal and dichotomous.">Sex</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">pd.cut(hba1c, bins=[0, 7, 8, 20], right=False). In which interval does an HbA1c of 7.0 % fall?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: with right=False, each interval includes its lower limit.">[7, 8)</button><button type="button" class="op" data-ok="0" data-fb="7 does not belong to [0, 7), which excludes 7.">[0, 7)</button><button type="button" class="op" data-ok="0" data-fb="7 is less than 8.">[8, 20)</button><button type="button" class="op" data-ok="0" data-fb="The intervals cover 0 to 20.">In none</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>Tables are joined by a key; its uniqueness is checked before and the number of rows after.</li>
+<li>The type of join depends on the question: <code>left</code> to keep the whole cohort.</li>
+<li><code>groupby</code> summarises by groups; <code>value_counts</code> and <code>crosstab</code> build frequency and contingency tables.</li>
+<li>Every percentage needs its denominator; row and column percentages answer different questions.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td>Column that uniquely identifies each unit in a table</td>
+</tr>
+<tr>
+<td>Join (<em>merge</em>)</td>
+<td>Combination of two tables by a common key</td>
+</tr>
+<tr>
+<td>Absolute frequency</td>
+<td>Number of cases in a category</td>
+</tr>
+<tr>
+<td>Relative frequency</td>
+<td>Proportion of cases in a category</td>
+</tr>
+<tr>
+<td>Cumulative frequency</td>
+<td>Sum of the frequencies up to a category, in ordinal variables</td>
+</tr>
+<tr>
+<td>Contingency table</td>
+<td>Table that crosses two categorical variables</td>
+</tr>
+<tr>
+<td>Denominator</td>
+<td>Total over which a proportion is calculated</td>
+</tr>
+<tr>
+<td>HbA1c</td>
+<td>Glycated haemoglobin; reflects glycaemic control over recent months</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html" target="_blank" rel="noopener">Pandas: merge, join and concatenate</a></li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/groupby.html" target="_blank" rel="noopener">Pandas: grouping data with groupby</a></li>
+<li>American Diabetes Association. Standards of Care in Diabetes. <em>Diabetes Care</em> (annual edition): HbA1c targets. 2026 edition available at: <a href="https://diabetesjournals.org/care/issue/49/Supplement_1" target="_blank" rel="noopener">Diabetes Care, supplement 1</a>.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_blank" rel="noopener">Topic 110 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-110" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=110">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_100.html">← Topic 100</a><a class="btn ghost" href="tema_120.html">→ Topic 120</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

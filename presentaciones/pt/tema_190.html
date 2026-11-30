@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 190. Simulação de Monte Carlo e distribuições amostrais · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 190. Simulação de Monte Carlo e distribuições amostrais</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 190</span>Simulação de Monte Carlo e distribuições amostrais</h1>
+<p class="mod">Módulo 4. Probabilidade</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 4 faz-se <strong>à mão</strong>. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-190" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Explicar em que consiste o método de Monte Carlo e para que serve.</li>
+<li>Distinguir a distribuição de uma variável na população da <strong>distribuição amostral</strong> de uma estatística.</li>
+<li>Calcular e interpretar o <strong>erro padrão</strong> de uma média e de uma proporção.</li>
+<li>Enunciar o <strong>teorema do limite central</strong> e verificá-lo por simulação com dados assimétricos.</li>
+<li>Explicar como o tamanho da amostra influencia a precisão de uma estimativa.</li>
+<li>Medir a variabilidade das respostas de um modelo de linguagem e reconhecer a sobredispersão.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: amostras simuladas <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_190.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_190.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Cada interno obtém uma média diferente</p><ul class='puntos'><li>A média varia de uma amostra para outra: é a <b>distribuição amostral</b>.</li><li>O seu desvio padrão é o <b>erro padrão</b>: mede quanto se engana uma amostra típica.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Dois internos estudam a <strong>duração do internamento</strong> dos doentes com pneumonia do seu hospital. Cada um revê ao acaso 30 processos do último ano. O primeiro obtém uma duração média de 6,2 dias; o segundo, de 7,9 dias.</p>
+<p>Algum deles se enganou? Não necessariamente. <strong>Cada amostra é diferente</strong>, e portanto também o é a sua média. Se um terceiro interno revisse outros 30 processos, obteria um terceiro valor.</p>
+<p>Esta variabilidade entre amostras não é um defeito: é inevitável, e pode ser <strong>quantificada</strong>. Os intervalos de confiança e os testes de hipóteses do Módulo 5 baseiam-se numa ideia: quanto varia uma média de uma amostra para outra. Hoje vamos vê-lo simulando milhares de amostras no computador: o método de <strong>Monte Carlo</strong>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 O método de Monte Carlo</h3><p class="lema">Monte Carlo: o tabuleiro de Galton simulado</p><ul class='puntos'><li>Simular muitas vezes um processo aleatório permite estimar probabilidades sem fórmulas.</li><li>A simulação coincide com a teoria: é uma forma de verificar um cálculo.</li></ul><figure><img src="../../figuras/pt/tema_190_e2_1.png" alt="Ciclo de Monte Carlo: modelo, simular uma amostra, calcular a estatística, guardá-la e repetir milhares de vezes." loading="lazy"></figure></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Consiste em estimar uma quantidade <strong>repetindo muitas vezes uma experiência aleatória simulada</strong> e resumindo os resultados. Já o usámos para verificar cálculos de probabilidade (Temas 140 a 170). Hoje vamos usá-lo para algo que seria impossível na realidade: extrair milhares de amostras da mesma população.</p>
+<p>Chama-se assim por causa do casino de Monte Carlo. Foi desenvolvido nos anos quarenta por Stanislaw Ulam e John von Neumann.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 População, amostra e distribuição amostral</h3><figure><img src="../../figuras/pt/tema_190_e2_2.png" alt="Três histogramas: a população, uma amostra de 30 e a distribuição amostral da média, com o seu erro padrão." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Distribuição</th>
+<th>O que descreve</th>
+<th>A sua dispersão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Da variável na <strong>população</strong></td>
+<td>Como variam os <strong>doentes</strong></td>
+<td>Desvio padrão σ</td>
+</tr>
+<tr>
+<td>Da variável numa <strong>amostra</strong></td>
+<td>Como variam os doentes dessa amostra</td>
+<td>Desvio padrão amostral <em>s</em></td>
+</tr>
+<tr>
+<td><strong>Amostral</strong> da média</td>
+<td>Como varia a <strong>média</strong> de uma amostra para outra</td>
+<td><strong>Erro padrão</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>distribuição amostral</strong> de uma estatística é a distribuição dos valores que essa estatística tomaria em todas as amostras possíveis do mesmo tamanho.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 O erro padrão</h3><figure><img src="../../figuras/pt/tema_190_esquema.png" alt="Dois histogramas: a PAS dos doentes (DP 15 mmHg) e as médias de amostras de 25 (EP 3 mmHg)." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Estatística</th>
+<th>Erro padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>$EP(\bar{x}) = \dfrac{\sigma}{\sqrt{n}} \approx \dfrac{s}{\sqrt{n}}$</td>
+</tr>
+<tr>
+<td>Proporção</td>
+<td>$EP(\hat{p}) = \sqrt{\dfrac{p(1-p)}{n}}$</td>
+</tr>
+</tbody>
+</table>
+<p>O erro padrão diminui com a raiz quadrada de <em>n</em>: para o reduzir para metade é preciso <strong>quadruplicar</strong> a amostra.</p>
+<p><strong>Não confundas</strong> o desvio padrão (dispersão dos doentes) com o erro padrão (precisão da média). Ao aumentar a amostra, o desvio padrão dos doentes não muda; o erro padrão, sim.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 O teorema do limite central</h3><p class="lema">Teorema do limite central</p><figure><img src="../../figuras/pt/tema_190_tcl.png" alt="Teorema do limite central" loading="lazy"></figure><ul class='puntos'><li>Mesmo que a variável seja assimétrica, a média de amostras grandes distribui-se quase como uma normal.</li><li>Por isso os intervalos de confiança e os testes do Módulo 5 funcionam com muitas variáveis clínicas.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Toma amostras de tamanho <em>n</em> suficientemente grande de <strong>qualquer</strong> população com média μ e desvio padrão σ. A distribuição da média amostral aproxima-se de uma normal:</p>
+<p>$$\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$</p>
+<p>mesmo que a variável original <strong>não</strong> seja normal. Com distribuições moderadamente assimétricas costuma bastar <em>n</em> ≥ 30; com distribuições muito assimétricas é preciso mais. Este teorema explica porque é que a normal aparece em quase toda a inferência estatística.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">A PAS de uma população tem σ = 16 mmHg. Qual é o erro padrão da média em amostras de 64 doentes?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 16 / √64 = 16 / 8.">2 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Esse é o desvio padrão dos doentes.">16 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Isso é 16 / 64: é preciso dividir pela raiz de n.">0,25 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Revê a raiz quadrada de 64.">4 mmHg</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 190.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.1 Uma população sintética de doentes</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Uma população sintética de doentes</b>. Antes de executar, escreve o que esperas obter.</p><p>Criamos uma população de 100 000 internamentos por pneumonia com uma duração <strong>assimétrica</strong>: a maioria sai em poucos dias e alguns ficam muito tempo.</p><pre class="code"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=190)
+poblacion = rng.lognormal(mean=np.log(5.5), sigma=0.55, size=100_000).round(1) + 1
+
+mu, sigma = poblacion.mean(), poblacion.std()
+print(f&quot;Média populacional μ = {mu:.2f} dias · desvio padrão σ = {sigma:.2f} dias&quot;)
+
+plt.figure(figsize=(7, 4))
+plt.hist(poblacion, bins=80, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+plt.axvline(mu, color=&quot;firebrick&quot;, label=f&quot;μ = {mu:.1f} dias&quot;)
+plt.xlim(0, 30)
+plt.xlabel(&quot;Internamento (dias)&quot;)
+plt.ylabel(&quot;Número de doentes&quot;)
+plt.title(&quot;População: duração de 100 000 internamentos por pneumonia&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.2 Uma amostra, duas amostras, dez amostras</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Uma amostra, duas amostras, dez amostras</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">for i in range(1, 11):
+    muestra = rng.choice(poblacion, size=30, replace=False)
+    print(f&quot;Amostra {i:&gt;2}: média {muestra.mean():.2f} dias&quot;)</code></pre><p>Cada interno obteria um valor diferente, todos à volta de μ. Quanto variam? Vemo-lo com 10 000 amostras.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.3 A distribuição amostral da média</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 A distribuição amostral da média</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">def medias_muestrales(n, repeticiones=10_000):
+    &quot;&quot;&quot;Médias de muitas amostras aleatórias de tamanho n da população.&quot;&quot;&quot;
+    return np.array([rng.choice(poblacion, size=n).mean() for _ in range(repeticiones)])
+
+
+fig, ejes = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True)
+for eje, n in zip(ejes, [5, 30, 120]):
+    medias = medias_muestrales(n)
+    ee_teorico = sigma / np.sqrt(n)
+    eje.hist(medias, bins=60, density=True, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+    x = np.linspace(medias.min(), medias.max(), 200)
+    eje.plot(x, np.exp(-((x - mu) ** 2) / (2 * ee_teorico ** 2)) / (ee_teorico * np.sqrt(2 * np.pi)),
+             color=&quot;firebrick&quot;, label=&quot;Normal do TLC&quot;)
+    eje.set_title(f&quot;n = {n}\nEP simulado {medias.std():.2f} · teórico {ee_teorico:.2f}&quot;)
+    eje.set_xlabel(&quot;Média da amostra (dias)&quot;)
+ejes[0].legend()
+plt.tight_layout()
+plt.show()</code></pre><p>Três observações fundamentais:</p>
+<ol>
+<li>As médias concentram-se <strong>à volta de μ</strong>: a média amostral não tem viés.</li>
+<li>Ao aumentar <em>n</em>, a distribuição <strong>estreita-se</strong>: o erro padrão simulado coincide com σ/√<em>n</em>.</li>
+<li>A população é muito assimétrica. Mesmo assim, com <em>n</em> = 30 ou mais, a distribuição da média já é <strong>quase normal</strong>: é o teorema do limite central. Com <em>n</em> = 5 ainda se nota a assimetria.</li>
+</ol></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.4 Os 95 % das médias</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Os 95 % das médias</b>. Antes de executar, escreve o que esperas obter.</p><p>Se as médias seguirem aproximadamente uma normal, 95 % delas estarão a menos de 1,96 erros padrão de μ. Verificamos:</p><pre class="code"><code class="language-python">n = 30
+medias = medias_muestrales(n)
+ee = sigma / np.sqrt(n)
+dentro = np.abs(medias - mu) &lt; 1.96 * ee
+print(f&quot;Médias a menos de 1,96 EP de μ: {dentro.mean():.1%}&quot;)</code></pre><p>Esta é a ideia do <strong>intervalo de confiança</strong> do Tema 200. Se cada interno construir o intervalo média ± 1,96 EP com a sua amostra, cerca de 95 % desses intervalos contêm o verdadeiro valor μ.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.5 Tamanho amostral e precisão</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Tamanho amostral e precisão</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">tamanos = np.array([10, 20, 40, 80, 160, 320, 640])
+ee_simulado = [medias_muestrales(n, 3000).std() for n in tamanos]
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, ee_simulado, marker=&quot;o&quot;, label=&quot;Simulado&quot;)
+plt.plot(tamanos, sigma / np.sqrt(tamanos), linestyle=&quot;--&quot;, label=&quot;σ / √n&quot;)
+plt.xscale(&quot;log&quot;)
+plt.xticks(tamanos, tamanos)
+plt.xlabel(&quot;Tamanho da amostra (escala logarítmica)&quot;)
+plt.ylabel(&quot;Erro padrão da média (dias)&quot;)
+plt.title(&quot;Quadruplicar a amostra reduz o erro padrão para metade&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.6 A distribuição amostral de uma proporção</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 A distribuição amostral de uma proporção</b>. Antes de executar, escreve o que esperas obter.</p><p>O mesmo acontece com as proporções. Se a prevalência real de diabetes numa população for de 18 %, quanto varia a prevalência estimada em amostras de 100 doentes?</p>
+<p><strong>À mão:</strong> $EP = \sqrt{0{,}18 \times 0{,}82 / 100} \approx 0{,}038$. 95 % das amostras darão uma prevalência entre 0,18 ± 1,96 × 0,038. Ou seja, entre cerca de 10,5 % e 25,5 %.</p><pre class="code"><code class="language-python">p = 0.18
+prevalencias = rng.binomial(n=100, p=p, size=10_000) / 100
+print(f&quot;EP simulado: {prevalencias.std():.3f} · teórico: {np.sqrt(p * (1 - p) / 100):.3f}&quot;)
+print(f&quot;Percentis 2,5 e 97,5 da prevalência estimada: {np.percentile(prevalencias, [2.5, 97.5])}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: amostras simuladas" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: amostras simuladas</h2><h3>3.7 A variabilidade de um modelo de linguagem</h3><p class="colab-cta">▶ No teu caderno: <b>3.7 A variabilidade de um modelo de linguagem</b>. Antes de executar, escreve o que esperas obter.</p><p>No Tema 170 modelámos o número de acertos de um modelo de IA com uma binomial. Esse modelo assume que <strong>todas as perguntas têm a mesma probabilidade de acerto</strong>. Na prática, umas perguntas são fáceis para o modelo e outras muito difíceis. Simulamos 50 perguntas com dificuldade variável e repetimos o «exame» muitas vezes.</p><pre class="code"><code class="language-python">n_preguntas, repeticiones = 50, 5000
+
+# Probabilidade de acerto de cada pergunta: média 0,8, mas muito desigual
+p_pregunta = rng.beta(a=2, b=0.5, size=n_preguntas)
+print(f&quot;Probabilidade média de acerto: {p_pregunta.mean():.2f}&quot;)
+
+# Cada repetição do exame responde às mesmas 50 perguntas
+aciertos_reales = (rng.random((repeticiones, n_preguntas)) &lt; p_pregunta).sum(axis=1)
+# O que preveria uma binomial com a mesma média
+aciertos_binomial = rng.binomial(n_preguntas, p_pregunta.mean(), size=repeticiones)
+
+print(f&quot;Variância com dificuldade desigual: {aciertos_reales.var():.2f}&quot;)
+print(f&quot;Variância da binomial:              {aciertos_binomial.var():.2f}&quot;)</code></pre><p>Aqui acontece algo contraintuitivo: <strong>repetindo o mesmo exame</strong>, a variabilidade é <em>menor</em> do que a da binomial. As perguntas fáceis acertam-se quase sempre e as difíceis quase nunca. Supõe, em vez disso, que cada repetição é um exame de uma <strong>área diferente</strong>: umas áreas são fáceis para o modelo e outras difíceis. Então a probabilidade média de acerto muda de um exame para outro. A variabilidade é <em>maior</em> do que a da binomial: é a <strong>sobredispersão</strong>.</p><pre class="code"><code class="language-python">p_area = rng.beta(a=8, b=2, size=repeticiones)          # acerto médio de cada área: 0,8 em média
+examenes_por_area = rng.binomial(n_preguntas, p_area)
+p_media = p_area.mean()
+print(f&quot;Variância com exames de áreas diferentes: {examenes_por_area.var():.2f}&quot;)
+print(f&quot;Variância da binomial com p = {p_media:.2f}:     {n_preguntas * p_media * (1 - p_media):.2f}&quot;)</code></pre><p><strong>Conclusão prática:</strong> antes de aplicar um modelo de probabilidade aos resultados de um modelo de IA, responde a duas perguntas. <strong>O que</strong> se repete: a mesma pergunta, o mesmo exame ou exames diferentes? A probabilidade de acerto é realmente constante?</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: a mesma pergunta, muitas vezes, ao modelo real</h3><p>Com uma chave configurada, esta célula repete 10 vezes a mesma pergunta com temperatura alta e conta as respostas diferentes. Sem chave, não faz nada.</p><p>Esta célula prepara a ligação ao modelo de linguagem (Tema 80). Lê a chave dos Secrets sem a mostrar. Sem chave, o caderno funciona com respostas de exemplo. Se o modelo indicado já não existir, muda a variável <code>MODELO</code>.</p><pre class="code"><code class="language-python">%pip install -q google-genai
+
+MODELO = &quot;gemini-2.5-flash&quot;
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get(&quot;GEMINI_API_KEY&quot;))
+    print(&quot;Ligação preparada com o modelo&quot;, MODELO)
+except Exception as error:
+    cliente = None
+    print(&quot;Sem chave ou fora do Colab: serão usadas respostas de exemplo.&quot;, type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    &quot;&quot;&quot;Envia um prompt ao modelo e devolve o seu texto (None se não houver ligação).&quot;&quot;&quot;
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text</code></pre><pre class="code"><code class="language-python">from collections import Counter
+
+pregunta = (&quot;Um doente com febre, tosse produtiva e fervores na base direita. &quot;
+            &quot;Qual é o diagnóstico mais provável? Responde com duas palavras no máximo.&quot;)
+
+if cliente is not None:
+    respuestas = [preguntar(pregunta, temperatura=1.5).strip().lower().rstrip(&quot;.&quot;) for _ in range(10)]
+    print(Counter(respuestas))
+else:
+    print(&quot;Configura a tua chave para fazer a experiência com o modelo real.&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Confundir desvio padrão e erro padrão</strong> ao ler um artigo. Uma média «± 0,4» pode ser um desvio padrão muito pequeno ou um erro padrão com uma dispersão grande.</p>
+<p><strong>Pensar que a amostra deve ser uma fração grande da população.</strong> A precisão depende sobretudo do tamanho absoluto da amostra, não da percentagem da população.</p>
+<p><strong>Aplicar o teorema do limite central a amostras muito pequenas</strong> de variáveis muito assimétricas.</p>
+<p><strong>Acreditar que o TLC torna os dados normais.</strong> O que se aproxima da normal é a <strong>média</strong> de muitas amostras, não a distribuição dos doentes.</p>
+<p><strong>Esquecer que a simulação tem o seu próprio erro:</strong> com poucas repetições, o resultado de um Monte Carlo também varia.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: simulação de Monte Carlo e método da transformação inversa</h3><p>Uma <strong>simulação de Monte Carlo</strong> estima uma probabilidade repetindo uma experiência aleatória muitas vezes no computador. É a técnica que este tema usa para estudar a média amostral.</p>
+<p>Para simular uma distribuição qualquer basta um gerador uniforme entre 0 e 1. O <strong>método da transformação inversa</strong> aplica a cada número uniforme <em>u</em> a inversa da função de distribuição. Para uma exponencial de média μ: $t = -\mu \ln(1-u)$.</p>
+<p><strong>Nos materiais SIMUSTAT (em espanhol):</strong> <a href="https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd" target="_blank" rel="noopener">Tema 320. Simulación de Monte Carlo y las distribuciones muestrales</a>, secções 1 e 2.</p><pre class="code"><code class="language-python">import math
+
+rng = np.random.default_rng(320)
+u = rng.uniform(size=100_000)
+t = -6 * np.log(1 - u)                  # exponencial de média 6 min (Tema 180)
+
+print(f&quot;Média simulada: {t.mean():.2f} min (teórica: 6)&quot;)
+print(f&quot;P(T &gt; 15) simulada: {(t &gt; 15).mean():.4f} | exata: {math.exp(-15 / 6):.4f}&quot;)
+
+plt.hist(t, bins=80, density=True, color=&quot;steelblue&quot;, alpha=0.7, label=&quot;Simulação&quot;)
+x = np.linspace(0, 40, 200)
+plt.plot(x, np.exp(-x / 6) / 6, color=&quot;orange&quot;, lw=2, label=&quot;Densidade teórica&quot;)
+plt.xlim(0, 40)
+plt.xlabel(&quot;Minutos&quot;)
+plt.legend()
+plt.show()</code></pre><p>Com 100 000 repetições, a simulação difere do cálculo exato em menos de uma milésima. Quando não há fórmula, a simulação dá a resposta; com mais repetições, a estimativa é mais precisa.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 190 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> calcular à mão o erro padrão de médias e proporções com diferentes tamanhos amostrais.</li>
+<li><strong>Missão clínica (com pistas):</strong> simular a distribuição amostral da prevalência de hipertensão com amostras de 50, 200 e 800 doentes.</li>
+<li><strong>Missão desafio (com assistente):</strong> repetir 20 vezes uma pergunta clínica a um modelo de IA e registar as respostas. Discutir se um modelo binomial descreve a sua variabilidade.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde à mão, sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q23-0"><p class="qq">A PAS de uma população tem σ = 16 mmHg. Qual é o erro padrão da média em amostras de 64 doentes?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 16 / √64 = 16 / 8.">2 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Esse é o desvio padrão dos doentes.">16 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Isso é 16 / 64: é preciso dividir pela raiz de n.">0,25 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Revê a raiz quadrada de 64.">4 mmHg</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">Para reduzir para metade o erro padrão de uma média, quanto é preciso aumentar a amostra?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o EP depende de 1/√n, e √4 = 2.">Multiplicá-la por 4</button><button type="button" class="op" data-ok="0" data-fb="Com o dobro da amostra, o EP só se divide por √2 ≈ 1,41.">Multiplicá-la por 2</button><button type="button" class="op" data-ok="0" data-fb="O efeito depende da proporção, não de uma quantidade fixa.">Somar-lhe 30 doentes</button><button type="button" class="op" data-ok="0" data-fb="Aumentar a amostra reduz sempre o EP.">Não se pode reduzir</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">O que afirma o teorema do limite central?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto.">Que a média amostral se aproxima de uma normal com amostras suficientemente grandes, seja qual for a distribuição da variável</button><button type="button" class="op" data-ok="0" data-fb="Muitas variáveis não são normais.">Que toda a variável biológica segue uma distribuição normal</button><button type="button" class="op" data-ok="0" data-fb="Os dados não mudam; é a média que se aproxima da normal.">Que com amostras grandes os dados dos doentes se tornam normais</button><button type="button" class="op" data-ok="0" data-fb="A média amostral varia à volta da populacional.">Que a média amostral é sempre igual à populacional</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">Uma prevalência real de 50 % estima-se com amostras de 100 pessoas. Qual é o erro padrão da proporção?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: √(0,5 × 0,5 / 100) = √0,0025.">0,05</button><button type="button" class="op" data-ok="0" data-fb="Essa é a prevalência, não o seu erro padrão.">0,5</button><button type="button" class="op" data-ok="0" data-fb="Isso é p(1 − p); falta dividir por n e tirar a raiz.">0,25</button><button type="button" class="op" data-ok="0" data-fb="Essa é a variância; falta a raiz quadrada.">0,0025</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">Ao passar de 50 para 500 doentes num estudo, o que acontece ao desvio padrão da idade dos doentes?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: a dispersão dos doentes não depende do tamanho da amostra.">Mantém-se aproximadamente igual</button><button type="button" class="op" data-ok="0" data-fb="Isso acontece, aproximadamente, ao erro padrão (√10 ≈ 3,2).">Diminui para um terço</button><button type="button" class="op" data-ok="0" data-fb="Não há motivo para aumentar.">Aumenta</button><button type="button" class="op" data-ok="0" data-fb="Os doentes continuam a ter idades diferentes.">Torna-se zero</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>O método de Monte Carlo estima quantidades repetindo muitas vezes uma experiência simulada.</li>
+<li>A média de uma amostra varia de uma amostra para outra; a sua dispersão é o erro padrão, σ/√<em>n</em>.</li>
+<li>O teorema do limite central faz com que a média amostral seja aproximadamente normal com amostras grandes.</li>
+<li>Cerca de 95 % das médias amostrais estão a menos de 1,96 EP da média populacional: é a base do intervalo de confiança.</li>
+<li>Antes de modelar os acertos de um modelo de IA, é preciso verificar se a probabilidade de acerto é constante.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Método de Monte Carlo</td>
+<td>Estimativa de uma quantidade através da repetição de experiências aleatórias simuladas</td>
+</tr>
+<tr>
+<td>Estatística</td>
+<td>Valor calculado a partir de uma amostra</td>
+</tr>
+<tr>
+<td>Distribuição amostral</td>
+<td>Distribuição de uma estatística em todas as amostras possíveis de um mesmo tamanho</td>
+</tr>
+<tr>
+<td>Erro padrão</td>
+<td>Desvio padrão da distribuição amostral de uma estatística</td>
+</tr>
+<tr>
+<td>Teorema do limite central</td>
+<td>Resultado segundo o qual a média amostral se aproxima de uma normal ao aumentar <em>n</em></td>
+</tr>
+<tr>
+<td>Estimador centrado</td>
+<td>Estimador cuja distribuição amostral está centrada no parâmetro</td>
+</tr>
+<tr>
+<td>Sobredispersão</td>
+<td>Variabilidade maior do que a prevista pelo modelo de probabilidade assumido</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Altman DG, Bland JM. Standard deviations and standard errors. <em>BMJ</em>. 2005;331(7521):903. doi:<a href="https://doi.org/10.1136/bmj.331.7521.903" target="_blank" rel="noopener">10.1136/bmj.331.7521.903</a></li>
+<li>Metropolis N, Ulam S. The Monte Carlo method. <em>J Am Stat Assoc</em>. 1949;44(247):335-341. doi:<a href="https://doi.org/10.1080/01621459.1949.10483310" target="_blank" rel="noopener">10.1080/01621459.1949.10483310</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd" target="_blank" rel="noopener">Tema 320. Simulación de Monte Carlo y las distribuciones muestrales</a>. Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_blank" rel="noopener">Caderno do Tema 190 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-190" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=190">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_180.html">← Tema 180</a><a class="btn ghost" href="tema_200.html">→ Tema 200</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 190. Monte Carlo simulation and sampling distributions · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 190. Monte Carlo simulation and sampling distributions</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 190</span>Monte Carlo simulation and sampling distributions</h1>
+<p class="mod">Module 4. Probability</p>
+<p class="ev"><b>Assessment:</b> the Module 4 exam is done <strong>by hand</strong>. Solve each exercise first with paper and calculator, and use the code only to check.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-190" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Explain what the Monte Carlo method is and what it is used for.</li>
+<li>Distinguish the distribution of a variable in the population from the <strong>sampling distribution</strong> of a statistic.</li>
+<li>Calculate and interpret the <strong>standard error</strong> of a mean and of a proportion.</li>
+<li>State the <strong>central limit theorem</strong> and check it by simulation with skewed data.</li>
+<li>Explain how sample size affects the precision of an estimate.</li>
+<li>Measure the variability of a language model's answers and recognise overdispersion.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: simulated samples <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_190.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_190.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Each resident gets a different mean</p><ul class='puntos'><li>The mean varies from one sample to another: this is the <b>sampling distribution</b>.</li><li>Its standard deviation is the <b>standard error</b>: it measures how far off a typical sample is.</li></ul><pre class="code"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(190)
+poblacion = rng.lognormal(1.8, 0.5, 20000)        # hospital stays (skewed)
+medias = [rng.choice(poblacion, 30).mean() for _ in range(200)]
+fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
+ejes[0].hist(poblacion, bins=60, color=&quot;lightsteelblue&quot;, ec=&quot;steelblue&quot;)
+ejes[0].set_title(&quot;Population: stays of all patients&quot;, fontweight=&quot;bold&quot;)
+ejes[0].set_xlabel(&quot;Days&quot;)
+ejes[1].hist(medias, bins=25, color=&quot;darkorange&quot;, ec=&quot;white&quot;)
+ejes[1].set_title(&quot;Means of 200 residents (30 records each)&quot;, fontweight=&quot;bold&quot;)
+ejes[1].set_xlabel(&quot;Mean stay (days)&quot;)
+for e in ejes:
+    e.axvline(poblacion.mean(), color=&quot;firebrick&quot;, lw=2.5, ls=&quot;--&quot;)
+plt.tight_layout()
+plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Two residents study the <strong>length of hospital stay</strong> of patients with pneumonia in their hospital. Each reviews 30 records from the last year at random. The first obtains a mean stay of 6.2 days; the second, 7.9 days.</p>
+<p>Has either of them made a mistake? Not necessarily. <strong>Each sample is different</strong>, and so is its mean. If a third resident reviewed another 30 records, they would get a third value.</p>
+<p>This variability between samples is not a defect: it is inevitable, and it can be <strong>quantified</strong>. The confidence intervals and hypothesis tests of Module 5 rest on one idea: how much a mean varies from one sample to another. Today we will see it by simulating thousands of samples on the computer: the <strong>Monte Carlo</strong> method.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The Monte Carlo method</h3><p class="lema">Monte Carlo: the Galton board simulated</p><ul class='puntos'><li>Simulating a random process many times lets us estimate probabilities without formulas.</li><li>The simulation agrees with theory: it is a way of checking a calculation.</li></ul><pre class="code"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from math import comb
+
+rng = np.random.default_rng(1964)
+filas, bolas = 12, 3000
+casilla = rng.binomial(filas, 0.5, size=bolas)       # each peg: left or right with p = 0.5
+plt.figure(figsize=(10, 4.5))
+plt.hist(casilla, bins=np.arange(-0.5, filas + 1.5), color=&quot;steelblue&quot;, ec=&quot;white&quot;, label=&quot;Simulation&quot;)
+plt.plot(range(filas + 1), [bolas * comb(filas, k) / 2 ** filas for k in range(filas + 1)], &quot;o-&quot;, color=&quot;firebrick&quot;, lw=2, label=&quot;Theory (binomial)&quot;)
+plt.xlabel(&quot;Final slot&quot;)
+plt.ylabel(&quot;Balls&quot;)
+plt.title(&quot;3,000 balls falling through 12 rows of pegs&quot;, fontweight=&quot;bold&quot;)
+plt.legend()
+plt.show()</code></pre><figure><img src="../../figuras/en/tema_190_e2_1.png" alt="Monte Carlo cycle: model, simulate a sample, calculate the statistic, store it and repeat thousands of times." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>It consists of estimating a quantity by <strong>repeating a simulated random experiment many times</strong> and summarising the results. We have already used it to check probability calculations (Topics 140 to 170). Today we will use it for something that would be impossible in reality: drawing thousands of samples from the same population.</p>
+<p>It is named after the Monte Carlo casino. It was developed in the 1940s by Stanislaw Ulam and John von Neumann.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Population, sample and sampling distribution</h3><figure><img src="../../figuras/en/tema_190_e2_2.png" alt="Three histograms: the population, a sample of 30 and the sampling distribution of the mean, with its standard error." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>What it describes</th>
+<th>Its spread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Of the variable in the <strong>population</strong></td>
+<td>How <strong>patients</strong> vary</td>
+<td>Standard deviation σ</td>
+</tr>
+<tr>
+<td>Of the variable in <strong>one sample</strong></td>
+<td>How the patients in that sample vary</td>
+<td>Sample standard deviation <em>s</em></td>
+</tr>
+<tr>
+<td><strong>Sampling</strong> distribution of the mean</td>
+<td>How the <strong>mean</strong> varies from one sample to another</td>
+<td><strong>Standard error</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>sampling distribution</strong> of a statistic is the distribution of the values that statistic would take in all possible samples of the same size.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 The standard error</h3><figure><img src="../../figuras/en/tema_190_esquema.png" alt="Two histograms: the SBP of patients (SD 15 mmHg) and the means of samples of 25 (SE 3 mmHg)." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Standard error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>$SE(\bar{x}) = \dfrac{\sigma}{\sqrt{n}} \approx \dfrac{s}{\sqrt{n}}$</td>
+</tr>
+<tr>
+<td>Proportion</td>
+<td>$SE(\hat{p}) = \sqrt{\dfrac{p(1-p)}{n}}$</td>
+</tr>
+</tbody>
+</table>
+<p>The standard error decreases with the square root of <em>n</em>: to halve it you have to <strong>quadruple</strong> the sample.</p>
+<p><strong>Do not confuse</strong> the standard deviation (spread of the patients) with the standard error (precision of the mean). As the sample grows, the standard deviation of the patients does not change; the standard error does.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 The central limit theorem</h3><p class="lema">Central limit theorem</p><figure><img src="../../figuras/en/tema_190_tcl.png" alt="Central limit theorem" loading="lazy"></figure><ul class='puntos'><li>Even if the variable is skewed, the mean of large samples is distributed almost like a normal.</li><li>That is why the confidence intervals and tests of Module 5 work with many clinical variables.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Take samples of sufficiently large size <em>n</em> from <strong>any</strong> population with mean μ and standard deviation σ. The distribution of the sample mean approaches a normal distribution:</p>
+<p>$$\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$</p>
+<p>even if the original variable is <strong>not</strong> normal. With moderately skewed distributions <em>n</em> ≥ 30 is usually enough; with very skewed distributions more is needed. This theorem explains why the normal distribution appears in almost all statistical inference.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">The SBP of a population has σ = 16 mmHg. What is the standard error of the mean in samples of 64 patients?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 16 / √64 = 16 / 8.">2 mmHg</button><button type="button" class="op" data-ok="0" data-fb="That is the standard deviation of the patients.">16 mmHg</button><button type="button" class="op" data-ok="0" data-fb="That is 16 / 64: you have to divide by the square root of n.">0.25 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Check the square root of 64.">4 mmHg</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 190 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.1 A synthetic population of patients</h3><p class="colab-cta">▶ In your notebook: <b>3.1 A synthetic population of patients</b>. Before running, write down what you expect to get.</p><p>We create a population of 100,000 admissions for pneumonia with a <strong>skewed</strong> length of stay: most leave within a few days and a few stay a long time.</p><pre class="code"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=190)
+poblacion = rng.lognormal(mean=np.log(5.5), sigma=0.55, size=100_000).round(1) + 1
+
+mu, sigma = poblacion.mean(), poblacion.std()
+print(f&quot;Population mean μ = {mu:.2f} days · standard deviation σ = {sigma:.2f} days&quot;)
+
+plt.figure(figsize=(7, 4))
+plt.hist(poblacion, bins=80, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+plt.axvline(mu, color=&quot;firebrick&quot;, label=f&quot;μ = {mu:.1f} days&quot;)
+plt.xlim(0, 30)
+plt.xlabel(&quot;Stay (days)&quot;)
+plt.ylabel(&quot;Number of patients&quot;)
+plt.title(&quot;Population: stay of 100,000 admissions for pneumonia&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.2 One sample, two samples, ten samples</h3><p class="colab-cta">▶ In your notebook: <b>3.2 One sample, two samples, ten samples</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">for i in range(1, 11):
+    muestra = rng.choice(poblacion, size=30, replace=False)
+    print(f&quot;Sample {i:&gt;2}: mean {muestra.mean():.2f} days&quot;)</code></pre><p>Each resident would get a different value, all around μ. How much do they vary? We see it with 10,000 samples.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.3 The sampling distribution of the mean</h3><p class="colab-cta">▶ In your notebook: <b>3.3 The sampling distribution of the mean</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">def medias_muestrales(n, repeticiones=10_000):
+    &quot;&quot;&quot;Means of many random samples of size n from the population.&quot;&quot;&quot;
+    return np.array([rng.choice(poblacion, size=n).mean() for _ in range(repeticiones)])
+
+
+fig, ejes = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True)
+for eje, n in zip(ejes, [5, 30, 120]):
+    medias = medias_muestrales(n)
+    ee_teorico = sigma / np.sqrt(n)
+    eje.hist(medias, bins=60, density=True, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+    x = np.linspace(medias.min(), medias.max(), 200)
+    eje.plot(x, np.exp(-((x - mu) ** 2) / (2 * ee_teorico ** 2)) / (ee_teorico * np.sqrt(2 * np.pi)),
+             color=&quot;firebrick&quot;, label=&quot;CLT normal&quot;)
+    eje.set_title(f&quot;n = {n}\nSimulated SE {medias.std():.2f} · theoretical {ee_teorico:.2f}&quot;)
+    eje.set_xlabel(&quot;Sample mean (days)&quot;)
+ejes[0].legend()
+plt.tight_layout()
+plt.show()</code></pre><p>Three fundamental observations:</p>
+<ol>
+<li>The means cluster <strong>around μ</strong>: the sample mean is unbiased.</li>
+<li>As <em>n</em> increases, the distribution <strong>narrows</strong>: the simulated standard error matches σ/√<em>n</em>.</li>
+<li>The population is very skewed. Even so, with <em>n</em> = 30 or more, the distribution of the mean is already <strong>almost normal</strong>: this is the central limit theorem. With <em>n</em> = 5 the skewness is still visible.</li>
+</ol></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.4 95 % of the means</h3><p class="colab-cta">▶ In your notebook: <b>3.4 95 % of the means</b>. Before running, write down what you expect to get.</p><p>If the means approximately follow a normal distribution, 95 % of them will be within 1.96 standard errors of μ. We check it:</p><pre class="code"><code class="language-python">n = 30
+medias = medias_muestrales(n)
+ee = sigma / np.sqrt(n)
+dentro = np.abs(medias - mu) &lt; 1.96 * ee
+print(f&quot;Means within 1.96 SE of μ: {dentro.mean():.1%}&quot;)</code></pre><p>This is the idea behind the <strong>confidence interval</strong> of Topic 200. If each resident builds the interval mean ± 1.96 SE with their sample, about 95 % of those intervals contain the true value μ.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.5 Sample size and precision</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Sample size and precision</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">tamanos = np.array([10, 20, 40, 80, 160, 320, 640])
+ee_simulado = [medias_muestrales(n, 3000).std() for n in tamanos]
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, ee_simulado, marker=&quot;o&quot;, label=&quot;Simulated&quot;)
+plt.plot(tamanos, sigma / np.sqrt(tamanos), linestyle=&quot;--&quot;, label=&quot;σ / √n&quot;)
+plt.xscale(&quot;log&quot;)
+plt.xticks(tamanos, tamanos)
+plt.xlabel(&quot;Sample size (log scale)&quot;)
+plt.ylabel(&quot;Standard error of the mean (days)&quot;)
+plt.title(&quot;Quadrupling the sample halves the standard error&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.6 The sampling distribution of a proportion</h3><p class="colab-cta">▶ In your notebook: <b>3.6 The sampling distribution of a proportion</b>. Before running, write down what you expect to get.</p><p>The same happens with proportions. If the true prevalence of diabetes in a population is 18 %, how much does the estimated prevalence vary in samples of 100 patients?</p>
+<p><strong>By hand:</strong> $SE = \sqrt{0.18 \times 0.82 / 100} \approx 0.038$. 95 % of samples will give a prevalence between 0.18 ± 1.96 × 0.038. That is, between about 10.5 % and 25.5 %.</p><pre class="code"><code class="language-python">p = 0.18
+prevalencias = rng.binomial(n=100, p=p, size=10_000) / 100
+print(f&quot;Simulated SE: {prevalencias.std():.3f} · theoretical: {np.sqrt(p * (1 - p) / 100):.3f}&quot;)
+print(f&quot;2.5th and 97.5th percentiles of the estimated prevalence: {np.percentile(prevalencias, [2.5, 97.5])}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: simulated samples" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: simulated samples</h2><h3>3.7 The variability of a language model</h3><p class="colab-cta">▶ In your notebook: <b>3.7 The variability of a language model</b>. Before running, write down what you expect to get.</p><p>In Topic 170 we modelled the number of correct answers of an AI model with a binomial. That model assumes that <strong>all questions have the same probability of a correct answer</strong>. In practice, some questions are easy for the model and others very hard. We simulate 50 questions of varying difficulty and repeat the «exam» many times.</p><pre class="code"><code class="language-python">n_preguntas, repeticiones = 50, 5000
+
+# Probability of a correct answer for each question: mean 0.8, but very uneven
+p_pregunta = rng.beta(a=2, b=0.5, size=n_preguntas)
+print(f&quot;Mean probability of a correct answer: {p_pregunta.mean():.2f}&quot;)
+
+# Each repetition of the exam answers the same 50 questions
+aciertos_reales = (rng.random((repeticiones, n_preguntas)) &lt; p_pregunta).sum(axis=1)
+# What a binomial with the same mean would predict
+aciertos_binomial = rng.binomial(n_preguntas, p_pregunta.mean(), size=repeticiones)
+
+print(f&quot;Variance with uneven difficulty: {aciertos_reales.var():.2f}&quot;)
+print(f&quot;Variance of the binomial:        {aciertos_binomial.var():.2f}&quot;)</code></pre><p>Something counter-intuitive happens here: <strong>repeating the same exam</strong>, the variability is <em>smaller</em> than the binomial's. Easy questions are almost always answered correctly and hard ones almost never. Now suppose instead that each repetition is an exam on a <strong>different area</strong>: some areas are easy for the model and others hard. Then the mean probability of a correct answer changes from one exam to another. The variability is <em>larger</em> than the binomial's: this is <strong>overdispersion</strong>.</p><pre class="code"><code class="language-python">p_area = rng.beta(a=8, b=2, size=repeticiones)          # mean success rate of each area: 0.8 on average
+examenes_por_area = rng.binomial(n_preguntas, p_area)
+p_media = p_area.mean()
+print(f&quot;Variance with exams on different areas: {examenes_por_area.var():.2f}&quot;)
+print(f&quot;Variance of the binomial with p = {p_media:.2f}:  {n_preguntas * p_media * (1 - p_media):.2f}&quot;)</code></pre><p><strong>Practical conclusion:</strong> before applying a probability model to the results of an AI model, answer two questions. <strong>What</strong> is being repeated: the same question, the same exam or different exams? Is the probability of a correct answer really constant?</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: the same question, many times, to the real model</h3><p>With a key configured, this cell repeats the same question 10 times at high temperature and counts the different answers. Without a key, it does nothing.</p><p>This cell sets up the connection to the language model (Topic 80). It reads the key from Secrets without showing it. Without a key, the notebook works with sample answers. If the model named no longer exists, change the <code>MODELO</code> variable.</p><pre class="code"><code class="language-python">%pip install -q google-genai
+
+MODELO = &quot;gemini-2.5-flash&quot;
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get(&quot;GEMINI_API_KEY&quot;))
+    print(&quot;Connection ready with model&quot;, MODELO)
+except Exception as error:
+    cliente = None
+    print(&quot;No key or not in Colab: sample answers will be used.&quot;, type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    &quot;&quot;&quot;Sends a prompt to the model and returns its text (None if there is no connection).&quot;&quot;&quot;
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text</code></pre><pre class="code"><code class="language-python">from collections import Counter
+
+pregunta = (&quot;A patient with fever, productive cough and crackles at the right base. &quot;
+            &quot;What is the most likely diagnosis? Answer in two words at most.&quot;)
+
+if cliente is not None:
+    respuestas = [preguntar(pregunta, temperatura=1.5).strip().lower().rstrip(&quot;.&quot;) for _ in range(10)]
+    print(Counter(respuestas))
+else:
+    print(&quot;Set up your key to run the experiment with the real model.&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Confusing standard deviation and standard error</strong> when reading a paper. A mean «± 0.4» may be a very small standard deviation or a standard error with a large spread.</p>
+<p><strong>Thinking that the sample must be a large fraction of the population.</strong> Precision depends mainly on the absolute size of the sample, not on the percentage of the population.</p>
+<p><strong>Applying the central limit theorem to very small samples</strong> of very skewed variables.</p>
+<p><strong>Believing that the CLT makes the data normal.</strong> What approaches the normal distribution is the <strong>mean</strong> of many samples, not the distribution of the patients.</p>
+<p><strong>Forgetting that simulation has its own error:</strong> with few repetitions, the result of a Monte Carlo also varies.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: Monte Carlo simulation and the inverse transform method</h3><p>A <strong>Monte Carlo simulation</strong> estimates a probability by repeating a random experiment many times on the computer. It is the technique this topic uses to study the sample mean.</p>
+<p>To simulate any distribution, a uniform generator between 0 and 1 is enough. The <strong>inverse transform method</strong> applies the inverse of the distribution function to each uniform number <em>u</em>. For an exponential with mean μ: $t = -\mu \ln(1-u)$.</p>
+<p><strong>In the SIMUSTAT materials (in Spanish):</strong> <a href="https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd" target="_blank" rel="noopener">Topic 320. Monte Carlo simulation and sampling distributions</a>, sections 1 and 2.</p><pre class="code"><code class="language-python">import math
+
+rng = np.random.default_rng(320)
+u = rng.uniform(size=100_000)
+t = -6 * np.log(1 - u)                  # exponential with mean 6 min (Topic 180)
+
+print(f&quot;Simulated mean: {t.mean():.2f} min (theoretical: 6)&quot;)
+print(f&quot;Simulated P(T &gt; 15): {(t &gt; 15).mean():.4f} | exact: {math.exp(-15 / 6):.4f}&quot;)
+
+plt.hist(t, bins=80, density=True, color=&quot;steelblue&quot;, alpha=0.7, label=&quot;Simulation&quot;)
+x = np.linspace(0, 40, 200)
+plt.plot(x, np.exp(-x / 6) / 6, color=&quot;orange&quot;, lw=2, label=&quot;Theoretical density&quot;)
+plt.xlim(0, 40)
+plt.xlabel(&quot;Minutes&quot;)
+plt.legend()
+plt.show()</code></pre><p>With 100,000 repetitions, the simulation differs from the exact calculation by less than one thousandth. When there is no formula, simulation gives the answer; with more repetitions, the estimate is more precise.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 190 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> calculate by hand the standard error of means and proportions with different sample sizes.</li>
+<li><strong>Clinical mission (with hints):</strong> simulate the sampling distribution of the prevalence of hypertension with samples of 50, 200 and 800 patients.</li>
+<li><strong>Challenge mission (with assistant):</strong> repeat a clinical question 20 times to an AI model and record the answers. Discuss whether a binomial model describes their variability.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer by hand, without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q23-0"><p class="qq">The SBP of a population has σ = 16 mmHg. What is the standard error of the mean in samples of 64 patients?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 16 / √64 = 16 / 8.">2 mmHg</button><button type="button" class="op" data-ok="0" data-fb="That is the standard deviation of the patients.">16 mmHg</button><button type="button" class="op" data-ok="0" data-fb="That is 16 / 64: you have to divide by the square root of n.">0.25 mmHg</button><button type="button" class="op" data-ok="0" data-fb="Check the square root of 64.">4 mmHg</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">To halve the standard error of a mean, by how much must the sample be increased?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the SE depends on 1/√n, and √4 = 2.">Multiply it by 4</button><button type="button" class="op" data-ok="0" data-fb="With twice the sample, the SE is only divided by √2 ≈ 1.41.">Multiply it by 2</button><button type="button" class="op" data-ok="0" data-fb="The effect depends on the proportion, not on a fixed amount.">Add 30 patients</button><button type="button" class="op" data-ok="0" data-fb="Increasing the sample always reduces it.">It cannot be reduced</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">What does the central limit theorem state?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct.">That the sample mean approaches a normal distribution with sufficiently large samples, whatever the distribution of the variable</button><button type="button" class="op" data-ok="0" data-fb="Many variables are not normal.">That every biological variable follows a normal distribution</button><button type="button" class="op" data-ok="0" data-fb="The data do not change; it is the mean that approaches the normal.">That with large samples the patients&#x27; data become normal</button><button type="button" class="op" data-ok="0" data-fb="The sample mean varies around the population mean.">That the sample mean always equals the population mean</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">A true prevalence of 50 % is estimated with samples of 100 people. What is the standard error of the proportion?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: √(0.5 × 0.5 / 100) = √0.0025.">0.05</button><button type="button" class="op" data-ok="0" data-fb="That is the prevalence, not its standard error.">0.5</button><button type="button" class="op" data-ok="0" data-fb="That is p(1 − p); you still need to divide by n and take the root.">0.25</button><button type="button" class="op" data-ok="0" data-fb="That is the variance; the square root is missing.">0.0025</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">Going from 50 to 500 patients in a study, what happens to the standard deviation of the patients&#x27; age?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the spread of the patients does not depend on the size of the sample.">It stays approximately the same</button><button type="button" class="op" data-ok="0" data-fb="That is roughly what happens to the standard error (√10 ≈ 3.2).">It falls to a third</button><button type="button" class="op" data-ok="0" data-fb="There is no reason for it to increase.">It increases</button><button type="button" class="op" data-ok="0" data-fb="The patients still have different ages.">It becomes zero</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>The Monte Carlo method estimates quantities by repeating a simulated experiment many times.</li>
+<li>The mean of a sample varies from one sample to another; its spread is the standard error, σ/√<em>n</em>.</li>
+<li>The central limit theorem makes the sample mean approximately normal with large samples.</li>
+<li>About 95 % of sample means lie within 1.96 SE of the population mean: this is the basis of the confidence interval.</li>
+<li>Before modelling the correct answers of an AI model, check whether the probability of a correct answer is constant.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monte Carlo method</td>
+<td>Estimation of a quantity by repeating simulated random experiments</td>
+</tr>
+<tr>
+<td>Statistic</td>
+<td>Value calculated from a sample</td>
+</tr>
+<tr>
+<td>Sampling distribution</td>
+<td>Distribution of a statistic over all possible samples of the same size</td>
+</tr>
+<tr>
+<td>Standard error</td>
+<td>Standard deviation of the sampling distribution of a statistic</td>
+</tr>
+<tr>
+<td>Central limit theorem</td>
+<td>Result by which the sample mean approaches a normal distribution as <em>n</em> increases</td>
+</tr>
+<tr>
+<td>Unbiased estimator</td>
+<td>Estimator whose sampling distribution is centred on the parameter</td>
+</tr>
+<tr>
+<td>Overdispersion</td>
+<td>Variability greater than that predicted by the assumed probability model</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Altman DG, Bland JM. Standard deviations and standard errors. <em>BMJ</em>. 2005;331(7521):903. doi:<a href="https://doi.org/10.1136/bmj.331.7521.903" target="_blank" rel="noopener">10.1136/bmj.331.7521.903</a></li>
+<li>Metropolis N, Ulam S. The Monte Carlo method. <em>J Am Stat Assoc</em>. 1949;44(247):335-341. doi:<a href="https://doi.org/10.1080/01621459.1949.10483310" target="_blank" rel="noopener">10.1080/01621459.1949.10483310</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd" target="_blank" rel="noopener">Tema 320. Simulación de Monte Carlo y las distribuciones muestrales</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_blank" rel="noopener">Topic 190 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-190" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=190">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_180.html">← Topic 180</a><a class="btn ghost" href="tema_200.html">→ Topic 200</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

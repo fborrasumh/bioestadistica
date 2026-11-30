@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 90. AI-assisted programming: a recursive improvement cycle of generation, verification and correction · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 90. AI-assisted programming: a recursive improvement cycle of generation, verification and correction</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 90</span>AI-assisted programming: a recursive improvement cycle of generation, verification and correction</h1>
+<p class="mod">Module 3. Initial data processing</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_090_Programacion_asistida_por_IA_y_mejora_recursiva.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-90" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Describe the <strong>recursive improvement</strong> cycle: generate, run, verify and correct.</li>
+<li>Write a <strong>specification</strong> and its <strong>test cases</strong> before asking an AI model for code.</li>
+<li>Program a loop that asks the model for code, tests it and returns the failures to it. The loop stops when the tests pass or the attempts run out.</li>
+<li>Record each iteration of the cycle so that it can be analysed later.</li>
+<li>Explain why passing the tests does not guarantee that the code is correct (Goodhart's law).</li>
+<li>Apply the necessary safety measures before running AI-generated code.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: a recursive improvement cycle <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_090.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_090.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">«It works» is not the same as «it is correct»</p><figure><img src="../../figuras/en/tema_090_curb.png" alt="«It works» is not the same as «it is correct»" loading="lazy"></figure><ul class='puntos'><li>The assistant's code runs without errors… and is wrong exactly at the boundaries.</li><li>Only someone with test cases written from the clinical definition finds out.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>The Emergency Department wants the health record to calculate the <strong>CURB-65</strong> severity score for community-acquired pneumonia automatically. The score adds one point for each criterion:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Point if…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong>onfusion</td>
+<td>New-onset disorientation</td>
+</tr>
+<tr>
+<td><strong>U</strong>rea</td>
+<td>Urea &gt; 7 mmol/L</td>
+</tr>
+<tr>
+<td><strong>R</strong>espiratory rate</td>
+<td>≥ 30 breaths/min</td>
+</tr>
+<tr>
+<td><strong>B</strong>lood pressure</td>
+<td>SBP &lt; 90 mmHg <strong>or</strong> DBP ≤ 60 mmHg</td>
+</tr>
+<tr>
+<td>Age <strong>65</strong></td>
+<td>≥ 65 years</td>
+</tr>
+</tbody>
+</table>
+<p>A resident asks the AI assistant for the function. The code runs without errors. But for a 65-year-old patient with a DBP of 60 mmHg, the function gives 0 points instead of 2. The assistant wrote <code>edad &gt; 65</code> and <code>pad &lt; 60</code>.</p>
+<p>In Topic 50 we learnt to uncover these errors with test cases. Today we take the next step: <strong>returning the failures to the model</strong> so that it corrects its own code, and repeating this until everything works. This is the <strong>recursive improvement cycle</strong>, the way programming with AI is done today.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The recursive improvement cycle</h3><p class="lema">The recursive improvement cycle</p><figure><img src="../../figuras/en/tema_090_ciclo.png" alt="The recursive improvement cycle" loading="lazy"></figure><ul class='puntos'><li>Specify and write the tests <b>before</b> asking for the code.</li><li>Generate, run, verify and correct, until a stopping criterion is met.</li><li>The human decides the specification and when the result is acceptable.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><pre><code>  ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+  │ 1. GENERATE  │ ──▶ │ 2. RUN       │ ──▶ │ 3. VERIFY    │
+  │ the model    │     │ the code     │     │ with tests   │
+  │ writes       │     │              │     │              │
+  └──────────────┘     └──────────────┘     └──────┬───────┘
+         ▲                                         │
+         │        failures? → 4. CORRECT           │
+         └──────── failures are returned ◀─────────┘
+                   to the model
+
+  It stops when all tests pass or the attempts run out.
+</code></pre>
+<p>What makes the cycle work is not the model, but the <strong>quality of the verification criterion</strong>. An excellent model with poor tests produces code that looks correct and is not.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Specification and tests first</h3><figure><img src="../../figuras/en/tema_090_e2_2.png" alt="Four steps in order: specification, test cases, ask for the code and run the tests; writing the tests after the code is a mistake." loading="lazy"></figure><p>The correct order, which in software engineering is called <strong>test-driven development</strong>:</p>
+<ol>
+<li>Write the <strong>specification</strong>: what the function takes, what it returns and by which rules.</li>
+<li>Write the <strong>test cases</strong> from reliable sources, before seeing any code.</li>
+<li>Only then ask for the code.</li>
+</ol>
+<p>If the tests are written after seeing the code, there is a tendency to write tests that code already passes.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Stopping criteria</h3><figure><img src="../../figuras/en/tema_090_esquema.png" alt="Cycle flow: generate, test; if everything passes, end; if the attempts run out or the code repeats, review by hand; otherwise, return the failures." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All tests passed</td>
+<td>Goal of the cycle</td>
+</tr>
+<tr>
+<td>Maximum number of attempts</td>
+<td>Prevents infinite loops and spending the quota</td>
+</tr>
+<tr>
+<td>The model repeats the same code</td>
+<td>Sign that it cannot correct it with the information given</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 Goodhart&#x27;s law</h3><p class="lema">Goodhart's law: when the test becomes the target</p><figure><img src="../../figuras/en/tema_090_goodhart.png" alt="Goodhart&#x27;s law: when the test becomes the target" loading="lazy"></figure><ul class='puntos'><li>If you always correct by looking at the same tests, the code ends up fitted to them.</li><li>Real performance is measured with <b>held-out tests</b> that were not used for correcting.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><em>«When a measure becomes a target, it ceases to be a good measure.»</em> Suppose the only goal of the cycle is to pass the tests. Then the code will pass them. But it may fail in the cases the tests do not cover. That is why:</p>
+<ul>
+<li>The tests must cover the <strong>boundary values</strong> of each criterion.</li>
+<li>It is advisable to keep some <strong>held-out</strong> tests that the model does not see, to check at the end. We will come back to this idea in Module 5.</li>
+</ul></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.5 Safety</h3><figure><img src="../../figuras/en/tema_090_e2_5.png" alt="Four checks before running AI-generated code: read it, isolated environment, minimum permissions and no patient data." loading="lazy"></figure><p>Running AI-generated code is running a stranger's code:</p>
+<ul>
+<li><strong>Read the code before running it</strong>, even if only skimming.</li>
+<li>Run it in an isolated environment, such as Colab, never on a computer with sensitive data.</li>
+<li>Do not ask for code that accesses files, the internet or Drive if the task does not need it.</li>
+<li>Never include patient data in the specification or in the tests.</li>
+</ul></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">What is the correct order for programming with an AI assistant?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the tests are written before seeing the code.">Specification, test cases, code generation and verification</button><button type="button" class="op" data-ok="0" data-fb="If the tests are written afterwards, they adapt to the code that already exists.">Code generation, test cases and verification</button><button type="button" class="op" data-ok="0" data-fb="Running without errors does not mean being correct.">Code generation and direct use if it gives no errors</button><button type="button" class="op" data-ok="0" data-fb="The specification comes first: it defines what is wanted.">Test cases, direct use and specification</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 90 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_090_Programacion_asistida_por_IA_y_mejora_recursiva.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.1 Connection to the model</h3><p class="colab-cta">▶ In your notebook: <b>3.1 Connection to the model</b>. Before running, write down what you expect to get.</p><p>This cell sets up the connection to the language model (Topic 80). It reads the key from Secrets without showing it. Without a key, the notebook works with sample answers. If the model named no longer exists, change the <code>MODELO</code> variable.</p><pre class="code"><code class="language-python">%pip install -q google-genai
+
+MODELO = &quot;gemini-2.5-flash&quot;
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get(&quot;GEMINI_API_KEY&quot;))
+    print(&quot;Connection ready with model&quot;, MODELO)
+except Exception as error:
+    cliente = None
+    print(&quot;No key or not in Colab: sample answers will be used.&quot;, type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    &quot;&quot;&quot;Sends a prompt to the model and returns its text (None if there is no connection).&quot;&quot;&quot;
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.2 The specification</h3><p class="colab-cta">▶ In your notebook: <b>3.2 The specification</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">ESPECIFICACION = &quot;&quot;&quot;
+Write a Python function called curb65 with these parameters:
+- confusion (bool): new-onset disorientation
+- urea_mmol_l (float): serum urea in mmol/L
+- fr_rpm (int): respiratory rate in breaths per minute
+- pas_mmHg (int): systolic blood pressure
+- pad_mmHg (int): diastolic blood pressure
+- edad (int): age in years
+
+Return an integer from 0 to 5, adding one point for each criterion:
+- confusion present
+- urea &gt; 7 mmol/L
+- respiratory rate &gt;= 30
+- systolic pressure &lt; 90 or diastolic pressure &lt;= 60
+- age &gt;= 65
+
+Return only the code of the function, inside a ```python``` block, with no usage examples.
+&quot;&quot;&quot;</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.3 The test cases, written before the code</h3><p class="colab-cta">▶ In your notebook: <b>3.3 The test cases, written before the code</b>. Before running, write down what you expect to get.</p><p>Each case gives the input data and the expected result, worked out by hand. There are cases for <strong>each criterion</strong> and for <strong>each boundary value</strong>: 7 against 7.1 mmol/L, 29 against 30 breaths/min, 90 mmHg SBP, 60 mmHg DBP and 64 against 65 years.</p><pre class="code"><code class="language-python">base = dict(confusion=False, urea_mmol_l=5.0, fr_rpm=18, pas_mmHg=130, pad_mmHg=80, edad=50)
+
+PRUEBAS = [
+    (base, 0),
+    ({**base, &quot;confusion&quot;: True}, 1),
+    ({**base, &quot;urea_mmol_l&quot;: 7.0}, 0),
+    ({**base, &quot;urea_mmol_l&quot;: 7.1}, 1),
+    ({**base, &quot;fr_rpm&quot;: 29}, 0),
+    ({**base, &quot;fr_rpm&quot;: 30}, 1),
+    ({**base, &quot;pas_mmHg&quot;: 90}, 0),
+    ({**base, &quot;pas_mmHg&quot;: 89}, 1),
+    ({**base, &quot;pad_mmHg&quot;: 61}, 0),
+    ({**base, &quot;pad_mmHg&quot;: 60}, 1),
+    ({**base, &quot;edad&quot;: 64}, 0),
+    ({**base, &quot;edad&quot;: 65}, 1),
+    ({**base, &quot;edad&quot;: 65, &quot;pad_mmHg&quot;: 60}, 2),
+    (dict(confusion=True, urea_mmol_l=9.0, fr_rpm=32, pas_mmHg=85, pad_mmHg=50, edad=80), 5),
+]
+print(len(PRUEBAS), &quot;test cases&quot;)</code></pre><p>The syntax <code>{**base, "edad": 65}</code> creates a copy of the dictionary <code>base</code> changing only the age.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.4 Running and verifying the generated code</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Running and verifying the generated code</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">def verificar(codigo):
+    &quot;&quot;&quot;Runs the code in an isolated namespace and returns the list of failures.&quot;&quot;&quot;
+    espacio = {}
+    try:
+        exec(codigo, espacio)
+        funcion = espacio[&quot;curb65&quot;]
+    except Exception as error:
+        return [f&quot;The code cannot be run: {type(error).__name__}: {error}&quot;]
+
+    fallos = []
+    for entrada, esperado in PRUEBAS:
+        try:
+            obtenido = funcion(**entrada)
+        except Exception as error:
+            fallos.append(f&quot;With {entrada} a {type(error).__name__} is raised&quot;)
+            continue
+        if obtenido != esperado:
+            fallos.append(f&quot;With {entrada} {esperado} was expected and {obtenido} was obtained&quot;)
+    return fallos</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.5 Generating code: with the model or simulated</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Generating code: with the model or simulated</b>. Before running, write down what you expect to get.</p><p>If there is a connection, the code is requested from the model, adding the previous code and its failures when there are any. Without a connection, three simulated versions are used that reproduce common assistant errors.</p><pre class="code"><code class="language-python">import re
+
+VERSIONES_SIMULADAS = [
+    &quot;&quot;&quot;def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = confusion + (urea_mmol_l &gt; 7) + (fr_rpm &gt;= 30)
+    puntos += (pas_mmHg &lt; 90 or pad_mmHg &lt; 60) + (edad &gt; 65)
+    return puntos&quot;&quot;&quot;,
+    &quot;&quot;&quot;def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = confusion + (urea_mmol_l &gt; 7) + (fr_rpm &gt;= 30)
+    puntos += (pas_mmHg &lt; 90 or pad_mmHg &lt; 60) + (edad &gt;= 65)
+    return puntos&quot;&quot;&quot;,
+    &quot;&quot;&quot;def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = int(confusion) + (urea_mmol_l &gt; 7) + (fr_rpm &gt;= 30)
+    puntos += (pas_mmHg &lt; 90 or pad_mmHg &lt;= 60) + (edad &gt;= 65)
+    return int(puntos)&quot;&quot;&quot;,
+]
+
+
+def generar(codigo_anterior, fallos, intento):
+    &quot;&quot;&quot;Returns the function code: from the model or from the simulated versions.&quot;&quot;&quot;
+    if cliente is None:
+        return VERSIONES_SIMULADAS[min(intento - 1, len(VERSIONES_SIMULADAS) - 1)]
+    prompt = ESPECIFICACION
+    if codigo_anterior:
+        prompt += (
+            &quot;\nYour previous version was:\n```python\n&quot; + codigo_anterior + &quot;\n```\n&quot;
+            &quot;It fails these test cases:\n- &quot; + &quot;\n- &quot;.join(fallos)
+            + &quot;\nCorrect the function.&quot;
+        )
+    texto = preguntar(prompt, temperatura=0.2)
+    bloque = re.search(r&quot;```(?:python)?\n(.*?)```&quot;, texto, re.DOTALL)
+    return bloque.group(1).strip() if bloque else texto.strip()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.6 The complete cycle</h3><p class="colab-cta">▶ In your notebook: <b>3.6 The complete cycle</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">MAX_INTENTOS = 5
+registro = []
+codigo, fallos = None, []
+
+for intento in range(1, MAX_INTENTOS + 1):
+    codigo = generar(codigo, fallos, intento)
+    fallos = verificar(codigo)
+    registro.append({&quot;intento&quot;: intento, &quot;pruebas_falladas&quot;: len(fallos),
+                     &quot;pruebas_superadas&quot;: len(PRUEBAS) - len(fallos)})
+    print(f&quot;Attempt {intento}: {len(PRUEBAS) - len(fallos)} of {len(PRUEBAS)} tests passed&quot;)
+    for fallo in fallos[:3]:
+        print(&quot;   ·&quot;, fallo)
+    if not fallos:
+        print(&quot;\nAll tests passed. Final code:\n&quot;)
+        print(codigo)
+        break
+else:
+    print(&quot;\nThe attempts ran out without passing all the tests: review by hand.&quot;)</code></pre><p>The <code>for … else</code> construction runs the <code>else</code> block only if the loop ends <strong>without</strong> going through <code>break</code>, that is, if the attempts run out.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.7 The cycle log</h3><p class="colab-cta">▶ In your notebook: <b>3.7 The cycle log</b>. Before running, write down what you expect to get.</p><p>Recording each iteration lets us analyse the cycle: how many attempts were needed and how the failures evolved. In Module 5 we will compare, in this way and with statistical methods, different ways of asking the model for code.</p><pre class="code"><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+tabla = pd.DataFrame(registro)
+print(tabla.to_string(index=False))
+
+plt.figure(figsize=(6, 3.5))
+plt.plot(tabla[&quot;intento&quot;], tabla[&quot;pruebas_superadas&quot;], marker=&quot;o&quot;)
+plt.axhline(len(PRUEBAS), linestyle=&quot;--&quot;, color=&quot;gray&quot;, label=&quot;Total tests&quot;)
+plt.xlabel(&quot;Attempt&quot;)
+plt.ylabel(&quot;Tests passed&quot;)
+plt.xticks(tabla[&quot;intento&quot;])
+plt.ylim(0, len(PRUEBAS) + 1)
+plt.title(&quot;Progress of the recursive improvement cycle&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: a recursive improvement cycle" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: a recursive improvement cycle</h2><h3>3.8 Goodhart in action: insufficient tests</h3><p class="colab-cta">▶ In your notebook: <b>3.8 Goodhart in action: insufficient tests</b>. Before running, write down what you expect to get.</p><p>What would have happened with poor tests, without boundary values? The first simulated version, with two errors, would have passed them all:</p><pre class="code"><code class="language-python">PRUEBAS_COMPLETAS = PRUEBAS
+PRUEBAS = [
+    (base, 0),
+    ({**base, &quot;confusion&quot;: True}, 1),
+    (dict(confusion=True, urea_mmol_l=9.0, fr_rpm=32, pas_mmHg=85, pad_mmHg=50, edad=80), 5),
+]
+print(&quot;Failures with poor tests:&quot;, len(verificar(VERSIONES_SIMULADAS[0])))
+
+PRUEBAS = PRUEBAS_COMPLETAS
+print(&quot;Failures with complete tests:&quot;, len(verificar(VERSIONES_SIMULADAS[0])))</code></pre><p><strong>With poor tests, the cycle would have ended at the first attempt with wrong code.</strong> A 65-year-old patient with a DBP of 60 mmHg would have scored 0 points instead of 2. The quality of the cycle is the quality of its tests.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: held-out tests</h3><p>To protect yourself against Goodhart, split the tests into two groups. The first is returned to the model during the cycle. The second are <strong>held-out tests</strong>, used only at the end. If the code passes the first but fails the held-out ones, the cycle has learnt to pass the exam. It has not learnt to solve the problem.</p><pre class="code"><code class="language-python">PRUEBAS_RESERVADAS = [
+    (dict(confusion=False, urea_mmol_l=7.5, fr_rpm=30, pas_mmHg=88, pad_mmHg=58, edad=70), 4),
+    (dict(confusion=True, urea_mmol_l=6.9, fr_rpm=22, pas_mmHg=95, pad_mmHg=62, edad=40), 1),
+]
+
+espacio = {}
+exec(codigo, espacio)
+for entrada, esperado in PRUEBAS_RESERVADAS:
+    obtenido = espacio[&quot;curb65&quot;](**entrada)
+    print(&quot;correct&quot; if obtenido == esperado else &quot;FAILURE&quot;, &quot;·&quot;, entrada, &quot;→&quot;, obtenido)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Writing the tests after seeing the code:</strong> you end up writing tests that code already passes.</p>
+<p><strong>Not setting a limit on attempts:</strong> the cycle can use up the whole API quota.</p>
+<p><strong>Running the generated code without reading it.</strong></p>
+<p><strong>Returning only «it is wrong» to the model:</strong> without saying which cases fail and why, the model has no information to correct with.</p>
+<p><strong>Considering a function correct because it passes the tests:</strong> it is only correct in what the tests check.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 90 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> identify which boundary values are missing from a set of test cases.</li>
+<li><strong>Clinical mission (with hints):</strong> write the specification and the tests of the Wells score for deep vein thrombosis.</li>
+<li><strong>Challenge mission (with assistant):</strong> run the recursive improvement cycle for that score. Record the iterations and check the result with held-out tests.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q24-0"><p class="qq">What is the correct order for programming with an AI assistant?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the tests are written before seeing the code.">Specification, test cases, code generation and verification</button><button type="button" class="op" data-ok="0" data-fb="If the tests are written afterwards, they adapt to the code that already exists.">Code generation, test cases and verification</button><button type="button" class="op" data-ok="0" data-fb="Running without errors does not mean being correct.">Code generation and direct use if it gives no errors</button><button type="button" class="op" data-ok="0" data-fb="The specification comes first: it defines what is wanted.">Test cases, direct use and specification</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q24-1"><p class="qq">A CURB-65 function uses edad &gt; 65. Which test case uncovers the error?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the boundary value is what distinguishes &gt; from &gt;=.">A patient aged exactly 65</button><button type="button" class="op" data-ok="0" data-fb="At 80, &gt; 65 and &gt;= 65 give the same result.">A patient aged 80</button><button type="button" class="op" data-ok="0" data-fb="At 40, neither version adds the point.">A patient aged 40</button><button type="button" class="op" data-ok="0" data-fb="The boundary case uncovers it.">No case can uncover it</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q24-2"><p class="qq">What information should be returned to the model when its code fails?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: that is the information that allows correction.">The specific failing cases, with the expected and obtained results</button><button type="button" class="op" data-ok="0" data-fb="Without knowing what fails, the model has nothing to go on.">Only «it is wrong, try again»</button><button type="button" class="op" data-ok="0" data-fb="Held-out tests are not shown to the model: they are for the final check.">The held-out tests</button><button type="button" class="op" data-ok="0" data-fb="Patient data are never sent.">The data of a real patient for whom it failed</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q24-3"><p class="qq">A recursive improvement cycle passes all its tests at the first attempt. What can you conclude?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the guarantee depends on the quality of the tests.">That the code is correct in what the tests check, and nothing more</button><button type="button" class="op" data-ok="0" data-fb="The poor tests in section 3.8 let two errors through.">That the code is correct in every case</button><button type="button" class="op" data-ok="0" data-fb="Without tests there would be no way of knowing.">That the model did not need tests</button><button type="button" class="op" data-ok="0" data-fb="Temperature has nothing to do with the validity of the tests.">That the temperature must be increased</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q24-4"><p class="qq">Why is a maximum number of attempts set?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it prevents infinite loops and spending the quota.">So that the cycle ends even if the model cannot correct the code</button><button type="button" class="op" data-ok="0" data-fb="There is no fixed rule; it depends on the problem.">Because the model gets worse after the third attempt</button><button type="button" class="op" data-ok="0" data-fb="Python imposes no such limit.">Because Python does not allow more than five iterations</button><button type="button" class="op" data-ok="0" data-fb="The limit does not affect the speed of the final code.">To make the code faster</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>The recursive improvement cycle generates code, runs it and verifies it with tests. It returns the failures to the model until the tests pass or the attempts run out.</li>
+<li>The specification and the tests are written <strong>before</strong> the code, paying attention to boundary values.</li>
+<li>Passing the tests only guarantees what the tests check (Goodhart's law); held-out tests help to detect this.</li>
+<li>AI-generated code is read before running it, in an isolated environment and with no patient data.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recursive improvement</td>
+<td>Cycle in which a model corrects its own output based on an external verification</td>
+</tr>
+<tr>
+<td>Specification</td>
+<td>Precise description of what a function must do</td>
+</tr>
+<tr>
+<td>Test-driven development</td>
+<td>Way of programming in which the tests are written before the code</td>
+</tr>
+<tr>
+<td>Stopping criterion</td>
+<td>Condition that stops an iterative cycle</td>
+</tr>
+<tr>
+<td>Goodhart's law</td>
+<td>When a measure becomes a target, it ceases to be a good measure</td>
+</tr>
+<tr>
+<td>Held-out tests</td>
+<td>Cases not used during the cycle, kept for the final check</td>
+</tr>
+<tr>
+<td><code>exec()</code></td>
+<td>Python function that runs code contained in a text string</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Lim WS, <em>et al.</em> Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. <em>Thorax</em>. 2003;58(5):377-382. doi:<a href="https://doi.org/10.1136/thorax.58.5.377" target="_blank" rel="noopener">10.1136/thorax.58.5.377</a></li>
+<li><a href="https://docs.python.org/3/tutorial/errors.html" target="_blank" rel="noopener">Python tutorial: errors and exceptions</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_090_Programacion_asistida_por_IA_y_mejora_recursiva.ipynb" target="_blank" rel="noopener">Topic 90 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-90" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=90">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_080.html">← Topic 80</a><a class="btn ghost" href="tema_100.html">→ Topic 100</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

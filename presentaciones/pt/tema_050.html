@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 50. Funções em Python para a implementação de índices e escalas clínicas · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 50. Funções em Python para a implementação de índices e escalas clínicas</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 50</span>Funções em Python para a implementação de índices e escalas clínicas</h1>
+<p class="mod">Módulo 2. Programando com IA</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_050_Funciones_indices_y_escalas_clinicas.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-50" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Definir funções com <code>def</code>, parâmetros e valor de retorno.</li>
+<li>Documentar uma função para que outra pessoa saiba o que faz, o que recebe e o que devolve.</li>
+<li>Implementar índices e escalas clínicas como funções reutilizáveis.</li>
+<li>Usar parâmetros com valor por defeito e chamadas por nome.</li>
+<li>Verificar uma função com <strong>casos de teste</strong> (<code>assert</code>) antes de confiar nela, seja tua ou do assistente de IA.</li>
+<li>Rejeitar valores de entrada impossíveis em vez de devolver um resultado absurdo.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: escalas clínicas como funções <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_050.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_050.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">A Rosa: fibrilhação auricular, dois cálculos que se repetem todos os dias</p><figure><img src="../../figuras/pt/tema_050_caja.png" alt="A Rosa: fibrilhação auricular, dois cálculos que se repetem todos os dias" loading="lazy"></figure><ul class='puntos'><li>A CHA₂DS₂-VASc orienta a anticoagulação; a depuração da creatinina, a dose.</li><li>Uma <b>função</b> recebe os dados do doente e devolve o resultado: escreve-se uma vez e usa-se sempre.</li><li>Uma função mal escrita engana-se com todos os doentes: é preciso testá-la.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>A <strong>Rosa</strong>, de 78 anos (doente sintética), recorre à Urgência com palpitações. O eletrocardiograma mostra uma <strong>fibrilhação auricular</strong> não conhecida. É hipertensa e diabética, sem AVC prévios nem doença vascular. Pesa 58 kg e a sua creatinina sérica é de 1,3 mg/dL.</p>
+<p>O médico precisa de dois cálculos para decidir o tratamento:</p>
+<ol>
+<li>A escala <strong>CHA₂DS₂-VASc</strong>, que estima o risco de AVC e orienta a anticoagulação.</li>
+<li>A <strong>depuração da creatinina</strong>, porque a dose de vários anticoagulantes depende da função renal.</li>
+</ol>
+<p>Estes cálculos repetem-se todos os dias com centenas de doentes. Escrevê-los uma só vez, verificá-los bem e reutilizá-los é precisamente o que permite uma <strong>função</strong>. E se o assistente de IA escrever a função por nós, precisamos de uma forma de <strong>verificar</strong> que a escreveu bem.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 O que é uma função</h3><p class="lema">Anatomia de uma função</p><figure><img src="../../figuras/pt/tema_050_anatomia.png" alt="Anatomia de uma função" loading="lazy"></figure><ul class='puntos'><li><b>def</b>, nome e parâmetros; o corpo indentado; <b>return</b> devolve o resultado.</li><li>Sem return, a função calcula mas quem a chama recebe None.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Uma <strong>função</strong> é um bloco de código com nome. Recebe dados (<strong>parâmetros</strong>), faz um cálculo e devolve um resultado (<strong>valor de retorno</strong>). Já usaste funções do Python: <code>print()</code>, <code>len()</code>, <code>round()</code>, <code>max()</code>. Agora escreverás as tuas.</p>
+<pre><code class="language-python">def nome_da_funcao(parametro_1, parametro_2):
+    &quot;&quot;&quot;Explicação do que a função faz.&quot;&quot;&quot;
+    resultado = ...
+    return resultado
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def</code></td>
+<td>Indica que se define uma função</td>
+</tr>
+<tr>
+<td>Parâmetros</td>
+<td>Os dados de que precisa, entre parênteses</td>
+</tr>
+<tr>
+<td><em>Docstring</em> (entre aspas triplas)</td>
+<td>Documenta o que faz, o que recebe e o que devolve</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Devolve o resultado a quem chamou a função</td>
+</tr>
+</tbody>
+</table>
+<p>Definir uma função <strong>não a executa</strong>: só a guarda. Executa-se ao <strong>chamá-la</strong>: <code>imc(68, 1.63)</code>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Porquê usar funções</h3><figure><img src="../../figuras/pt/tema_050_e2_2.png" alt="Uma função cha2ds2_vasc usa-se na consulta, na nota de alta e nos testes; uma alteração corrige-se num só sítio." loading="lazy"></figure><ul>
+<li><strong>Uma única fonte de verdade:</strong> se a fórmula mudar, corrige-se num único sítio.</li>
+<li><strong>Legibilidade:</strong> <code>cha2ds2_vasc(...)</code> entende-se melhor do que dez linhas de somas.</li>
+<li><strong>Verificação:</strong> uma função pode ser testada com casos de resultado conhecido.</li>
+</ul></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Casos de teste</h3><p class="lema">Os casos de teste saem da diretriz clínica, não do código</p><figure><img src="../../figuras/pt/tema_050_pruebas.png" alt="Os casos de teste saem da diretriz clínica, não do código" loading="lazy"></figure><ul class='puntos'><li>Para cada caso: dados de entrada e resultado esperado, calculado à mão.</li><li>Os valores fronteira (75 anos, 65 anos) são os que descobrem os erros.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Um <strong>caso de teste</strong> compara o resultado da função com um valor conhecido. Esse valor calcula-se à mão ou tira-se de uma fonte fiável. A instrução <code>assert condição</code> não faz nada se a condição for verdadeira e para o programa com <code>AssertionError</code> se for falsa.</p>
+<pre><code class="language-python">assert round(imc(68, 1.63), 1) == 25.6
+</code></pre>
+<p>É a ferramenta central deste módulo: <strong>nenhuma função, própria ou gerada por IA, se dá por boa sem passar os seus casos de teste</strong>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">O que devolve uma função que calcula um resultado e o mostra com print, mas não tem return?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: sem return, uma função devolve None mesmo que tenha mostrado algo no ecrã.">None</button><button type="button" class="op" data-ok="0" data-fb="O Python não devolve automaticamente o último cálculo.">O último valor calculado</button><button type="button" class="op" data-ok="0" data-fb="print só mostra; não entrega o valor.">O texto mostrado por print</button><button type="button" class="op" data-ok="0" data-fb="Não há erro ao chamá-la; o problema aparece ao usar o resultado.">Um erro</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 50.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_050_Funciones_indices_y_escalas_clinicas.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: escalas clínicas como funções" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: escalas clínicas como funções</h2><h3>3.1 Uma primeira função: o IMC</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Uma primeira função: o IMC</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">def imc(peso_kg, talla_m):
+    &quot;&quot;&quot;Calcula o índice de massa corporal.
+
+    Parâmetros:
+        peso_kg: peso em quilogramas.
+        talla_m: altura em metros.
+    Devolve:
+        IMC em kg/m².
+    &quot;&quot;&quot;
+    return peso_kg / talla_m ** 2
+
+
+print(f&quot;{imc(68, 1.63):.1f} kg/m²&quot;)
+print(f&quot;{imc(92, 1.80):.1f} kg/m²&quot;)</code></pre><p>A documentação de uma função consulta-se com <code>help()</code>:</p><pre class="code"><code class="language-python">help(imc)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: escalas clínicas como funções" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: escalas clínicas como funções</h2><h3>3.2 Funções que usam outras funções</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Funções que usam outras funções</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">def categoria_imc(valor_imc):
+    &quot;&quot;&quot;Devolve a categoria da OMS para um IMC de adulto.&quot;&quot;&quot;
+    if valor_imc &lt; 18.5:
+        return &quot;baixo peso&quot;
+    elif valor_imc &lt; 25:
+        return &quot;normal&quot;
+    elif valor_imc &lt; 30:
+        return &quot;excesso de peso&quot;
+    else:
+        return &quot;obesidade&quot;
+
+
+def informe_peso(peso_kg, talla_m):
+    &quot;&quot;&quot;Devolve um texto com o IMC e a sua categoria.&quot;&quot;&quot;
+    valor = imc(peso_kg, talla_m)
+    return f&quot;IMC {valor:.1f} kg/m² ({categoria_imc(valor)})&quot;
+
+
+print(informe_peso(58, 1.55))</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: escalas clínicas como funções" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: escalas clínicas como funções</h2><h3>3.3 Casos de teste</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Casos de teste</b>. Antes de executar, escreve o que esperas obter.</p><p>Os casos de teste escolhem-se para verificar <strong>o cálculo</strong> e <strong>os limites entre categorias</strong>. Se a célula não mostrar nada a não ser a mensagem final, todos os testes foram superados.</p><pre class="code"><code class="language-python">assert round(imc(68, 1.63), 1) == 25.6
+assert categoria_imc(18.4) == &quot;baixo peso&quot;
+assert categoria_imc(18.5) == &quot;normal&quot;
+assert categoria_imc(24.9) == &quot;normal&quot;
+assert categoria_imc(25.0) == &quot;excesso de peso&quot;
+assert categoria_imc(30.0) == &quot;obesidade&quot;
+print(&quot;Todos os testes superados&quot;)</code></pre></div></section>
+<section class="slide denso" data-modo="colab" data-bloque="3. Demonstração: escalas clínicas como funções" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: escalas clínicas como funções</h2><h3>3.4 A escala CHA₂DS₂-VASc</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 A escala CHA₂DS₂-VASc</b>. Antes de executar, escreve o que esperas obter.</p><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong>: insuficiência cardíaca congestiva</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>H</strong>: hipertensão arterial</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>A₂</strong>: idade ≥ 75 anos</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>D</strong>: diabetes mellitus</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>S₂</strong>: AVC ou acidente isquémico transitório prévio</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>V</strong>: doença vascular (enfarte prévio, doença arterial periférica, placa aórtica)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>A</strong>: idade de 65 a 74 anos</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Sc</strong>: sexo feminino</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>A diretriz europeia de fibrilhação auricular de 2024 propõe uma versão sem o critério do sexo (CHA₂DS₂-VA). Aqui programamos a clássica, ainda muito citada; na prática adapta-se numa linha.</p>
+<p>Os critérios ausentes têm o valor por defeito <code>False</code>. Por isso, ao chamar a função, indica só os presentes, <strong>pelo nome</strong>.</p><pre class="code"><code class="language-python">def cha2ds2_vasc(edad, mujer, insuficiencia_cardiaca=False, hipertension=False,
+                 diabetes=False, ictus_previo=False, enfermedad_vascular=False):
+    &quot;&quot;&quot;Calcula a escala CHA2DS2-VASc de risco de AVC na fibrilhação auricular.
+
+    edad = idade, mujer = mulher, insuficiencia_cardiaca = insuficiência cardíaca, hipertension,
+    diabetes, ictus_previo = AVC prévio, enfermedad_vascular = doença vascular.
+    &quot;&quot;&quot;
+    puntos = 0
+    puntos += insuficiencia_cardiaca
+    puntos += hipertension
+    puntos += diabetes
+    puntos += 2 * ictus_previo
+    puntos += enfermedad_vascular
+    puntos += mujer
+    if edad &gt;= 75:
+        puntos += 2
+    elif edad &gt;= 65:
+        puntos += 1
+    return puntos
+
+
+# Rosa: 78 anos, mulher, hipertensa e diabética
+print(&quot;CHA2DS2-VASc da Rosa:&quot;, cha2ds2_vasc(78, mujer=True, hipertension=True, diabetes=True))</code></pre><p>A Rosa soma 5 pontos: 2 pela idade, 1 pela hipertensão, 1 pela diabetes e 1 por ser mulher. Verificamos a função com casos calculados à mão, incluindo os limites de idade:</p><pre class="code"><code class="language-python">assert cha2ds2_vasc(50, mujer=False) == 0
+assert cha2ds2_vasc(64, mujer=False) == 0
+assert cha2ds2_vasc(65, mujer=False) == 1
+assert cha2ds2_vasc(75, mujer=False) == 2
+assert cha2ds2_vasc(78, mujer=True, hipertension=True, diabetes=True) == 5
+assert cha2ds2_vasc(80, mujer=True, insuficiencia_cardiaca=True, hipertension=True,
+                    diabetes=True, ictus_previo=True, enfermedad_vascular=True) == 9
+print(&quot;Todos os testes superados&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: escalas clínicas como funções" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: escalas clínicas como funções</h2><h3>3.5 Depuração da creatinina e validação dos dados</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Depuração da creatinina e validação dos dados</b>. Antes de executar, escreve o que esperas obter.</p><p>A fórmula de <strong>Cockcroft-Gault</strong> estima a depuração da creatinina:</p>
+<p>$$\text{ClCr (mL/min)} = \frac{(140 - \text{idade}) \times \text{peso (kg)}}{72 \times \text{creatinina (mg/dL)}} \times 0{,}85 \text{ se for mulher}$$</p>
+<p>Uma função clínica não deve devolver um resultado absurdo se receber um dado impossível. Com <code>raise ValueError(...)</code> a função <strong>recusa-se a calcular</strong> e explica porquê.</p><pre class="code"><code class="language-python">def cockcroft_gault(edad, peso_kg, creatinina_mg_dl, mujer):
+    &quot;&quot;&quot;Depuração da creatinina (mL/min) segundo Cockcroft-Gault.&quot;&quot;&quot;
+    if creatinina_mg_dl &lt;= 0:
+        raise ValueError(&quot;A creatinina deve ser maior que 0 mg/dL&quot;)
+    if not 18 &lt;= edad &lt;= 120:
+        raise ValueError(&quot;A fórmula está validada em adultos&quot;)
+    aclaramiento = (140 - edad) * peso_kg / (72 * creatinina_mg_dl)
+    if mujer:
+        aclaramiento *= 0.85
+    return aclaramiento
+
+
+print(f&quot;Depuração da Rosa: {cockcroft_gault(78, 58, 1.3, mujer=True):.0f} mL/min&quot;)</code></pre><pre class="code"><code class="language-python">assert round(cockcroft_gault(60, 72, 1.0, mujer=False)) == 80
+assert round(cockcroft_gault(60, 72, 1.0, mujer=True)) == 68
+
+try:
+    cockcroft_gault(70, 70, 0, mujer=False)
+except ValueError as error:
+    print(&quot;Dado rejeitado:&quot;, error)</code></pre><p><strong>Verificação à mão do primeiro caso:</strong> (140 − 60) × 72 / (72 × 1,0) = 80 mL/min. Numa mulher, 80 × 0,85 = 68 mL/min.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: escalas clínicas como funções" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: escalas clínicas como funções</h2><h3>3.6 Verificar uma função escrita pelo assistente</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 Verificar uma função escrita pelo assistente</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_050_esquema.png" alt="Fluxo: a função do assistente dá 100 com 120/80; o valor esperado é 93,3; corrige-se com pad + (pas − pad) / 3." loading="lazy"></figure><p>Imagina que pedes ao assistente de IA: <em>«Escreve em Python uma função que calcule a pressão arterial média a partir da sistólica e da diastólica»</em> e ele te devolve isto:</p><pre class="code"><code class="language-python">def presion_arterial_media(pas, pad):
+    &quot;&quot;&quot;Pressão arterial média (versão proposta por um assistente).&quot;&quot;&quot;
+    return (pas + pad) / 2</code></pre><p>O código funciona sem erros, mas é correto? Verificamo-lo com um caso conhecido: com 120/80 mmHg, a PAM aproximada é 80 + (120 − 80) / 3 = 93,3 mmHg. Tira o <code>#</code> da última linha para executar o teste.</p><pre class="code"><code class="language-python">resultado = presion_arterial_media(120, 80)
+print(f&quot;Resultado da função: {resultado:.1f} mmHg&quot;)
+# assert round(resultado, 1) == 93.3</code></pre><p>A função devolve 100 mmHg. Calcula a <strong>média aritmética</strong> dos dois valores, não a pressão arterial média fisiológica. A fisiológica pondera mais a diastólica, porque o coração passa mais tempo em diástole. <strong>O código executava-se sem erro e o resultado era clinicamente incorreto.</strong> Só o caso de teste o descobriu. A versão correta:</p><pre class="code"><code class="language-python">def presion_arterial_media(pas, pad):
+    &quot;&quot;&quot;Pressão arterial média aproximada: PAD + (PAS - PAD) / 3.&quot;&quot;&quot;
+    return pad + (pas - pad) / 3
+
+
+assert round(presion_arterial_media(120, 80), 1) == 93.3
+print(&quot;Teste superado&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: taxa de filtração glomerular estimada (CKD-EPI 2021)</h3><p>A equação CKD-EPI de 2021, sem coeficiente racial, é a atualmente recomendada para estimar a taxa de filtração glomerular:</p>
+<p>$$\text{TFGe} = 142 \times \min\left(\frac{Cr}{\kappa}, 1\right)^{\alpha} \times \max\left(\frac{Cr}{\kappa}, 1\right)^{-1{,}200} \times 0{,}9938^{\text{idade}} \times 1{,}012 \text{ se for mulher}$$</p>
+<p>com κ = 0,7 e α = −0,241 nas mulheres, e κ = 0,9 e α = −0,302 nos homens. A creatinina (Cr) exprime-se em mg/dL e o resultado em mL/min/1,73 m².</p><pre class="code"><code class="language-python">def fge_ckd_epi_2021(creatinina_mg_dl, edad, mujer):
+    &quot;&quot;&quot;Taxa de filtração glomerular estimada (mL/min/1,73 m²), equação CKD-EPI 2021.&quot;&quot;&quot;
+    kappa = 0.7 if mujer else 0.9
+    alfa = -0.241 if mujer else -0.302
+    cociente = creatinina_mg_dl / kappa
+    fge = 142 * min(cociente, 1) ** alfa * max(cociente, 1) ** -1.200 * 0.9938 ** edad
+    if mujer:
+        fge *= 1.012
+    return fge
+
+
+print(f&quot;TFGe da Rosa: {fge_ckd_epi_2021(1.3, 78, mujer=True):.0f} mL/min/1,73 m²&quot;)</code></pre><p>Se não houver valores de referência publicados, verifica <strong>propriedades</strong> que a função deve cumprir. Por exemplo: mais creatinina, menos filtração; mais idade, menos filtração.</p><pre class="code"><code class="language-python">assert fge_ckd_epi_2021(2.0, 60, mujer=False) &lt; fge_ckd_epi_2021(1.0, 60, mujer=False)
+assert fge_ckd_epi_2021(1.0, 80, mujer=False) &lt; fge_ckd_epi_2021(1.0, 40, mujer=False)
+print(&quot;Propriedades verificadas&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Esquecer <code>return</code>.</strong> Uma função sem <code>return</code> devolve <code>None</code>; o erro aparece depois, ao usar esse <code>None</code> num cálculo.</p>
+<p><strong>Confundir <code>print</code> com <code>return</code>.</strong> <code>print</code> mostra um valor no ecrã; <code>return</code> entrega-o para ser usado noutros cálculos.</p>
+<p><strong>Trocar a ordem dos parâmetros.</strong> <code>imc(1.63, 68)</code> dá 0,0004 kg/m² sem nenhum erro. Chamar pelo nome (<code>imc(peso_kg=68, talla_m=1.63)</code>) evita-o.</p>
+<p><strong>Variáveis locais.</strong> As variáveis criadas dentro de uma função não existem fora dela.</p>
+<p><strong>Confiar em código que «funciona».</strong> Uma função executar-se sem erros não significa que seja correta, como se viu com a pressão arterial média.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: variáveis locais e objetos mutáveis</h3><p>Uma variável criada <strong>dentro</strong> de uma função é <strong>local</strong>: só existe enquanto a função se executa. Se fora houver outra variável com o mesmo nome, a função não a altera.</p>
+<p>Com as listas e os dicionários é diferente. São objetos <strong>mutáveis</strong>: se a função os modificar, o original muda. Os números, os textos e os tuplos são <strong>imutáveis</strong>: uma função não os pode alterar.</p>
+<p><strong>Nos materiais SIMUSTAT (em espanhol):</strong> <a href="https://colab.research.google.com/drive/1O6LhqoSghAkw55UWJRhejZOFiROFAqB5" target="_blank" rel="noopener">Tema 110. Definição de funções I</a>, secção 4. <a href="https://colab.research.google.com/drive/1kbhZnG7MAZft4-hQFFGxk-gyH3_1D_Z7" target="_blank" rel="noopener">Tema 120. Definição de funções II</a>, secção 3.</p><pre class="code"><code class="language-python">dosis_mg = 500
+
+def ajustar_insuficiencia_renal(dosis_mg):
+    dosis_mg = dosis_mg / 2          # variável local: só existe aqui dentro
+    return dosis_mg
+
+print(&quot;Dose ajustada:&quot;, ajustar_insuficiencia_renal(dosis_mg), &quot;mg&quot;)
+print(&quot;Variável de fora, sem alterações:&quot;, dosis_mg, &quot;mg&quot;)
+
+def anotar(glucemias, valor):
+    glucemias.append(valor)          # modifica a lista original
+
+glucemias = [110, 98]
+anotar(glucemias, 65)
+print(&quot;Lista original, modificada:&quot;, glucemias)
+
+copia = glucemias.copy()             # uma cópia protege o original
+anotar(copia, 240)
+print(&quot;Original:&quot;, glucemias, &quot;| Cópia:&quot;, copia)</code></pre><p><strong>Regra prática:</strong> se uma função não deve alterar os dados do doente, dá-lhe uma cópia (<code>.copy()</code>). E devolve o resultado com <code>return</code>; não o deixes numa variável global.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 50 da app Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> completar a função da superfície corporal de Mosteller e escrever os seus casos de teste.</li>
+<li><strong>Missão clínica (com pistas):</strong> programar a escala CURB-65 como função e verificar os seus valores fronteira.</li>
+<li><strong>Missão desafio (com assistente):</strong> pedir ao assistente a escala de Glasgow como função. Escrever tu os casos de teste e corrigir o que falhar.</li>
+</ol>
+<p>No fim, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q21-0"><p class="qq">O que devolve uma função que calcula um resultado e o mostra com print, mas não tem return?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: sem return, uma função devolve None mesmo que tenha mostrado algo no ecrã.">None</button><button type="button" class="op" data-ok="0" data-fb="O Python não devolve automaticamente o último cálculo.">O último valor calculado</button><button type="button" class="op" data-ok="0" data-fb="print só mostra; não entrega o valor.">O texto mostrado por print</button><button type="button" class="op" data-ok="0" data-fb="Não há erro ao chamá-la; o problema aparece ao usar o resultado.">Um erro</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">Um homem de 70 anos é hipertenso e teve um AVC há dois anos. Qual é a sua CHA₂DS₂-VASc?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 1 pela idade (65 a 74), 1 pela hipertensão e 2 pelo AVC prévio.">4</button><button type="button" class="op" data-ok="0" data-fb="O AVC prévio soma 2 pontos, não 1.">3</button><button type="button" class="op" data-ok="0" data-fb="Com 70 anos a idade soma 1 ponto, não 2.">5</button><button type="button" class="op" data-ok="0" data-fb="Revê quantos critérios cumpre.">2</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">O que acontece ao executar assert round(imc(68, 1.63), 1) == 25.6 se a função for correta?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: assert só interrompe quando a condição é falsa.">Nada: a execução continua sem mensagens</button><button type="button" class="op" data-ok="0" data-fb="assert não mostra nada se a condição se cumprir.">Mostra-se True</button><button type="button" class="op" data-ok="0" data-fb="assert não imprime o valor verificado.">Mostra-se o IMC</button><button type="button" class="op" data-ok="0" data-fb="Isso só acontece se a condição for falsa.">Produz-se AssertionError</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">O assistente propõe uma função que se executa sem erros. O que deves fazer antes de a usar?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: executar-se não significa que o cálculo seja correto.">Verificá-la com casos de teste de resultado conhecido</button><button type="button" class="op" data-ok="0" data-fb="A função da pressão arterial média da secção 3.6 executava-se sem erro e era incorreta.">Nada, se não há erros é correta</button><button type="button" class="op" data-ok="0" data-fb="O assistente pode confirmar um erro com toda a segurança.">Pedir ao assistente que confirme que é correta</button><button type="button" class="op" data-ok="0" data-fb="Repetir a execução dá o mesmo resultado, correto ou não.">Executá-la duas vezes</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">Porque convém que cockcroft_gault() lance um ValueError se a creatinina for 0?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é melhor parar e explicar o problema do que calcular algo sem sentido.">Para não devolver um resultado absurdo com um dado impossível</button><button type="button" class="op" data-ok="0" data-fb="O problema é dividir por zero, e além disso o dado é clinicamente impossível.">Porque o Python não permite dividir por números pequenos</button><button type="button" class="op" data-ok="0" data-fb="A validação não tem a ver com a velocidade.">Para que a função seja mais rápida</button><button type="button" class="op" data-ok="0" data-fb="assert e raise são ferramentas diferentes.">Porque assert não funciona com zeros</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Uma função encapsula um cálculo clínico: escreve-se uma vez, documenta-se e reutiliza-se.</li>
+<li><code>return</code> entrega o resultado; <code>print</code> só o mostra.</li>
+<li>Os parâmetros com valor por defeito e as chamadas por nome tornam as escalas mais legíveis e seguras.</li>
+<li><strong>Nenhuma função se usa sem passar os seus casos de teste</strong>, e muito menos se a escreveu um assistente de IA.</li>
+<li>Perante dados impossíveis, a função deve recusar-se a calcular.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Função</td>
+<td>Bloco de código com nome que recebe parâmetros e devolve um resultado</td>
+</tr>
+<tr>
+<td>Parâmetro</td>
+<td>Dado que uma função recebe</td>
+</tr>
+<tr>
+<td>Valor de retorno</td>
+<td>Resultado que uma função entrega com <code>return</code></td>
+</tr>
+<tr>
+<td><em>Docstring</em></td>
+<td>Texto de documentação no início de uma função</td>
+</tr>
+<tr>
+<td>Valor por defeito</td>
+<td>Valor que um parâmetro toma se não for indicado ao chamar a função</td>
+</tr>
+<tr>
+<td>Caso de teste</td>
+<td>Verificação de que uma função dá o resultado esperado num caso conhecido</td>
+</tr>
+<tr>
+<td><code>assert</code></td>
+<td>Instrução que para o programa se uma condição for falsa</td>
+</tr>
+<tr>
+<td><code>raise</code></td>
+<td>Instrução que lança um erro de forma deliberada</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#defining-functions" target="_blank" rel="noopener">Tutorial de Python: definir funções</a></li>
+<li>Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. <em>Nephron</em>. 1976;16(1):31-41. doi:<a href="https://doi.org/10.1159/000180580" target="_blank" rel="noopener">10.1159/000180580</a></li>
+<li>Inker LA, <em>et al.</em> New creatinine- and cystatin C-based equations to estimate GFR without race. <em>N Engl J Med</em>. 2021;385(19):1737-1749. doi:<a href="https://doi.org/10.1056/NEJMoa2102953" target="_blank" rel="noopener">10.1056/NEJMoa2102953</a></li>
+<li>Lip GY, <em>et al.</em> Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach: the Euro Heart Survey on Atrial Fibrillation. <em>Chest</em>. 2010;137(2):263-272. doi:<a href="https://doi.org/10.1378/chest.09-1584" target="_blank" rel="noopener">10.1378/chest.09-1584</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1O6LhqoSghAkw55UWJRhejZOFiROFAqB5" target="_blank" rel="noopener">Tema 110. Definición de funciones I</a>. Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1kbhZnG7MAZft4-hQFFGxk-gyH3_1D_Z7" target="_blank" rel="noopener">Tema 120. Definición de funciones II</a>. Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_050_Funciones_indices_y_escalas_clinicas.ipynb" target="_blank" rel="noopener">Caderno do Tema 50 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-50" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=50">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_040.html">← Tema 40</a><a class="btn ghost" href="tema_060.html">→ Tema 60</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

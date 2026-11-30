@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 300. Leitura crítica da evidência científica e avaliação da melhoria recursiva · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 300. Leitura crítica da evidência científica e avaliação da melhoria recursiva</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 300</span>Leitura crítica da evidência científica e avaliação da melhoria recursiva</h1>
+<p class="mod">Módulo 5. Generalização de conclusões</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 5 faz-se <strong>com o Colab</strong>. Pratica executando e interpretando cada análise.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_300_Lectura_critica_de_la_evidencia_y_evaluacion_de_la_mejora_recursiva.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-300" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Ler criticamente o resumo de um estudo clínico com uma lista de perguntas sistemática.</li>
+<li>Identificar o desenho, a pergunta PICO e os principais vieses (seleção, informação e confundimento).</li>
+<li>Relacionar cada desenho com a sua norma de publicação (CONSORT, STROBE, STARD, TRIPOD+AI, PRISMA).</li>
+<li>Usar um modelo de linguagem como ajuda na leitura crítica <strong>verificando</strong> tudo o que afirma.</li>
+<li>Avaliar com métodos estatísticos se um ciclo de <strong>melhoria recursiva</strong> (de um modelo de IA ou da tua própria aprendizagem) melhora de verdade.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: ler um resumo e avaliar uma melhoria <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_300.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_300.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">«O café reduz em 30 % a mortalidade»</p><figure><img src="../../figuras/pt/tema_300_cafe.png" alt="«O café reduz em 30 % a mortalidade»" loading="lazy"></figure><ul class='puntos'><li>É um estudo observacional: «associou-se a», não «reduz».</li><li>Mesmo que fosse causal, a diferença absoluta seria de cerca de 2 pontos em 10 anos.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Um doente chega à consulta com este título no telemóvel: «Um estudo demonstra que tomar café reduz em 30 % a mortalidade». Lê também o resumo do artigo:</p>
+<blockquote>
+<p><em>Estudo de coorte prospetivo com 52 000 adultos seguidos durante 10 anos. Os que tomavam 3 ou mais cafés por dia tiveram uma mortalidade menor do que os que não tomavam café (HR ajustado 0,70; IC 95 %: 0,62 a 0,79). Os resultados foram ajustados para idade, sexo e tabaco.</em></p>
+</blockquote>
+<p>Com o que aprendeste no curso, podes responder com critério. É um <strong>estudo observacional</strong>: não demonstra causalidade. Foi ajustado para alguns confundidores, mas podem ficar outros; quem toma café pode ter mais saúde, mais rendimentos ou outros hábitos. Os 30 % são uma redução <strong>relativa</strong>; falta o risco absoluto. E o IC indica um efeito preciso, mas precisão não é validade.</p>
+<p>Esta última sessão reúne todo o curso. Lê a evidência com critério. Aplica esse mesmo critério à melhoria dos modelos de IA <strong>e à tua própria aprendizagem</strong>, com os relatórios da app.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 A pergunta PICO e o desenho</h3><figure><img src="../../figuras/pt/tema_300_esquema.png" alt="Decisão: se o investigador atribui a exposição ao acaso, ensaio aleatorizado; se não, estudo observacional, como o do café." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Pergunta</th>
+<th>No caso do café</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P</strong>opulação</td>
+<td>Em quem?</td>
+<td>52 000 adultos</td>
+</tr>
+<tr>
+<td><strong>I</strong>ntervenção ou exposição</td>
+<td>O quê?</td>
+<td>3 ou mais cafés por dia</td>
+</tr>
+<tr>
+<td><strong>C</strong>omparação</td>
+<td>Face a quê?</td>
+<td>Não tomar café</td>
+</tr>
+<tr>
+<td><strong>O</strong> (resultado, <em>outcome</em>)</td>
+<td>O que se mede?</td>
+<td>Mortalidade a 10 anos</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Desenho</th>
+<th>O investigador atribui a exposição?</th>
+<th>Pode demonstrar causalidade</th>
+<th>Norma de publicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ensaio clínico aleatorizado</td>
+<td>Sim, ao acaso</td>
+<td>Sim, se for bem feito</td>
+<td>CONSORT</td>
+</tr>
+<tr>
+<td>Coorte, caso-controlo, transversal</td>
+<td>Não</td>
+<td>Com muita cautela</td>
+<td>STROBE</td>
+</tr>
+<tr>
+<td>Estudo de testes diagnósticos</td>
+<td>—</td>
+<td>—</td>
+<td>STARD</td>
+</tr>
+<tr>
+<td>Modelo preditivo (também de IA)</td>
+<td>—</td>
+<td>Não pretende</td>
+<td>TRIPOD+AI</td>
+</tr>
+<tr>
+<td>Revisão sistemática e meta-análise</td>
+<td>—</td>
+<td>Segundo os estudos incluídos</td>
+<td>PRISMA</td>
+</tr>
+</tbody>
+</table>
+<p>As normas de publicação servem também para <strong>ler</strong>: cada item é uma pergunta a que o artigo deveria responder.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Os três grandes vieses</h3><p class="lema">Precisão não é validade</p><figure><img src="../../figuras/pt/tema_300_diana.png" alt="Precisão não é validade" loading="lazy"></figure><ul class='puntos'><li>O tamanho amostral controla o acaso (precisão); os vieses (validade) não se resolvem com mais doentes.</li><li>Um estudo enorme e enviesado dá uma resposta precisa e errada.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><table>
+<thead>
+<tr>
+<th>Viés</th>
+<th>O que é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seleção</strong></td>
+<td>Os participantes não representam a população, ou os grupos formam-se de maneira diferente</td>
+<td>Voluntários mais saudáveis; perdas de seguimento desiguais</td>
+</tr>
+<tr>
+<td><strong>Informação</strong> (medição)</td>
+<td>As variáveis medem-se com erro, ou de forma diferente segundo o grupo</td>
+<td>Recordação do consumo de café; resultado avaliado sem ocultação</td>
+</tr>
+<tr>
+<td><strong>Confundimento</strong></td>
+<td>Uma terceira variável explica a associação (Tema 270)</td>
+<td>Nível socioeconómico; confundimento por indicação</td>
+</tr>
+</tbody>
+</table>
+<p>O acaso controla-se com o tamanho amostral e quantifica-se com o IC e o valor p. <strong>Os vieses não</strong>: um estudo enorme e enviesado dá uma resposta precisa e errada.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Dez perguntas para ler um resumo</h3><figure><img src="../../figuras/pt/tema_300_e2_3.png" alt="As dez perguntas de leitura crítica agrupadas em quatro blocos: pergunta e desenho, resultados, vieses e aplicação." loading="lazy"></figure><ol>
+<li>Qual é a pergunta PICO?</li>
+<li>Que desenho é? Permite conclusões causais?</li>
+<li>Qual é a variável principal? Estava registada antes do estudo?</li>
+<li>Quantos participantes e quantos eventos há?</li>
+<li>O efeito é dado com o seu IC, e em medidas absolutas (RAR, NNT) além de relativas?</li>
+<li>O efeito é clinicamente relevante, além de estatisticamente significativo?</li>
+<li>Que vieses de seleção, informação ou confundimento são plausíveis?</li>
+<li>Há muitas comparações ou análises de subgrupos não previstas?</li>
+<li>A que doentes se podem aplicar os resultados (validade externa)?</li>
+<li>As conclusões concordam com os resultados, ou exageram-nos?</li>
+</ol></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 Avaliar a melhoria recursiva</h3><p class="lema">Para melhorar e para medir são precisos dois conjuntos de casos</p><figure><img src="../../figuras/pt/tema_300_mejora.png" alt="Para melhorar e para medir são precisos dois conjuntos de casos" loading="lazy"></figure><ul class='puntos'><li>Melhora-se com uns casos e mede-se, uma só vez, com outros reservados.</li><li>Vale para um prompt, um modelo de IA… e para a tua própria aprendizagem com os relatórios da app.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>No Tema 090 vimos a <strong>melhoria recursiva</strong>: gerar, avaliar, corrigir e voltar a avaliar. A pergunta estatística é a mesma, quer melhore um modelo de IA quer melhore um estudante: <strong>a versão nova acerta mais do que a anterior nas mesmas tarefas, para lá do acaso?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Dados</th>
+<th>Análise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duas versões de um <em>prompt</em> ou de um modelo com os mesmos casos</td>
+<td>Acerto/erro emparelhado</td>
+<td>McNemar (Tema 240)</td>
+</tr>
+<tr>
+<td>O teu acerto na primeira tentativa e depois da pista do assistente</td>
+<td>Acerto/erro emparelhado por missão</td>
+<td>McNemar</td>
+</tr>
+<tr>
+<td>Evolução da tua nota de uma unidade para outra</td>
+<td>Proporções ao longo do tempo</td>
+<td>IC de cada proporção, tendência</td>
+</tr>
+</tbody>
+</table>
+<p>E lembra-te da advertência de Goodhart. Se se melhorar uma e outra vez face aos <strong>mesmos</strong> casos de teste, a melhoria medida neles é otimista. A melhoria real só se mede com <strong>testes reservados</strong> que não foram usados para decidir.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Um estudo de coorte com 200 000 pessoas encontra uma associação muito precisa (IC estreito) entre um alimento e menor mortalidade. O que se pode concluir?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o tamanho controla o acaso, não os vieses.">Que a associação provavelmente não se deve ao acaso, mas pode dever-se a vieses ou confundimento</button><button type="button" class="op" data-ok="0" data-fb="Um estudo observacional não demonstra causalidade.">Que o alimento reduz a mortalidade</button><button type="button" class="op" data-ok="0" data-fb="Precisão não é validade.">Que o resultado é mais fiável do que o de um ensaio aleatorizado pequeno</button><button type="button" class="op" data-ok="0" data-fb="Traz evidência, com as suas limitações.">Nada, porque é observacional</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 300.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_300_Lectura_critica_de_la_evidencia_y_evaluacion_de_la_mejora_recursiva.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ler um resumo e avaliar uma melhoria" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ler um resumo e avaliar uma melhoria</h2><h3>3.1 Do risco relativo ao absoluto</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Do risco relativo ao absoluto</b>. Antes de executar, escreve o que esperas obter.</p><p>Suponhamos que a mortalidade a 10 anos nos que não tomam café é de 8 %. Se o efeito fosse causal (grande «se»), o que significaria um HR de 0,70?</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+from scipy import stats
+
+riesgo_basal = 0.08
+for hr in [0.70, 0.62, 0.79]:
+    riesgo_cafe = 1 - (1 - riesgo_basal) ** hr   # aproximação com riscos proporcionais
+    rar = riesgo_basal - riesgo_cafe
+    print(f&quot;HR {hr:.2f}: mortalidade {riesgo_cafe:.1%} face a {riesgo_basal:.0%} · RAR {rar:.1%} · «NNT» {1 / rar:.0f} a 10 anos&quot;)</code></pre><p>Mesmo aceitando a causalidade, seriam precisas cerca de 40 pessoas a tomar café durante 10 anos para evitar uma morte. E como é um estudo observacional, esse número não é um NNT: não se demonstrou que mudar o hábito mude o risco.</p></div></section>
+<section class="slide denso" data-modo="colab" data-bloque="3. Demonstração: ler um resumo e avaliar uma melhoria" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ler um resumo e avaliar uma melhoria</h2><h3>3.2 Um modelo de linguagem como ajudante de leitura crítica</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Um modelo de linguagem como ajudante de leitura crítica</b>. Antes de executar, escreve o que esperas obter.</p><p>Esta célula prepara a ligação ao modelo de linguagem (Tema 80). Lê a chave dos Secrets sem a mostrar. Sem chave, o caderno funciona com respostas de exemplo. Se o modelo indicado já não existir, muda a variável <code>MODELO</code>.</p><pre class="code"><code class="language-python">%pip install -q google-genai
+
+MODELO = &quot;gemini-2.5-flash&quot;
+
+try:
+    from google.colab import userdata
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=userdata.get(&quot;GEMINI_API_KEY&quot;))
+    print(&quot;Ligação preparada com o modelo&quot;, MODELO)
+except Exception as error:
+    cliente = None
+    print(&quot;Sem chave ou fora do Colab: serão usadas respostas de exemplo.&quot;, type(error).__name__)
+
+
+def preguntar(prompt, temperatura=0.2):
+    &quot;&quot;&quot;Envia um prompt ao modelo e devolve o seu texto (None se não houver ligação).&quot;&quot;&quot;
+    if cliente is None:
+        return None
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=temperatura),
+    )
+    return respuesta.text</code></pre><pre class="code"><code class="language-python">resumen = &quot;&quot;&quot;Estudo de coorte prospetivo com 52 000 adultos seguidos durante 10 anos. Os que tomavam 3 ou mais
+cafés por dia tiveram uma mortalidade menor do que os que não tomavam café (HR ajustado 0,70; IC 95 %:
+0,62 a 0,79). Os resultados foram ajustados para idade, sexo e tabaco. Conclusão: o café reduz a mortalidade.&quot;&quot;&quot;
+
+prompt = f&quot;&quot;&quot;És um epidemiologista. Analisa criticamente este resumo respondendo, numa linha cada uma,
+a estas perguntas: 1) PICO; 2) desenho e se permite causalidade; 3) principais confundidores não ajustados;
+4) que medida absoluta falta; 5) se a conclusão está justificada. Não inventes dados que não estejam no resumo.
+
+Resumo: {resumen}&quot;&quot;&quot;
+
+respuesta = preguntar(prompt)
+if respuesta is None:
+    respuesta = &quot;&quot;&quot;1) P: 52 000 adultos; I: ≥ 3 cafés/dia; C: não tomar café; O: mortalidade a 10 anos.
+2) Coorte prospetivo, observacional: não permite afirmar causalidade.
+3) Nível socioeconómico, atividade física, dieta, álcool, doenças prévias (causalidade inversa).
+4) Falta a mortalidade absoluta em cada grupo, a diferença de riscos e o número de mortes.
+5) Não: «reduz» é uma linguagem causal que o desenho não suporta; deveria dizer «associou-se a».
+(Resposta de exemplo: configura a tua chave para obter a do modelo.)&quot;&quot;&quot;
+print(respuesta)</code></pre><p><strong>Verifica cada ponto</strong> com as dez perguntas da secção 2.3. Os modelos de linguagem são úteis para não esquecer nenhuma pergunta, mas podem:</p>
+<ul>
+<li><strong>Inventar</strong> dados ou referências que não estão no texto («segundo o estudo, o seguimento foi de 95 %»).</li>
+<li>Dar por boa uma conclusão se o <em>prompt</em> a apresentar como verdadeira.</li>
+<li>Falhar nos cálculos (verifica sempre com código, como em 3.1).</li>
+</ul>
+<p>E nunca se lhes devem dar dados de doentes.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ler um resumo e avaliar uma melhoria" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ler um resumo e avaliar uma melhoria</h2><h3>3.3 A versão nova do prompt melhora? McNemar com testes reservados</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 A versão nova do prompt melhora? McNemar com testes reservados</b>. Antes de executar, escreve o que esperas obter.</p><p>Uma equipa melhora um <em>prompt</em> que classifica relatórios de radiografia do tórax como «pneumonia sim/não». Testam a versão 1 e a versão 2 com <strong>os mesmos 150 relatórios reservados</strong>, nunca usados durante o desenvolvimento.</p><pre class="code"><code class="language-python">from statsmodels.stats.contingency_tables import mcnemar
+
+#               v2 acerta   v2 falha
+tabla = np.array([[112,         5],      # v1 acerta
+                  [17,          16]])    # v1 falha
+n = tabla.sum()
+print(f&quot;Exatidão v1: {tabla[0].sum() / n:.1%} · v2: {tabla[:, 0].sum() / n:.1%}&quot;)
+print(f&quot;Discordantes: só v2 acerta {tabla[1, 0]} · só v1 acerta {tabla[0, 1]}&quot;)
+print(f&quot;McNemar exato: p = {mcnemar(tabla, exact=True).pvalue:.3f}&quot;)</code></pre><p>A versão 2 acerta mais 8 pontos, e entre os 22 relatórios em que discordam, acerta em 17. Como os 150 relatórios estavam reservados, esta melhoria é uma estimativa honesta.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ler um resumo e avaliar uma melhoria" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ler um resumo e avaliar uma melhoria</h2><h3>3.4 Goodhart: melhorar face ao mesmo teste</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Goodhart: melhorar face ao mesmo teste</b>. Antes de executar, escreve o que esperas obter.</p><p>Agora simulamos um erro frequente. A equipa testa 30 variantes de <em>prompt</em> que na realidade são <strong>todas igualmente boas</strong> (exatidão real de 80 %). Avalia-as com os mesmos 40 casos e fica com a melhor.</p><pre class="code"><code class="language-python">rng = np.random.default_rng(seed=300)
+exactitud_real = 0.80
+casos_desarrollo, casos_reservados, variantes = 40, 400, 30
+
+mejor_en_desarrollo, misma_en_reservados = [], []
+for _ in range(2000):
+    resultados = rng.binomial(casos_desarrollo, exactitud_real, size=variantes) / casos_desarrollo
+    mejor_en_desarrollo.append(resultados.max())
+    misma_en_reservados.append(rng.binomial(casos_reservados, exactitud_real) / casos_reservados)
+
+print(f&quot;Exatidão real de todas as variantes: {exactitud_real:.0%}&quot;)
+print(f&quot;Exatidão da «melhor» nos 40 casos de desenvolvimento: {np.mean(mejor_en_desarrollo):.1%} em média&quot;)
+print(f&quot;Exatidão dessa mesma variante em 400 casos reservados: {np.mean(misma_en_reservados):.1%}&quot;)</code></pre><p>Se se escolher a melhor de 30 variantes com os mesmos casos, aparece uma «melhoria» de cerca de 12 pontos que não existe. É a seleção do máximo do acaso, a mesma lógica das comparações múltiplas (Tema 260). A melhoria recursiva precisa de <strong>dois</strong> conjuntos de casos: um para melhorar e outro, reservado, para medir.</p></div></section>
+<section class="slide denso" data-modo="colab" data-bloque="3. Demonstração: ler um resumo e avaliar uma melhoria" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ler um resumo e avaliar uma melhoria</h2><h3>3.5 A tua própria melhoria recursiva: os relatórios da app</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 A tua própria melhoria recursiva: os relatórios da app</b>. Antes de executar, escreve o que esperas obter.</p><p>Cada relatório da app de Bioestatística regista dois dados por missão. Se a resolveste na <strong>primeira tentativa</strong> e se a resolveste <strong>depois da pista</strong> do assistente. Com os relatórios das 30 unidades pode analisar-se a tua aprendizagem tal como a de um modelo. Aqui, com dados simulados de um estudante; na missão desafio fá-lo-ás com os teus.</p><pre class="code"><code class="language-python">unidades = np.repeat(np.arange(10, 310, 10), 3)
+mision = np.tile([&quot;básica&quot;, &quot;clínica&quot;, &quot;desafio&quot;], 30)
+dificultad = np.tile([0.5, 0.0, -0.7], 30)
+progreso = (unidades - 150) / 150 * 0.8   # o estudante melhora ao longo do curso
+
+p_primero = 1 / (1 + np.exp(-(0.6 + dificultad + progreso)))
+primero = rng.random(90) &lt; p_primero
+tras_pista = primero | (rng.random(90) &lt; 0.6)
+
+informes = pd.DataFrame({&quot;unidad&quot;: unidades, &quot;mision&quot;: mision, &quot;primer_intento&quot;: primero, &quot;tras_pista&quot;: tras_pista})
+informes.head(6)</code></pre><pre class="code"><code class="language-python">tabla_pista = pd.crosstab(informes[&quot;primer_intento&quot;], informes[&quot;tras_pista&quot;]).reindex(
+    index=[True, False], columns=[True, False], fill_value=0)
+print(tabla_pista, &quot;\n&quot;)
+print(f&quot;Acerto na primeira tentativa: {informes[&#x27;primer_intento&#x27;].mean():.0%} · depois da pista: {informes[&#x27;tras_pista&#x27;].mean():.0%}&quot;)
+print(f&quot;McNemar exato: p = {mcnemar(tabla_pista.to_numpy(), exact=True).pvalue:.1e}&quot;)</code></pre><p>A pista ajuda: é o esperável. A pergunta mais interessante para a tua aprendizagem é outra: <strong>dependes menos</strong> da pista à medida que o curso avança?</p><pre class="code"><code class="language-python">from statsmodels.stats.proportion import proportion_confint
+import matplotlib.pyplot as plt
+
+informes[&quot;modulo&quot;] = pd.cut(informes[&quot;unidad&quot;], [0, 40, 80, 130, 190, 300],
+                            labels=[&quot;M1 Python&quot;, &quot;M2 IA&quot;, &quot;M3 Dados&quot;, &quot;M4 Probabilidade&quot;, &quot;M5 Inferência&quot;])
+resumen = informes.groupby(&quot;modulo&quot;, observed=True)[&quot;primer_intento&quot;].agg([&quot;sum&quot;, &quot;count&quot;])
+resumen[&quot;proporcion&quot;] = resumen[&quot;sum&quot;] / resumen[&quot;count&quot;]
+ic = [proportion_confint(s, n_, method=&quot;wilson&quot;) for s, n_ in zip(resumen[&quot;sum&quot;], resumen[&quot;count&quot;])]
+resumen[&quot;li&quot;], resumen[&quot;ls&quot;] = zip(*ic)
+
+plt.figure(figsize=(8, 4))
+plt.errorbar(range(len(resumen)), resumen[&quot;proporcion&quot;],
+             yerr=[resumen[&quot;proporcion&quot;] - resumen[&quot;li&quot;], resumen[&quot;ls&quot;] - resumen[&quot;proporcion&quot;]],
+             marker=&quot;o&quot;, capsize=4)
+plt.xticks(range(len(resumen)), resumen.index)
+plt.ylim(0, 1)
+plt.ylabel(&quot;Acerto na primeira tentativa (IC 95 %)&quot;)
+plt.title(&quot;Evolução da aprendizagem autónoma ao longo do curso&quot;)
+plt.show()
+resumen.round(2)</code></pre><pre class="code"><code class="language-python">import statsmodels.formula.api as smf
+
+informes[&quot;acierto&quot;] = informes[&quot;primer_intento&quot;].astype(int)
+tendencia = smf.logit(&quot;acierto ~ unidad + C(mision)&quot;, data=informes).fit(disp=0)
+b = tendencia.params[&quot;unidad&quot;]
+li, ls = tendencia.conf_int().loc[&quot;unidad&quot;]
+print(f&quot;OR de acertar na primeira tentativa por cada 100 temas de avanço: {np.exp(100 * b):.2f} &quot;
+      f&quot;(IC 95 %: {np.exp(100 * li):.2f} a {np.exp(100 * ls):.2f}), ajustado para o tipo de missão&quot;)</code></pre><p>Um modelo logístico (Tema 280) ajustado para a dificuldade da missão estima uma tendência: se resolves mais missões sem ajuda ao longo do curso. Com só 90 missões o IC é largo: um estudante é uma amostra pequena. Agregando os relatórios de toda a turma, o professor pode ver que unidades precisam de ser melhoradas: a unidade curricular também está sujeita a melhoria recursiva.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: a pirâmide não é tudo</h3><p>As revisões sistemáticas de ensaios estão no topo da hierarquia da evidência, mas:</p>
+<ul>
+<li>Uma meta-análise de ensaios enviesados é um resultado enviesado mais preciso.</li>
+<li>Para muitas perguntas (efeitos adversos raros, prognóstico, fatores de risco que não se podem atribuir) os estudos observacionais são a melhor evidência disponível.</li>
+<li>Os sistemas como o <strong>GRADE</strong> avaliam a certeza da evidência por mais critérios do que o desenho. São o risco de viés, a imprecisão, a inconsistência, a evidência indireta e o viés de publicação.</li>
+</ul></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Ler só as conclusões do resumo.</strong></p>
+<p><strong>Confundir precisão (IC estreito) com validade (ausência de viés).</strong></p>
+<p><strong>Aceitar linguagem causal em estudos observacionais.</strong></p>
+<p><strong>Confiar nas referências ou nos dados que um modelo de linguagem fornece</strong> sem os verificar na fonte.</p>
+<p><strong>Medir a melhoria de um sistema com os mesmos casos usados para o melhorar.</strong></p>
+<p><strong>Julgar o teu progresso por uma só unidade:</strong> usa todas as missões e o seu IC.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 300 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> aplicar as dez perguntas de leitura crítica a três resumos (um ensaio, uma coorte e um modelo de IA).</li>
+<li><strong>Missão clínica (com pistas):</strong> reescrever com medidas absolutas e linguagem não causal o comunicado de imprensa de um estudo observacional.</li>
+<li><strong>Missão desafio (com assistente):</strong> carregar os teus relatórios das 30 unidades e comparar com McNemar o teu acerto na primeira tentativa e depois da pista. Estimar a tua tendência ao longo do curso e escrever um parágrafo de autoavaliação.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório final</strong> e envia-o juntamente com os anteriores: formam a avaliação contínua (EC) da unidade curricular.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q20-0"><p class="qq">Um estudo de coorte com 200 000 pessoas encontra uma associação muito precisa (IC estreito) entre um alimento e menor mortalidade. O que se pode concluir?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o tamanho controla o acaso, não os vieses.">Que a associação provavelmente não se deve ao acaso, mas pode dever-se a vieses ou confundimento</button><button type="button" class="op" data-ok="0" data-fb="Um estudo observacional não demonstra causalidade.">Que o alimento reduz a mortalidade</button><button type="button" class="op" data-ok="0" data-fb="Precisão não é validade.">Que o resultado é mais fiável do que o de um ensaio aleatorizado pequeno</button><button type="button" class="op" data-ok="0" data-fb="Traz evidência, com as suas limitações.">Nada, porque é observacional</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-1"><p class="qq">Que norma de publicação usarias para avaliar um artigo sobre um sistema de IA que prevê a sépsis?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é a norma para modelos preditivos, incluindo os de IA.">TRIPOD+AI</button><button type="button" class="op" data-ok="0" data-fb="A CONSORT é para ensaios aleatorizados.">CONSORT</button><button type="button" class="op" data-ok="0" data-fb="A PRISMA é para revisões sistemáticas.">PRISMA</button><button type="button" class="op" data-ok="0" data-fb="A STARD é para estudos de testes diagnósticos.">STARD</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-2"><p class="qq">Um modelo de linguagem resume um artigo e cita «uma taxa de seguimento de 96 %» que não aparece no texto. O que aconteceu?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto.">Inventou um dado (alucinação); é preciso verificar tudo na fonte</button><button type="button" class="op" data-ok="0" data-fb="Não se pode saber sem verificar.">Encontrou o dado noutro sítio, por isso é fiável</button><button type="button" class="op" data-ok="0" data-fb="O dado não estava no texto.">É um erro de arredondamento</button><button type="button" class="op" data-ok="0" data-fb="Um dado não verificado não se usa.">É normal e pode usar-se</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-3"><p class="qq">Duas versões de um prompt são avaliadas com os mesmos 200 casos reservados. Que teste compara a sua exatidão?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: são dados emparelhados.">McNemar</button><button type="button" class="op" data-ok="0" data-fb="Os casos são os mesmos.">Teste z de duas proporções independentes</button><button type="button" class="op" data-ok="0" data-fb="A variável é binária.">t de Student</button><button type="button" class="op" data-ok="0" data-fb="O kappa mede concordância, não compara exatidão.">Kappa de Cohen</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-4"><p class="qq">Testam-se 25 variantes de um prompt com os mesmos 30 casos e escolhe-se a que mais acerta. O que acontecerá ao avaliá-la com casos novos?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: escolher o máximo com os mesmos casos sobrestima o desempenho (Goodhart).">Provavelmente acertará menos do que nos 30 casos de desenvolvimento</button><button type="button" class="op" data-ok="0" data-fb="A sua vantagem era em parte acaso.">Acertará o mesmo</button><button type="button" class="op" data-ok="0" data-fb="O desempenho com os dados de seleção é otimista.">Acertará mais</button><button type="button" class="op" data-ok="0" data-fb="Pode: com casos reservados.">Não se pode avaliar</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Lê cada estudo com a pergunta PICO, o desenho, os vieses e o efeito em medidas absolutas com o seu IC.</li>
+<li>O tamanho amostral controla o acaso, não os vieses: precisão não é validade.</li>
+<li>As normas de publicação (CONSORT, STROBE, STARD, TRIPOD+AI, PRISMA) são também listas de leitura crítica.</li>
+<li>Um modelo de linguagem ajuda a ler, mas tudo o que afirma verifica-se.</li>
+<li>A melhoria recursiva mede-se com dados emparelhados e com testes reservados; a tua aprendizagem também.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leitura crítica</td>
+<td>Avaliação sistemática da validade, dos resultados e da aplicabilidade de um estudo</td>
+</tr>
+<tr>
+<td>Pergunta PICO</td>
+<td>Formulação de uma pergunta clínica em população, intervenção, comparação e resultado</td>
+</tr>
+<tr>
+<td>Viés de seleção</td>
+<td>Erro pela forma como se escolhem ou se perdem os participantes</td>
+</tr>
+<tr>
+<td>Viés de informação</td>
+<td>Erro na medição da exposição ou do resultado</td>
+</tr>
+<tr>
+<td>Validade interna</td>
+<td>Ausência de vieses no estudo</td>
+</tr>
+<tr>
+<td>Validade externa</td>
+<td>Aplicabilidade dos resultados a outras populações</td>
+</tr>
+<tr>
+<td>CONSORT, STROBE, STARD, PRISMA</td>
+<td>Normas de publicação de ensaios, estudos observacionais, testes diagnósticos e revisões sistemáticas</td>
+</tr>
+<tr>
+<td>GRADE</td>
+<td>Sistema para avaliar a certeza da evidência e a força das recomendações</td>
+</tr>
+<tr>
+<td>Alucinação</td>
+<td>Informação falsa gerada por um modelo de linguagem com aparência de verdadeira</td>
+</tr>
+<tr>
+<td>Melhoria recursiva</td>
+<td>Ciclo de gerar, avaliar, corrigir e voltar a avaliar</td>
+</tr>
+<tr>
+<td>Testes reservados</td>
+<td>Casos que não se usam para melhorar um sistema e servem só para medir o seu desempenho</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Greenhalgh T. <em>How to Read a Paper: The Basics of Evidence-Based Healthcare</em>. 6.ª ed. Hoboken: Wiley-Blackwell; 2019.</li>
+<li>Rede EQUATOR (<em>Enhancing the QUAlity and Transparency Of health Research</em>): normas de publicação em <a href="https://www.equator-network.org" target="_blank" rel="noopener">equator-network.org</a>.</li>
+<li>Guyatt GH, <em>et al.</em> GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. <em>BMJ</em>. 2008;336(7650):924-926. doi:<a href="https://doi.org/10.1136/bmj.39489.470347.AD" target="_blank" rel="noopener">10.1136/bmj.39489.470347.AD</a></li>
+<li>Ioannidis JPA. Why most published research findings are false. <em>PLoS Med</em>. 2005;2(8):e124. doi:<a href="https://doi.org/10.1371/journal.pmed.0020124" target="_blank" rel="noopener">10.1371/journal.pmed.0020124</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_300_Lectura_critica_de_la_evidencia_y_evaluacion_de_la_mejora_recursiva.ipynb" target="_blank" rel="noopener">Caderno do Tema 300 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-300" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=300">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_290.html">← Tema 290</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

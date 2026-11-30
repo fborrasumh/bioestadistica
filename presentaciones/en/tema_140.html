@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 140. Foundations of probability theory and counting techniques · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 140. Foundations of probability theory and counting techniques</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 140</span>Foundations of probability theory and counting techniques</h1>
+<p class="mod">Module 4. Probability</p>
+<p class="ev"><b>Assessment:</b> the Module 4 exam is done <strong>by hand</strong>. Solve each exercise first with paper and calculator, and use the code only to check.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_140_Fundamentos_de_probabilidad_y_tecnicas_de_recuento.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-140" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Define random experiment, sample space and event with clinical examples.</li>
+<li>Distinguish the classical, frequentist and subjective interpretations of probability.</li>
+<li>Apply the axioms of probability and the rules for the complement, union and intersection.</li>
+<li>Calculate probabilities from a frequency table of a cohort.</li>
+<li>Count cases with permutations, variations and combinations.</li>
+<li>Check by simulation a result calculated by hand (law of large numbers).</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: calculating and checking probabilities <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_140.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_140.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Genetic counselling: two cystic fibrosis carriers</p><figure><img src="../../figuras/en/tema_140_punnett.png" alt="Genetic counselling: two cystic fibrosis carriers" loading="lazy"></figure><ul class='puntos'><li>Each child receives one allele from each parent, at random: four equally likely combinations.</li><li>P(affected child) = 1/4; P(healthy carrier) = 1/2; P(healthy non-carrier) = 1/4.</li><li>A particular pregnancy cannot be predicted, but the uncertainty can be quantified.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A couple comes to a <strong>genetic counselling</strong> clinic. Both are healthy carriers of a mutation in the <em>CFTR</em> gene, responsible for <strong>cystic fibrosis</strong>, an autosomal recessive disease. They ask:</p>
+<ol>
+<li>What is the probability that a child will have the disease?</li>
+<li>If they have three children, what is the probability that <strong>at least one</strong> has it?</li>
+<li>And that exactly two of the three are healthy carriers?</li>
+</ol>
+<p>The doctor cannot predict what will happen in a particular pregnancy, but can quantify the <strong>uncertainty</strong> precisely. Probability is the language in which medicine expresses risk, prognosis and the reliability of a test. It is the basis of all the statistical inference in Module 5.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Experiment, sample space and event</h3><figure><img src="../../figuras/en/tema_140_e2_1.png" alt="Punnett square of two carriers: sample space AA, Aa, aA and aa; affected 1/4, healthy carrier 2/4 and not affected 3/4." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Definition</th>
+<th>In the case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random experiment</td>
+<td>Process whose result cannot be predicted with certainty</td>
+<td>The genotype of a child</td>
+</tr>
+<tr>
+<td>Sample space (Ω)</td>
+<td>Set of all possible results</td>
+<td>{AA, Aa, aA, aa}, where «a» is the mutated allele</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Subset of the sample space</td>
+<td>«Affected» = {aa}; «healthy carrier» = {Aa, aA}</td>
+</tr>
+<tr>
+<td>Complementary event ($\bar{A}$)</td>
+<td>What happens when A does not</td>
+<td>«Not affected» = {AA, Aa, aA}</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Three ways of understanding probability</h3><figure><img src="../../figuras/en/tema_140_esquema.png" alt="Classical, frequentist and subjective probability; the law of large numbers links the first two." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Interpretation</th>
+<th>Definition</th>
+<th>Clinical example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Classical</strong> (Laplace)</td>
+<td>Favourable cases / possible cases, if all are equally likely</td>
+<td>P(affected) = 1/4 in the cross of two carriers</td>
+</tr>
+<tr>
+<td><strong>Frequentist</strong></td>
+<td>Long-run relative frequency, when the experiment is repeated many times</td>
+<td>Proportion of complications in 10,000 surgeries</td>
+</tr>
+<tr>
+<td><strong>Subjective</strong></td>
+<td>A person's degree of belief, based on their information</td>
+<td>«I think there is a 70 % probability that it is pneumonia»</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>law of large numbers</strong> links the first two: when an experiment is repeated many times, the relative frequency approaches the probability.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Axioms and rules</h3><p class="lema">Union, intersection and complement</p><figure><img src="../../figuras/en/tema_140_venn.png" alt="Union, intersection and complement" loading="lazy"></figure><ul class='puntos'><li>P(A or B) = P(A) + P(B) − P(A and B): if the intersection is not subtracted, it is counted twice.</li><li>P(not A) = 1 − P(A): the shortcut for calculating «at least one».</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Kolmogorov's axioms:</p>
+<ol>
+<li>For any event A: $0 \le P(A) \le 1$.</li>
+<li>$P(\Omega) = 1$: some result is certain to happen.</li>
+<li>If A and B are <strong>mutually exclusive</strong> (they cannot happen together): $P(A \cup B) = P(A) + P(B)$.</li>
+</ol>
+<p>Rules that follow:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complement</td>
+<td>$P(\bar{A}) = 1 - P(A)$</td>
+</tr>
+<tr>
+<td>Union (general case)</td>
+<td>$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</td>
+</tr>
+<tr>
+<td>Intersection of independent events</td>
+<td>$P(A \cap B) = P(A) \cdot P(B)$</td>
+</tr>
+</tbody>
+</table>
+<p>$A \cup B$ is read «A <strong>or</strong> B» (at least one); $A \cap B$, «A <strong>and</strong> B» (both). The subtraction in the union rule avoids counting twice those who meet both.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 Counting techniques</h3><p class="lema">Three children: at least one affected?</p><figure><img src="../../figuras/en/tema_140_arbol.png" alt="Three children: at least one affected?" loading="lazy"></figure><ul class='puntos'><li>With independent events, probabilities are multiplied along each branch.</li><li>P(at least one) = 1 − P(none) = 1 − (3/4)³ ≈ 0.58.</li></ul><p class="pregunta"><b>Question for the class:</b> Why is it not 1/4 + 1/4 + 1/4 = 3/4?</p></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>To apply the classical definition, the cases must be <strong>counted</strong>. With <em>n</em> elements from which <em>k</em> are chosen:</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Does order matter?</th>
+<th>Formula</th>
+<th>Clinical example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permutations</td>
+<td>Yes, all are used</td>
+<td>$n!$</td>
+<td>Possible orders of seeing 5 patients</td>
+</tr>
+<tr>
+<td>Variations</td>
+<td>Yes</td>
+<td>$\frac{n!}{(n-k)!}$</td>
+<td>Assigning 3 different on-call shifts to 3 of 10 residents</td>
+</tr>
+<tr>
+<td>Combinations</td>
+<td>No</td>
+<td>$\binom{n}{k} = \frac{n!}{k!(n-k)!}$</td>
+<td>Choosing 3 of 10 records for an audit</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>multiplication principle</strong>: if one task has <em>m</em> options and another has <em>n</em>, the two together have <em>m</em> × <em>n</em>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">One parent has a heterozygous (Aa) autosomal dominant disease and the other is healthy (aa). What is the probability that a child inherits the disease?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the affected parent transmits allele A with probability 1/2.">1/2</button><button type="button" class="op" data-ok="0" data-fb="1/4 is the risk in recessive inheritance with two carriers.">1/4</button><button type="button" class="op" data-ok="0" data-fb="That would be the case of two heterozygous parents in dominant inheritance.">3/4</button><button type="button" class="op" data-ok="0" data-fb="It would only happen if the affected parent were homozygous.">1</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 140 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_140_Fundamentos_de_probabilidad_y_tecnicas_de_recuento.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: calculating and checking probabilities" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: calculating and checking probabilities</h2><h3>3.1 The cross of two carriers</h3><p class="colab-cta">▶ In your notebook: <b>3.1 The cross of two carriers</b>. Before running, write down what you expect to get.</p><p><strong>By hand.</strong> Each parent transmits the normal allele (A) or the mutated one (a) with probability 1/2, independently. The four results are equally likely:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A (mother)</th>
+<th>a (mother)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A (father)</strong></td>
+<td>AA</td>
+<td>Aa</td>
+</tr>
+<tr>
+<td><strong>a (father)</strong></td>
+<td>aA</td>
+<td>aa</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>P(affected) = P(aa) = 1/4</li>
+<li>P(healthy carrier) = P(Aa or aA) = 2/4 = 1/2</li>
+<li>P(healthy non-carrier) = P(AA) = 1/4</li>
+</ul>
+<p><strong>Check by simulation.</strong> We simulate 100,000 children.</p><pre class="code"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(seed=140)
+n_hijos = 100_000
+
+alelo_padre = rng.choice([&quot;A&quot;, &quot;a&quot;], size=n_hijos)
+alelo_madre = rng.choice([&quot;A&quot;, &quot;a&quot;], size=n_hijos)
+
+enfermo = (alelo_padre == &quot;a&quot;) &amp; (alelo_madre == &quot;a&quot;)
+portador = (alelo_padre != alelo_madre)
+
+print(f&quot;Frequency of affected:  {enfermo.mean():.4f}  (theoretical 0.25)&quot;)
+print(f&quot;Frequency of carriers:  {portador.mean():.4f}  (theoretical 0.50)&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: calculating and checking probabilities" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: calculating and checking probabilities</h2><h3>3.2 The law of large numbers</h3><p class="colab-cta">▶ In your notebook: <b>3.2 The law of large numbers</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+
+frecuencia_acumulada = np.cumsum(enfermo) / np.arange(1, n_hijos + 1)
+
+plt.figure(figsize=(8, 4))
+plt.plot(np.arange(1, n_hijos + 1), frecuencia_acumulada)
+plt.axhline(0.25, color=&quot;firebrick&quot;, linestyle=&quot;--&quot;, label=&quot;Theoretical probability (0.25)&quot;)
+plt.xscale(&quot;log&quot;)
+plt.xlabel(&quot;Number of simulated children (logarithmic scale)&quot;)
+plt.ylabel(&quot;Relative frequency of affected&quot;)
+plt.title(&quot;The relative frequency converges to the probability&quot;)
+plt.legend()
+plt.show()</code></pre><p>With few cases, the observed frequency fluctuates a lot; with many, it settles around 0.25. That is why <strong>conclusions based on small samples are unreliable</strong>.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: calculating and checking probabilities" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: calculating and checking probabilities</h2><h3>3.3 At least one in three: the complement</h3><p class="colab-cta">▶ In your notebook: <b>3.3 At least one in three: the complement</b>. Before running, write down what you expect to get.</p><p><strong>By hand.</strong> Calculating «at least one affected» directly means adding many cases. It is easier with the complement: «at least one» is the opposite of «none». Since the pregnancies are independent:</p>
+<p>$$P(\text{none affected}) = \left(\tfrac{3}{4}\right)^3 = \tfrac{27}{64} \approx 0.42$$</p>
+<p>$$P(\text{at least one affected}) = 1 - \tfrac{27}{64} = \tfrac{37}{64} \approx 0.58$$</p><pre class="code"><code class="language-python">print(&quot;Calculation:&quot;, 1 - (3/4) ** 3)
+
+familias = rng.random((100_000, 3)) &lt; 0.25        # True = affected child
+print(&quot;Simulation:&quot;, familias.any(axis=1).mean())</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: calculating and checking probabilities" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: calculating and checking probabilities</h2><h3>3.4 Probabilities from a cohort</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Probabilities from a cohort</b>. Before running, write down what you expect to get.</p><p>With real data, probability is <strong>estimated</strong> with the relative frequency (frequentist interpretation). We use the cardiovascular registry from Module 3.</p><pre class="code"><code class="language-python">import pandas as pd
+
+cohorte = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv&quot;)
+cohorte = cohorte.dropna(subset=[&quot;fumador&quot;])
+
+tabla = pd.crosstab(cohorte[&quot;diabetes&quot;], cohorte[&quot;fumador&quot;], margins=True, margins_name=&quot;Total&quot;)
+tabla</code></pre><pre class="code"><code class="language-python">n = len(cohorte)
+D = cohorte[&quot;diabetes&quot;] == &quot;Sí&quot;
+F = cohorte[&quot;fumador&quot;] == &quot;Sí&quot;
+
+p_d, p_f, p_d_y_f = D.mean(), F.mean(), (D &amp; F).mean()
+print(f&quot;P(D) = {p_d:.3f} · P(S) = {p_f:.3f} · P(D ∩ S) = {p_d_y_f:.3f}&quot;)
+
+p_d_o_f = p_d + p_f - p_d_y_f
+print(f&quot;P(D ∪ S) by the union rule:  {p_d_o_f:.3f}&quot;)
+print(f&quot;P(D ∪ S) counting directly:  {(D | F).mean():.3f}&quot;)
+print(f&quot;P(not D) = 1 − P(D) = {1 - p_d:.3f}&quot;)</code></pre><p><strong>Are diabetes (D) and smoking (S) independent in this cohort?</strong> If they were, P(D ∩ S) would be P(D) × P(S):</p><pre class="code"><code class="language-python">print(f&quot;P(D) × P(S) = {p_d * p_f:.3f}  versus  P(D ∩ S) = {p_d_y_f:.3f}&quot;)</code></pre><p>The two values do not match exactly, but they are of the same order. Does the difference indicate that diabetes and smoking are not independent, or is it an expected fluctuation with 391 patients? In Topic 150 we will study independence with conditional probability. In Topic 230 we will learn to decide whether a difference like this could be due to chance.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: calculating and checking probabilities" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: calculating and checking probabilities</h2><h3>3.5 Counting techniques</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Counting techniques</b>. Before running, write down what you expect to get.</p><p><strong>By hand</strong>, and then with the <code>math</code> module:</p>
+<ul>
+<li>Possible orders of seeing 5 patients: 5! = 120.</li>
+<li>Ways of assigning the Monday, Tuesday and Wednesday shifts to 3 of 10 residents: 10 × 9 × 8 = 720.</li>
+<li>Ways of choosing 3 of 10 records for an audit: $\binom{10}{3} = \frac{720}{3!} = 120$.</li>
+</ul><pre class="code"><code class="language-python">import math
+
+print(&quot;Permutations of 5:&quot;, math.factorial(5))
+print(&quot;Variations of 10 taken 3 at a time:&quot;, math.perm(10, 3))
+print(&quot;Combinations of 10 taken 3 at a time:&quot;, math.comb(10, 3))</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: calculating and checking probabilities" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: calculating and checking probabilities</h2><h3>3.6 Probability with combinations</h3><p class="colab-cta">▶ In your notebook: <b>3.6 Probability with combinations</b>. Before running, write down what you expect to get.</p><p>On a ward there are 12 patients, 2 of them colonised by methicillin-resistant <em>Staphylococcus aureus</em> (MRSA). Four are chosen at random for screening. What is the probability that the screening includes <strong>both</strong> colonised patients?</p>
+<p><strong>By hand.</strong> Possible cases: $\binom{12}{4} = 495$. Favourable cases: the 2 colonised and 2 of the remaining 10, $\binom{2}{2}\binom{10}{2} = 45$. Probability: 45 / 495 ≈ 0.091.</p><pre class="code"><code class="language-python">favorables = math.comb(2, 2) * math.comb(10, 2)
+posibles = math.comb(12, 4)
+print(f&quot;P = {favorables} / {posibles} = {favorables / posibles:.3f}&quot;)
+
+planta = np.array([1, 1] + [0] * 10)          # 1 = colonised
+cribados = np.array([rng.choice(planta, size=4, replace=False).sum() for _ in range(50_000)])
+print(f&quot;Simulation: {(cribados == 2).mean():.3f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: the birthday problem on the ward</h3><p>On a ward of 30 patients, what is the probability that at least two share a birthday? Intuition usually says it is low. With the complement:</p>
+<p>$$P(\text{all different}) = \frac{365}{365} \cdot \frac{364}{365} \cdots \frac{336}{365}$$</p><pre class="code"><code class="language-python">def prob_coincidencia(n):
+    p_distintos = 1.0
+    for i in range(n):
+        p_distintos *= (365 - i) / 365
+    return 1 - p_distintos
+
+for n in [10, 23, 30, 50]:
+    print(f&quot;{n} people: {prob_coincidencia(n):.2f}&quot;)</code></pre><p>With only 23 people, the probability already exceeds 50 %. <strong>Coincidences</strong> are much more likely than they seem. It is a warning against «clusters» of cases that are interpreted as outbreaks without a statistical analysis.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Adding probabilities of non-exclusive events</strong> without subtracting the intersection: P(D ∪ S) ≠ P(D) + P(S).</p>
+<p><strong>Multiplying probabilities of events that are not independent.</strong></p>
+<p><strong>Calculating «at least one» by adding:</strong> 3 × 1/4 = 0.75 is not the probability of at least one affected child out of three.</p>
+<p><strong>Thinking that chance «evens out»:</strong> after two healthy children, the probability that the third is affected is still 1/4 (gambler's fallacy).</p>
+<p><strong>Confusing combinations and variations:</strong> if order does not matter, use combinations.</p>
+<p><strong>Accepting a probability estimated from few cases.</strong></p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 140 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> calculate by hand the probabilities of genetic crosses with autosomal dominant and recessive inheritance.</li>
+<li><strong>Clinical mission (with hints):</strong> estimate union, intersection and complement probabilities in a synthetic cohort and check whether two factors are independent.</li>
+<li><strong>Challenge mission (with assistant):</strong> solve a combinations problem from a clinical trial and check it by simulation. Verify the assistant's reasoning step by step.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer by hand, without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q21-0"><p class="qq">One parent has a heterozygous (Aa) autosomal dominant disease and the other is healthy (aa). What is the probability that a child inherits the disease?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the affected parent transmits allele A with probability 1/2.">1/2</button><button type="button" class="op" data-ok="0" data-fb="1/4 is the risk in recessive inheritance with two carriers.">1/4</button><button type="button" class="op" data-ok="0" data-fb="That would be the case of two heterozygous parents in dominant inheritance.">3/4</button><button type="button" class="op" data-ok="0" data-fb="It would only happen if the affected parent were homozygous.">1</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">P(diabetes) = 0.20, P(HT) = 0.40 and P(diabetes and HT) = 0.12. What is P(diabetes or HT)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 0.20 + 0.40 − 0.12.">0.48</button><button type="button" class="op" data-ok="0" data-fb="The intersection, counted twice, still has to be subtracted.">0.60</button><button type="button" class="op" data-ok="0" data-fb="That would be multiplying 0.20 by 0.40.">0.08</button><button type="button" class="op" data-ok="0" data-fb="That is the probability of having both.">0.12</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">The probability of a complication in surgery is 0.1. What is the probability of at least one complication in 2 independent surgeries?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 1 − 0.9² = 1 − 0.81.">0.19</button><button type="button" class="op" data-ok="0" data-fb="Adding 0.1 + 0.1 counts the case of two complications twice.">0.20</button><button type="button" class="op" data-ok="0" data-fb="That is the probability that both have complications.">0.01</button><button type="button" class="op" data-ok="0" data-fb="That is the probability that neither has complications.">0.81</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">In how many ways can 2 of 6 patients be chosen for a pilot study, if order does not matter?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: C(6,2) = 6 × 5 / 2 = 15.">15</button><button type="button" class="op" data-ok="0" data-fb="Those are variations: they count the order.">30</button><button type="button" class="op" data-ok="0" data-fb="Check the formula for combinations.">12</button><button type="button" class="op" data-ok="0" data-fb="Those are the permutations of 6.">720</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">A couple of cystic fibrosis carriers has had two healthy children. What is the probability that the third is affected?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: each pregnancy is independent of the previous ones.">1/4</button><button type="button" class="op" data-ok="0" data-fb="It is the gambler&#x27;s fallacy: chance has no memory.">More than 1/4, because «it is due»</button><button type="button" class="op" data-ok="0" data-fb="Previous results do not change the probability.">Less than 1/4, because they are on a lucky streak</button><button type="button" class="op" data-ok="0" data-fb="That would be the probability that all three were affected.">1/64</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>Probability quantifies uncertainty; it is interpreted as a proportion of cases, a long-run frequency or a degree of belief.</li>
+<li>Complement: $1 - P(A)$; union: $P(A) + P(B) - P(A \cap B)$; intersection of independent events: $P(A) \cdot P(B)$.</li>
+<li>«At least one» is almost always calculated with the complement.</li>
+<li>Combinations if order does not matter; variations if it does.</li>
+<li>Simulation checks a hand calculation and shows the law of large numbers.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random experiment</td>
+<td>Process whose result cannot be predicted with certainty</td>
+</tr>
+<tr>
+<td>Sample space</td>
+<td>Set of all possible results</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Subset of the sample space</td>
+</tr>
+<tr>
+<td>Mutually exclusive events</td>
+<td>Events that cannot happen at the same time</td>
+</tr>
+<tr>
+<td>Independent events</td>
+<td>Events in which the occurrence of one does not change the probability of the other</td>
+</tr>
+<tr>
+<td>Law of large numbers</td>
+<td>When an experiment is repeated, the relative frequency approaches the probability</td>
+</tr>
+<tr>
+<td>Permutation</td>
+<td>Ordering of all the elements of a set</td>
+</tr>
+<tr>
+<td>Variation</td>
+<td>Ordered selection of <em>k</em> elements out of <em>n</em></td>
+</tr>
+<tr>
+<td>Combination</td>
+<td>Unordered selection of <em>k</em> elements out of <em>n</em></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li><a href="https://docs.python.org/3/library/math.html#number-theoretic-functions" target="_blank" rel="noopener">Documentation of the math module: combinatorial functions</a></li>
+<li>Bland JM, Altman DG. Statistics notes: the odds ratio. <em>BMJ</em>. 2000;320(7247):1468. doi:<a href="https://doi.org/10.1136/bmj.320.7247.1468" target="_blank" rel="noopener">10.1136/bmj.320.7247.1468</a> (Introduces the relationship between probability and <em>odds</em> that we will use in Topic 230.)</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_140_Fundamentos_de_probabilidad_y_tecnicas_de_recuento.ipynb" target="_blank" rel="noopener">Topic 140 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-140" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=140">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_130.html">← Topic 130</a><a class="btn ghost" href="tema_150.html">→ Topic 150</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

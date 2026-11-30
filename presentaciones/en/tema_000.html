@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 0. Guide to the working environment: Jupyter notebooks and Google Colab · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 0. Guide to the working environment: Jupyter notebooks and Google Colab</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 0</span>Guide to the working environment: Jupyter notebooks and Google Colab</h1>
+<p class="mod">Before you start</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">Biostatistics app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this guide you will be able to:</p>
+<ol>
+<li>Explain what a Jupyter notebook is and what Google Colab offers.</li>
+<li>Open a notebook, save your own copy and organise it in Google Drive.</li>
+<li>Recognise the parts of the Colab interface.</li>
+<li>Write formatted text cells (Markdown) and formulas (LaTeX).</li>
+<li>Run code cells and understand the order of execution.</li>
+<li>Build a simple form for a clinical calculator.</li>
+<li>Store an access key in the Secrets panel and use the AI assistant safely.</li>
+<li>Share, download and comment on a notebook.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Jupyter notebooks and Google Colab</li><li><b>2.</b> First steps</li><li><b>3.</b> The Colab interface</li><li><b>4.</b> Text cells: Markdown</li><li><b>5.</b> Formulas with LaTeX</li><li><b>10.</b> Saving, sharing and downloading</li><li><b>11.</b> Keyboard shortcuts</li><li><b>12.</b> Self-assessment</li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>6.</b> Code cells</li><li><b>7.</b> Forms</li><li><b>8.</b> Charts</li><li><b>9.</b> Secrets and the artificial intelligence assistant</li><li><b>12.</b> Self-assessment</li><li><b>13.</b> Challenge: your first clinical notebook</li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_000.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_000.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Overview" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Overview</h2><p>The whole course is worked through in <strong>Google Colab notebooks</strong> like this one. A notebook brings together in a single document the explanation, the code for the calculations and their results. That way anyone can repeat the analysis step by step.</p>
+<p>In medicine this is essential. If an analysis cannot be repeated, it cannot be checked. And an unchecked result should not guide clinical decisions. The notebook is like a laboratory protocol: it records what was done, with which data and in what order.</p>
+<p>This guide needs no prior programming knowledge. Read it with the notebook open and <strong>run each code cell</strong> as you go.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Jupyter notebooks and Google Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Jupyter notebooks and Google Colab</h2><p>A <strong>Jupyter notebook</strong> is an interactive document that combines text, executable code and results: numbers, tables and charts. It is developed by the open-source <a href="https://jupyter.org/" target="_blank" rel="noopener">Jupyter Project</a>, and its files have the <code>.ipynb</code> extension.</p>
+<p><strong>Google Colab</strong> (Colaboratory) is a free Google service for opening and running Jupyter notebooks in the browser:</p>
+<ul>
+<li>There is nothing to install: the code runs on a Google server.</li>
+<li>Notebooks are saved in Google Drive, like any other Google document.</li>
+<li>They can be shared and commented on like a text document.</li>
+<li>It includes an artificial intelligence assistant that helps you write and explain code.</li>
+</ul>
+<p>In this course we will use <strong>Python</strong>, the most widely used language in data science and biomedical research.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. First steps" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. First steps</h2><p><strong>Step 1. Sign in</strong> to your Google account in the browser (Chrome, Firefox, Edge or Safari).</p>
+<p><strong>Step 2. Open the notebook.</strong> The course notebooks open with the <strong>Open in Colab</strong> button in their header or from the course repository.</p>
+<p><strong>Step 3. Save your copy.</strong> The original notebook is read-only for you. Before writing anything, go to <strong>File → Save a copy in Drive</strong>. Colab creates the copy in the <em>Colab Notebooks</em> folder of your Drive and opens it in a new tab. <strong>Always work on your copy.</strong></p>
+<p><strong>Step 4. Name it.</strong> Click the notebook name, top left, and rename it. We recommend a Drive folder for the course and names such as <code>Tema_010_your_name.ipynb</code>.</p>
+<p><strong>Step 5. Connect.</strong> When you run the first code cell, Colab connects to a server (<em>Connected</em> and the RAM usage appear top right). If you leave the notebook idle for a while, the connection is lost and you have to run the cells again.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="3. The Colab interface" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>3. The Colab interface</h2><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu bar (top)</td>
+<td>File, Edit, View, Insert, Runtime, Tools, Help</td>
+</tr>
+<tr>
+<td><strong>+ Code</strong> and <strong>+ Text</strong> buttons</td>
+<td>Add a code or text cell below the selected cell</td>
+</tr>
+<tr>
+<td>Connection indicator (top right)</td>
+<td>Server status and memory used</td>
+</tr>
+<tr>
+<td>Left sidebar</td>
+<td>Table of contents, search, variables, <strong>Secrets</strong> (key icon) and files</td>
+</tr>
+<tr>
+<td>Notebook body</td>
+<td>The sequence of cells, from top to bottom</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>table of contents</strong> in the sidebar is built automatically from the headings of the text cells. Use it to move around long notebooks.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="4. Text cells: Markdown" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>4. Text cells: Markdown</h2><p>Text cells are written in <strong>Markdown</strong>, a very simple markup language. Double-click a text cell to edit it and press <code>Shift + Enter</code> to see the result.</p>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**Main diagnosis**</code></td>
+<td><strong>Main diagnosis</strong></td>
+</tr>
+<tr>
+<td><code>*type 2 diabetes mellitus*</code></td>
+<td><em>type 2 diabetes mellitus</em></td>
+</tr>
+<tr>
+<td><code>`peso_kg`</code></td>
+<td><code>peso_kg</code></td>
+</tr>
+<tr>
+<td><code>[WHO guideline](https://www.who.int)</code></td>
+<td><a href="https://www.who.int" target="_blank" rel="noopener">WHO guideline</a></td>
+</tr>
+<tr>
+<td><code># Title</code>, <code>## Section</code>, <code>### Subsection</code></td>
+<td>Three levels of headings</td>
+</tr>
+<tr>
+<td><code>- Item</code></td>
+<td>Bulleted list</td>
+</tr>
+<tr>
+<td><code>1. Item</code></td>
+<td>Numbered list</td>
+</tr>
+<tr>
+<td><code>---</code></td>
+<td>Horizontal line</td>
+</tr>
+</tbody>
+</table><p><strong>Example: a formatted clinical note.</strong> Double-click this cell to see how it is written.</p>
+<hr />
+<h3>Synthetic patient 001</h3>
+<p><strong>Reason for visit:</strong> follow-up of high blood pressure.</p>
+<p><strong>Vital signs:</strong></p>
+<ul>
+<li>Blood pressure: 148/92 mmHg</li>
+<li>Heart rate: 78 bpm</li>
+<li>BMI: 25.6 kg/m²</li>
+</ul>
+<p><strong>Plan:</strong> repeat the measurement in two weeks and consider <em>adjusting treatment</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>SBP (mmHg)</th>
+<th>DBP (mmHg)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01/09</td>
+<td>152</td>
+<td>94</td>
+</tr>
+<tr>
+<td>15/09</td>
+<td>148</td>
+<td>92</td>
+</tr>
+</tbody>
+</table>
+<hr /><p>Images published online are inserted with <code>![alternative text](image address)</code>. The alternative text describes the image for people who cannot see it; always write it.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="5. Formulas with LaTeX" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>5. Formulas with LaTeX</h2><p>Formulas are written in <strong>LaTeX</strong> between dollar signs. With one <code>$` the formula stays inside the line; with `$$</code> it is centred on its own line.</p>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$x^2$</code></td>
+<td>$x^2$</td>
+</tr>
+<tr>
+<td><code>$x_i$</code></td>
+<td>$x_i$</td>
+</tr>
+<tr>
+<td><code>$\frac{a}{b}$</code></td>
+<td>$\frac{a}{b}$</td>
+</tr>
+<tr>
+<td><code>$\sqrt{x}$</code></td>
+<td>$\sqrt{x}$</td>
+</tr>
+<tr>
+<td><code>$\bar{x}$</code></td>
+<td>$\bar{x}$</td>
+</tr>
+<tr>
+<td><code>$\sum_{i=1}^{n} x_i$</code></td>
+<td>$\sum_{i=1}^{n} x_i$</td>
+</tr>
+<tr>
+<td><code>$\mu$, $\sigma$, $\alpha$</code></td>
+<td>$\mu$, $\sigma$, $\alpha$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three formulas we will use during the course:</strong></p>
+<p>Body mass index:
+$$\text{BMI} = \frac{\text{weight (kg)}}{\text{height (m)}^2}$$</p>
+<p>Sensitivity of a diagnostic test:
+$$\text{Se} = \frac{TP}{TP + FN}$$</p>
+<p>Mean of a sample of $n$ patients:
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Code cells" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Code cells</h2><p class="colab-cta">▶ In your notebook: <b>6. Code cells</b>. Before running, write down what you expect to get.</p><p>A code cell contains Python instructions. To run it, click the ▶ button on its left or press <code>Shift + Enter</code>. The result appears just below.</p>
+<p>Anything after <code>#</code> is a <strong>comment</strong>: Python does not run it, but it explains the code to whoever reads it.</p><pre class="code"><code class="language-python"># This is a comment: Python ignores it
+print(&quot;Hello, Medicine&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Code cells" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Code cells</h2><h3>Cells share memory</h3><p class="colab-cta">▶ In your notebook: <b>Cells share memory</b>. Before running, write down what you expect to get.</p><p>Whatever is defined in a cell is available to the others <strong>once it has been run</strong>. Run the next two cells in order.</p><pre class="code"><code class="language-python">frecuencia_cardiaca_lpm = 78</code></pre><pre class="code"><code class="language-python">print(&quot;Heart rate:&quot;, frecuencia_cardiaca_lpm, &quot;bpm&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Code cells" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Code cells</h2><h3>The order of execution</h3><p class="colab-cta">▶ In your notebook: <b>The order of execution</b>. Before running, write down what you expect to get.</p><p>The number to the left of each cell, such as <code>[3]</code>, shows the order in which it was run. <strong>What matters is the order in which you run the cells, not the order in which they appear.</strong> If you change a value in a cell above and do not run it again, the cells below use the old value.</p>
+<p>If the notebook behaves strangely, restart the session from the <strong>Runtime</strong> menu. Then <strong>run all</strong> the cells from the beginning.</p>
+<h3>Cells show the last result</h3>
+<p>If the last line of a cell is an expression, Colab shows its value without needing <code>print</code>.</p><figure><img src="../../figuras/en/tema_000_esquema.png" alt="Three cells numbered [1], [3] and [2]: cell [3] shows 250 because it was run after [2]. If something fails, restart and run all." loading="lazy"></figure><pre class="code"><code class="language-python"># Approximate mean arterial pressure (MAP) from 148/92 mmHg
+92 + (148 - 92) / 3</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Code cells" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Code cells</h2><h3>Error messages</h3><p class="colab-cta">▶ In your notebook: <b>Error messages</b>. Before running, write down what you expect to get.</p><p>When something fails, Python shows an error message. <strong>Read it from the last line</strong>: that is where the type of error and its cause are. Remove the <code>#</code> from the next line, run the cell and look at the message; then put the <code>#</code> back.</p><pre class="code"><code class="language-python"># print(saturacion_oxigeno)</code></pre><p>The message <code>NameError: name 'saturacion_oxigeno' is not defined</code> means the variable does not exist. Either it was never defined, or the cell that defines it has not been run.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="7. Forms" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>7. Forms</h2><p class="colab-cta">▶ In your notebook: <b>7. Forms</b>. Before running, write down what you expect to get.</p><p>Colab <strong>forms</strong> turn a code cell into a small application with fields for entering data. All you need are special comments: <code>#@title</code> for the title and <code>#@param</code> for each field.</p>
+<p>Change the weight and height in the form and run the cell.</p><pre class="code"><code class="language-python">peso_kg = 68    #@param {type:&quot;number&quot;}
+talla_m = 1.63  #@param {type:&quot;number&quot;}
+
+imc = peso_kg / talla_m ** 2
+
+if imc &lt; 18.5:
+    categoria = &quot;underweight&quot;
+elif imc &lt; 25:
+    categoria = &quot;normal weight&quot;
+elif imc &lt; 30:
+    categoria = &quot;overweight&quot;
+else:
+    categoria = &quot;obesity&quot;
+
+print(f&quot;BMI: {imc:.1f} kg/m² ({categoria}, according to the WHO classification)&quot;)</code></pre><p>With the cell's three-dot menu you can hide the code and leave only the form visible. This is how the setup and quiz cells in these notebooks work.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="8. Charts" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>8. Charts</h2><p class="colab-cta">▶ In your notebook: <b>8. Charts</b>. Before running, write down what you expect to get.</p><p>A code cell can produce charts. You do not need to understand this code yet; you will learn to write it in Topic 60.</p><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+
+dias = [1, 2, 3, 4, 5, 6, 7]
+glucemia_mg_dl = [142, 135, 128, 131, 120, 118, 112]
+
+plt.plot(dias, glucemia_mg_dl, marker=&quot;o&quot;)
+plt.axhline(100, linestyle=&quot;--&quot;, color=&quot;gray&quot;, label=&quot;Upper normal limit (fasting)&quot;)
+plt.xlabel(&quot;Follow-up day&quot;)
+plt.ylabel(&quot;Fasting glucose (mg/dL)&quot;)
+plt.title(&quot;Synthetic patient 002: glucose over one week&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="9. Secrets and the artificial intelligence assistant" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>9. Secrets and the artificial intelligence assistant</h2><h3>The Colab assistant</h3><p class="colab-cta">▶ In your notebook: <b>The Colab assistant</b>. Before running, write down what you expect to get.</p><p>Colab includes an artificial intelligence assistant that can generate, explain and fix code. It is very useful, with three rules that apply throughout the course:</p>
+<ol>
+<li><strong>Never</strong> enter real patient data: no names, no medical record numbers, nothing that identifies a person. This is forbidden by the General Data Protection Regulation (Regulation (EU) 2016/679) and by the duty of professional confidentiality.</li>
+<li><strong>Always check</strong> what it suggests: run it, test it with a case whose result you know, and make sure you understand every line.</li>
+<li><strong>You are responsible.</strong> The assistant can be wrong with complete confidence; an error in a clinical analysis has consequences.</li>
+</ol>
+<h3>Access keys (API keys)</h3>
+<p>To use AI models from code or from the course app, you need a personal <strong>access key</strong>. It is like a password: whoever has it can use it in your name and spend your quota.</p>
+<ul>
+<li>Never write it in a code cell or share it.</li>
+<li>Store it in the <strong>Secrets</strong> panel (key icon in the sidebar). Click <em>Add new secret</em> and type a name (for example <code>GEMINI_API_KEY</code>). Paste the key as the value.</li>
+<li>Turn on the notebook's access to that secret with its switch.</li>
+</ul>
+<p>Topic 10 explains step by step how to get a free Google Gemini key or a paid OpenAI one.</p>
+<p>The next cell checks whether the key exists <strong>without showing it</strong>.</p><pre class="code"><code class="language-python">try:
+    from google.colab import userdata
+    clave = userdata.get(&quot;GEMINI_API_KEY&quot;)
+    print(&quot;Key configured:&quot;, clave is not None)
+except Exception as error:
+    print(&quot;No key configured or the notebook is not running in Colab:&quot;, type(error).__name__)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="10. Saving, sharing and downloading" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>10. Saving, sharing and downloading</h2><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save your copy</td>
+<td><strong>File → Save a copy in Drive</strong> (the first time); after that, <code>Ctrl + S</code></td>
+</tr>
+<tr>
+<td>Recover an earlier version</td>
+<td><strong>File → Revision history</strong></td>
+</tr>
+<tr>
+<td>Share</td>
+<td><strong>Share</strong> button, top right, as in any Google document</td>
+</tr>
+<tr>
+<td>Download</td>
+<td><strong>File → Download → Download .ipynb</strong></td>
+</tr>
+<tr>
+<td>Comment on a cell</td>
+<td>The cell's comment icon</td>
+</tr>
+</tbody>
+</table>
+<p>Before sharing a notebook, check that it contains no access keys and no data about real people.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="11. Keyboard shortcuts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>11. Keyboard shortcuts</h2><table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shift + Enter</code></td>
+<td>Run the cell and move to the next one</td>
+</tr>
+<tr>
+<td><code>Ctrl + Enter</code></td>
+<td>Run the cell without moving</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, then <code>B</code></td>
+<td>Insert a code cell below</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, then <code>M</code></td>
+<td>Convert the cell to text</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, then <code>Y</code></td>
+<td>Convert the cell to code</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, then <code>D</code></td>
+<td>Delete the cell</td>
+</tr>
+<tr>
+<td><code>Ctrl + /</code></td>
+<td>Turn the selected lines into comments</td>
+</tr>
+</tbody>
+</table>
+<p>On a Mac, replace <code>Ctrl</code> with <code>Cmd</code>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="12. Self-assessment" aria-roledescription="slide"><div class="in"><h2>12. Self-assessment</h2><p>Run the cell (if you have not run the setup cell yet, do that first) and answer the questions.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="12. Self-assessment" aria-roledescription="slide"><div class="in"><h2>12. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q20-0"><p class="qq">You open a course notebook with the «Open in Colab» button. What must you do before changing it?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the original is read-only and your changes would be lost.">Save a copy in Drive and work on it</button><button type="button" class="op" data-ok="0" data-fb="The original is not yours; your changes would not be saved.">Nothing: changes are saved automatically in the original</button><button type="button" class="op" data-ok="0" data-fb="There is no need: Colab works directly on your copy in Drive.">Download it and open it with a text editor</button><button type="button" class="op" data-ok="0" data-fb="Restarting does not create a copy of your own.">Restart the runtime</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-1"><p class="qq">You define the variable peso_kg in cell 3 but do not run it. When you run cell 4, which uses peso_kg, what happens?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the variable only exists once the cell that defines it has been run.">A NameError appears</button><button type="button" class="op" data-ok="0" data-fb="Python only knows what has been run.">Python uses the value written in cell 3</button><button type="button" class="op" data-ok="0" data-fb="Colab does not run cells on its own.">Colab runs cell 3 automatically</button><button type="button" class="op" data-ok="0" data-fb="Python does not give default values to variables that do not exist.">You get the value 0</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-2"><p class="qq">How do you write the word «hypertension» in bold in a text cell?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: two asterisks on each side.">**hypertension**</button><button type="button" class="op" data-ok="0" data-fb="A single asterisk gives italics.">*hypertension*</button><button type="button" class="op" data-ok="0" data-fb="A hash at the start of a line creates a heading."># hypertension</button><button type="button" class="op" data-ok="0" data-fb="Backticks produce code text.">`hypertension`</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-3"><p class="qq">Where should the access key to an AI model be stored?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the code reads it without showing it.">In the Colab Secrets panel</button><button type="button" class="op" data-ok="0" data-fb="Anyone with access to the notebook could see it.">In a code cell, to have it handy</button><button type="button" class="op" data-ok="0" data-fb="It is still visible to anyone who opens the notebook.">In a text cell formatted as code</button><button type="button" class="op" data-ok="0" data-fb="The key is never shared, not even with the assistant.">In the message sent to the assistant</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-4"><p class="qq">Which of these requests to the AI assistant follows the course rules?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it identifies nobody and produces code you can check.">«Write a Python function that calculates BMI and explain each line»</button><button type="button" class="op" data-ok="0" data-fb="Real patient data are never entered.">«Summarise this medical record» followed by a real patient&#x27;s report</button><button type="button" class="op" data-ok="0" data-fb="It contains identifying data.">«Calculate the BMI of Juan García, record no. 123456»</button><button type="button" class="op" data-ok="0" data-fb="Every answer from the assistant is checked.">«Give me the result without explanations, I will not check it»</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="13. Challenge: your first clinical notebook" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>13. Challenge: your first clinical notebook</h2><p>Create a new notebook (<strong>File → New notebook in Drive</strong>), name it <code>Tema_000_reto_your_name.ipynb</code> and build in it:</p>
+<ol>
+<li>A text cell with a level-1 title and your name in bold.</li>
+<li>A text cell with the clinical note of an invented patient: reason for visit, list of vital signs and a table with two measurements.</li>
+<li>A text cell with the BMI formula written in LaTeX.</li>
+<li>A code cell that stores your patient's weight and height in variables and shows their BMI with one decimal.</li>
+<li>A code cell with a form that calculates mean arterial pressure from the systolic and diastolic values:
+$$\text{MAP} \approx \text{DBP} + \frac{\text{SBP} - \text{DBP}}{3}$$</li>
+<li>A comment in one of the cells explaining what it does.</li>
+</ol>
+<p>At the end, check that the notebook contains no real data about anyone and no access key.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li><a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Google Colab frequently asked questions</a></li>
+<li><a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener">Markdown guide</a></li>
+<li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Official Python tutorial</a></li>
+</ul><hr />
+<p><em>Topic 0 · Biostatistics (1964) · Degree in Medicine · Universidad Miguel Hernández de Elche · Fernando Borrás Rocher · CC BY 4.0</em></p></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_blank" rel="noopener">Topic 0 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">Biostatistics app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=0">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_010.html">→ Topic 10</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

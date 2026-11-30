@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 280. Modelo de regressão logística · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 280. Modelo de regressão logística</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 280</span>Modelo de regressão logística</h1>
+<p class="mod">Módulo 5. Generalização de conclusões</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 5 faz-se <strong>com o Colab</strong>. Pratica executando e interpretando cada análise.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_280_Modelo_de_regresion_logistica.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-280" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Explicar porque é que a regressão linear não serve para uma variável de resposta binária e como a função logística o resolve.</li>
+<li>Ajustar um modelo de regressão logística e interpretar os seus coeficientes como <strong>odds ratios ajustados</strong> com o seu IC 95 %.</li>
+<li>Exprimir o OR de uma variável quantitativa para um incremento clinicamente útil (10 anos, 10 mmHg).</li>
+<li>Calcular com o modelo a probabilidade de um evento para um doente concreto.</li>
+<li>Avaliar se o número de eventos é suficiente para o número de variáveis do modelo.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: o risco cardiovascular da coorte <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_280.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_280.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p>No Tema 230 vimos que, na coorte, os diabéticos têm mais eventos cardiovasculares a 5 anos (OR bruto 1,77). Mas os diabéticos são, em média, um pouco mais velhos do que os não diabéticos, e a idade é o fator de risco cardiovascular mais potente. Quanto desse excesso de risco se deve à diabetes e quanto à idade?</p>
+<p>Além disso, a equipa quer uma ferramenta simples. Introduzem-se a idade, o sexo, a tensão arterial, o tabaco e a diabetes de um doente. A ferramenta dá a sua <strong>probabilidade</strong> de evento a 5 anos. É a lógica das escalas de risco como a SCORE2 ou a de Framingham.</p>
+<p>As duas tarefas fazem-se com a <strong>regressão logística</strong>: estimar efeitos ajustados de fatores de risco e prever a probabilidade de um evento binário. É o modelo multivariável mais usado na investigação clínica.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Porque não uma reta</h3><p class="lema">Para um evento sim/não: a curva logística</p><figure><img src="../../figuras/pt/tema_280_logistica.png" alt="Para um evento sim/não: a curva logística" loading="lazy"></figure><ul class='puntos'><li>Uma reta pode dar probabilidades negativas ou maiores do que 1.</li><li>A regressão logística modela o logaritmo da odds e devolve probabilidades entre 0 e 1.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Se a resposta for 0/1 (evento sim ou não), uma reta não serve, por duas razões. Pode prever «probabilidades» negativas ou maiores do que 1. E o efeito de cada fator não pode ser igual em toda a escala. Passar de 1 % para 2 % de risco não é o mesmo que passar de 50 % para 51 %.</p>
+<p>A regressão logística modela o <strong>logaritmo da odds</strong> (logit) como uma combinação linear dos preditores:</p>
+<p>$$\ln\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 X_1 + \dots + \beta_k X_k$$</p>
+<p>e a probabilidade recupera-se com a <strong>função logística</strong>, que dá sempre valores entre 0 e 1:</p>
+<p>$$p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \dots + \beta_k X_k)}}$$</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Os coeficientes são logaritmos de odds ratios</h3><p class="lema">Os resultados leem-se como odds ratios ajustados</p><figure><img src="../../figuras/pt/tema_280_forest.png" alt="Os resultados leem-se como odds ratios ajustados" loading="lazy"></figure><ul class='puntos'><li>OR > 1: mais odds de evento; OR < 1: menos; IC que cruza o 1: não significativo.</li><li>Para variáveis quantitativas, OR por um incremento clínico: por 10 anos, por 10 mmHg.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><table>
+<thead>
+<tr>
+<th>Coeficiente</th>
+<th>Com exponencial</th>
+<th>Interpretação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\beta_j$ de uma variável binária</td>
+<td>$e^{\beta_j}$ = OR</td>
+<td>Odds do evento na categoria face à de referência, em igualdade das restantes variáveis</td>
+</tr>
+<tr>
+<td>$\beta_j$ de uma variável quantitativa</td>
+<td>$e^{\beta_j}$ = OR por unidade</td>
+<td>Multiplicação da odds por cada unidade a mais</td>
+</tr>
+<tr>
+<td>A mesma, para <em>k</em> unidades</td>
+<td>$e^{k \beta_j}$</td>
+<td>OR por <em>k</em> unidades (por exemplo, por 10 anos)</td>
+</tr>
+</tbody>
+</table>
+<p>Um OR &gt; 1 indica mais odds de evento; &lt; 1, menos; = 1, nenhuma associação. Como no Tema 230, se o evento não for raro, o OR exagera o risco relativo.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Quantas variáveis cabem no modelo</h3><p class="lema">Poucos eventos por variável: coeficientes instáveis</p><figure><img src="../../figuras/pt/tema_280_epv.png" alt="Poucos eventos por variável: coeficientes instáveis" loading="lazy"></figure><ul class='puntos'><li>O que limita o modelo é o número de eventos, não o de doentes (orientação: ≥ 10 por variável).</li><li>Com poucos eventos, o OR estimado varia muitíssimo entre amostras e tende a exagerar-se.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>O que limita uma regressão logística não é o número de doentes mas o número de <strong>eventos</strong> (ou de não eventos, se forem menos). A regra clássica pede pelo menos <strong>10 eventos por variável</strong> (EPV). Com menos, os coeficientes são instáveis e exagerados (sobreajustamento), e o modelo prevê pior em doentes novos (Tema 290). As recomendações atuais para modelos preditivos calculam o tamanho amostral necessário de forma mais precisa (Riley <em>et al.</em>, 2020).</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Numa regressão logística, o coeficiente do tabaco é 0,69. Qual é o OR?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: e^0,69 ≈ 2,0.">Aproximadamente 2</button><button type="button" class="op" data-ok="0" data-fb="O coeficiente é o logaritmo do OR.">0,69</button><button type="button" class="op" data-ok="0" data-fb="O OR não é 1 + β.">1,69</button><button type="button" class="op" data-ok="0" data-fb="Isso seria e^(−0,69).">0,5</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 280.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_280_Modelo_de_regresion_logistica.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: o risco cardiovascular da coorte" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: o risco cardiovascular da coorte</h2><h3>3.1 A curva logística: idade e evento</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 A curva logística: idade e evento</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+
+cohorte = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv&quot;)
+cohorte[&quot;evento&quot;] = cohorte[&quot;evento_cv_5a&quot;]
+
+m_edad = smf.logit(&quot;evento ~ edad&quot;, data=cohorte).fit(disp=0)
+lineal = smf.ols(&quot;evento ~ edad&quot;, data=cohorte).fit()
+
+x = np.linspace(20, 100, 200)
+plt.figure(figsize=(7, 4.5))
+plt.scatter(cohorte[&quot;edad&quot;], cohorte[&quot;evento&quot;] + np.random.default_rng(280).uniform(-0.03, 0.03, len(cohorte)),
+            alpha=0.25, s=12, label=&quot;Doentes (0 = sem evento, 1 = evento)&quot;)
+plt.plot(x, m_edad.predict(pd.DataFrame({&quot;edad&quot;: x})), color=&quot;firebrick&quot;, label=&quot;Regressão logística&quot;)
+plt.plot(x, lineal.predict(pd.DataFrame({&quot;edad&quot;: x})), color=&quot;gray&quot;, linestyle=&quot;--&quot;, label=&quot;Reta (inadequada)&quot;)
+plt.axhline(0, color=&quot;black&quot;, linewidth=0.5)
+plt.xlabel(&quot;Idade (anos)&quot;)
+plt.ylabel(&quot;Probabilidade de evento a 5 anos&quot;)
+plt.legend()
+plt.show()
+
+print(f&quot;A reta prevê aos 25 anos uma probabilidade de {lineal.predict(pd.DataFrame({&#x27;edad&#x27;: [25]}))[0]:.3f}&quot;)</code></pre><p>Fora do intervalo dos dados, a reta prevê uma probabilidade <strong>negativa</strong>. A curva logística mantém-se entre 0 e 1 e cresce de forma multiplicativa com a idade.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: o risco cardiovascular da coorte" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: o risco cardiovascular da coorte</h2><h3>3.2 O OR da idade</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 O OR da idade</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">b = m_edad.params[&quot;edad&quot;]
+li, ls = m_edad.conf_int().loc[&quot;edad&quot;]
+print(f&quot;Coeficiente β = {b:.4f}&quot;)
+print(f&quot;OR por ano: {np.exp(b):.3f} (IC 95 %: {np.exp(li):.3f} a {np.exp(ls):.3f})&quot;)
+print(f&quot;OR por 10 anos: {np.exp(10 * b):.2f} (IC 95 %: {np.exp(10 * li):.2f} a {np.exp(10 * ls):.2f})&quot;)</code></pre><p>Cada ano multiplica a odds de evento por 1,085; cada <strong>10 anos</strong>, por mais de 2. Exprimir o OR por 10 anos é mais útil clinicamente do que por um ano. Atenção: o OR por 10 anos é $e^{10\beta}$, não 10 vezes o OR por ano.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: o risco cardiovascular da coorte" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: o risco cardiovascular da coorte</h2><h3>3.3 Diabetes ou idade? O OR ajustado</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Diabetes ou idade? O OR ajustado</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">def tabla_or(modelo):
+    ic = modelo.conf_int()
+    return pd.DataFrame({
+        &quot;OR&quot;: np.exp(modelo.params),
+        &quot;IC 95 % inf.&quot;: np.exp(ic[0]),
+        &quot;IC 95 % sup.&quot;: np.exp(ic[1]),
+        &quot;p&quot;: modelo.pvalues,
+    }).drop(index=&quot;Intercept&quot;).round(3)
+
+cruda = smf.logit(&quot;evento ~ diabetes&quot;, data=cohorte).fit(disp=0)
+ajustada = smf.logit(&quot;evento ~ diabetes + edad&quot;, data=cohorte).fit(disp=0)
+print(&quot;Diabetes: idade média&quot;, cohorte.groupby(&quot;diabetes&quot;)[&quot;edad&quot;].mean().round(1).to_dict())
+print(&quot;\nOR bruto:&quot;)
+print(tabla_or(cruda))
+print(&quot;\nOR ajustado para a idade:&quot;)
+print(tabla_or(ajustada))</code></pre><p>O OR da diabetes desce de 1,77 para 1,48 ao ajustar para a idade. Parte do excesso de risco dos diabéticos da coorte devia-se a serem mais velhos. Com 48 eventos, o IC continua muito largo. Não permite confirmar o efeito próprio da diabetes, que em estudos grandes está bem estabelecido.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: o risco cardiovascular da coorte" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: o risco cardiovascular da coorte</h2><h3>3.4 O modelo multivariável</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 O modelo multivariável</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">completo = smf.logit(&quot;evento ~ edad + sexo + fumador + diabetes + pas_mmHg + hdl_mg_dl&quot;, data=cohorte).fit(disp=0)
+eventos = int(completo.model.endog.sum())
+predictores = len(completo.params) - 1
+print(f&quot;Doentes no modelo: {int(completo.nobs)} · eventos: {eventos} · preditores: {predictores} &quot;
+      f&quot;· eventos por variável: {eventos / predictores:.1f}&quot;)
+tabla_or(completo)</code></pre><pre class="code"><code class="language-python">for variable, k, unidad in [(&quot;edad&quot;, 10, &quot;10 anos&quot;), (&quot;pas_mmHg&quot;, 10, &quot;10 mmHg&quot;), (&quot;hdl_mg_dl&quot;, 10, &quot;10 mg/dL&quot;)]:
+    b = completo.params[variable]
+    li, ls = completo.conf_int().loc[variable]
+    print(f&quot;{variable:&gt;10}: OR por {unidad} = {np.exp(k * b):.2f} (IC 95 %: {np.exp(k * li):.2f} a {np.exp(k * ls):.2f})&quot;)</code></pre><p><strong>Como se comunica:</strong> «Na análise multivariável, três variáveis associaram-se de forma independente ao evento cardiovascular a 5 anos. Foram a idade (OR 2,06 por cada 10 anos), a PAS (OR 1,55 por cada 10 mmHg) e o sexo masculino (OR para mulheres 0,34)».</p>
+<p>Duas advertências:</p>
+<ul>
+<li>Com cerca de 7 eventos por variável, o modelo está abaixo da regra de 10 EPV: os coeficientes podem estar <strong>sobrestimados</strong>. O OR da PAS é provavelmente maior do que o real.</li>
+<li>O tabaco e o HDL não saem significativos, mas isso <strong>não</strong> significa que não sejam fatores de risco. Com 43 eventos, o modelo não tem potência para os detetar.</li>
+</ul></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: o risco cardiovascular da coorte" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: o risco cardiovascular da coorte</h2><h3>3.5 A probabilidade de um doente</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 A probabilidade de um doente</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_280_esquema.png" alt="Passos: z = β₀ + β₁x₁ + …, odds = eᶻ, p = odds / (1 + odds); com z = −2, p = 0,119." loading="lazy"></figure><pre class="code"><code class="language-python">pacientes = pd.DataFrame({
+    &quot;edad&quot;: [52, 72],
+    &quot;sexo&quot;: [&quot;Mujer&quot;, &quot;Hombre&quot;],
+    &quot;fumador&quot;: [&quot;No&quot;, &quot;Sí&quot;],
+    &quot;diabetes&quot;: [&quot;No&quot;, &quot;Sí&quot;],
+    &quot;pas_mmHg&quot;: [125, 155],
+    &quot;hdl_mg_dl&quot;: [60, 38],
+})
+pacientes[&quot;probabilidad&quot;] = completo.predict(pacientes)
+for _, f in pacientes.iterrows():
+    print(f&quot;{f[&#x27;sexo&#x27;]} de {f[&#x27;edad&#x27;]} anos, fumador {f[&#x27;fumador&#x27;]}, diabetes {f[&#x27;diabetes&#x27;]}, PAS {f[&#x27;pas_mmHg&#x27;]}, &quot;
+          f&quot;HDL {f[&#x27;hdl_mg_dl&#x27;]}: probabilidade de evento a 5 anos {f[&#x27;probabilidad&#x27;]:.1%}&quot;)</code></pre><p>É o que fazem as calculadoras de risco cardiovascular. Mas este modelo foi construído com 358 doentes e 43 eventos. E não foi <strong>validado</strong> em doentes diferentes dos que se usaram para o ajustar. Antes de o usar com um doente real seria preciso verificar a sua discriminação e a sua calibração noutra amostra (Tema 290). As escalas das normas foram desenvolvidas com centenas de milhares de pessoas.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: o sobreajustamento com poucos eventos</h3><p>Simulamos muitas coortes de tamanho diferente, todas com um OR real da PAS de 1,20 por 10 mmHg. Depois, vemos que OR estima o modelo.</p><pre class="code"><code class="language-python">rng = np.random.default_rng(seed=280)
+
+def simular(n):
+    edad = rng.uniform(40, 85, n)
+    pas = 110 + 0.5 * (edad - 40) + rng.normal(0, 14, n)
+    logit = -7.4 + 0.07 * edad + np.log(1.20) / 10 * (pas - 120)
+    evento = rng.random(n) &lt; 1 / (1 + np.exp(-logit))
+    datos = pd.DataFrame({&quot;evento&quot;: evento.astype(int), &quot;edad&quot;: edad, &quot;pas&quot;: pas})
+    for _ in range(4):  # quatro variáveis de ruído, sem relação com o evento
+        datos[f&quot;ruido{_}&quot;] = rng.normal(0, 1, n)
+    m = smf.logit(&quot;evento ~ edad + pas + ruido0 + ruido1 + ruido2 + ruido3&quot;, data=datos).fit(disp=0)
+    return evento.sum() / 6, np.exp(10 * m.params[&quot;pas&quot;])
+
+for n in [300, 1000, 5000]:
+    resultados = np.array([simular(n) for _ in range(150)])
+    print(f&quot;n = {n:&gt;4}: eventos por variável ≈ {resultados[:, 0].mean():5.1f} · &quot;
+          f&quot;mediana do OR estimado = {np.median(resultados[:, 1]):.2f} · &quot;
+          f&quot;intervalo central de 90 %: {np.percentile(resultados[:, 1], 5):.2f} a {np.percentile(resultados[:, 1], 95):.2f}&quot;)</code></pre><p>Com poucos eventos por variável, o OR estimado varia muitíssimo de uma coorte para outra. Com cerca de 4 EPV, uma coorte pode obter um OR «protetor» de 0,84 e outra um de 1,60. O real é 1,20. Os que saem significativos costumam ser os mais exagerados. Com milhares de doentes, concentra-se à volta do valor real (1,20). O tamanho amostral de um modelo decide-se <strong>antes</strong> de o ajustar.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Interpretar o OR como um risco relativo</strong> quando o evento é frequente.</p>
+<p><strong>Dar o OR de uma variável quantitativa por unidade</strong> quando a unidade é diminuta (por mg/dL ou por ano); exprime-o por um incremento clínico.</p>
+<p><strong>Meter demasiadas variáveis para os eventos disponíveis.</strong></p>
+<p><strong>Selecionar as variáveis pela sua significância</strong> em análises univariáveis prévias. Escolhe-as pelo conhecimento clínico.</p>
+<p><strong>Usar as probabilidades do modelo na clínica sem o validar.</strong></p>
+<p><strong>Interpretar os OR ajustados de um estudo observacional como efeitos causais.</strong></p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 280 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> converter coeficientes em OR, OR por unidade em OR por 10 unidades, e logit em probabilidade.</li>
+<li><strong>Missão clínica (com pistas):</strong> estimar o OR do tabaco sobre o evento, bruto e ajustado para idade e sexo, e interpretar a mudança.</li>
+<li><strong>Missão desafio (com assistente):</strong> pedir ao assistente um modelo com todas as variáveis da coorte e calcular os eventos por variável. Propor um modelo mais simples, justificado clinicamente.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q19-0"><p class="qq">Numa regressão logística, o coeficiente do tabaco é 0,69. Qual é o OR?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: e^0,69 ≈ 2,0.">Aproximadamente 2</button><button type="button" class="op" data-ok="0" data-fb="O coeficiente é o logaritmo do OR.">0,69</button><button type="button" class="op" data-ok="0" data-fb="O OR não é 1 + β.">1,69</button><button type="button" class="op" data-ok="0" data-fb="Isso seria e^(−0,69).">0,5</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q19-1"><p class="qq">O OR da idade é 1,07 por ano. Qual é o OR por 10 anos?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 1,07¹⁰ ≈ 1,97.">Aproximadamente 1,97</button><button type="button" class="op" data-ok="0" data-fb="Os OR multiplicam-se, não se somam.">10,7</button><button type="button" class="op" data-ok="0" data-fb="Isso seria somar 10 × 0,07 a 1.">1,7</button><button type="button" class="op" data-ok="0" data-fb="Revê como se combinam os OR.">0,7</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q19-2"><p class="qq">O que significa um OR ajustado de 1,48 para a diabetes num modelo com a idade?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é um OR ajustado.">Que em igualdade de idade, a odds de evento dos diabéticos é 1,48 vezes a dos não diabéticos</button><button type="button" class="op" data-ok="0" data-fb="O OR não é uma probabilidade.">Que 48 % dos diabéticos têm um evento</button><button type="button" class="op" data-ok="0" data-fb="É uma associação ajustada, não necessariamente causal.">Que a diabetes causa mais 48 % de eventos</button><button type="button" class="op" data-ok="0" data-fb="A significância depende do IC.">Que a diabetes é significativa</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q19-3"><p class="qq">Um modelo tem 30 eventos e 8 variáveis. Que problema tem?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: menos de 4 eventos por variável.">Poucos eventos por variável: risco de sobreajustamento e coeficientes instáveis</button><button type="button" class="op" data-ok="0" data-fb="O que limita é o número de eventos.">Nenhum, se houver 1000 doentes</button><button type="button" class="op" data-ok="0" data-fb="Calculam-se, mas são pouco fiáveis.">Que os OR não se podem calcular</button><button type="button" class="op" data-ok="0" data-fb="A resposta continua a ser binária.">Que é preciso usar regressão linear</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q19-4"><p class="qq">Porque não se usa a regressão linear para prever um evento binário?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: a função logística mantém a probabilidade entre 0 e 1.">Porque pode prever probabilidades menores do que 0 ou maiores do que 1</button><button type="button" class="op" data-ok="0" data-fb="Admite-as como indicadoras.">Porque a regressão linear não admite variáveis qualitativas</button><button type="button" class="op" data-ok="0" data-fb="Tem.">Porque a regressão linear não tem IC</button><button type="button" class="op" data-ok="0" data-fb="Não é o motivo.">Porque a regressão logística dá sempre coeficientes maiores</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>A regressão logística modela o logit da probabilidade de um evento binário.</li>
+<li>$e^{\beta}$ é o OR ajustado; para variáveis quantitativas, exprime-o por um incremento clínico ($e^{k\beta}$).</li>
+<li>O modelo permite estimar a probabilidade de evento de um doente, mas antes é preciso validá-lo.</li>
+<li>O número de eventos limita o número de variáveis (como orientação, 10 eventos por variável).</li>
+<li>Um fator não significativo num modelo pequeno não fica descartado.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regressão logística</td>
+<td>Modelo para uma resposta binária que relaciona o logit da probabilidade com os preditores</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td>Logaritmo da odds: $\ln(p / (1 - p))$</td>
+</tr>
+<tr>
+<td>Função logística</td>
+<td>Função que transforma o logit numa probabilidade entre 0 e 1</td>
+</tr>
+<tr>
+<td>Odds ratio ajustado</td>
+<td>OR de uma variável controlando para as restantes variáveis do modelo</td>
+</tr>
+<tr>
+<td>Eventos por variável (EPV)</td>
+<td>Número de eventos dividido pelo número de preditores do modelo</td>
+</tr>
+<tr>
+<td>Sobreajustamento</td>
+<td>Ajuste excessivo à amostra, que exagera os efeitos e piora a predição em dados novos</td>
+</tr>
+<tr>
+<td>Probabilidade prevista</td>
+<td>Probabilidade de evento que o modelo atribui a um doente segundo as suas características</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. <em>J Clin Epidemiol</em>. 1996;49(12):1373-1379. doi:<a href="https://doi.org/10.1016/S0895-4356%2896%2900236-3" target="_blank" rel="noopener">10.1016/S0895-4356(96)00236-3</a></li>
+<li>Riley RD, <em>et al.</em> Calculating the sample size required for developing a clinical prediction model. <em>BMJ</em>. 2020;368:m441. doi:<a href="https://doi.org/10.1136/bmj.m441" target="_blank" rel="noopener">10.1136/bmj.m441</a></li>
+<li>Sperandei S. Understanding logistic regression analysis. <em>Biochem Med (Zagreb)</em>. 2014;24(1):12-18. doi:<a href="https://doi.org/10.11613/BM.2014.003" target="_blank" rel="noopener">10.11613/BM.2014.003</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_280_Modelo_de_regresion_logistica.ipynb" target="_blank" rel="noopener">Caderno do Tema 280 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-280" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=280">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_270.html">← Tema 270</a><a class="btn ghost" href="tema_290.html">→ Tema 290</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

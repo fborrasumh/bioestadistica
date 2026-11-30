@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 260. Comparing more than two groups: analysis of variance and non-parametric tests · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 260. Comparing more than two groups: analysis of variance and non-parametric tests</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 260</span>Comparing more than two groups: analysis of variance and non-parametric tests</h1>
+<p class="mod">Module 5. Generalising conclusions</p>
+<p class="ev"><b>Assessment:</b> the Module 5 exam is done <strong>with Colab</strong>. Practise running and interpreting each analysis.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_260_Comparacion_de_mas_de_dos_grupos_ANOVA_y_pruebas_no_parametricas.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-260" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Explain why many <em>t</em>-tests should not be run to compare more than two groups.</li>
+<li>Apply and interpret <strong>one-way analysis of variance (ANOVA)</strong> and its effect size (η²).</li>
+<li>Identify which groups differ with <strong>post hoc comparisons</strong> (Tukey) and correct for multiple comparisons (Bonferroni and Holm).</li>
+<li>Apply the non-parametric <strong>Mann-Whitney</strong>, <strong>Wilcoxon</strong> and <strong>Kruskal-Wallis</strong> tests when appropriate.</li>
+<li>Recognise <em>p-hacking</em> and the importance of registering the analysis before seeing the data.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: ANOVA, post hoc and alternatives <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_260.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_260.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Searching until something «significant» turns up</p><figure><img src="../../figuras/en/tema_260_multiples.png" alt="Searching until something «significant» turns up" loading="lazy"></figure><ul class='puntos'><li>With 20 comparisons and no real effect, the probability of some p < 0.05 is 64 %.</li><li>What you find by searching without a plan is a hypothesis, not a conclusion.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>In the cardiovascular cohort, mean systolic pressure seems to increase with weight. It is about 122 mmHg with normal weight, 126 with overweight and 133 in obese patients. One resident proposes comparing the groups two at a time with three <em>t</em>-tests.</p>
+<p>Another resident has gone through the database. He has compared blood glucose, cholesterol, HDL, BMI, SBP… between the three health centres. Blood glucose «comes out significant» (<em>p</em> = 0.04). He wants to send it to a conference.</p>
+<p>Both have the same problem: <strong>the more comparisons are made, the more likely it is to find a significant result by chance</strong>. Today we will see how to compare several groups with a single test, how to locate the differences afterwards and how to protect ourselves from false positives.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The problem of multiple comparisons</h3><figure><img src="../../figuras/en/tema_260_e2_1.png" alt="Curve of the probability of at least one false positive by number of comparisons: 5 %, 14 %, 40 % and 64 % with 1, 3, 10 and 20." loading="lazy"></figure><p>Suppose each test has α = 0.05 and that the null hypotheses are true. The probability of <strong>at least one false positive</strong> in <em>k</em> independent tests is $1 - 0.95^k$:</p>
+<table>
+<thead>
+<tr>
+<th>Comparisons</th>
+<th>Probability of at least one false positive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>3 (three groups, pairwise)</td>
+<td>14 %</td>
+</tr>
+<tr>
+<td>10 (five groups, pairwise)</td>
+<td>40 %</td>
+</tr>
+<tr>
+<td>20</td>
+<td>64 %</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 One-way ANOVA</h3><p class="lema">ANOVA: variability between groups versus within groups</p><figure><img src="../../figuras/en/tema_260_anova.png" alt="ANOVA: variability between groups versus within groups" loading="lazy"></figure><ul class='puntos'><li>F = variance between groups / variance within groups.</li><li>A significant ANOVA says that some mean differs; Tukey says which.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>It tests $H_0$: μ₁ = μ₂ = … = μₖ with <strong>a single test</strong>. It splits the total variability into two parts:</p>
+<ul>
+<li><strong>Between groups</strong>: how far the group means are from the overall mean.</li>
+<li><strong>Within groups</strong>: how much patients vary around the mean of their group.</li>
+</ul>
+<p>$$F = \frac{\text{variance between groups}}{\text{variance within groups}}$$</p>
+<p>If $H_0$ is true, <em>F</em> will be close to 1. A large <em>F</em> indicates that the means differ more than the variability between patients would explain. The effect size is $\eta^2$ = SS between / SS total: the proportion of the variability explained by the group.</p>
+<p>A significant ANOVA says that <strong>at least one mean is different</strong>, but not which one. For that, <strong>post hoc comparisons</strong> are made, which control the overall error (Tukey for all pairs).</p>
+<p><strong>Conditions:</strong> independence, approximate normality in each group and similar variances. If the variances differ a lot, <strong>Welch's ANOVA</strong> is used.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Corrections for multiple comparisons</h3><figure><img src="../../figuras/en/tema_260_esquema.png" alt="Four p-values: Bonferroni declares 1 significant and Holm 3." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bonferroni</td>
+<td>Multiplies each <em>p</em> by the number of comparisons <em>k</em></td>
+<td>Simple, very conservative</td>
+</tr>
+<tr>
+<td>Holm</td>
+<td>Orders the <em>p</em> values and applies stepwise thresholds</td>
+<td>Always at least as powerful as Bonferroni; recommended</td>
+</tr>
+<tr>
+<td>Tukey</td>
+<td>Specific for all pairs after an ANOVA</td>
+<td>The post hoc standard</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 Non-parametric tests</h3><p class="lema">Non-parametric tests work with ranks</p><figure><img src="../../figuras/en/tema_260_rangos.png" alt="Non-parametric tests work with ranks" loading="lazy"></figure><ul class='puntos'><li>They order the values and use their position: they do not assume normality and resist outliers.</li><li>Useful with small samples, very skewed data and ordinal scales (pain, Rankin).</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>They work with the <strong>ranks</strong> (the order) of the data, not with their values. That is why they do not assume normality and are robust to outliers. They test whether one distribution tends to give larger values than another.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Parametric</th>
+<th>Non-parametric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two independent groups</td>
+<td>Welch's <em>t</em></td>
+<td><strong>Mann-Whitney</strong></td>
+</tr>
+<tr>
+<td>Two paired measurements</td>
+<td>Paired <em>t</em></td>
+<td><strong>Wilcoxon</strong> signed-rank</td>
+</tr>
+<tr>
+<td>More than two independent groups</td>
+<td>ANOVA</td>
+<td><strong>Kruskal-Wallis</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Use them in three cases. Small samples with very skewed distributions. Outliers that are not errors. <strong>Ordinal</strong> variables (pain scales, Rankin scale, triage levels).</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">You want to compare mean HbA1c between four insulin regimens. Which analysis do you do?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: a single global test and then the pairs with control of the error.">An ANOVA and, if significant, Tukey post hoc comparisons</button><button type="button" class="op" data-ok="0" data-fb="The probability of some false positive would be close to 26 %.">Six t-tests, one per pair</button><button type="button" class="op" data-ok="0" data-fb="The variable is quantitative.">A chi-squared test</button><button type="button" class="op" data-ok="0" data-fb="McNemar is for paired proportions.">McNemar</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 260 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_260_Comparacion_de_mas_de_dos_grupos_ANOVA_y_pruebas_no_parametricas.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: ANOVA, post hoc and alternatives" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: ANOVA, post hoc and alternatives</h2><h3>3.1 SBP by BMI category</h3><p class="colab-cta">▶ In your notebook: <b>3.1 SBP by BMI category</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+from scipy import stats
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+cohorte = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv&quot;)
+categorias = [&quot;Normal weight&quot;, &quot;Overweight&quot;, &quot;Obesity&quot;]
+cohorte[&quot;categoria_imc&quot;] = pd.cut(cohorte[&quot;imc&quot;], [0, 25, 30, 100], labels=categorias, right=False)
+datos = cohorte.dropna(subset=[&quot;pas_mmHg&quot;, &quot;categoria_imc&quot;])
+
+print(datos.groupby(&quot;categoria_imc&quot;, observed=True)[&quot;pas_mmHg&quot;].agg([&quot;count&quot;, &quot;mean&quot;, &quot;std&quot;]).round(1))
+
+plt.figure(figsize=(7, 4))
+sns.boxplot(data=datos, x=&quot;categoria_imc&quot;, y=&quot;pas_mmHg&quot;, order=categorias)
+plt.xlabel(&quot;BMI category (&lt; 25 · 25 to 29.9 · ≥ 30 kg/m²)&quot;)
+plt.ylabel(&quot;SBP (mmHg)&quot;)
+plt.show()</code></pre><p>The standard deviations are similar (the largest is less than 1.5 times the smallest) and the distributions are reasonably symmetric: the classical ANOVA is appropriate.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: ANOVA, post hoc and alternatives" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: ANOVA, post hoc and alternatives</h2><h3>3.2 The ANOVA</h3><p class="colab-cta">▶ In your notebook: <b>3.2 The ANOVA</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">grupos = [datos.loc[datos[&quot;categoria_imc&quot;] == k, &quot;pas_mmHg&quot;] for k in categorias]
+anova = stats.f_oneway(*grupos)
+
+media_global = datos[&quot;pas_mmHg&quot;].mean()
+sc_entre = sum(len(g) * (g.mean() - media_global) ** 2 for g in grupos)
+sc_total = ((datos[&quot;pas_mmHg&quot;] - media_global) ** 2).sum()
+k, n = len(grupos), len(datos)
+
+print(f&quot;F = {anova.statistic:.2f} with {k - 1} and {n - k} degrees of freedom, p = {anova.pvalue:.1e}&quot;)
+print(f&quot;η² = {sc_entre / sc_total:.3f}&quot;)</code></pre><p>There is evidence that mean SBP is not the same in the three categories. But η² indicates that the BMI category explains only a small part of the variability in SBP. Many other factors play a role: age, treatment, salt, genetics. This is common in Medicine: a factor can have a real and relevant effect on the mean without explaining much of the individual variability.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: ANOVA, post hoc and alternatives" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: ANOVA, post hoc and alternatives</h2><h3>3.3 Which groups differ? Tukey</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Which groups differ? Tukey</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">tukey = stats.tukey_hsd(*grupos)
+ic = tukey.confidence_interval(confidence_level=0.95)
+for i in range(k):
+    for j in range(i + 1, k):
+        print(f&quot;{categorias[j]:&gt;13} − {categorias[i]:&lt;13}: {-tukey.statistic[i, j]:5.1f} mmHg &quot;
+              f&quot;(95 % CI: {-ic.high[i, j]:5.1f} to {-ic.low[i, j]:5.1f}) · adjusted p = {tukey.pvalue[i, j]:.4f}&quot;)</code></pre><p>Obese patients have a mean SBP about 11 mmHg higher than patients with normal weight and about 7 mmHg higher than those who are overweight. The difference between overweight and normal weight (4 mmHg) does not reach significance after adjustment: its CI includes 0.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: ANOVA, post hoc and alternatives" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: ANOVA, post hoc and alternatives</h2><h3>3.4 The non-parametric alternative: Kruskal-Wallis</h3><p class="colab-cta">▶ In your notebook: <b>3.4 The non-parametric alternative: Kruskal-Wallis</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">kw = stats.kruskal(*grupos)
+print(f&quot;Kruskal-Wallis: H = {kw.statistic:.2f}, p = {kw.pvalue:.1e}&quot;)
+print(&quot;Medians:&quot;, datos.groupby(&quot;categoria_imc&quot;, observed=True)[&quot;pas_mmHg&quot;].median().to_dict())</code></pre><p>With well-behaved data, the ANOVA and Kruskal-Wallis reach the same conclusion. The ANOVA also provides the differences in means with their intervals, which are easier to interpret clinically.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: ANOVA, post hoc and alternatives" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: ANOVA, post hoc and alternatives</h2><h3>3.5 The resident&#x27;s search: correcting for multiple comparisons</h3><p class="colab-cta">▶ In your notebook: <b>3.5 The resident&#x27;s search: correcting for multiple comparisons</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">from statsmodels.stats.multitest import multipletests
+
+variables = [&quot;pas_mmHg&quot;, &quot;pad_mmHg&quot;, &quot;colesterol_mg_dl&quot;, &quot;hdl_mg_dl&quot;, &quot;glucemia_mg_dl&quot;, &quot;imc&quot;, &quot;peso_kg&quot;, &quot;edad&quot;]
+valores_p = []
+for v in variables:
+    x = cohorte.dropna(subset=[v])
+    valores_p.append(stats.f_oneway(*[x.loc[x[&quot;centro&quot;] == ce, v] for ce in x[&quot;centro&quot;].unique()]).pvalue)
+
+_, p_bonf, _, _ = multipletests(valores_p, method=&quot;bonferroni&quot;)
+_, p_holm, _, _ = multipletests(valores_p, method=&quot;holm&quot;)
+resultados = pd.DataFrame({&quot;uncorrected p&quot;: valores_p, &quot;Bonferroni p&quot;: p_bonf, &quot;Holm p&quot;: p_holm}, index=variables)
+resultados.round(3)</code></pre><p>The «significant» blood glucose result stops being so once we take into account that 8 comparisons were made. With 8 variables and no real difference, we would expect one of them to come out with <em>p</em> &lt; 0.05 a third of the time. The result may be real, but it is a <strong>hypothesis for a new study</strong>, not a conclusion.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: ANOVA, post hoc and alternatives" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: ANOVA, post hoc and alternatives</h2><h3>3.6 Simulation: p-hacking works</h3><p class="colab-cta">▶ In your notebook: <b>3.6 Simulation: p-hacking works</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">rng = np.random.default_rng(seed=260)
+estudios_con_hallazgo = 0
+for _ in range(2000):
+    # 20 variables with no real difference between 3 centres of 50 patients
+    p = [stats.f_oneway(*rng.normal(0, 1, (3, 50))).pvalue for _ in range(20)]
+    estudios_con_hallazgo += min(p) &lt; 0.05
+print(f&quot;Studies with at least one significant «finding»: {estudios_con_hallazgo / 2000:.0%}&quot;)</code></pre><p>Almost two out of three studies find something «significant» in data that are pure noise. That is why clinical trials must <strong>register</strong> their primary outcome and analysis plan before starting (ClinicalTrials.gov, EU CTR). Unplanned analyses are presented as exploratory.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: Mann-Whitney and Wilcoxon</h3><p>Pain on a 0 to 10 scale after two analgesic techniques, in 14 and 15 patients (ordinal variable, small samples). And in 12 patients before and after a physiotherapy session.</p><pre class="code"><code class="language-python">tecnica_a = np.array([2, 3, 3, 4, 2, 5, 3, 1, 4, 3, 2, 6, 3, 2])
+tecnica_b = np.array([4, 5, 6, 3, 5, 7, 4, 6, 5, 8, 4, 5, 6, 3, 5])
+mw = stats.mannwhitneyu(tecnica_a, tecnica_b)
+print(f&quot;Medians: A {np.median(tecnica_a):.0f} · B {np.median(tecnica_b):.0f} · Mann-Whitney p = {mw.pvalue:.4f}&quot;)
+
+antes = np.array([7, 6, 8, 5, 7, 9, 6, 7, 8, 6, 5, 7])
+despues = np.array([5, 5, 6, 5, 4, 7, 6, 5, 6, 4, 4, 6])
+w = stats.wilcoxon(despues, antes)
+print(f&quot;Median change: {np.median(despues - antes):.1f} points · Wilcoxon p = {w.pvalue:.4f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Running all pairwise <em>t</em>-tests</strong> without correction.</p>
+<p><strong>Concluding which groups differ from the ANOVA</strong>, without post hoc tests.</p>
+<p><strong>Looking for significance variable after variable</strong> and presenting only the one that comes out.</p>
+<p><strong>Believing that non-parametric tests «have no assumptions»:</strong> they require independence, and Mann-Whitney compares distributions, not exactly medians.</p>
+<p><strong>Using non-parametric tests by default</strong> with large samples and reasonable data: the estimate of the effect in clinical units is lost.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: which groups differ? Tukey&#x27;s test</h3><p>The ANOVA only says whether <strong>some</strong> mean is different. It does not say which. <strong>Tukey's HSD</strong> test compares all pairs of groups. In addition, it keeps the probability of <strong>at least one</strong> false positive across the set of comparisons at 5 %.</p>
+<p>Use it after an ANOVA, with groups of similar size and approximately normal variables.</p>
+<p><strong>In the SIMUSTAT materials (in Spanish):</strong> <a href="https://colab.research.google.com/drive/1hIecxDRGXpjn11UQhI6Fou-cZyzPfjwB" target="_blank" rel="noopener">Topic 410. Comparison of k means</a>, section 3.</p><pre class="code"><code class="language-python">from statsmodels.stats.multicomp import pairwise_tukeyhsd
+
+tukey = pairwise_tukeyhsd(endog=datos[&quot;pas_mmHg&quot;], groups=datos[&quot;categoria_imc&quot;].astype(str), alpha=0.05)
+print(tukey.summary())</code></pre><p>Read each row like this: <code>meandiff</code> is the difference in means (second group minus first). <code>lower</code> and <code>upper</code> give its adjusted 95 % CI. <code>reject = True</code> indicates that the difference is significant after adjusting for all the comparisons.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 260 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> choose the appropriate test for eight designs and calculate the probability of false positives with <em>k</em> comparisons.</li>
+<li><strong>Clinical mission (with hints):</strong> compare SBP between the four age groups of the cohort with ANOVA and Tukey, and write up the result.</li>
+<li><strong>Challenge mission (with assistant):</strong> ask the assistant to «find something significant» in the cohort. Apply the Holm correction to everything it has tested and write the limitations paragraph.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q22-0"><p class="qq">You want to compare mean HbA1c between four insulin regimens. Which analysis do you do?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: a single global test and then the pairs with control of the error.">An ANOVA and, if significant, Tukey post hoc comparisons</button><button type="button" class="op" data-ok="0" data-fb="The probability of some false positive would be close to 26 %.">Six t-tests, one per pair</button><button type="button" class="op" data-ok="0" data-fb="The variable is quantitative.">A chi-squared test</button><button type="button" class="op" data-ok="0" data-fb="McNemar is for paired proportions.">McNemar</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-1"><p class="qq">An ANOVA gives p = 0.002. What can you conclude?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: post hoc comparisons are needed to know which.">That at least one mean differs from the others</button><button type="button" class="op" data-ok="0" data-fb="Perhaps only one group differs.">That all the means are different from each other</button><button type="button" class="op" data-ok="0" data-fb="That is indicated by η², not by the p-value.">That the factor explains 99.8 % of the variability</button><button type="button" class="op" data-ok="0" data-fb="You need to look at the size of the differences.">That the difference is clinically relevant</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-2"><p class="qq">You run 5 tests and get p = 0.012 in one. With the Bonferroni correction, what is its adjusted p-value?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 0.012 × 5 = 0.06, which is no longer below 0.05.">0.06</button><button type="button" class="op" data-ok="0" data-fb="It has to be adjusted for the number of comparisons.">0.012</button><button type="button" class="op" data-ok="0" data-fb="You multiply by k, you do not divide.">0.0024</button><button type="button" class="op" data-ok="0" data-fb="Check the rule.">0.05</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-3"><p class="qq">You compare the modified Rankin scale score (0 to 6) between three treatments with 15 patients each. Which test do you use?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: ordinal variable and more than two independent groups.">Kruskal-Wallis</button><button type="button" class="op" data-ok="0" data-fb="With an ordinal scale with few values, a rank test is better.">ANOVA</button><button type="button" class="op" data-ok="0" data-fb="It is for two paired measurements.">Wilcoxon signed-rank</button><button type="button" class="op" data-ok="0" data-fb="It is for two groups.">Mann-Whitney</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-4"><p class="qq">Why should clinical trials and their primary analysis be registered before starting?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it protects against p-hacking and publication bias.">To avoid choosing, after seeing the data, the variable or analysis that comes out significant</button><button type="button" class="op" data-ok="0" data-fb="It does not change the p-value.">Because then the p-value is always smaller</button><button type="button" class="op" data-ok="0" data-fb="It is unrelated.">To be able to use non-parametric tests</button><button type="button" class="op" data-ok="0" data-fb="If there are several primary outcomes, correction is still necessary.">So as not to have to correct for multiple comparisons</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>Comparing <em>k</em> groups pairwise multiplies false positives.</li>
+<li>The ANOVA tests with a single test whether any mean differs; Tukey locates which pairs.</li>
+<li>With many comparisons, correct with Holm (or Bonferroni).</li>
+<li>Mann-Whitney, Wilcoxon and Kruskal-Wallis for ordinal variables, small samples or very skewed data.</li>
+<li>What you find by searching without a plan is a hypothesis, not a conclusion.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analysis of variance (ANOVA)</td>
+<td>Test of the equality of the means of more than two groups</td>
+</tr>
+<tr>
+<td><em>F</em> statistic</td>
+<td>Ratio of the variance between groups to the variance within groups</td>
+</tr>
+<tr>
+<td>η² (eta squared)</td>
+<td>Proportion of the total variability explained by the factor</td>
+</tr>
+<tr>
+<td>Post hoc comparisons</td>
+<td>Comparisons between pairs of groups after a significant ANOVA, with control of the error</td>
+</tr>
+<tr>
+<td>Tukey's test</td>
+<td>Post hoc method for all pairs of groups</td>
+</tr>
+<tr>
+<td>Bonferroni correction</td>
+<td>Adjustment that multiplies each p-value by the number of comparisons</td>
+</tr>
+<tr>
+<td>Holm method</td>
+<td>Stepwise adjustment of p-values, more powerful than Bonferroni</td>
+</tr>
+<tr>
+<td>Kruskal-Wallis test</td>
+<td>Non-parametric alternative to one-way ANOVA</td>
+</tr>
+<tr>
+<td>Wilcoxon signed-rank test</td>
+<td>Non-parametric alternative to the paired <em>t</em>-test</td>
+</tr>
+<tr>
+<td><em>p-hacking</em></td>
+<td>Running more and more analyses until a significant result is found</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Bland JM, Altman DG. Multiple significance tests: the Bonferroni method. <em>BMJ</em>. 1995;310(6973):170. doi:<a href="https://doi.org/10.1136/bmj.310.6973.170" target="_blank" rel="noopener">10.1136/bmj.310.6973.170</a></li>
+<li>Holm S. A simple sequentially rejective multiple test procedure. <em>Scand J Stat</em>. 1979;6(2):65-70. Available at: <a href="https://www.jstor.org/stable/4615733" target="_blank" rel="noopener">JSTOR</a>.</li>
+<li>Simmons JP, Nelson LD, Simonsohn U. False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. <em>Psychol Sci</em>. 2011;22(11):1359-1366. doi:<a href="https://doi.org/10.1177/0956797611417632" target="_blank" rel="noopener">10.1177/0956797611417632</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1hIecxDRGXpjn11UQhI6Fou-cZyzPfjwB" target="_blank" rel="noopener">Tema 410. Comparación de k medias</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_260_Comparacion_de_mas_de_dos_grupos_ANOVA_y_pruebas_no_parametricas.ipynb" target="_blank" rel="noopener">Topic 260 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-260" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=260">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_250.html">← Topic 250</a><a class="btn ghost" href="tema_270.html">→ Topic 270</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 160. Avaliação de testes diagnósticos e de rastreio: sensibilidade, especificidade e valores preditivos · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 160. Avaliação de testes diagnósticos e de rastreio: sensibilidade, especificidade e valores preditivos</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 160</span>Avaliação de testes diagnósticos e de rastreio: sensibilidade, especificidade e valores preditivos</h1>
+<p class="mod">Módulo 4. Probabilidade</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 4 faz-se <strong>à mão</strong>. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_160_Evaluacion_de_pruebas_diagnosticas_y_de_cribado.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-160" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Construir a tabela 2 × 2 de um teste diagnóstico face a um padrão de referência.</li>
+<li>Calcular e interpretar sensibilidade, especificidade, valores preditivos e razões de verosimilhança.</li>
+<li>Explicar porque os valores preditivos dependem da prevalência e a sensibilidade e a especificidade não.</li>
+<li>Escolher um ponto de corte para um teste quantitativo segundo a sua finalidade: rastreio ou confirmação.</li>
+<li>Construir e interpretar uma curva ROC e a sua área sob a curva.</li>
+<li>Reconhecer os enviesamentos mais frequentes nos estudos de testes diagnósticos.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: avaliar um teste <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_160.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_160.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">NT-proBNP: onde pomos o ponto de corte?</p><figure><img src="../../figuras/pt/tema_160_corte.png" alt="NT-proBNP: onde pomos o ponto de corte?" loading="lazy"></figure><ul class='puntos'><li>Doentes e saudáveis sobrepõem-se: nenhum corte separa perfeitamente.</li><li>Baixar o corte → mais sensibilidade e mais falsos positivos; subi-lo → mais especificidade e mais falsos negativos.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Numa consulta de Cuidados de Saúde Primários avaliam-se doentes com <strong>dispneia</strong> de início recente. O péptido natriurético <strong>NT-proBNP</strong> ajuda a decidir se a causa pode ser uma <strong>insuficiência cardíaca</strong>. É um marcador quantitativo: os valores altos apontam para essa causa.</p>
+<p>Mas a partir de que valor se considera «positivo»? Um ponto de corte baixo deteta quase todas as insuficiências cardíacas, à custa de muitos falsos positivos que irão fazer uma ecocardiografia desnecessária. Um ponto de corte alto quase não dá falsos positivos, mas deixa sem diagnóstico doentes que a têm.</p>
+<p>Nenhum teste é perfeito. Avaliar o teste é <strong>quantificar os seus acertos e os seus erros</strong> face a um <strong>padrão de referência</strong>: aqui, a ecocardiografia e a avaliação pela Cardiologia. Depois, escolhe-se o ponto de corte que melhor serve a sua finalidade clínica.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 A tabela 2 × 2</h3><p class="lema">A tabela 2 × 2 e os seus quatro índices</p><figure><img src="../../figuras/pt/tema_160_tabla.png" alt="A tabela 2 × 2 e os seus quatro índices" loading="lazy"></figure><ul class='puntos'><li>A sensibilidade e a especificidade leem-se por <b>colunas</b> (segundo a doença).</li><li>Os valores preditivos leem-se por <b>linhas</b> (segundo o resultado) e dependem da prevalência.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><table>
+<thead>
+<tr>
+<th></th>
+<th>Doente (referência +)</th>
+<th>Saudável (referência −)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Teste +</strong></td>
+<td>VP (verdadeiros positivos)</td>
+<td>FP (falsos positivos)</td>
+<td>VP + FP</td>
+</tr>
+<tr>
+<td><strong>Teste −</strong></td>
+<td>FN (falsos negativos)</td>
+<td>VN (verdadeiros negativos)</td>
+<td>FN + VN</td>
+</tr>
+<tr>
+<td></td>
+<td>VP + FN</td>
+<td>FP + VN</td>
+<td>Total</td>
+</tr>
+</tbody>
+</table></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Os índices</h3><figure><img src="../../figuras/pt/tema_160_e2_2.png" alt="Tabela 2 × 2 que mostra que casas usa cada índice: sensibilidade e especificidade por colunas, valores preditivos por linhas." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>Fórmula</th>
+<th>Pergunta a que responde</th>
+<th>Depende da prevalência?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sensibilidade</strong></td>
+<td>VP / (VP + FN)</td>
+<td>Dos doentes, quantos deteta?</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><strong>Especificidade</strong></td>
+<td>VN / (VN + FP)</td>
+<td>Dos saudáveis, quantos exclui?</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><strong>Valor preditivo positivo</strong> (VPP)</td>
+<td>VP / (VP + FP)</td>
+<td>Se der positivo, que probabilidade há de doença?</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td><strong>Valor preditivo negativo</strong> (VPN)</td>
+<td>VN / (VN + FN)</td>
+<td>Se der negativo, que probabilidade há de não a ter?</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td>LR+</td>
+<td>Se / (1 − Sp)</td>
+<td>Quanto multiplica um positivo as <em>odds</em> de doença?</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>LR−</td>
+<td>(1 − Se) / Sp</td>
+<td>Quanto multiplica um negativo as <em>odds</em> de doença?</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table>
+<p>A sensibilidade e a especificidade são propriedades do <strong>teste</strong>. Os valores preditivos são o que importa ao <strong>doente</strong>. Dependem da prevalência, como vimos com o teorema de Bayes no Tema 150.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Duas regras para lembrar</h3><figure><img src="../../figuras/pt/tema_160_esquema.png" alt="SnNOut: sensibilidade alta e negativo exclui. SpPIn: especificidade alta e positivo confirma." loading="lazy"></figure><ul>
+<li><strong>SpPIn</strong>: um teste muito e<strong>Sp</strong>ecífico, se for <strong>P</strong>ositivo, confirma (<em>rule </em><em>in</em><strong>). Útil para </strong>confirmar**.</li>
+<li><strong>SnNOut</strong>: um teste muito <strong>S</strong>e<strong>n</strong>sível, se for <strong>N</strong>egativo, exclui (<em>rule </em><em>out</em><strong>). Útil para </strong>rastrear** e excluir.</li>
+</ul></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 Ponto de corte e curva ROC</h3><p class="lema">A curva ROC resume todos os pontos de corte</p><figure><img src="../../figuras/pt/tema_160_roc.png" alt="A curva ROC resume todos os pontos de corte" loading="lazy"></figure><ul class='puntos'><li>Cada ponto é um corte: sensibilidade face a 1 − especificidade.</li><li>A área sob a curva (AUC) é a probabilidade de um doente ter um valor maior do que um saudável.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Num teste quantitativo, baixar o ponto de corte aumenta a sensibilidade e diminui a especificidade, e vice-versa. A <strong>curva ROC</strong> (<em>receiver operating characteristic</em>) representa todos os pontos de corte possíveis: sensibilidade (eixo Y) face a 1 − especificidade (eixo X).</p>
+<ul>
+<li>A <strong>área sob a curva</strong> (AUC) vai de 0,5 (o teste não discrimina melhor do que o acaso) a 1 (discrimina perfeitamente). Interpreta-se como a probabilidade de um doente escolhido ao acaso ter um valor mais alto do que um saudável escolhido ao acaso.</li>
+<li>O <strong>índice de Youden</strong> (Se + Sp − 1) identifica o ponto de corte que maximiza ao mesmo tempo sensibilidade e especificidade. Nem sempre é o mais adequado clinicamente.</li>
+</ul></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Em 200 doentes, o teste é positivo em 180. Que índice calculaste com 180/200?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: a proporção de doentes com teste positivo.">A sensibilidade</button><button type="button" class="op" data-ok="0" data-fb="O VPP calcula-se sobre os positivos, não sobre os doentes.">O valor preditivo positivo</button><button type="button" class="op" data-ok="0" data-fb="A especificidade calcula-se sobre os saudáveis.">A especificidade</button><button type="button" class="op" data-ok="0" data-fb="A exatidão usa todos os doentes.">A exatidão</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 160.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_160_Evaluacion_de_pruebas_diagnosticas_y_de_cribado.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: avaliar um teste" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: avaliar um teste</h2><h3>3.1 Uma tabela 2 × 2 à mão</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Uma tabela 2 × 2 à mão</b>. Antes de executar, escreve o que esperas obter.</p><p>Um estudo avalia o NT-proBNP com um ponto de corte de 125 pg/mL em 400 doentes com dispneia. A referência confirma insuficiência cardíaca em 100.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>IC</th>
+<th>Sem IC</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NT-proBNP ≥ 125</strong></td>
+<td>95</td>
+<td>90</td>
+<td>185</td>
+</tr>
+<tr>
+<td><strong>NT-proBNP &lt; 125</strong></td>
+<td>5</td>
+<td>210</td>
+<td>215</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>100</td>
+<td>300</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À mão:</strong> Se = 95/100 = 0,95 · Sp = 210/300 = 0,70 · VPP = 95/185 ≈ 0,51 · VPN = 210/215 ≈ 0,98 · LR+ = 0,95/0,30 ≈ 3,2 · LR− = 0,05/0,70 ≈ 0,07.</p><pre class="code"><code class="language-python">def indices_diagnosticos(vp, fp, fn, vn):
+    &quot;&quot;&quot;Calcula os índices de um teste diagnóstico a partir da tabela 2 × 2.&quot;&quot;&quot;
+    se = vp / (vp + fn)
+    sp = vn / (vn + fp)
+    return {
+        &quot;Sensibilidade&quot;: se,
+        &quot;Especificidade&quot;: sp,
+        &quot;VPP&quot;: vp / (vp + fp),
+        &quot;VPN&quot;: vn / (vn + fn),
+        &quot;Exatidão&quot;: (vp + vn) / (vp + fp + fn + vn),
+        &quot;LR+&quot;: se / (1 - sp) if sp &lt; 1 else float(&quot;inf&quot;),
+        &quot;LR−&quot;: (1 - se) / sp,
+        &quot;Prevalência&quot;: (vp + fn) / (vp + fp + fn + vn),
+    }
+
+
+for indice, valor in indices_diagnosticos(vp=95, fp=90, fn=5, vn=210).items():
+    print(f&quot;{indice:&gt;14}: {valor:.3f}&quot;)</code></pre><p><strong>Interpretação:</strong> com uma sensibilidade de 95 % e um VPN de 98 %, um NT-proBNP <strong>negativo</strong> exclui com bastante segurança a insuficiência cardíaca (SnNOut). Um resultado positivo, pelo contrário, só acerta em metade dos casos (VPP de 51 %): é preciso uma ecocardiografia para confirmar.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: avaliar um teste" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: avaliar um teste</h2><h3>3.2 O mesmo teste com outra prevalência</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 O mesmo teste com outra prevalência</b>. Antes de executar, escreve o que esperas obter.</p><p>A sensibilidade e a especificidade mantêm-se; os valores preditivos mudam. Aplicamos Se = 0,95 e Sp = 0,70 a 1000 doentes com diferentes prevalências:</p><pre class="code"><code class="language-python">import pandas as pd
+
+filas = []
+for prevalencia in [0.02, 0.10, 0.25, 0.50]:
+    enfermos = 1000 * prevalencia
+    sanos = 1000 - enfermos
+    vp, fn = 0.95 * enfermos, 0.05 * enfermos
+    vn, fp = 0.70 * sanos, 0.30 * sanos
+    filas.append({&quot;prevalência&quot;: prevalencia, &quot;VPP&quot;: vp / (vp + fp), &quot;VPN&quot;: vn / (vn + fn)})
+
+pd.DataFrame(filas).round(3)</code></pre><p>Com uma prevalência de 2 %, quase 19 em cada 20 positivos são falsos positivos. Por isso um teste validado num hospital (prevalência alta) rende pior num rastreio populacional (prevalência baixa).</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: avaliar um teste" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: avaliar um teste</h2><h3>3.3 Um teste quantitativo: os dados</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Um teste quantitativo: os dados</b>. Antes de executar, escreve o que esperas obter.</p><p>Simulamos o NT-proBNP de 400 doentes com dispneia. Os seus valores têm uma distribuição muito assimétrica (Tema 120), por isso representam-se em escala logarítmica.</p><pre class="code"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=160)
+ic = np.array([1] * 100 + [0] * 300)
+ntprobnp = np.where(ic == 1,
+                    rng.lognormal(np.log(900), 1.0, 400),
+                    rng.lognormal(np.log(150), 1.0, 400)).round()
+
+plt.figure(figsize=(7, 4))
+bins = np.logspace(0.5, 4.5, 40)
+plt.hist(ntprobnp[ic == 0], bins=bins, alpha=0.6, label=&quot;Sem insuficiência cardíaca&quot;)
+plt.hist(ntprobnp[ic == 1], bins=bins, alpha=0.6, label=&quot;Com insuficiência cardíaca&quot;)
+plt.axvline(125, color=&quot;black&quot;, linestyle=&quot;--&quot;, label=&quot;Ponto de corte 125 pg/mL&quot;)
+plt.xscale(&quot;log&quot;)
+plt.xlabel(&quot;NT-proBNP (pg/mL, escala logarítmica)&quot;)
+plt.ylabel(&quot;Número de doentes&quot;)
+plt.legend()
+plt.show()</code></pre><p>As duas distribuições <strong>sobrepõem-se</strong>: qualquer ponto de corte deixa doentes à esquerda (falsos negativos) e saudáveis à direita (falsos positivos).</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: avaliar um teste" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: avaliar um teste</h2><h3>3.4 O efeito do ponto de corte</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 O efeito do ponto de corte</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">filas = []
+for corte in [50, 125, 300, 600, 1000]:
+    positivo = ntprobnp &gt;= corte
+    vp = (positivo &amp; (ic == 1)).sum()
+    fp = (positivo &amp; (ic == 0)).sum()
+    fn = (~positivo &amp; (ic == 1)).sum()
+    vn = (~positivo &amp; (ic == 0)).sum()
+    indices = indices_diagnosticos(vp, fp, fn, vn)
+    filas.append({&quot;corte (pg/mL)&quot;: corte, &quot;Se&quot;: indices[&quot;Sensibilidade&quot;], &quot;Sp&quot;: indices[&quot;Especificidade&quot;],
+                  &quot;VPP&quot;: indices[&quot;VPP&quot;], &quot;VPN&quot;: indices[&quot;VPN&quot;]})
+
+pd.DataFrame(filas).round(2)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: avaliar um teste" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: avaliar um teste</h2><h3>3.5 A curva ROC</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 A curva ROC</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">cortes = np.unique(ntprobnp)[::-1]
+sensibilidad = np.array([((ntprobnp &gt;= k) &amp; (ic == 1)).sum() / (ic == 1).sum() for k in cortes])
+especificidad = np.array([((ntprobnp &lt; k) &amp; (ic == 0)).sum() / (ic == 0).sum() for k in cortes])
+
+fpr = np.concatenate([[0], 1 - especificidad, [1]])
+tpr = np.concatenate([[0], sensibilidad, [1]])
+auc = np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2)   # regra do trapézio
+
+youden = sensibilidad + especificidad - 1
+mejor = youden.argmax()
+
+plt.figure(figsize=(5.5, 5.5))
+plt.plot(fpr, tpr, label=f&quot;NT-proBNP (AUC = {auc:.2f})&quot;)
+plt.plot([0, 1], [0, 1], linestyle=&quot;:&quot;, color=&quot;gray&quot;, label=&quot;Acaso (AUC = 0,5)&quot;)
+plt.scatter(1 - especificidad[mejor], sensibilidad[mejor], color=&quot;firebrick&quot;, zorder=3,
+            label=f&quot;Máximo de Youden: {cortes[mejor]:.0f} pg/mL&quot;)
+plt.xlabel(&quot;1 − especificidade (falsos positivos)&quot;)
+plt.ylabel(&quot;Sensibilidade&quot;)
+plt.title(&quot;Curva ROC&quot;)
+plt.legend(loc=&quot;lower right&quot;)
+plt.show()
+
+print(f&quot;Ponto de corte de Youden: {cortes[mejor]:.0f} pg/mL · Se = {sensibilidad[mejor]:.2f} · Sp = {especificidad[mejor]:.2f}&quot;)</code></pre><p>Verificamos a área com scikit-learn, a biblioteca de aprendizagem automática mais usada:</p><pre class="code"><code class="language-python">from sklearn.metrics import roc_auc_score
+print(f&quot;AUC com scikit-learn: {roc_auc_score(ic, ntprobnp):.3f}&quot;)</code></pre><p><strong>Que ponto de corte escolher?</strong> Depende da finalidade. Para <strong>excluir</strong> insuficiência cardíaca nos Cuidados de Saúde Primários interessa uma sensibilidade muito alta, mesmo que baixe a especificidade: um corte baixo, como 125 pg/mL. O ponto de Youden é um bom equilíbrio estatístico. Mas não tem em conta que um falso negativo é mais grave do que um falso positivo. O falso negativo é uma insuficiência cardíaca sem diagnóstico; o falso positivo, uma ecocardiografia a mais.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: avaliar um teste" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: avaliar um teste</h2><h3>3.6 Um caso com dados da coorte: a HbA1c</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 Um caso com dados da coorte: a HbA1c</b>. Antes de executar, escreve o que esperas obter.</p><p>O critério diagnóstico de diabetes com HbA1c usa um ponto de corte de 6,5 %. Avaliamos esse corte no registo cardiovascular, tomando como referência o diagnóstico de diabetes registado.</p><pre class="code"><code class="language-python">DATOS = &quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/&quot;
+datos = pd.read_csv(DATOS + &quot;cohorte_limpia.csv&quot;).merge(pd.read_csv(DATOS + &quot;analiticas.csv&quot;), on=&quot;id&quot;)
+datos = datos.dropna(subset=[&quot;hba1c_pct&quot;])
+
+prueba = datos[&quot;hba1c_pct&quot;] &gt;= 6.5
+referencia = datos[&quot;diabetes&quot;] == &quot;Sí&quot;
+print(pd.crosstab(prueba, referencia, rownames=[&quot;HbA1c ≥ 6,5 %&quot;], colnames=[&quot;Diabetes&quot;]))
+
+vp, fp = (prueba &amp; referencia).sum(), (prueba &amp; ~referencia).sum()
+fn, vn = (~prueba &amp; referencia).sum(), (~prueba &amp; ~referencia).sum()
+for indice, valor in indices_diagnosticos(vp, fp, fn, vn).items():
+    print(f&quot;{indice:&gt;14}: {valor:.3f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: enviesamentos nos estudos de testes diagnósticos</h3><table>
+<thead>
+<tr>
+<th>Enviesamento</th>
+<th>O que acontece</th>
+<th>Consequência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De espetro</td>
+<td>Estudam-se doentes graves e saudáveis muito saudáveis</td>
+<td>Sobrestimam-se Se e Sp</td>
+</tr>
+<tr>
+<td>De verificação</td>
+<td>Só se aplica a referência a quem dá positivo</td>
+<td>Sobrestima-se a sensibilidade</td>
+</tr>
+<tr>
+<td>De incorporação</td>
+<td>O teste avaliado faz parte do diagnóstico de referência</td>
+<td>Sobrestimam-se Se e Sp</td>
+</tr>
+<tr>
+<td>De revisão</td>
+<td>Quem interpreta um teste conhece o resultado do outro</td>
+<td>Sobrestima-se a concordância</td>
+</tr>
+</tbody>
+</table>
+<p>A diretriz <strong>STARD</strong> (<em>Standards for Reporting Diagnostic Accuracy</em>) estabelece o que deve comunicar um estudo de exatidão diagnóstica para que se possam avaliar estes enviesamentos. Repara no exemplo da HbA1c. Tem enviesamento de incorporação se o diagnóstico registado de diabetes se baseou na própria HbA1c.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Confundir sensibilidade com valor preditivo positivo.</strong> «O teste deteta 95 % dos doentes» não significa que «95 % dos positivos estejam doentes».</p>
+<p><strong>Transferir valores preditivos</strong> de um estudo para outra população com prevalência diferente.</p>
+<p><strong>Usar a exatidão global</strong> como único índice. Com uma prevalência de 1 %, um «teste» que diz sempre «saudável» acerta em 99 % dos casos.</p>
+<p><strong>Escolher o ponto de corte só com o índice de Youden</strong>, sem pensar nas consequências clínicas de cada tipo de erro.</p>
+<p><strong>Dar a AUC sem a curva:</strong> dois testes com a mesma AUC podem comportar-se de forma muito diferente na zona de interesse clínico.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: dois testes em paralelo ou em série</h3><p>Dois testes podem combinar-se de duas formas:</p>
+<table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>O resultado é positivo se…</th>
+<th>Sensibilidade</th>
+<th>Especificidade</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Em paralelo</strong></td>
+<td>algum teste for positivo</td>
+<td>sobe</td>
+<td>desce</td>
+<td>excluir (Urgência)</td>
+</tr>
+<tr>
+<td><strong>Em série</strong></td>
+<td>os dois testes forem positivos</td>
+<td>desce</td>
+<td>sobe</td>
+<td>confirmar</td>
+</tr>
+</tbody>
+</table>
+<p>As fórmulas do código supõem que os testes falham de forma <strong>independente</strong>. Se falharem nos mesmos doentes, o ganho real é menor.</p>
+<p><strong>Nos materiais SIMUSTAT (em espanhol):</strong> <a href="https://colab.research.google.com/drive/1Gp4XYiZjO1WChLRRTHugtbQziSoJOR7N" target="_blank" rel="noopener">Tema 280. Conceitos de probabilidade e o seu uso na avaliação de testes diagnósticos</a>, secção 4.</p><pre class="code"><code class="language-python">se1, es1 = 0.85, 0.90     # teste 1
+se2, es2 = 0.75, 0.95     # teste 2
+
+se_par, es_par = 1 - (1 - se1) * (1 - se2), es1 * es2
+se_ser, es_ser = se1 * se2, 1 - (1 - es1) * (1 - es2)
+
+print(f&quot;Teste 1:     S = {se1:.1%}   E = {es1:.1%}&quot;)
+print(f&quot;Teste 2:     S = {se2:.1%}   E = {es2:.1%}&quot;)
+print(f&quot;Em paralelo: S = {se_par:.1%}   E = {es_par:.1%}&quot;)
+print(f&quot;Em série:    S = {se_ser:.1%}   E = {es_ser:.1%}&quot;)</code></pre><p>Em paralelo perdem-se menos doentes (sensibilidade mais alta), mas há mais falsos positivos. Em série acontece o contrário. Escolhe a estratégia segundo o erro que for mais grave para o doente.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 160 da app Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> completar tabelas 2 × 2 a partir de enunciados clínicos e calcular à mão os seus índices.</li>
+<li><strong>Missão clínica (com pistas):</strong> avaliar a troponina de alta sensibilidade num conjunto sintético de dor torácica. Escolher um ponto de corte para excluir enfarte.</li>
+<li><strong>Missão desafio (com assistente):</strong> pedir ao assistente a curva ROC de um marcador. Verificar à mão a sensibilidade e a especificidade em dois pontos de corte. Justificar o corte escolhido.</li>
+</ol>
+<p>No fim, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde à mão, sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q22-0"><p class="qq">Em 200 doentes, o teste é positivo em 180. Que índice calculaste com 180/200?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: a proporção de doentes com teste positivo.">A sensibilidade</button><button type="button" class="op" data-ok="0" data-fb="O VPP calcula-se sobre os positivos, não sobre os doentes.">O valor preditivo positivo</button><button type="button" class="op" data-ok="0" data-fb="A especificidade calcula-se sobre os saudáveis.">A especificidade</button><button type="button" class="op" data-ok="0" data-fb="A exatidão usa todos os doentes.">A exatidão</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-1"><p class="qq">Um teste é validado num hospital com prevalência de 30 % e aplica-se a um rastreio com prevalência de 1 %. Que índice vai piorar?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: com menos prevalência, uma maior parte dos positivos são falsos positivos.">O valor preditivo positivo</button><button type="button" class="op" data-ok="0" data-fb="A sensibilidade não depende da prevalência.">A sensibilidade</button><button type="button" class="op" data-ok="0" data-fb="A especificidade não depende da prevalência.">A especificidade</button><button type="button" class="op" data-ok="0" data-fb="O VPN, de facto, melhora quando a prevalência desce.">O valor preditivo negativo</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-2"><p class="qq">Queres um teste para excluir uma doença grave na Urgência. Que propriedade é a mais importante?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: SnNOut, um negativo de um teste muito sensível exclui.">Uma sensibilidade muito alta</button><button type="button" class="op" data-ok="0" data-fb="A especificidade alta serve para confirmar (SpPIn).">Uma especificidade muito alta</button><button type="button" class="op" data-ok="0" data-fb="O VPP é útil para confirmar, não para excluir.">Um valor preditivo positivo alto</button><button type="button" class="op" data-ok="0" data-fb="Uma AUC de 0,5 significa que o teste não discrimina.">Uma AUC de 0,5</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-3"><p class="qq">O que indica uma curva ROC com área sob a curva de 0,5?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: a curva coincide com a diagonal.">Que o teste não discrimina melhor do que o acaso</button><button type="button" class="op" data-ok="0" data-fb="A AUC não é a sensibilidade.">Que o teste acerta em metade dos doentes</button><button type="button" class="op" data-ok="0" data-fb="Um teste perfeito tem AUC = 1.">Que o teste é perfeito</button><button type="button" class="op" data-ok="0" data-fb="A AUC não indica o ponto de corte.">Que o melhor ponto de corte é a mediana</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-4"><p class="qq">Um teste tem Se = 0,90 e Sp = 0,80. Qual é a sua LR+?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 0,90 / (1 − 0,80) = 0,90 / 0,20.">4,5</button><button type="button" class="op" data-ok="0" data-fb="Isso é 0,90 / 0,80: é preciso dividir por 1 − Sp.">1,125</button><button type="button" class="op" data-ok="0" data-fb="Essa é a LR−: (1 − 0,90) / 0,80.">0,125</button><button type="button" class="op" data-ok="0" data-fb="Isso é multiplicar Se por Sp.">0,72</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>A tabela 2 × 2 compara o teste com um padrão de referência.</li>
+<li>A sensibilidade e a especificidade descrevem o teste; os valores preditivos dependem da prevalência.</li>
+<li>SpPIn para confirmar, SnNOut para excluir.</li>
+<li>Num teste quantitativo, o ponto de corte troca sensibilidade por especificidade; a curva ROC mostra todas as opções.</li>
+<li>O ponto de corte escolhe-se segundo a finalidade clínica e o custo de cada tipo de erro.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Padrão de referência</td>
+<td>Método considerado o melhor disponível para estabelecer o diagnóstico</td>
+</tr>
+<tr>
+<td>Sensibilidade</td>
+<td>Proporção de doentes com teste positivo</td>
+</tr>
+<tr>
+<td>Especificidade</td>
+<td>Proporção de saudáveis com teste negativo</td>
+</tr>
+<tr>
+<td>Valor preditivo positivo</td>
+<td>Proporção de positivos que estão doentes</td>
+</tr>
+<tr>
+<td>Valor preditivo negativo</td>
+<td>Proporção de negativos que estão saudáveis</td>
+</tr>
+<tr>
+<td>Ponto de corte</td>
+<td>Valor a partir do qual um teste quantitativo se considera positivo</td>
+</tr>
+<tr>
+<td>Curva ROC</td>
+<td>Gráfico de sensibilidade face a 1 − especificidade para todos os pontos de corte</td>
+</tr>
+<tr>
+<td>AUC</td>
+<td>Área sob a curva ROC; capacidade global de discriminação</td>
+</tr>
+<tr>
+<td>Índice de Youden</td>
+<td>Se + Sp − 1</td>
+</tr>
+<tr>
+<td>STARD</td>
+<td>Diretriz para comunicar estudos de exatidão diagnóstica</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. <em>BMJ</em>. 1994;308(6943):1552. doi:<a href="https://doi.org/10.1136/bmj.308.6943.1552" target="_blank" rel="noopener">10.1136/bmj.308.6943.1552</a></li>
+<li>Altman DG, Bland JM. Diagnostic tests 2: predictive values. <em>BMJ</em>. 1994;309(6947):102. doi:<a href="https://doi.org/10.1136/bmj.309.6947.102" target="_blank" rel="noopener">10.1136/bmj.309.6947.102</a></li>
+<li>Altman DG, Bland JM. Diagnostic tests 3: receiver operating characteristic plots. <em>BMJ</em>. 1994;309(6948):188. doi:<a href="https://doi.org/10.1136/bmj.309.6948.188" target="_blank" rel="noopener">10.1136/bmj.309.6948.188</a></li>
+<li>Bossuyt PM, <em>et al.</em> STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. <em>BMJ</em>. 2015;351:h5527. doi:<a href="https://doi.org/10.1136/bmj.h5527" target="_blank" rel="noopener">10.1136/bmj.h5527</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1Gp4XYiZjO1WChLRRTHugtbQziSoJOR7N" target="_blank" rel="noopener">Tema 280. Conceptos de probabilidad y su uso en la evaluación de pruebas diagnósticas</a>. Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_160_Evaluacion_de_pruebas_diagnosticas_y_de_cribado.ipynb" target="_blank" rel="noopener">Caderno do Tema 160 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-160" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=160">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_150.html">← Tema 150</a><a class="btn ghost" href="tema_170.html">→ Tema 170</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

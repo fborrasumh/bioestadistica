@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 290. Prediction models and artificial intelligence in clinical practice: development, validation and reporting · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 290. Prediction models and artificial intelligence in clinical practice: development, validation and reporting</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 290</span>Prediction models and artificial intelligence in clinical practice: development, validation and reporting</h1>
+<p class="mod">Module 5. Generalising conclusions</p>
+<p class="ev"><b>Assessment:</b> the Module 5 exam is done <strong>with Colab</strong>. Practise running and interpreting each analysis.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_290_Modelos_predictivos_e_IA_en_la_practica_clinica_desarrollo_validacion_y_comunicacion.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-290" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Distinguish an <strong>explanatory</strong> model (Topics 270 and 280) from a <strong>predictive</strong> model.</li>
+<li>Separate development and validation data, and explain why <strong>apparent</strong> performance is optimistic.</li>
+<li>Evaluate a model by its <strong>discrimination</strong> (AUC) and its <strong>calibration</strong> (calibration plot, Brier score).</li>
+<li>Recognise the deterioration of a model when it is applied in another population (<strong>external validation</strong>) and check its performance by subgroup.</li>
+<li>Use the <strong>TRIPOD+AI</strong> statement to report and critically appraise a prediction model, whether statistical or machine learning.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: developing and validating a model <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_290.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_290.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">«89 % accuracy»: is it impressive?</p><figure><img src="../../figuras/en/tema_290_exactitud.png" alt="«89 % accuracy»: is it impressive?" loading="lazy"></figure><ul class='puntos'><li>If the event occurs in 11 %, always saying «there will be no event» is right 89 % of the time.</li><li>You have to ask about discrimination, calibration and which patients they were measured on.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A company offers the hospital an AI system that predicts which patients will have a cardiovascular event within 5 years. The brochure says: «Trained on data from 600 patients and 16 clinical variables. <strong>89 % accuracy. AUC of 0.90</strong>».</p>
+<p>As a doctor on the committee that decides whether to buy it, you must know how to ask the questions the brochure does not answer:</p>
+<ol>
+<li>Was the AUC measured on the <strong>same</strong> patients it was trained on, or on new patients?</li>
+<li>Are the probabilities it gives <strong>reliable</strong>? If it says «30 %», do 30 out of 100 such patients have an event?</li>
+<li>Does it work in <strong>our</strong> population, which is older than that of the hospital where it was developed?</li>
+<li>Does it work equally well in men and women?</li>
+<li>If the event occurs in 11 % of patients, what does 89 % accuracy mean?</li>
+</ol>
+<p>(Hint for the fifth: a «model» that always says «there will be no event» is right 89 % of the time.)</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Explaining or predicting</h3><figure><img src="../../figuras/en/tema_290_e2_1.png" alt="Two diagrams: explaining, with X, Y and a confounder Z; predicting, with several predictors entering a model that gives a risk." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th></th>
+<th>Explanatory model</th>
+<th>Predictive model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Is X associated with Y, adjusting for confounders?</td>
+<td>What probability of Y does this patient have?</td>
+</tr>
+<tr>
+<td>What matters</td>
+<td>Unbiased coefficients, with their CI</td>
+<td>That predictions are good in <strong>new</strong> patients</td>
+</tr>
+<tr>
+<td>Evaluated by</td>
+<td>Design, control of confounding</td>
+<td>Discrimination and calibration in validation data</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Does diabetes increase the risk?</td>
+<td>SCORE2, qSOFA, an AI triage system</td>
+</tr>
+</tbody>
+</table>
+<p>A predictive model does not need its variables to be causes: it is enough that they predict. That is why its coefficients should not be interpreted as effects.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Apparent performance and validation</h3><p class="lema">Apparent performance is optimistic</p><figure><img src="../../figuras/en/tema_290_aparente.png" alt="Apparent performance is optimistic" loading="lazy"></figure><ul class='puntos'><li>A model evaluated on its own training data has also adapted to their noise.</li><li>What counts is performance in held-out patients and, better still, patients from another centre.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>If a model is evaluated with the same data it was fitted with, the model has also adapted to their <strong>noise</strong>. Its <strong>apparent</strong> performance is optimistic (overfitting, Topic 280). It must be measured in patients the model has not seen:</p>
+<table>
+<thead>
+<tr>
+<th>Validation</th>
+<th>How</th>
+<th>What it evaluates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal: split</td>
+<td>Hold out part of the data (for example, 30 %)</td>
+<td>Optimism, in the same population</td>
+</tr>
+<tr>
+<td>Internal: cross-validation or <em>bootstrap</em></td>
+<td>Repeat the fit with subsets</td>
+<td>The same, making better use of the data</td>
+</tr>
+<tr>
+<td><strong>External</strong></td>
+<td>Patients from another centre, another country or another period</td>
+<td><strong>Transportability</strong>: whether it works in another population</td>
+</tr>
+</tbody>
+</table>
+<p>Validation data must be <strong>held out</strong> until the end. If they are used to choose the model, they stop being an independent test (Goodhart's law, Topic 090).</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Discrimination and calibration</h3><p class="lema">Discriminating is not being well calibrated</p><figure><img src="../../figuras/en/tema_290_calibracion.png" alt="Discriminating is not being well calibrated" loading="lazy"></figure><ul class='puntos'><li>Discrimination: ranking patients correctly by their risk (AUC).</li><li>Calibration: that a predicted 20 % is an observed 20 %. Without it, absolute risk is misleading.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Question</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Discrimination</strong></td>
+<td>Does it assign more risk to those who have the event than to those who do not?</td>
+<td>AUC or C statistic (Topic 160): 0.5 = chance, 1 = perfect</td>
+</tr>
+<tr>
+<td><strong>Calibration</strong></td>
+<td>Do the probabilities match the observed frequencies?</td>
+<td>Calibration plot; observed/expected ratio</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td>Both at once</td>
+<td>Brier score: mean of (probability − outcome)²; lower is better</td>
+</tr>
+</tbody>
+</table>
+<p>A model can discriminate well and be poorly calibrated: rank patients correctly but double all their risks. To decide treatments according to absolute risk (Topic 230), calibration is as important as discrimination.</p>
+<p><strong>Accuracy</strong> (percentage of correct predictions at a threshold) is a poor measure when the event is uncommon.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 TRIPOD+AI</h3><figure><img src="../../figuras/en/tema_290_e2_4.png" alt="Stages of a prediction study with what TRIPOD+AI asks for in each: data, variables, development, evaluation, fairness and use." loading="lazy"></figure><p>The <strong>TRIPOD+AI</strong> statement (<em>BMJ</em>, 2024) is the international guideline for reporting prediction model studies, both regression and machine learning. Some of its items:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What must be reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data source</td>
+<td>Origin, dates, inclusion criteria</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Definition of the event and time horizon</td>
+</tr>
+<tr>
+<td>Predictors</td>
+<td>Definition and time of measurement</td>
+</tr>
+<tr>
+<td>Sample size</td>
+<td>How it was justified; number of events</td>
+</tr>
+<tr>
+<td>Missing data</td>
+<td>How many and how they were handled</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>Type of model, hyperparameter tuning</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Discrimination <strong>and</strong> calibration, with CIs, in internal and external validation</td>
+</tr>
+<tr>
+<td>Fairness</td>
+<td>Performance in subgroups (sex, age, ethnicity, socioeconomic status)</td>
+</tr>
+<tr>
+<td>Intended use</td>
+<td>Population, point of care and decision it supports</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Code and model accessible</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">A model has an AUC of 0.97 on the training data and 0.71 in held-out patients. What is happening?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: apparent performance is optimistic.">It is overfitted; its real performance is that in the held-out patients</button><button type="button" class="op" data-ok="0" data-fb="The difference is the typical sign of overfitting.">The held-out patients are badly chosen</button><button type="button" class="op" data-ok="0" data-fb="What counts is the performance on the data not used in the fit.">Its real performance is the average, 0.84</button><button type="button" class="op" data-ok="0" data-fb="Only with the patients it already knows.">It is an excellent model</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 290 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_290_Modelos_predictivos_e_IA_en_la_practica_clinica_desarrollo_validacion_y_comunicacion.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: developing and validating a model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: developing and validating a model</h2><h3>3.1 The data: a development hospital and an external one</h3><p class="colab-cta">▶ In your notebook: <b>3.1 The data: a development hospital and an external one</b>. Before running, write down what you expect to get.</p><p>We simulate two groups of patients. The first is a register of 600 patients from the hospital where the model is developed. It has 6 real predictors and 10 variables unrelated to the event. The second is 2,000 patients from another hospital. Its population is older and more hypertensive. It also has more risk from factors that the model does not include (for example, more familial dyslipidaemia or poorer access to primary care).</p><pre class="code"><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.metrics import roc_auc_score, brier_score_loss
+from sklearn.calibration import calibration_curve
+
+rng = np.random.default_rng(seed=290)
+PREDICTORES = [&quot;edad&quot;, &quot;mujer&quot;, &quot;fumador&quot;, &quot;diabetes&quot;, &quot;pas&quot;, &quot;hdl&quot;] + [f&quot;ruido_{i}&quot; for i in range(10)]
+
+def generar(n, edad_media=60, pas_extra=0, riesgo_no_medido=0.0):
+    d = pd.DataFrame({
+        &quot;edad&quot;: rng.normal(edad_media, 10, n).clip(40, 90),
+        &quot;mujer&quot;: rng.random(n) &lt; 0.5,
+        &quot;fumador&quot;: rng.random(n) &lt; 0.25,
+        &quot;diabetes&quot;: rng.random(n) &lt; 0.18,
+    })
+    d[&quot;pas&quot;] = 105 + 0.5 * d[&quot;edad&quot;] + pas_extra + rng.normal(0, 14, n)
+    d[&quot;hdl&quot;] = 48 + 9 * d[&quot;mujer&quot;] + rng.normal(0, 11, n)
+    for i in range(10):
+        d[f&quot;ruido_{i}&quot;] = rng.normal(0, 1, n)
+    logit = (-7.5 + riesgo_no_medido + 0.075 * d[&quot;edad&quot;] - 0.5 * d[&quot;mujer&quot;] + 0.6 * d[&quot;fumador&quot;] + 0.7 * d[&quot;diabetes&quot;]
+             + 0.02 * (d[&quot;pas&quot;] - 120) - 0.02 * (d[&quot;hdl&quot;] - 50))
+    d[&quot;evento&quot;] = (rng.random(n) &lt; 1 / (1 + np.exp(-logit))).astype(int)
+    return d.astype(float)
+
+desarrollo = generar(600)
+externo = generar(2000, edad_media=68, pas_extra=8, riesgo_no_medido=0.5)
+print(f&quot;Development: {len(desarrollo)} patients, {desarrollo[&#x27;evento&#x27;].mean():.1%} with an event&quot;)
+print(f&quot;External:    {len(externo)} patients, {externo[&#x27;evento&#x27;].mean():.1%} with an event&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: developing and validating a model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: developing and validating a model</h2><h3>3.2 Accuracy is misleading</h3><p class="colab-cta">▶ In your notebook: <b>3.2 Accuracy is misleading</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">y = desarrollo[&quot;evento&quot;]
+print(f&quot;«Model» that always says «no event»: accuracy {(y == 0).mean():.1%}, AUC 0.50&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: developing and validating a model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: developing and validating a model</h2><h3>3.3 Apparent performance versus internal validation</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Apparent performance versus internal validation</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">entreno, prueba = train_test_split(desarrollo, test_size=0.3, random_state=290, stratify=desarrollo[&quot;evento&quot;])
+
+modelos = {
+    &quot;Logistic regression&quot;: LogisticRegression(max_iter=1000),
+    &quot;Random forest&quot;: RandomForestClassifier(n_estimators=300, min_samples_leaf=1, random_state=290),
+}
+for nombre, modelo in modelos.items():
+    modelo.fit(entreno[PREDICTORES], entreno[&quot;evento&quot;])
+    auc_aparente = roc_auc_score(entreno[&quot;evento&quot;], modelo.predict_proba(entreno[PREDICTORES])[:, 1])
+    auc_prueba = roc_auc_score(prueba[&quot;evento&quot;], modelo.predict_proba(prueba[PREDICTORES])[:, 1])
+    print(f&quot;{nombre:&gt;20}: apparent AUC {auc_aparente:.3f} · AUC in held-out patients {auc_prueba:.3f}&quot;)</code></pre><p>The random forest, a very flexible machine learning algorithm, <strong>memorises</strong> the training patients: its apparent AUC is almost perfect. In new patients it performs like logistic regression, or worse. With tabular data and few clinical variables, complex algorithms rarely outperform a well-specified logistic regression (Christodoulou <em>et al.</em>, 2019). That is why the brochure's AUC, without saying which patients it was measured on, is worthless.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: developing and validating a model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: developing and validating a model</h2><h3>3.4 Cross-validation</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Cross-validation</b>. Before running, write down what you expect to get.</p><figure><img src="../../figuras/en/tema_290_esquema.png" alt="Five rounds: in each one a different fold is evaluated and the model is fitted with the other four; 5 AUCs are obtained." loading="lazy"></figure><pre class="code"><code class="language-python">logistica = LogisticRegression(max_iter=1000)
+auc_cv = cross_val_score(logistica, desarrollo[PREDICTORES], desarrollo[&quot;evento&quot;], cv=5, scoring=&quot;roc_auc&quot;)
+print(&quot;AUC in each of the 5 folds:&quot;, auc_cv.round(3))
+print(f&quot;Mean cross-validated AUC: {auc_cv.mean():.3f}&quot;)</code></pre><p>Cross-validation splits the data into 5 parts, trains with 4 and evaluates with the fifth, rotating. It uses all the data and shows how much performance varies from one fold to another. With 600 patients and about 60 events, the AUC ranges from below 0.60 to above 0.80 depending on the fold. The estimate is imprecise.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: developing and validating a model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: developing and validating a model</h2><h3>3.5 External validation: discrimination and calibration</h3><p class="colab-cta">▶ In your notebook: <b>3.5 External validation: discrimination and calibration</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">final = modelos[&quot;Logistic regression&quot;]  # the model developed with the training data
+
+for nombre, datos in [(&quot;Development (held out)&quot;, prueba), (&quot;External hospital&quot;, externo)]:
+    p = final.predict_proba(datos[PREDICTORES])[:, 1]
+    print(f&quot;{nombre:&gt;24}: AUC {roc_auc_score(datos[&#x27;evento&#x27;], p):.3f} · Brier {brier_score_loss(datos[&#x27;evento&#x27;], p):.3f} · &quot;
+          f&quot;expected events {p.sum():.0f} · observed {datos[&#x27;evento&#x27;].sum():.0f} (O/E = {datos[&#x27;evento&#x27;].sum() / p.sum():.2f})&quot;)</code></pre><pre class="code"><code class="language-python">p_ext = final.predict_proba(externo[PREDICTORES])[:, 1]
+observado, predicho = calibration_curve(externo[&quot;evento&quot;], p_ext, n_bins=8, strategy=&quot;quantile&quot;)
+
+plt.figure(figsize=(5.5, 5.5))
+plt.plot([0, 0.6], [0, 0.6], color=&quot;gray&quot;, linestyle=&quot;--&quot;, label=&quot;Perfect calibration&quot;)
+plt.plot(predicho, observado, marker=&quot;o&quot;, label=&quot;Model in the external hospital&quot;)
+plt.xlabel(&quot;Predicted probability&quot;)
+plt.ylabel(&quot;Observed proportion of events&quot;)
+plt.title(&quot;Calibration plot&quot;)
+plt.legend()
+plt.show()</code></pre><p>In the external hospital:</p>
+<ul>
+<li><strong>Discrimination</strong> remains similar (AUC around 0.70): the model still ranks patients by their risk.</li>
+<li><strong>Calibration</strong> worsens: about 480 events occur where the model expected about 420 (O/E = 1.15). At high risks, the points of the plot lie above the diagonal. The model <strong>underestimates</strong> the risk of this population, because it does not include factors that are more common here. Used without adjustment, it would leave high-risk patients untreated.</li>
+</ul>
+<p>The usual solution is to <strong>recalibrate</strong> the model with local data before using it. That is what was done with SCORE2, which has different versions for European regions of low, moderate, high and very high risk.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: developing and validating a model" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: developing and validating a model</h2><h3>3.6 Fairness: performance by subgroup</h3><p class="colab-cta">▶ In your notebook: <b>3.6 Fairness: performance by subgroup</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">externo[&quot;p&quot;] = p_ext
+for nombre, grupo in [(&quot;Men&quot;, externo[externo[&quot;mujer&quot;] == 0]), (&quot;Women&quot;, externo[externo[&quot;mujer&quot;] == 1])]:
+    print(f&quot;{nombre}: n = {len(grupo)} · events {grupo[&#x27;evento&#x27;].sum():.0f} · AUC {roc_auc_score(grupo[&#x27;evento&#x27;], grupo[&#x27;p&#x27;]):.3f} · &quot;
+          f&quot;O/E {grupo[&#x27;evento&#x27;].sum() / grupo[&#x27;p&#x27;].sum():.2f}&quot;)</code></pre><p>Overall, the calibration error seemed moderate (O/E = 1.15). But by sex it is very different. The model <strong>underestimates</strong> the risk of men (O/E ≈ 1.5) and <strong>overestimates</strong> that of women (O/E ≈ 0.85). The errors cancelled out in the total. TRIPOD+AI asks for performance to be given by subgroup. A model can work well overall and badly in a group that is poorly represented in the development data. In this way it can reproduce or widen inequalities in care.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: communicating risk to the patient</h3><pre class="code"><code class="language-python">paciente = pd.DataFrame([{**{v: 0.0 for v in PREDICTORES}, &quot;edad&quot;: 66, &quot;mujer&quot;: 0, &quot;fumador&quot;: 1, &quot;diabetes&quot;: 0,
+                          &quot;pas&quot;: 150, &quot;hdl&quot;: 42}])
+riesgo = final.predict_proba(paciente[PREDICTORES])[0, 1]
+print(f&quot;Estimated 5-year risk: {riesgo:.0%}&quot;)
+print(f&quot;Of every 100 people like you, about {riesgo * 100:.0f} will have a cardiovascular event within 5 years &quot;
+      f&quot;and about {100 - riesgo * 100:.0f} will not.&quot;)</code></pre><p><strong>Natural frequencies</strong> («of every 100 people like you…») are better understood than percentages and much better than odds (Topic 150).</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Giving the apparent performance</strong> as if it were the real performance.</p>
+<p><strong>Using the validation data to choose the model</strong> and then presenting them as an independent test.</p>
+<p><strong>Evaluating only discrimination</strong>, without calibration.</p>
+<p><strong>Using accuracy</strong> with uncommon events.</p>
+<p><strong>Applying a model in another population without validating or recalibrating it.</strong></p>
+<p><strong>Interpreting the variables of a predictive model as causes.</strong></p>
+<p><strong>Believing that an AI algorithm is better because it is more complex.</strong></p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 290 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> classify ten statements from brochures and abstracts of AI models as discrimination, calibration, apparent or validated performance.</li>
+<li><strong>Clinical mission (with hints):</strong> develop a model with the cardiovascular cohort and validate it with a held-out split. Present its AUC and its calibration plot.</li>
+<li><strong>Challenge mission (with assistant):</strong> evaluate with the TRIPOD+AI checklist the abstract of a paper on an AI model. Write the five questions you would ask the company in the case.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q21-0"><p class="qq">A model has an AUC of 0.97 on the training data and 0.71 in held-out patients. What is happening?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: apparent performance is optimistic.">It is overfitted; its real performance is that in the held-out patients</button><button type="button" class="op" data-ok="0" data-fb="The difference is the typical sign of overfitting.">The held-out patients are badly chosen</button><button type="button" class="op" data-ok="0" data-fb="What counts is the performance on the data not used in the fit.">Its real performance is the average, 0.84</button><button type="button" class="op" data-ok="0" data-fb="Only with the patients it already knows.">It is an excellent model</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">A model discriminates well in another hospital (AUC 0.80) but predicts 50 events where 100 occur. What is wrong with it?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: O/E = 2; it should be recalibrated.">It is poorly calibrated: it underestimates the risk in that population</button><button type="button" class="op" data-ok="0" data-fb="An AUC of 0.80 is acceptable discrimination.">It discriminates poorly</button><button type="button" class="op" data-ok="0" data-fb="The calibration is poor.">It is perfectly validated</button><button type="button" class="op" data-ok="0" data-fb="It predicts fewer events than occur.">It overestimates the risk</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">The event occurs in 5 % of patients and a model has 95 % accuracy. What do you conclude?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: with rare events accuracy is useless; AUC and calibration are needed.">Nothing: always saying «no event» also gives 95 % accuracy</button><button type="button" class="op" data-ok="0" data-fb="Accuracy is uninformative with rare events.">That it is an excellent model</button><button type="button" class="op" data-ok="0" data-fb="Accuracy and AUC are different measures.">That its AUC is 0.95</button><button type="button" class="op" data-ok="0" data-fb="Accuracy does not measure calibration.">That it is well calibrated</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">What does external validation provide that internal validation does not?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it evaluates transportability.">Checking whether the model works in another population, centre or period</button><button type="button" class="op" data-ok="0" data-fb="External data are not used for training.">More patients for training</button><button type="button" class="op" data-ok="0" data-fb="It is usually lower.">An AUC that is always higher</button><button type="button" class="op" data-ok="0" data-fb="It is precisely what detects the need to recalibrate.">It removes the need to calibrate</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">According to TRIPOD+AI, what must be reported about a model&#x27;s performance?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct.">Discrimination and calibration with CIs, in validation, and by relevant subgroups</button><button type="button" class="op" data-ok="0" data-fb="Apparent performance is optimistic.">Only the apparent AUC</button><button type="button" class="op" data-ok="0" data-fb="It is an insufficient measure.">Only the overall accuracy</button><button type="button" class="op" data-ok="0" data-fb="In a predictive model, what matters is performance.">Only the coefficients of the model</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>A predictive model is judged by how it predicts in patients it has not seen.</li>
+<li>Apparent performance is optimistic; validation data are held out until the end.</li>
+<li>Discrimination (AUC) and calibration must be evaluated; accuracy is misleading with uncommon events.</li>
+<li>When the population changes, calibration usually worsens: validate externally and recalibrate.</li>
+<li>TRIPOD+AI is the guideline for reporting and appraising prediction models, including AI ones.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predictive model</td>
+<td>Model whose aim is to estimate the probability of an outcome in individual patients</td>
+</tr>
+<tr>
+<td>Apparent performance</td>
+<td>Performance measured with the same data used to fit the model</td>
+</tr>
+<tr>
+<td>Internal validation</td>
+<td>Evaluation with data from the same population not used in the fit</td>
+</tr>
+<tr>
+<td>Cross-validation</td>
+<td>Internal validation that rotates the training and evaluation folds</td>
+</tr>
+<tr>
+<td>External validation</td>
+<td>Evaluation in a population different from the development one</td>
+</tr>
+<tr>
+<td>Discrimination</td>
+<td>Ability to assign more risk to those who have the event</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>Agreement between predicted probabilities and observed frequencies</td>
+</tr>
+<tr>
+<td>Brier score</td>
+<td>Mean of the squared difference between predicted probability and outcome</td>
+</tr>
+<tr>
+<td>Recalibration</td>
+<td>Adjustment of an existing model to a new population</td>
+</tr>
+<tr>
+<td>Random forest</td>
+<td>Machine learning algorithm that combines many decision trees</td>
+</tr>
+<tr>
+<td>TRIPOD+AI</td>
+<td>Guideline for reporting prediction model studies, including AI ones</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Collins GS, <em>et al.</em> TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. <em>BMJ</em>. 2024;385:e078378. doi:<a href="https://doi.org/10.1136/bmj-2023-078378" target="_blank" rel="noopener">10.1136/bmj-2023-078378</a></li>
+<li>Van Calster B, <em>et al.</em> Calibration: the Achilles heel of predictive analytics. <em>BMC Med</em>. 2019;17(1):230. doi:<a href="https://doi.org/10.1186/s12916-019-1466-7" target="_blank" rel="noopener">10.1186/s12916-019-1466-7</a></li>
+<li>Christodoulou E, <em>et al.</em> A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models. <em>J Clin Epidemiol</em>. 2019;110:12-22. doi:<a href="https://doi.org/10.1016/j.jclinepi.2019.02.004" target="_blank" rel="noopener">10.1016/j.jclinepi.2019.02.004</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_290_Modelos_predictivos_e_IA_en_la_practica_clinica_desarrollo_validacion_y_comunicacion.ipynb" target="_blank" rel="noopener">Topic 290 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-290" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=290">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_280.html">← Topic 280</a><a class="btn ghost" href="tema_300.html">→ Topic 300</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

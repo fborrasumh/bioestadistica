@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 110. Integração de fontes de dados clínicos e elaboração de tabelas de frequências · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 110. Integração de fontes de dados clínicos e elaboração de tabelas de frequências</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 110</span>Integração de fontes de dados clínicos e elaboração de tabelas de frequências</h1>
+<p class="mod">Módulo 3. Processamento inicial de dados</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-110" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Unir tabelas de fontes diferentes por um identificador comum e verificar o resultado da união.</li>
+<li>Escolher o tipo de união adequado (interna, pela esquerda ou completa) segundo a pergunta clínica.</li>
+<li>Resumir dados por grupos com <code>groupby</code>.</li>
+<li>Construir tabelas de frequências absolutas, relativas e acumuladas.</li>
+<li>Agrupar uma variável quantitativa em categorias clínicas.</li>
+<li>Construir e interpretar tabelas de contingência com percentagens por linhas ou por colunas.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: unir e contar <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_110.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_110.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">A informação está repartida por três tabelas</p><figure><img src="../../figuras/pt/tema_110_fuentes.png" alt="A informação está repartida por três tabelas" loading="lazy"></figure><ul class='puntos'><li>A coorte, as análises e os centros relacionam-se por uma <b>chave</b>: id ou centro.</li><li>Antes de unir é preciso verificar as chaves: há doentes sem análises? análises sem doente?</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>O registo cardiovascular do Tema 100 está limpo. Agora a coordenadora quer saber que proporção de doentes com diabetes tem <strong>mau controlo glicémico</strong> (HbA1c ≥ 8 %) em cada centro. Também quer saber se os centros rurais diferem dos urbanos.</p>
+<p>O problema é que a informação está repartida por três sítios:</p>
+<ul>
+<li>A <strong>coorte</strong>, com os dados clínicos de cada doente.</li>
+<li>As <strong>análises</strong> (<code>analiticas</code>), que o laboratório envia, com a HbA1c, a creatinina e o LDL. Nem todos os doentes têm análises, e o laboratório enviou dois resultados de doentes que não estão na coorte.</li>
+<li>A tabela de <strong>centros</strong> (<code>centros</code>), com o tipo de centro (urbano ou rural) e a sua população.</li>
+</ul>
+<p>É preciso <strong>integrar</strong> as três fontes sem perder nem duplicar doentes, e depois <strong>contar</strong>. As tabelas de frequências são o primeiro resultado de qualquer estudo clínico: a «Tabela 1» dos artigos.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Unir tabelas</h3><p class="lema">Três formas de unir duas tabelas</p><figure><img src="../../figuras/pt/tema_110_joins.png" alt="Três formas de unir duas tabelas" loading="lazy"></figure><ul class='puntos'><li><b>inner</b>: só os que estão nas duas. <b>left</b>: todos os da esquerda. <b>outer</b>: todos.</li><li>A união escolhida muda o número de doentes, e com ele os denominadores.</li></ul><p class="pregunta"><b>Pergunta para a turma:</b> Se quiserem a percentagem de diabéticos com HbA1c ≥ 8 %, que união usariam?</p></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Duas tabelas unem-se por uma <strong>chave</strong>: uma coluna que identifica cada doente em ambas, como o código <code>id</code>. Com <code>pd.merge()</code> escolhe-se que linhas conservar:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo (<code>how=</code>)</th>
+<th>Conserva</th>
+<th>Quando usá-lo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"inner"</code></td>
+<td>Só os doentes presentes nas <strong>duas</strong> tabelas</td>
+<td>Análise que precisa de dados de ambas as fontes</td>
+</tr>
+<tr>
+<td><code>"left"</code></td>
+<td><strong>Todos</strong> os da tabela esquerda; os que faltam na direita ficam com <code>NaN</code></td>
+<td>Conservar a coorte completa</td>
+</tr>
+<tr>
+<td><code>"outer"</code></td>
+<td>Todos os de <strong>qualquer</strong> das duas</td>
+<td>Rever discrepâncias entre fontes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Depois de cada união, verifica o número de linhas.</strong> Se a chave estiver repetida numa das tabelas, a união multiplica linhas sem avisar.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Frequências</h3><figure><img src="../../figuras/pt/tema_110_e2_2.png" alt="Barras de frequência absoluta e relativa das categorias de IMC da coorte, com a frequência acumulada numa linha." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Frequência</th>
+<th>Definição</th>
+<th>Exemplo com 400 doentes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absoluta (<em>n</em>)</td>
+<td>Número de casos em cada categoria</td>
+<td>74 diabéticos</td>
+</tr>
+<tr>
+<td>Relativa (<em>f</em>)</td>
+<td>Proporção: <em>n</em> / total</td>
+<td>74 / 400 = 0,185</td>
+</tr>
+<tr>
+<td>Percentual</td>
+<td>Relativa × 100</td>
+<td>18,5 %</td>
+</tr>
+<tr>
+<td>Acumulada</td>
+<td>Soma das anteriores em variáveis <strong>ordinais</strong></td>
+<td>Doentes com IMC até «excesso de peso»</td>
+</tr>
+</tbody>
+</table>
+<p>As frequências acumuladas só fazem sentido se as categorias tiverem uma ordem.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 Tabelas de contingência</h3><p class="lema">Tabela de contingência: duas variáveis qualitativas</p><figure><img src="../../figuras/pt/tema_110_contingencia.png" alt="Tabela de contingência: duas variáveis qualitativas" loading="lazy"></figure><ul class='puntos'><li>Cruza duas variáveis e conta os doentes de cada combinação.</li><li>As percentagens por linha respondem a «que proporção de cada centro…?».</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Uma <strong>tabela de contingência</strong> cruza duas variáveis categóricas. As percentagens podem calcular-se sobre o total de cada <strong>linha</strong> ou de cada <strong>coluna</strong>, e respondem a perguntas diferentes:</p>
+<ul>
+<li>Percentagem <strong>por linhas</strong> (linha = tabaco): «Dos fumadores, que percentagem teve um evento?»</li>
+<li>Percentagem <strong>por colunas</strong> (coluna = evento): «Dos que tiveram um evento, que percentagem fumava?»</li>
+</ul>
+<p>Confundi-las é um dos erros mais frequentes ao ler artigos.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Uma coorte tem 400 doentes e a tabela de análises tem 360 deles mais 2 que não estão na coorte. Quantas linhas dá merge(cohorte, analiticas, on=&quot;id&quot;, how=&quot;left&quot;)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: conservam-se todos os da coorte; os 40 sem análises ficam com NaN.">400</button><button type="button" class="op" data-ok="0" data-fb="Isso daria how=&quot;inner&quot;.">360</button><button type="button" class="op" data-ok="0" data-fb="Isso daria how=&quot;outer&quot;.">402</button><button type="button" class="op" data-ok="0" data-fb="Essas são as linhas da tabela de análises.">362</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 110.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.1 Carregar as três fontes</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Carregar as três fontes</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">import pandas as pd
+
+DATOS = &quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/&quot;
+cohorte = pd.read_csv(DATOS + &quot;cohorte_limpia.csv&quot;)
+analiticas = pd.read_csv(DATOS + &quot;analiticas.csv&quot;)
+centros = pd.read_csv(DATOS + &quot;centros.csv&quot;)
+
+print(&quot;Coorte:&quot;, cohorte.shape, &quot;· Análises:&quot;, analiticas.shape, &quot;· Centros:&quot;, centros.shape)
+analiticas.head()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.2 Verificar as chaves antes de unir</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Verificar as chaves antes de unir</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_110_esquema.png" alt="Diagrama de Venn dos id: sem análises, nas duas tabelas e fora da coorte." loading="lazy"></figure><pre class="code"><code class="language-python">print(&quot;id único na coorte?&quot;, cohorte[&quot;id&quot;].is_unique)
+print(&quot;id único nas análises?&quot;, analiticas[&quot;id&quot;].is_unique)
+
+sin_analitica = set(cohorte[&quot;id&quot;]) - set(analiticas[&quot;id&quot;])
+fuera_de_cohorte = set(analiticas[&quot;id&quot;]) - set(cohorte[&quot;id&quot;])
+print(&quot;Doentes da coorte sem análises:&quot;, len(sin_analitica))
+print(&quot;Análises de doentes que não estão na coorte:&quot;, sorted(fuera_de_cohorte))</code></pre><p>Os conjuntos do Python (Tema 20) permitem subtrair listas de identificadores para encontrar as discrepâncias.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.3 Três tipos de união</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Três tipos de união</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">for tipo in [&quot;inner&quot;, &quot;left&quot;, &quot;outer&quot;]:
+    unida = pd.merge(cohorte, analiticas, on=&quot;id&quot;, how=tipo)
+    print(f&quot;{tipo:&gt;5}: {len(unida)} linhas&quot;)</code></pre><ul>
+<li><code>inner</code> conserva só os 360 doentes que estão em ambas as tabelas.</li>
+<li><code>left</code> conserva os 400 da coorte; os 40 sem análises terão <code>NaN</code> na HbA1c.</li>
+<li><code>outer</code> acrescenta ainda as 2 análises órfãs: útil para avisar o laboratório, não para a análise.</li>
+</ul>
+<p>Para o estudo queremos a coorte completa, por isso usamos <code>left</code>. O parâmetro <code>indicator=True</code> acrescenta uma coluna que diz de onde vem cada linha. <code>validate="one_to_one"</code> para a união se a chave estiver repetida.</p><pre class="code"><code class="language-python">datos = pd.merge(cohorte, analiticas, on=&quot;id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;one_to_one&quot;)
+print(datos[&quot;_merge&quot;].value_counts())
+datos = datos.drop(columns=&quot;_merge&quot;)
+
+datos = pd.merge(datos, centros, on=&quot;centro&quot;, how=&quot;left&quot;, validate=&quot;many_to_one&quot;)
+print(&quot;Linhas finais:&quot;, len(datos))
+datos[[&quot;id&quot;, &quot;centro&quot;, &quot;tipo&quot;, &quot;diabetes&quot;, &quot;hba1c_pct&quot;]].head()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.4 Resumir por grupos</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Resumir por grupos</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">datos.groupby(&quot;centro&quot;).agg(
+    pacientes=(&quot;id&quot;, &quot;count&quot;),
+    edad_media=(&quot;edad&quot;, &quot;mean&quot;),
+    pas_media=(&quot;pas_mmHg&quot;, &quot;mean&quot;),
+    eventos=(&quot;evento_cv_5a&quot;, &quot;sum&quot;),
+).round(1)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.5 Tabela de frequências de uma variável</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Tabela de frequências de uma variável</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">n = datos[&quot;diabetes&quot;].value_counts()
+f = datos[&quot;diabetes&quot;].value_counts(normalize=True)
+
+pd.DataFrame({&quot;n&quot;: n, &quot;%&quot;: (f * 100).round(1)})</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.6 De quantitativa a categórica: a HbA1c</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 De quantitativa a categórica: a HbA1c</b>. Antes de executar, escreve o que esperas obter.</p><p><code>pd.cut()</code> agrupa uma variável quantitativa em intervalos. Com <code>right=False</code>, cada intervalo inclui o seu limite inferior e exclui o superior: [7, 8) significa «7 ou mais e menos de 8».</p><pre class="code"><code class="language-python">diabeticos = datos[datos[&quot;diabetes&quot;] == &quot;Sí&quot;].copy()
+
+diabeticos[&quot;control&quot;] = pd.cut(
+    diabeticos[&quot;hba1c_pct&quot;],
+    bins=[0, 7, 8, 20],
+    labels=[&quot;&lt; 7 %&quot;, &quot;7 a 7,9 %&quot;, &quot;≥ 8 %&quot;],
+    right=False,
+)
+
+tabla = diabeticos[&quot;control&quot;].value_counts().sort_index().to_frame(&quot;n&quot;)
+tabla[&quot;%&quot;] = (tabla[&quot;n&quot;] / tabla[&quot;n&quot;].sum() * 100).round(1)
+tabla[&quot;% acumulada&quot;] = tabla[&quot;%&quot;].cumsum().round(1)
+tabla</code></pre><p>As percentagens calculam-se sobre os diabéticos <strong>com HbA1c disponível</strong>. É preciso indicar sempre o denominador:</p><pre class="code"><code class="language-python">print(&quot;Diabéticos:&quot;, len(diabeticos), &quot;· com HbA1c:&quot;, diabeticos[&quot;hba1c_pct&quot;].notna().sum())</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.7 Tabela de contingência</h3><p class="colab-cta">▶ No teu caderno: <b>3.7 Tabela de contingência</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">pd.crosstab(datos[&quot;fumador&quot;], datos[&quot;evento_cv_5a&quot;], margins=True, margins_name=&quot;Total&quot;)</code></pre><p>Percentagens <strong>por linhas</strong>: dos fumadores e dos não fumadores, que percentagem teve um evento cardiovascular em cinco anos.</p><pre class="code"><code class="language-python">(pd.crosstab(datos[&quot;fumador&quot;], datos[&quot;evento_cv_5a&quot;], normalize=&quot;index&quot;) * 100).round(1)</code></pre><p>Percentagens <strong>por colunas</strong>: dos que tiveram um evento e dos que não, que percentagem fumava.</p><pre class="code"><code class="language-python">(pd.crosstab(datos[&quot;fumador&quot;], datos[&quot;evento_cv_5a&quot;], normalize=&quot;columns&quot;) * 100).round(1)</code></pre><p>As duas tabelas estão corretas, mas respondem a perguntas diferentes. Para estudar se o tabaco se associa a mais eventos, a pergunta natural é a primeira. Compara o <strong>risco</strong> de evento entre fumadores e não fumadores. No Tema 230 quantificá-la-emos com o risco relativo.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: unir e contar" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: unir e contar</h2><h3>3.8 A pergunta do caso</h3><p class="colab-cta">▶ No teu caderno: <b>3.8 A pergunta do caso</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">diabeticos[&quot;mal_control&quot;] = diabeticos[&quot;hba1c_pct&quot;] &gt;= 8
+
+resumen = diabeticos.dropna(subset=[&quot;hba1c_pct&quot;]).groupby(&quot;tipo&quot;)[&quot;mal_control&quot;].agg([&quot;sum&quot;, &quot;count&quot;, &quot;mean&quot;])
+resumen.columns = [&quot;mau controlo (n)&quot;, &quot;diabéticos com HbA1c (n)&quot;, &quot;proporção&quot;]
+resumen[&quot;proporção&quot;] = (resumen[&quot;proporção&quot;] * 100).round(1).astype(str) + &quot; %&quot;
+resumen</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: juntar linhas de vários centros</h3><p>Se cada centro enviasse o seu próprio ficheiro com as mesmas colunas, empilhar-se-iam com <code>pd.concat()</code>:</p><pre class="code"><code class="language-python">norte = cohorte[cohorte[&quot;centro&quot;] == &quot;CS Norte&quot;]
+sur = cohorte[cohorte[&quot;centro&quot;] == &quot;CS Sur&quot;]
+apilado = pd.concat([norte, sur], ignore_index=True)
+print(len(norte), &quot;+&quot;, len(sur), &quot;=&quot;, len(apilado))</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: formato largo e formato longo</h3><p>As medições repetidas podem guardar-se em <strong>formato largo</strong> (uma coluna por visita) ou em <strong>formato longo</strong> (uma linha por doente e visita). Muitas análises e gráficos precisam do formato longo; <code>melt()</code> e <code>pivot()</code> convertem entre ambos.</p><pre class="code"><code class="language-python">ancho = pd.DataFrame({&quot;id&quot;: [&quot;CV-0001&quot;, &quot;CV-0002&quot;], &quot;pas_basal&quot;: [148, 136], &quot;pas_6m&quot;: [138, 131], &quot;pas_12m&quot;: [132, 128]})
+largo = ancho.melt(id_vars=&quot;id&quot;, var_name=&quot;visita&quot;, value_name=&quot;pas_mmHg&quot;)
+print(largo)
+print(largo.pivot(index=&quot;id&quot;, columns=&quot;visita&quot;, values=&quot;pas_mmHg&quot;))</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Não verificar o número de linhas depois de uma união.</strong> Uma chave repetida multiplica as linhas; uma chave mal escrita perde-as.</p>
+<p><strong>Usar <code>inner</code> sem dar por isso:</strong> é o valor por defeito de <code>merge()</code>. Elimina sem aviso os doentes sem dados na segunda tabela.</p>
+<p><strong>Chaves com formatos diferentes:</strong> <code>"CV-0001"</code> e <code>"cv-0001"</code>, ou o número 1 e o texto <code>"0001"</code>, não coincidem.</p>
+<p><strong>Não indicar o denominador</strong> de uma percentagem.</p>
+<p><strong>Confundir percentagens por linhas e por colunas.</strong></p>
+<p><strong>Calcular frequências acumuladas em variáveis nominais</strong>, que não têm ordem.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 110 da app Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> prever o número de linhas que dará cada tipo de união entre duas tabelas pequenas.</li>
+<li><strong>Missão clínica (com pistas):</strong> unir a coorte com as análises e construir a tabela de frequências da taxa de filtração glomerular por categorias.</li>
+<li><strong>Missão desafio (com assistente):</strong> construir com o assistente a «Tabela 1» da coorte por sexo. Verificar três dos seus números à mão.</li>
+</ol>
+<p>No fim, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q23-0"><p class="qq">Uma coorte tem 400 doentes e a tabela de análises tem 360 deles mais 2 que não estão na coorte. Quantas linhas dá merge(cohorte, analiticas, on=&quot;id&quot;, how=&quot;left&quot;)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: conservam-se todos os da coorte; os 40 sem análises ficam com NaN.">400</button><button type="button" class="op" data-ok="0" data-fb="Isso daria how=&quot;inner&quot;.">360</button><button type="button" class="op" data-ok="0" data-fb="Isso daria how=&quot;outer&quot;.">402</button><button type="button" class="op" data-ok="0" data-fb="Essas são as linhas da tabela de análises.">362</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">Depois de unir duas tabelas, o resultado tem mais linhas do que ambas. Qual é a causa mais provável?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: cada repetição multiplica linhas. validate=&quot;one_to_one&quot; deteta-o.">A chave está repetida numa das tabelas</button><button type="button" class="op" data-ok="0" data-fb="left nunca dá mais linhas do que a tabela esquerda se a chave for única.">Usou-se how=&quot;left&quot;</button><button type="button" class="op" data-ok="0" data-fb="Os NaN não multiplicam linhas.">Há valores em falta</button><button type="button" class="op" data-ok="0" data-fb="A união funcionou, mas com uma chave não única.">A união falhou</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">Numa tabela de contingência de tabaco (linhas) por evento (colunas), que percentagem responde a «dos fumadores, quantos tiveram um evento»?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o denominador é o total de cada linha, ou seja, de fumadores.">A percentagem por linhas</button><button type="button" class="op" data-ok="0" data-fb="Essa responde a «dos que tiveram um evento, quantos fumavam».">A percentagem por colunas</button><button type="button" class="op" data-ok="0" data-fb="Essa dá a proporção de fumadores com evento entre todos os doentes.">A percentagem sobre o total da tabela</button><button type="button" class="op" data-ok="0" data-fb="A proporção lê-se diretamente da tabela.">Nenhuma: é preciso um teste estatístico</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">Em que variável faz sentido calcular frequências acumuladas?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é ordinal, as suas categorias têm ordem.">Categoria de controlo glicémico (&lt; 7 %, 7 a 7,9 %, ≥ 8 %)</button><button type="button" class="op" data-ok="0" data-fb="É nominal: não tem ordem.">Centro de saúde</button><button type="button" class="op" data-ok="0" data-fb="É nominal: não tem ordem.">Grupo sanguíneo</button><button type="button" class="op" data-ok="0" data-fb="É nominal e dicotómica.">Sexo</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">pd.cut(hba1c, bins=[0, 7, 8, 20], right=False). Em que intervalo fica uma HbA1c de 7,0 %?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: com right=False, cada intervalo inclui o seu limite inferior.">[7, 8)</button><button type="button" class="op" data-ok="0" data-fb="7 não pertence a [0, 7), que exclui o 7.">[0, 7)</button><button type="button" class="op" data-ok="0" data-fb="7 é menor que 8.">[8, 20)</button><button type="button" class="op" data-ok="0" data-fb="Os intervalos cobrem de 0 a 20.">Em nenhum</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>As tabelas unem-se por uma chave; verifica-se a sua unicidade antes e o número de linhas depois.</li>
+<li>O tipo de união depende da pergunta: <code>left</code> para conservar toda a coorte.</li>
+<li><code>groupby</code> resume por grupos; <code>value_counts</code> e <code>crosstab</code> constroem tabelas de frequências e de contingência.</li>
+<li>Toda a percentagem precisa do seu denominador; por linhas e por colunas respondem a perguntas diferentes.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chave</td>
+<td>Coluna que identifica de forma única cada unidade numa tabela</td>
+</tr>
+<tr>
+<td>União (<em>merge</em>)</td>
+<td>Combinação de duas tabelas por uma chave comum</td>
+</tr>
+<tr>
+<td>Frequência absoluta</td>
+<td>Número de casos numa categoria</td>
+</tr>
+<tr>
+<td>Frequência relativa</td>
+<td>Proporção de casos numa categoria</td>
+</tr>
+<tr>
+<td>Frequência acumulada</td>
+<td>Soma das frequências até uma categoria, em variáveis ordinais</td>
+</tr>
+<tr>
+<td>Tabela de contingência</td>
+<td>Tabela que cruza duas variáveis categóricas</td>
+</tr>
+<tr>
+<td>Denominador</td>
+<td>Total sobre o qual se calcula uma proporção</td>
+</tr>
+<tr>
+<td>HbA1c</td>
+<td>Hemoglobina glicada; reflete o controlo glicémico dos últimos meses</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html" target="_blank" rel="noopener">Pandas: unir, combinar e concatenar</a></li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/groupby.html" target="_blank" rel="noopener">Pandas: agrupar dados com groupby</a></li>
+<li>American Diabetes Association. Standards of Care in Diabetes. <em>Diabetes Care</em> (edição anual): objetivos de HbA1c. Edição de 2026 disponível em: <a href="https://diabetesjournals.org/care/issue/49/Supplement_1" target="_blank" rel="noopener">Diabetes Care, suplemento 1</a>.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_blank" rel="noopener">Caderno do Tema 110 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-110" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=110">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_100.html">← Tema 100</a><a class="btn ghost" href="tema_120.html">→ Tema 120</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 210. Fundamentals of hypothesis testing: statistical significance, errors and power · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 210. Fundamentals of hypothesis testing: statistical significance, errors and power</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 210</span>Fundamentals of hypothesis testing: statistical significance, errors and power</h1>
+<p class="mod">Module 5. Generalising conclusions</p>
+<p class="ev"><b>Assessment:</b> the Module 5 exam is done <strong>with Colab</strong>. Practise running and interpreting each analysis.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_210_Contraste_de_hipotesis_significacion_errores_y_potencia.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-210" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>State the null and alternative hypotheses of a clinical question.</li>
+<li>Define and correctly interpret the <strong>p-value</strong>.</li>
+<li>Distinguish type I and type II errors, and define the <strong>power</strong> of a study.</li>
+<li>Relate a hypothesis test to the corresponding confidence interval.</li>
+<li>Distinguish statistical significance from clinical relevance.</li>
+<li>Calculate the sample size needed to reach a given power, and recognise the risk of multiple comparisons.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: testing by simulation and with formulas <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_210.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_210.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">A 5 mmHg difference, p = 0.03: what does it mean?</p><figure><img src="../../figuras/en/tema_210_permutacion.png" alt="A 5 mmHg difference, p = 0.03: what does it mean?" loading="lazy"></figure><ul class='puntos'><li>If the drug did nothing, how often would chance give a difference this large or larger?</li><li>That frequency is the <b>p-value</b>. It is not the probability that the drug does not work.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A pharmaceutical company presents a new antihypertensive. In a trial with 40 patients per group, systolic pressure fell on average by <strong>8 mmHg</strong> with the drug and <strong>3 mmHg</strong> with placebo. The paper's abstract concludes: «statistically significant difference, <em>p</em> = 0.03».</p>
+<p>Three questions a doctor should know how to ask:</p>
+<ol>
+<li>What exactly does <em>p</em> = 0.03 mean? (Hint: it is <strong>not</strong> the probability that the drug does not work.)</li>
+<li>Is a difference of 5 mmHg clinically relevant? How precisely has it been estimated?</li>
+<li>If the trial had given <em>p</em> = 0.20, would it prove that the drug is useless?</li>
+</ol>
+<p><strong>Hypothesis testing</strong> is the method used by almost all clinical trials to decide whether an observed difference can be attributed to chance. It is also the most misinterpreted statistical concept in the medical literature.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The hypotheses</h3><figure><img src="../../figuras/en/tema_210_esquema.png" alt="Testing flow: state H₀ and H₁, assume H₀, calculate p, compare with α and decide." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>What it states</th>
+<th>In the case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Null</strong> ($H_0$)</td>
+<td>There is no effect or difference: what is observed is due to chance</td>
+<td>The mean reduction in SBP is the same with drug and with placebo</td>
+</tr>
+<tr>
+<td><strong>Alternative</strong> ($H_1$)</td>
+<td>There is an effect or a difference</td>
+<td>The mean reductions are different</td>
+</tr>
+</tbody>
+</table>
+<p>The test assumes that $H_0$ is true and measures how <strong>compatible</strong> the data are with it. If they are hardly compatible, $H_0$ is rejected.</p>
+<p>The test is <strong>two-sided</strong> if $H_1$ allows differences in either direction, and <strong>one-sided</strong> if only in one. In Medicine two-sided tests are almost always used.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 The p-value</h3><figure><img src="../../figuras/en/tema_210_e2_2.png" alt="Distribution of the statistic if H₀ is true, with both tails beyond the observed value shaded: their sum is the p-value." loading="lazy"></figure><p>The <strong>p-value</strong> is the probability of obtaining a result <strong>as extreme as or more extreme than</strong> the one observed <strong>if the null hypothesis were true</strong>.</p>
+<ul>
+<li>Small <em>p</em>: the data would be rare if $H_0$ were true; there is evidence against $H_0$.</li>
+<li>Large <em>p</em>: the data are compatible with $H_0$; it does <strong>not</strong> prove that $H_0$ is true.</li>
+</ul>
+<p>By convention, a <strong>significance level</strong> α = 0.05 is set: if <em>p</em> &lt; α, the result is said to be «statistically significant». The threshold is arbitrary; <em>p</em> = 0.049 and <em>p</em> = 0.051 provide practically the same evidence.</p>
+<p><strong>What the p-value is NOT:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Wrong statement</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«It is the probability that $H_0$ is true»</td>
+<td>It is calculated <strong>assuming</strong> that $H_0$ is true</td>
+</tr>
+<tr>
+<td>«1 − <em>p</em> is the probability that the drug works»</td>
+<td>The same error the other way round</td>
+</tr>
+<tr>
+<td>«A small <em>p</em> indicates a large effect»</td>
+<td>With large samples, tiny effects give very small <em>p</em></td>
+</tr>
+<tr>
+<td>«<em>p</em> &gt; 0.05 proves there is no effect»</td>
+<td>Power may be lacking: absence of evidence is not evidence of absence</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Errors and power</h3><p class="lema">Two possible errors and power</p><figure><img src="../../figuras/en/tema_210_errores.png" alt="Two possible errors and power" loading="lazy"></figure><ul class='puntos'><li>α: rejecting H₀ when it is true (false positive). β: failing to detect a real effect (false negative).</li><li>Power = 1 − β: the probability of detecting the effect. It increases with n and with the effect size.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>
+<thead>
+<tr>
+<th></th>
+<th>$H_0$ is true (no effect)</th>
+<th>$H_0$ is false (there is an effect)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>$H_0$ is rejected</strong></td>
+<td><strong>Type I error</strong> (false positive), probability α</td>
+<td>Correct decision, probability 1 − β = <strong>power</strong></td>
+</tr>
+<tr>
+<td><strong>$H_0$ is not rejected</strong></td>
+<td>Correct decision</td>
+<td><strong>Type II error</strong> (false negative), probability β</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Power</strong> is the probability of detecting an effect that really exists. Clinical trials are usually designed with 80 % or 90 % power. It increases with:</p>
+<ul>
+<li>A larger sample size.</li>
+<li>A larger true effect.</li>
+<li>Less variability.</li>
+<li>A larger α (at the cost of more false positives).</li>
+</ul></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.4 Test and confidence interval</h3><p class="lema">The confidence interval says more than the p-value</p><figure><img src="../../figuras/en/tema_210_ic_p.png" alt="The confidence interval says more than the p-value" loading="lazy"></figure><ul class='puntos'><li>If the 95 % CI of the difference does not contain 0, p < 0.05; if it does, p > 0.05.</li><li>But only the CI says whether the effect could be clinically relevant or trivial.</li></ul><p class="pregunta"><b>Question for the class:</b> Which of these four studies would change your practice?</p></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A two-sided test with α = 0.05 and the 95 % CI give the same information about the null value: <strong>if the 95 % CI of a difference does not contain 0, <em>p</em> &lt; 0.05</strong>, and vice versa. But the CI also says <strong>how large</strong> the effect could be. That is why reporting guidelines ask for the interval always to be given, not just the p-value.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">A trial obtains p = 0.03. What does it mean?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: that is the definition of the p-value.">That, if there were no real difference, a result this extreme would occur in 3 % of studies</button><button type="button" class="op" data-ok="0" data-fb="The p-value is calculated assuming H₀ is true; it does not give the probability of H₀.">That there is a 3 % probability that the drug does not work</button><button type="button" class="op" data-ok="0" data-fb="It is the same error the other way round.">That there is a 97 % probability that the drug works</button><button type="button" class="op" data-ok="0" data-fb="The p-value does not measure the size of the effect.">That the effect of the drug is large</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 210 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_210_Contraste_de_hipotesis_significacion_errores_y_potencia.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.1 The trial data</h3><p class="colab-cta">▶ In your notebook: <b>3.1 The trial data</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import numpy as np
+from scipy import stats
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=197)
+farmaco = rng.normal(8, 10, 40).round(1)     # reduction in SBP (mmHg)
+placebo = rng.normal(3, 10, 40).round(1)
+
+diferencia_observada = farmaco.mean() - placebo.mean()
+print(f&quot;Mean reduction: drug {farmaco.mean():.1f} mmHg · placebo {placebo.mean():.1f} mmHg&quot;)
+print(f&quot;Observed difference: {diferencia_observada:.1f} mmHg&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.2 The p-value by simulation: the permutation test</h3><p class="colab-cta">▶ In your notebook: <b>3.2 The p-value by simulation: the permutation test</b>. Before running, write down what you expect to get.</p><p>If $H_0$ were true, the «drug» or «placebo» label would be irrelevant: each patient would have had the same reduction with either. We can <strong>shuffle the labels</strong> many times and see what differences chance alone produces. The p-value is the proportion of shuffles with a difference as large as or larger than the observed one.</p><pre class="code"><code class="language-python">todos = np.concatenate([farmaco, placebo])
+diferencias_azar = []
+for _ in range(10_000):
+    barajado = rng.permutation(todos)
+    diferencias_azar.append(barajado[:40].mean() - barajado[40:].mean())
+diferencias_azar = np.array(diferencias_azar)
+
+p_permutacion = (np.abs(diferencias_azar) &gt;= abs(diferencia_observada)).mean()
+
+plt.figure(figsize=(7, 4))
+plt.hist(diferencias_azar, bins=60, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+plt.axvline(diferencia_observada, color=&quot;firebrick&quot;, label=f&quot;Observed: {diferencia_observada:.1f} mmHg&quot;)
+plt.axvline(-diferencia_observada, color=&quot;firebrick&quot;, linestyle=&quot;--&quot;)
+plt.xlabel(&quot;Difference in means if H₀ were true (mmHg)&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(f&quot;Distribution under H₀ · p-value ≈ {p_permutacion:.3f}&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.3 The same test with the formula: the t-test</h3><p class="colab-cta">▶ In your notebook: <b>3.3 The same test with the formula: the t-test</b>. Before running, write down what you expect to get.</p><p>Student's <em>t</em>-test for two independent samples (Topic 250) reaches the same result without simulating. We also calculate the 95 % CI of the difference.</p><pre class="code"><code class="language-python">resultado = stats.ttest_ind(farmaco, placebo)
+ic = resultado.confidence_interval(confidence_level=0.95)
+
+print(f&quot;t-test: t = {resultado.statistic:.2f}, p = {resultado.pvalue:.3f}&quot;)
+print(f&quot;Permutation p-value: {p_permutacion:.3f}&quot;)
+print(f&quot;Difference: {diferencia_observada:.1f} mmHg (95 % CI: {ic.low:.1f} to {ic.high:.1f})&quot;)</code></pre><p><strong>Full interpretation:</strong> the drug reduced SBP by an average of about 5 mmHg more than placebo. If there were really no difference, a difference this large would occur in only a few trials out of every hundred. The 95 % CI indicates that the true effect could lie between just above 0 and about 10 mmHg. It is compatible with a clinically small effect and with a relevant one.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.4 If H₀ is true, 5 % of studies come out «significant»</h3><p class="colab-cta">▶ In your notebook: <b>3.4 If H₀ is true, 5 % of studies come out «significant»</b>. Before running, write down what you expect to get.</p><p>We simulate 10,000 trials of a drug that <strong>does nothing</strong>: both groups come from the same population.</p><pre class="code"><code class="language-python">valores_p = np.array([stats.ttest_ind(rng.normal(3, 10, 40), rng.normal(3, 10, 40)).pvalue
+                      for _ in range(10_000)])
+
+print(f&quot;Trials with p &lt; 0.05: {(valores_p &lt; 0.05).mean():.1%}&quot;)
+
+plt.figure(figsize=(7, 3.5))
+plt.hist(valores_p, bins=20, color=&quot;lightsteelblue&quot;, edgecolor=&quot;white&quot;)
+plt.axvline(0.05, color=&quot;firebrick&quot;, linestyle=&quot;--&quot;, label=&quot;α = 0.05&quot;)
+plt.xlabel(&quot;p-value&quot;)
+plt.ylabel(&quot;Number of trials&quot;)
+plt.title(&quot;Under H₀, p-values are spread uniformly&quot;)
+plt.legend()
+plt.show()</code></pre><p>This is the <strong>type I error</strong>: with α = 0.05, one in every 20 trials of a useless drug will come out significant. If only those are published (<strong>publication bias</strong>), the literature overestimates efficacy.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.5 Power</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Power</b>. Before running, write down what you expect to get.</p><p>Now the drug <strong>does</strong> reduce SBP by 5 mmHg more than placebo. What proportion of trials detects it, depending on the number of patients per group?</p><pre class="code"><code class="language-python">tamanos = [10, 20, 40, 64, 100, 150]
+potencias = []
+for n in tamanos:
+    p = np.array([stats.ttest_ind(rng.normal(8, 10, n), rng.normal(3, 10, n)).pvalue for _ in range(2000)])
+    potencias.append((p &lt; 0.05).mean())
+    print(f&quot;n = {n:&gt;3} per group: power ≈ {potencias[-1]:.0%}&quot;)
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, potencias, marker=&quot;o&quot;)
+plt.axhline(0.8, color=&quot;gray&quot;, linestyle=&quot;--&quot;, label=&quot;80 % power&quot;)
+plt.xlabel(&quot;Patients per group&quot;)
+plt.ylabel(&quot;Power&quot;)
+plt.ylim(0, 1)
+plt.title(&quot;Power to detect a difference of 5 mmHg (σ = 10)&quot;)
+plt.legend()
+plt.show()</code></pre><p>With 40 patients per group, power is about 60 %: <strong>four out of ten trials like the one in the case would not have detected a real effect</strong>. A non-significant result in a study with little power allows no conclusion at all.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.6 Sample size for a given power</h3><p class="colab-cta">▶ In your notebook: <b>3.6 Sample size for a given power</b>. Before running, write down what you expect to get.</p><p>The <code>statsmodels</code> library calculates the sample size from the standardised <strong>effect size</strong> (Cohen's <em>d</em> = difference / σ), α and the desired power.</p><pre class="code"><code class="language-python">from statsmodels.stats.power import TTestIndPower
+
+analisis = TTestIndPower()
+d = 5 / 10
+for potencia in [0.8, 0.9]:
+    n = analisis.solve_power(effect_size=d, alpha=0.05, power=potencia)
+    print(f&quot;Power {potencia:.0%}: {np.ceil(n):.0f} patients per group&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: testing by simulation and with formulas" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: testing by simulation and with formulas</h2><h3>3.7 Statistical significance is not clinical relevance</h3><p class="colab-cta">▶ In your notebook: <b>3.7 Statistical significance is not clinical relevance</b>. Before running, write down what you expect to get.</p><p>With a huge sample, a trivial difference turns out «highly significant»:</p><pre class="code"><code class="language-python">grande_a = rng.normal(130.0, 15, 20_000)
+grande_b = rng.normal(130.8, 15, 20_000)
+r = stats.ttest_ind(grande_a, grande_b)
+ic = r.confidence_interval()
+print(f&quot;Difference: {grande_b.mean() - grande_a.mean():.2f} mmHg · p = {r.pvalue:.2e}&quot;)
+print(f&quot;95 % CI of the difference: {-ic.high:.2f} to {-ic.low:.2f} mmHg&quot;)</code></pre><p>A difference of less than 1 mmHg is statistically significant, but <strong>clinically irrelevant</strong>. The clinical question is not «is <em>p</em> &lt; 0.05?», but «is the effect large enough to matter to the patient, and how precisely do we know it?».</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: multiple comparisons</h3><p>Suppose a study compares 20 variables between two groups with no real difference. The probability of finding <strong>at least one</strong> with <em>p</em> &lt; 0.05 is $1 - 0.95^{20} \approx 0.64$ (Topics 140 and 180). Searching until something significant turns up is called <em>p-hacking</em>. We will see it in Topic 260, together with the corrections.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Interpreting <em>p</em> as the probability that $H_0$ is true.</strong></p>
+<p><strong>Concluding «there are no differences» from <em>p</em> &gt; 0.05</strong> without assessing power or the confidence interval.</p>
+<p><strong>Confusing statistical significance with clinical importance.</strong></p>
+<p><strong>Giving only the p-value</strong>, without the estimate of the effect and its interval.</p>
+<p><strong>Deciding the hypothesis or the type of test after seeing the data.</strong></p>
+<p><strong>Treating 0.05 as a magic boundary:</strong> <em>p</em> = 0.049 and <em>p</em> = 0.051 are practically the same evidence.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 210 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> identify correct and incorrect interpretations of the p-value in sentences taken from papers.</li>
+<li><strong>Clinical mission (with hints):</strong> calculate the p-value of a difference in HbA1c between two regimens, by permutation and with the <em>t</em>-test. Interpret its CI.</li>
+<li><strong>Challenge mission (with assistant):</strong> calculate the sample size of a trial with the assistant and check it by simulating power. Write the justification for the ethics committee.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q22-0"><p class="qq">A trial obtains p = 0.03. What does it mean?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: that is the definition of the p-value.">That, if there were no real difference, a result this extreme would occur in 3 % of studies</button><button type="button" class="op" data-ok="0" data-fb="The p-value is calculated assuming H₀ is true; it does not give the probability of H₀.">That there is a 3 % probability that the drug does not work</button><button type="button" class="op" data-ok="0" data-fb="It is the same error the other way round.">That there is a 97 % probability that the drug works</button><button type="button" class="op" data-ok="0" data-fb="The p-value does not measure the size of the effect.">That the effect of the drug is large</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-1"><p class="qq">A trial with 30 patients per group finds no significant differences (p = 0.25). What can be concluded?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: absence of evidence is not evidence of absence.">That there is not enough evidence; the study may lack the power to detect the effect</button><button type="button" class="op" data-ok="0" data-fb="A small study may fail to detect a real effect.">That the drug is not effective</button><button type="button" class="op" data-ok="0" data-fb="Proving equivalence requires a different design.">That the two treatments are equivalent</button><button type="button" class="op" data-ok="0" data-fb="That is not the interpretation of the p-value.">That there is a 25 % probability that they are the same</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-2"><p class="qq">What is the power of a study?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 1 − β.">The probability of detecting an effect that really exists</button><button type="button" class="op" data-ok="0" data-fb="That is α, the type I error.">The probability of a false positive</button><button type="button" class="op" data-ok="0" data-fb="Power is a probability, not an effect.">The size of the observed effect</button><button type="button" class="op" data-ok="0" data-fb="Power is calculated assuming that H₁ is true.">The probability that H₀ is true</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-3"><p class="qq">The difference in SBP between two treatments is 6 mmHg (95 % CI: −1 to 13). What can you say about the two-sided p-value?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: a 95 % CI that includes the null value is equivalent to p &gt; 0.05.">It is greater than 0.05, because the interval contains 0</button><button type="button" class="op" data-ok="0" data-fb="For that, the CI should not contain 0.">It is less than 0.05</button><button type="button" class="op" data-ok="0" data-fb="That would happen if one end of the CI were exactly at 0.">It is exactly 0.05</button><button type="button" class="op" data-ok="0" data-fb="The relationship between CI and test makes it possible.">Nothing can be known</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q22-4"><p class="qq">10 variables are compared between two groups that do not really differ. What is the probability of at least one result with p &lt; 0.05?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 1 − 0.95¹⁰ ≈ 0.40.">About 40 %</button><button type="button" class="op" data-ok="0" data-fb="That is the risk of each comparison separately.">5 %</button><button type="button" class="op" data-ok="0" data-fb="It would be 10 × 0.05, but probabilities do not add up like that.">50 %</button><button type="button" class="op" data-ok="0" data-fb="The risk increases with the number of comparisons.">0.5 %</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>The test measures the compatibility of the data with $H_0$; the p-value is <strong>not</strong> the probability that $H_0$ is true.</li>
+<li><em>p</em> &gt; 0.05 does not prove the absence of an effect, especially if power is low.</li>
+<li>α is the risk of a false positive; β, that of a false negative; 1 − β is the power.</li>
+<li>The confidence interval gives the same decision as the test and, in addition, the size of the effect.</li>
+<li>Statistical significance is not clinical relevance.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Null hypothesis ($H_0$)</td>
+<td>Statement that there is no effect or difference</td>
+</tr>
+<tr>
+<td>Alternative hypothesis ($H_1$)</td>
+<td>Statement that there is an effect or difference</td>
+</tr>
+<tr>
+<td>p-value</td>
+<td>Probability of a result as extreme as or more extreme than the one observed if $H_0$ were true</td>
+</tr>
+<tr>
+<td>Significance level (α)</td>
+<td>Threshold of <em>p</em> below which $H_0$ is rejected</td>
+</tr>
+<tr>
+<td>Type I error</td>
+<td>Rejecting $H_0$ when it is true (false positive)</td>
+</tr>
+<tr>
+<td>Type II error</td>
+<td>Not rejecting $H_0$ when it is false (false negative)</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Probability of rejecting $H_0$ when it is false</td>
+</tr>
+<tr>
+<td>Effect size</td>
+<td>Magnitude of the difference, often standardised (Cohen's <em>d</em>)</td>
+</tr>
+<tr>
+<td>Permutation test</td>
+<td>Test that obtains the distribution under $H_0$ by shuffling the group labels</td>
+</tr>
+<tr>
+<td><em>p-hacking</em></td>
+<td>Running more and more analyses until a significant result is obtained</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li>Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. <em>Am Stat</em>. 2016;70(2):129-133. doi:<a href="https://doi.org/10.1080/00031305.2016.1154108" target="_blank" rel="noopener">10.1080/00031305.2016.1154108</a></li>
+<li>Altman DG, Bland JM. Absence of evidence is not evidence of absence. <em>BMJ</em>. 1995;311(7003):485. doi:<a href="https://doi.org/10.1136/bmj.311.7003.485" target="_blank" rel="noopener">10.1136/bmj.311.7003.485</a></li>
+<li>Greenland S, <em>et al.</em> Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. <em>Eur J Epidemiol</em>. 2016;31(4):337-350. doi:<a href="https://doi.org/10.1007/s10654-016-0149-3" target="_blank" rel="noopener">10.1007/s10654-016-0149-3</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_210_Contraste_de_hipotesis_significacion_errores_y_potencia.ipynb" target="_blank" rel="noopener">Topic 210 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-210" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=210">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_200.html">← Topic 200</a><a class="btn ghost" href="tema_220.html">→ Topic 220</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

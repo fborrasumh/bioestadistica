@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 20. Representação de dados clínicos em Python: tipos numéricos, cadeias de texto e estruturas de dados · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 20. Representação de dados clínicos em Python: tipos numéricos, cadeias de texto e estruturas de dados</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 20</span>Representação de dados clínicos em Python: tipos numéricos, cadeias de texto e estruturas de dados</h1>
+<p class="mod">Módulo 1. Descobrindo o Python</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_020_Representacion_de_datos_clinicos_en_Python.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-20" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Distinguir os tipos de dados básicos do Python: inteiros, decimais, texto, lógicos e valor nulo.</li>
+<li>Relacionar cada tipo de dado do Python com o tipo de variável clínica que representa.</li>
+<li>Converter dados de um tipo para outro, em particular texto que contém números.</li>
+<li>Manipular cadeias de texto clínico: limpar, normalizar e extrair partes.</li>
+<li>Guardar séries de medições em <strong>listas</strong> e a ficha de um doente num <strong>dicionário</strong>.</li>
+<li>Reconhecer os erros mais frequentes ao misturar tipos de dados.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: tipos e estruturas em Python <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_020.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_020.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Cada dado tem o seu tipo</p><figure><img src="../../figuras/pt/tema_020_caso.png" alt="Cada dado tem o seu tipo" loading="lazy"></figure><ul class='puntos'><li>O que para nós é «o peso», para o Python pode ser um número ou um texto.</li><li>Antes de calcular é preciso dar a cada dado o seu tipo: número, texto, lista… ou <b>ausente</b>.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Um interno exporta do processo clínico eletrónico os dados de um doente internado em Medicina Interna (doente sintético). A exportação está em espanhol, porque vem de um hospital espanhol:</p>
+<pre><code>Paciente: P-0457 | Edad: 72 | Sexo: varón | Diabetes: sí
+Glucemias capilares (mg/dL): 182, 165, 210, 148, 139
+Diagnóstico: &quot;  Insuficiencia cardiaca DESCOMPENSADA &quot;
+Peso al ingreso: &quot;81,5&quot;
+Fracción de eyección: (no registrada)
+</code></pre>
+<p>(Código do doente, idade 72, sexo masculino, diabetes sim; glicemias capilares; diagnóstico «insuficiência cardíaca descompensada»; peso à entrada; fração de ejeção não registada.)</p>
+<p>Para um computador, cada um destes dados é de natureza diferente. A idade é um número inteiro. O peso aparece como <strong>texto</strong> com vírgula decimal. O diagnóstico tem espaços a mais e maiúsculas irregulares. As glicemias são uma <strong>série</strong> de valores. A fração de ejeção <strong>falta</strong>.</p>
+<p>Antes de calcular o que quer que seja é preciso <strong>representar cada dado com o tipo adequado</strong>. Se não forem preparados, a média das glicemias, a comparação de diagnósticos ou o IMC darão erros. Ou, pior, darão resultados falsos sem aviso.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Tipos de dados básicos</h3><figure><img src="../../figuras/pt/tema_020_e2_1.png" alt="Os cinco tipos de dado (int, float, str, bool, None) com um exemplo clínico de cada um; o dado ausente não é um zero." loading="lazy"></figure><table>
+<thead>
+<tr>
+<th>Tipo em Python</th>
+<th>Nome</th>
+<th>Exemplo</th>
+<th>Variável clínica que costuma representar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>Inteiro</td>
+<td><code>72</code></td>
+<td>Quantitativa discreta: idade em anos, número de internamentos</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Decimal (vírgula flutuante)</td>
+<td><code>81.5</code></td>
+<td>Quantitativa contínua: peso, glicemia, creatinina</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>Cadeia de texto</td>
+<td><code>"varón"</code></td>
+<td>Qualitativa: sexo, diagnóstico, serviço</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>Lógico</td>
+<td><code>True</code>, <code>False</code></td>
+<td>Dicotómica: diabetes sim/não, óbito sim/não</td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td>Valor nulo</td>
+<td><code>None</code></td>
+<td>Dado <strong>ausente</strong>: não medido ou não registado</td>
+</tr>
+</tbody>
+</table>
+<p>A função <code>type()</code> indica o tipo de qualquer valor.</p>
+<p><strong>O dado ausente não é um zero.</strong> Uma fração de ejeção não registada não é uma fração de ejeção de 0 %. Confundi-los é um dos erros mais graves ao analisar dados clínicos; por isso o Python tem um valor específico, <code>None</code>.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Estruturas de dados</h3><p class="lema">Quatro formas de agrupar dados</p><figure><img src="../../figuras/pt/tema_020_estructuras.png" alt="Quatro formas de agrupar dados" loading="lazy"></figure><ul class='puntos'><li><b>Lista</b>: série ordenada que muda (glicemias). <b>Tuplo</b>: valores fixos que vão juntos (PAS/PAD).</li><li><b>Dicionário</b>: ficha com campos (idade, sexo…). <b>Conjunto</b>: valores únicos (diagnósticos).</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><table>
+<thead>
+<tr>
+<th>Estrutura</th>
+<th>Sintaxe</th>
+<th>Para que serve</th>
+<th>Exemplo clínico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista</td>
+<td><code>[182, 165, 210]</code></td>
+<td>Série ordenada de valores, modificável</td>
+<td>Glicemias de um internamento</td>
+</tr>
+<tr>
+<td>Tuplo</td>
+<td><code>(148, 92)</code></td>
+<td>Grupo fixo de valores que vão juntos</td>
+<td>Pressão arterial sistólica e diastólica</td>
+</tr>
+<tr>
+<td>Dicionário</td>
+<td><code>{"edad": 72, "sexo": "varón"}</code></td>
+<td>Pares <strong>chave → valor</strong></td>
+<td>Ficha de um doente</td>
+</tr>
+<tr>
+<td>Conjunto</td>
+<td><code>{"HTA", "DM2"}</code></td>
+<td>Elementos únicos, sem ordem</td>
+<td>Diagnósticos diferentes de um serviço</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Os índices começam em 0.</strong> Numa lista, o primeiro elemento é o <code>[0]</code>, o segundo o <code>[1]</code> e o último o <code>[-1]</code>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Que tipo de dado do Python é o mais adequado para registar se um doente é fumador?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é uma variável dicotómica, com dois valores possíveis.">bool</button><button type="button" class="op" data-ok="0" data-fb="float representa quantidades contínuas, não categorias.">float</button><button type="button" class="op" data-ok="0" data-fb="Uma lista guarda vários valores; aqui só há um.">list</button><button type="button" class="op" data-ok="0" data-fb="None representa um dado ausente, não uma resposta sim/não.">None</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 20.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_020_Representacion_de_datos_clinicos_en_Python.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.1 Números e tipos</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Números e tipos</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">edad_anios = 72
+glucemia_mg_dl = 182.0
+diabetes = True
+fraccion_eyeccion = None
+
+print(type(edad_anios), type(glucemia_mg_dl), type(diabetes), type(fraccion_eyeccion))</code></pre><p>Operações aritméticas básicas: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (divisão com decimais), <code>//</code> (divisão inteira), <code>%</code> (resto) e <code>**</code> (potência).</p><pre class="code"><code class="language-python">dias_ingreso = 17
+print(&quot;Semanas completas:&quot;, dias_ingreso // 7)
+print(&quot;Dias que sobram:&quot;, dias_ingreso % 7)
+print(&quot;Internamento em semanas:&quot;, round(dias_ingreso / 7, 1))</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.2 Converter texto em números</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Converter texto em números</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_020_esquema.png" alt="Fluxo: &amp;quot;81,5&amp;quot; passa a &amp;quot;81.5&amp;quot; com replace e a 81.5 com float. int(81.9) dá 81; round(81.9) dá 82." loading="lazy"></figure><p>Os dados exportados chegam muitas vezes como <strong>texto</strong>. O peso <code>"81,5"</code> não serve para calcular até ser convertido. Primeiro troca a vírgula por um ponto; depois converte-o em <code>float</code>.</p><pre class="code"><code class="language-python">peso_texto = &quot;81,5&quot;
+peso_kg = float(peso_texto.replace(&quot;,&quot;, &quot;.&quot;))
+print(peso_kg, type(peso_kg))</code></pre><p>As funções <code>int()</code>, <code>float()</code> e <code>str()</code> convertem entre tipos. <code>int()</code> <strong>trunca</strong> (tira as casas decimais); para arredondar usa-se <code>round()</code>.</p><pre class="code"><code class="language-python">print(int(81.9), round(81.9))
+print(&quot;Peso: &quot; + str(peso_kg) + &quot; kg&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.3 Cadeias de texto clínico</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Cadeias de texto clínico</b>. Antes de executar, escreve o que esperas obter.</p><p>As cadeias têm <strong>métodos</strong>, funções que se aplicam com um ponto a seguir ao texto. Os mais úteis para limpar texto clínico:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.strip()</code></td>
+<td>Tira os espaços do início e do fim</td>
+</tr>
+<tr>
+<td><code>.lower()</code> / <code>.upper()</code></td>
+<td>Passa a minúsculas / maiúsculas</td>
+</tr>
+<tr>
+<td><code>.capitalize()</code></td>
+<td>Primeira letra em maiúscula e o resto em minúscula</td>
+</tr>
+<tr>
+<td><code>.replace(a, b)</code></td>
+<td>Substitui <code>a</code> por <code>b</code></td>
+</tr>
+<tr>
+<td><code>.split(separador)</code></td>
+<td>Divide o texto numa lista</td>
+</tr>
+<tr>
+<td><code>.startswith(x)</code></td>
+<td>Verifica se começa por <code>x</code></td>
+</tr>
+</tbody>
+</table><pre class="code"><code class="language-python">diagnostico = &quot;  Insuficiencia cardiaca DESCOMPENSADA &quot;   # «insuficiência cardíaca descompensada»
+diagnostico_limpio = diagnostico.strip().capitalize()
+print(f&quot;[{diagnostico}]&quot;)
+print(f&quot;[{diagnostico_limpio}]&quot;)</code></pre><p>Normalizar o texto é imprescindível para contar casos: para o Python, <code>"Insuficiencia cardiaca"</code> e <code>"insuficiencia cardiaca "</code> são textos <strong>diferentes</strong>.</p><pre class="code"><code class="language-python">print(&quot;Insuficiencia cardiaca&quot; == &quot;insuficiencia cardiaca &quot;)
+print(&quot;Insuficiencia cardiaca&quot;.lower() == &quot;insuficiencia cardiaca &quot;.strip().lower())</code></pre><p>Os caracteres de uma cadeia também se numeram a partir de 0, e podem extrair-se <strong>fatias</strong> com <code>[início:fim]</code> (o fim não se inclui).</p><pre class="code"><code class="language-python">codigo = &quot;P-0457&quot;
+print(&quot;Prefixo:&quot;, codigo[0])
+print(&quot;Número:&quot;, codigo[2:])
+print(&quot;Comprimento:&quot;, len(codigo))</code></pre><pre class="code"><code class="language-python">linea = &quot;Paciente: P-0457 | Edad: 72 | Sexo: varón | Diabetes: sí&quot;
+campos = linea.split(&quot; | &quot;)
+print(campos)
+print(&quot;Idade como texto:&quot;, campos[1].split(&quot;: &quot;)[1])</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.4 Listas: séries de medições</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Listas: séries de medições</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">glucemias_mg_dl = [182, 165, 210, 148, 139]
+
+print(&quot;Primeira:&quot;, glucemias_mg_dl[0])
+print(&quot;Última:&quot;, glucemias_mg_dl[-1])
+print(&quot;Número de medições:&quot;, len(glucemias_mg_dl))
+print(&quot;Máxima:&quot;, max(glucemias_mg_dl), &quot;· Mínima:&quot;, min(glucemias_mg_dl))
+print(f&quot;Média: {sum(glucemias_mg_dl) / len(glucemias_mg_dl):.1f} mg/dL&quot;)</code></pre><p>As listas podem ser ampliadas com <code>.append()</code>, ordenadas com <code>sorted()</code> e recortadas com fatias.</p><pre class="code"><code class="language-python">glucemias_mg_dl.append(126)        # nova glicemia do dia seguinte
+print(&quot;Série atualizada:&quot;, glucemias_mg_dl)
+print(&quot;Ordenada:&quot;, sorted(glucemias_mg_dl))
+print(&quot;Primeiras três:&quot;, glucemias_mg_dl[:3])</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.5 Tuplos: valores que vão juntos</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Tuplos: valores que vão juntos</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">presion_arterial = (148, 92)       # (sistólica, diastólica)
+pas, pad = presion_arterial        # desempacotamento
+print(f&quot;PAS {pas} mmHg · PAD {pad} mmHg&quot;)</code></pre><p>Um tuplo não pode ser modificado. É útil para dados que não devem mudar por engano, como uma medição já registada.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.6 Dicionários: a ficha do doente</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 Dicionários: a ficha do doente</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">paciente = {
+    &quot;codigo&quot;: &quot;P-0457&quot;,
+    &quot;edad&quot;: 72,
+    &quot;sexo&quot;: &quot;varón&quot;,
+    &quot;diabetes&quot;: True,
+    &quot;peso_kg&quot;: 81.5,
+    &quot;glucemias_mg_dl&quot;: [182, 165, 210, 148, 139],
+    &quot;fraccion_eyeccion&quot;: None,
+}
+
+print(&quot;Idade:&quot;, paciente[&quot;edad&quot;])
+print(&quot;Glicemia máxima:&quot;, max(paciente[&quot;glucemias_mg_dl&quot;]))
+print(&quot;Tem registada a fração de ejeção?&quot;, paciente[&quot;fraccion_eyeccion&quot;] is not None)</code></pre><p>Acrescentam-se ou modificam-se dados atribuindo um valor a uma chave. O método <code>.get()</code> devolve um valor por defeito se a chave não existir, em vez de dar erro.</p><pre class="code"><code class="language-python">paciente[&quot;fraccion_eyeccion&quot;] = 35       # o ecocardiograma já está relatado
+paciente[&quot;servicio&quot;] = &quot;Medicina Interna&quot;
+
+print(paciente[&quot;fraccion_eyeccion&quot;])
+print(paciente.get(&quot;alergias&quot;, &quot;não registado&quot;))
+print(list(paciente.keys()))</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: tipos e estruturas em Python" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: tipos e estruturas em Python</h2><h3>3.7 Uma coorte: lista de dicionários</h3><p class="lema">Uma coorte é uma lista de fichas</p><figure><img src="../../figuras/pt/tema_020_cohorte.png" alt="Uma coorte é uma lista de fichas" loading="lazy"></figure><ul class='puntos'><li>Cada doente é um dicionário; a coorte, uma lista de dicionários.</li><li>É exatamente a estrutura de uma tabela: linhas = doentes, colunas = variáveis (Tema 100).</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Vários doentes representam-se como uma <strong>lista de dicionários</strong>: cada elemento da lista é a ficha de um doente. Esta é a estrutura que, no Tema 100, se transformará numa tabela de dados com Pandas.</p><pre class="code"><code class="language-python">cohorte = [
+    {&quot;codigo&quot;: &quot;P-0457&quot;, &quot;edad&quot;: 72, &quot;diabetes&quot;: True},
+    {&quot;codigo&quot;: &quot;P-0458&quot;, &quot;edad&quot;: 65, &quot;diabetes&quot;: False},
+    {&quot;codigo&quot;: &quot;P-0459&quot;, &quot;edad&quot;: 81, &quot;diabetes&quot;: True},
+]
+
+print(&quot;Doentes:&quot;, len(cohorte))
+print(&quot;Idade do segundo doente:&quot;, cohorte[1][&quot;edad&quot;])</code></pre></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: conjuntos para valores únicos</h3><pre class="code"><code class="language-python">diagnosticos_servicio = [&quot;HTA&quot;, &quot;DM2&quot;, &quot;HTA&quot;, &quot;EPOC&quot;, &quot;DM2&quot;, &quot;HTA&quot;]   # HTA hipertensão, DM2 diabetes tipo 2, EPOC DPOC
+distintos = set(diagnosticos_servicio)
+print(&quot;Diagnósticos diferentes:&quot;, distintos)
+print(&quot;Número de diagnósticos diferentes:&quot;, len(distintos))</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Somar texto e números.</strong> <code>"Peso: " + 81.5</code> produz <code>TypeError</code>. É preciso converter o número com <code>str()</code> ou, melhor, usar uma cadeia formatada (<em>f-string</em>).</p><pre class="code"><code class="language-python">peso_kg = 81.5
+print(f&quot;Peso: {peso_kg} kg&quot;)</code></pre><p><strong>Converter texto com vírgula.</strong> <code>float("81,5")</code> produz <code>ValueError</code>: primeiro é preciso substituir a vírgula por um ponto.</p>
+<p><strong>Sair da lista.</strong> Numa lista de 5 elementos, o índice <code>[5]</code> não existe (os válidos vão de 0 a 4) e produz <code>IndexError</code>.</p>
+<p><strong>Pedir uma chave inexistente.</strong> <code>paciente["alergias"]</code> produz <code>KeyError</code> se a chave não existir; <code>paciente.get("alergias")</code> devolve <code>None</code>.</p>
+<p><strong>Tratar o dado ausente como zero.</strong> Substituir um <code>None</code> por <code>0</code> antes de calcular uma média enviesa-a para baixo. No Tema 100 veremos como tratar corretamente os valores em falta.</p>
+<p>Tira o <code>#</code> de cada linha, uma a uma, para ver as mensagens de erro:</p><pre class="code"><code class="language-python"># print(&quot;Peso: &quot; + 81.5)
+# float(&quot;81,5&quot;)
+# [182, 165, 210, 148, 139][5]
+# paciente[&quot;alergias&quot;]</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 20 da app Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> atribuir o tipo de dado do Python adequado a cada campo de um processo clínico sintético.</li>
+<li><strong>Missão clínica (com pistas):</strong> limpar um texto exportado do processo clínico e construir o dicionário do doente.</li>
+<li><strong>Missão desafio (com assistente):</strong> calcular a média de uma série de sinais vitais com valores ausentes, sem os tratar como zeros. Depois, verificar o código que o assistente propuser.</li>
+</ol>
+<p>No fim, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q20-0"><p class="qq">Que tipo de dado do Python é o mais adequado para registar se um doente é fumador?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: é uma variável dicotómica, com dois valores possíveis.">bool</button><button type="button" class="op" data-ok="0" data-fb="float representa quantidades contínuas, não categorias.">float</button><button type="button" class="op" data-ok="0" data-fb="Uma lista guarda vários valores; aqui só há um.">list</button><button type="button" class="op" data-ok="0" data-fb="None representa um dado ausente, não uma resposta sim/não.">None</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-1"><p class="qq">A lista glucemias = [182, 165, 210, 148, 139]. O que devolve glucemias[1]?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: os índices começam em 0, por isso [1] é o segundo elemento.">165</button><button type="button" class="op" data-ok="0" data-fb="182 é glucemias[0].">182</button><button type="button" class="op" data-ok="0" data-fb="139 é glucemias[-1].">139</button><button type="button" class="op" data-ok="0" data-fb="O índice 1 existe numa lista de cinco elementos.">Um erro</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-2"><p class="qq">Qual é a forma correta de converter o texto &quot;81,5&quot; no número 81.5?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: primeiro troca-se a vírgula pelo ponto e depois converte-se.">float(&quot;81,5&quot;.replace(&quot;,&quot;, &quot;.&quot;))</button><button type="button" class="op" data-ok="0" data-fb="Produz ValueError: o Python não aceita a vírgula decimal.">float(&quot;81,5&quot;)</button><button type="button" class="op" data-ok="0" data-fb="int não aceita casas decimais nem vírgula.">int(&quot;81,5&quot;)</button><button type="button" class="op" data-ok="0" data-fb="str converte em texto, que é precisamente o contrário do que se procura.">str(81,5)</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-3"><p class="qq">A fração de ejeção de um doente não foi medida. Como deve ser registada?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: indica que o dado falta, sem o confundir com um valor real.">None</button><button type="button" class="op" data-ok="0" data-fb="Um 0 % é um valor clínico (incompatível com a vida), não um dado ausente.">0</button><button type="button" class="op" data-ok="0" data-fb="Uma cadeia vazia é texto, não um valor nulo, e dificulta os cálculos.">&quot;&quot;</button><button type="button" class="op" data-ok="0" data-fb="False é um valor lógico, não um dado ausente.">False</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-4"><p class="qq">paciente = {&quot;edad&quot;: 72, &quot;sexo&quot;: &quot;varón&quot;}. O que devolve paciente.get(&quot;alergias&quot;)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: .get() devolve None se a chave não existir.">None</button><button type="button" class="op" data-ok="0" data-fb="Isso acontece com paciente[&quot;alergias&quot;], não com .get().">KeyError</button><button type="button" class="op" data-ok="0" data-fb=".get() devolve o valor associado, não o nome da chave.">&quot;alergias&quot;</button><button type="button" class="op" data-ok="0" data-fb=".get() não devolve valores lógicos por defeito.">False</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Cada dado clínico representa-se com um tipo: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> ou <code>None</code>.</li>
+<li>O dado ausente regista-se como <code>None</code>, nunca como zero.</li>
+<li>O texto exportado limpa-se e converte-se antes de calcular.</li>
+<li>As listas guardam séries de medições; os dicionários, a ficha de um doente; uma lista de dicionários, uma coorte.</li>
+<li>Os índices começam em 0.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo de dado</td>
+<td>Natureza de um valor, que determina que operações admite</td>
+</tr>
+<tr>
+<td>Cadeia (<code>str</code>)</td>
+<td>Sequência de caracteres de texto</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>Função própria de um tipo de dado que se aplica com um ponto, como <code>.strip()</code></td>
+</tr>
+<tr>
+<td>Índice</td>
+<td>Posição de um elemento numa lista ou numa cadeia, começando por 0</td>
+</tr>
+<tr>
+<td>Lista</td>
+<td>Série ordenada e modificável de valores</td>
+</tr>
+<tr>
+<td>Tuplo</td>
+<td>Série ordenada que não pode ser modificada</td>
+</tr>
+<tr>
+<td>Dicionário</td>
+<td>Coleção de pares chave → valor</td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td>Valor nulo do Python; representa um dado ausente</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li><a href="https://docs.python.org/pt-br/3/tutorial/introduction.html" target="_blank" rel="noopener">Tutorial de Python: introdução informal (números, texto e listas)</a></li>
+<li><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html" target="_blank" rel="noopener">Tutorial de Python: estruturas de dados</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_020_Representacion_de_datos_clinicos_en_Python.ipynb" target="_blank" rel="noopener">Caderno do Tema 20 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-20" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=20">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_010.html">← Tema 10</a><a class="btn ghost" href="tema_030.html">→ Tema 30</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

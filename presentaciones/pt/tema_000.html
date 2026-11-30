@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 0. Guia do ambiente de trabalho: cadernos Jupyter e Google Colab · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 0. Guia do ambiente de trabalho: cadernos Jupyter e Google Colab</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 0</span>Guia do ambiente de trabalho: cadernos Jupyter e Google Colab</h1>
+<p class="mod">Antes de começar</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">App de Bioestatística ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim deste guia serás capaz de:</p>
+<ol>
+<li>Explicar o que é um caderno Jupyter e o que oferece o Google Colab.</li>
+<li>Abrir um caderno, guardar a tua própria cópia e organizá-la no Google Drive.</li>
+<li>Reconhecer as partes da interface do Colab.</li>
+<li>Escrever células de texto com formatação (Markdown) e fórmulas (LaTeX).</li>
+<li>Executar células de código e entender a ordem de execução.</li>
+<li>Criar um formulário simples para uma calculadora clínica.</li>
+<li>Guardar uma chave de acesso no painel Secrets e usar o assistente de IA com segurança.</li>
+<li>Partilhar, descarregar e comentar um caderno.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Cadernos Jupyter e Google Colab</li><li><b>2.</b> Primeiros passos</li><li><b>3.</b> A interface do Colab</li><li><b>4.</b> Células de texto: Markdown</li><li><b>5.</b> Fórmulas com LaTeX</li><li><b>10.</b> Guardar, partilhar e descarregar</li><li><b>11.</b> Atalhos de teclado</li><li><b>12.</b> Autoavaliação</li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>6.</b> Células de código</li><li><b>7.</b> Formulários</li><li><b>8.</b> Gráficos</li><li><b>9.</b> Secrets e assistente de inteligência artificial</li><li><b>12.</b> Autoavaliação</li><li><b>13.</b> Desafio: o teu primeiro caderno clínico</li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_000.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_000.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Apresentação" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Apresentação</h2><p>Toda a unidade curricular é trabalhada em <strong>cadernos do Google Colab</strong> como este. Um caderno reúne num só documento a explicação, o código dos cálculos e os seus resultados. Assim, qualquer pessoa pode repetir a análise passo a passo.</p>
+<p>Em medicina isto é essencial. Se uma análise não pode ser repetida, não pode ser revista. E um resultado não revisto não deve orientar decisões clínicas. O caderno é como o protocolo de um laboratório: documenta o que se fez, com que dados e por que ordem.</p>
+<p>Este guia não exige nenhum conhecimento prévio de programação. Lê-o com o caderno aberto e <strong>executa cada célula de código</strong> à medida que avanças.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Cadernos Jupyter e Google Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Cadernos Jupyter e Google Colab</h2><p>Um <strong>caderno Jupyter</strong> (<em>Jupyter Notebook</em>) é um documento interativo que combina texto, código executável e resultados: números, tabelas e gráficos. É desenvolvido pelo <a href="https://jupyter.org/" target="_blank" rel="noopener">Projeto Jupyter</a>, de código aberto, e os seus ficheiros têm a extensão <code>.ipynb</code>.</p>
+<p>O <strong>Google Colab</strong> (Colaboratory) é um serviço gratuito da Google que permite abrir e executar cadernos Jupyter a partir do navegador:</p>
+<ul>
+<li>Não é preciso instalar nada: o código é executado num servidor da Google.</li>
+<li>Os cadernos guardam-se no Google Drive, como qualquer outro documento da Google.</li>
+<li>Podem ser partilhados e comentados como um documento de texto.</li>
+<li>Inclui um assistente de inteligência artificial que ajuda a escrever e explicar código.</li>
+</ul>
+<p>Nesta unidade curricular usaremos a linguagem <strong>Python</strong>, a mais difundida em ciência de dados e em investigação biomédica.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Primeiros passos" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Primeiros passos</h2><p><strong>Passo 1. Inicia sessão</strong> na tua conta Google no navegador (Chrome, Firefox, Edge ou Safari).</p>
+<p><strong>Passo 2. Abre o caderno.</strong> Os cadernos da unidade curricular abrem-se com o botão <strong>Abrir no Colab</strong> do seu cabeçalho ou a partir do repositório.</p>
+<p><strong>Passo 3. Guarda a tua cópia.</strong> O caderno original é só de leitura para ti. Antes de escrever o que quer que seja, vai a <strong>Ficheiro → Guardar uma cópia no Drive</strong>. O Colab cria a cópia na pasta <em>Colab Notebooks</em> do teu Drive e abre-a num novo separador. <strong>Trabalha sempre na tua cópia.</strong></p>
+<p><strong>Passo 4. Dá-lhe um nome.</strong> Clica no nome do caderno, em cima à esquerda, e muda-lhe o nome. Recomendamos uma pasta no Drive para a unidade curricular e nomes do tipo <code>Tema_010_o_teu_nome.ipynb</code>.</p>
+<p><strong>Passo 5. Liga-te.</strong> Ao executar a primeira célula de código, o Colab liga-se a um servidor (em cima à direita aparece <em>Ligado</em> e o uso de memória RAM). Se deixares o caderno inativo durante algum tempo, a ligação perde-se e é preciso voltar a executar as células.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="3. A interface do Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>3. A interface do Colab</h2><table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>O que contém</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra de menus (em cima)</td>
+<td>Ficheiro, Editar, Ver, Inserir, Ambiente de execução, Ferramentas, Ajuda</td>
+</tr>
+<tr>
+<td>Botões <strong>+ Código</strong> e <strong>+ Texto</strong></td>
+<td>Acrescentam uma célula de código ou de texto por baixo da célula selecionada</td>
+</tr>
+<tr>
+<td>Indicador de ligação (em cima à direita)</td>
+<td>Estado do servidor e memória utilizada</td>
+</tr>
+<tr>
+<td>Barra lateral esquerda</td>
+<td>Índice do caderno, pesquisa, variáveis, <strong>Secrets</strong> (ícone da chave) e ficheiros</td>
+</tr>
+<tr>
+<td>Corpo do caderno</td>
+<td>A sequência de células, de cima para baixo</td>
+</tr>
+</tbody>
+</table>
+<p>O <strong>índice</strong> da barra lateral constrói-se sozinho a partir dos títulos das células de texto. Usa-o para te moveres em cadernos longos.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="4. Células de texto: Markdown" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>4. Células de texto: Markdown</h2><p>As células de texto escrevem-se em <strong>Markdown</strong>, uma linguagem de marcação muito simples. Faz duplo clique numa célula de texto para a editar e carrega em <code>Shift + Enter</code> para ver o resultado.</p>
+<table>
+<thead>
+<tr>
+<th>Escreves</th>
+<th>Obténs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**Diagnóstico principal**</code></td>
+<td><strong>Diagnóstico principal</strong></td>
+</tr>
+<tr>
+<td><code>*diabetes mellitus tipo 2*</code></td>
+<td><em>diabetes mellitus tipo 2</em></td>
+</tr>
+<tr>
+<td><code>`peso_kg`</code></td>
+<td><code>peso_kg</code></td>
+</tr>
+<tr>
+<td><code>[Guia da OMS](https://www.who.int)</code></td>
+<td><a href="https://www.who.int" target="_blank" rel="noopener">Guia da OMS</a></td>
+</tr>
+<tr>
+<td><code># Título</code>, <code>## Secção</code>, <code>### Subsecção</code></td>
+<td>Títulos de três níveis</td>
+</tr>
+<tr>
+<td><code>- Elemento</code></td>
+<td>Lista com marcas</td>
+</tr>
+<tr>
+<td><code>1. Elemento</code></td>
+<td>Lista numerada</td>
+</tr>
+<tr>
+<td><code>---</code></td>
+<td>Linha horizontal</td>
+</tr>
+</tbody>
+</table><p><strong>Exemplo: uma nota clínica com formatação.</strong> Faz duplo clique nesta célula para ver como está escrita.</p>
+<hr />
+<h3>Doente sintético 001</h3>
+<p><strong>Motivo da consulta:</strong> controlo da hipertensão arterial.</p>
+<p><strong>Sinais vitais:</strong></p>
+<ul>
+<li>Pressão arterial: 148/92 mmHg</li>
+<li>Frequência cardíaca: 78 bpm</li>
+<li>IMC: 25,6 kg/m²</li>
+</ul>
+<p><strong>Plano:</strong> repetir a medição dentro de duas semanas e ponderar <em>ajuste do tratamento</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>PAS (mmHg)</th>
+<th>PAD (mmHg)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01/09</td>
+<td>152</td>
+<td>94</td>
+</tr>
+<tr>
+<td>15/09</td>
+<td>148</td>
+<td>92</td>
+</tr>
+</tbody>
+</table>
+<hr /><p>As imagens publicadas na internet inserem-se com <code>![texto alternativo](endereço da imagem)</code>. O texto alternativo descreve a imagem para quem não a pode ver; escreve-o sempre.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="5. Fórmulas com LaTeX" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>5. Fórmulas com LaTeX</h2><p>As fórmulas escrevem-se em <strong>LaTeX</strong> entre cifrões. Com um <code>$` a fórmula fica dentro da linha; com `$$</code> fica centrada na sua própria linha.</p>
+<table>
+<thead>
+<tr>
+<th>Escreves</th>
+<th>Obténs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$x^2$</code></td>
+<td>$x^2$</td>
+</tr>
+<tr>
+<td><code>$x_i$</code></td>
+<td>$x_i$</td>
+</tr>
+<tr>
+<td><code>$\frac{a}{b}$</code></td>
+<td>$\frac{a}{b}$</td>
+</tr>
+<tr>
+<td><code>$\sqrt{x}$</code></td>
+<td>$\sqrt{x}$</td>
+</tr>
+<tr>
+<td><code>$\bar{x}$</code></td>
+<td>$\bar{x}$</td>
+</tr>
+<tr>
+<td><code>$\sum_{i=1}^{n} x_i$</code></td>
+<td>$\sum_{i=1}^{n} x_i$</td>
+</tr>
+<tr>
+<td><code>$\mu$, $\sigma$, $\alpha$</code></td>
+<td>$\mu$, $\sigma$, $\alpha$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Três fórmulas que usaremos durante o curso:</strong></p>
+<p>Índice de massa corporal:
+$$\text{IMC} = \frac{\text{peso (kg)}}{\text{altura (m)}^2}$$</p>
+<p>Sensibilidade de um teste diagnóstico:
+$$\text{Se} = \frac{VP}{VP + FN}$$</p>
+<p>Média de uma amostra de $n$ doentes:
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Células de código" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Células de código</h2><p class="colab-cta">▶ No teu caderno: <b>6. Células de código</b>. Antes de executar, escreve o que esperas obter.</p><p>Uma célula de código contém instruções em Python. Para a executar, clica no botão ▶ que aparece à sua esquerda ou carrega em <code>Shift + Enter</code>. O resultado aparece logo por baixo.</p>
+<p>O que vem depois de <code>#</code> é um <strong>comentário</strong>: o Python não o executa, mas explica o código a quem o lê.</p><pre class="code"><code class="language-python"># Isto é um comentário: o Python ignora-o
+print(&quot;Olá, Medicina&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Células de código" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Células de código</h2><h3>As células partilham memória</h3><p class="colab-cta">▶ No teu caderno: <b>As células partilham memória</b>. Antes de executar, escreve o que esperas obter.</p><p>O que se define numa célula fica disponível para as outras <strong>depois de executada</strong>. Executa as duas células seguintes por ordem.</p><pre class="code"><code class="language-python">frecuencia_cardiaca_lpm = 78</code></pre><pre class="code"><code class="language-python">print(&quot;Frequência cardíaca:&quot;, frecuencia_cardiaca_lpm, &quot;bpm&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Células de código" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Células de código</h2><h3>A ordem de execução</h3><p class="colab-cta">▶ No teu caderno: <b>A ordem de execução</b>. Antes de executar, escreve o que esperas obter.</p><p>O número que aparece à esquerda de cada célula, como <code>[3]</code>, indica por que ordem foi executada. <strong>O que conta é a ordem em que executas as células, não a ordem em que aparecem.</strong> Se mudares um valor numa célula de cima e não a voltares a executar, as células de baixo usam o valor antigo.</p>
+<p>Se o caderno se comportar de forma estranha, reinicia a sessão no menu <strong>Ambiente de execução</strong>. Depois, <strong>executa todas</strong> as células desde o início.</p>
+<h3>As células mostram o último resultado</h3>
+<p>Se a última linha de uma célula for uma expressão, o Colab mostra o seu valor sem precisar de <code>print</code>.</p><figure><img src="../../figuras/pt/tema_000_esquema.png" alt="Três células numeradas [1], [3] e [2]: a célula [3] mostra 250 porque foi executada depois da [2]. Se algo falhar, reinicia e executa tudo." loading="lazy"></figure><pre class="code"><code class="language-python"># Pressão arterial média (PAM) aproximada a partir de 148/92 mmHg
+92 + (148 - 92) / 3</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="6. Células de código" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>6. Células de código</h2><h3>As mensagens de erro</h3><p class="colab-cta">▶ No teu caderno: <b>As mensagens de erro</b>. Antes de executar, escreve o que esperas obter.</p><p>Quando algo falha, o Python mostra uma mensagem de erro. <strong>Lê-a a partir da última linha</strong>: é aí que estão o tipo de erro e a sua causa. Tira o <code>#</code> da linha seguinte, executa a célula e observa a mensagem; depois volta a pôr o <code>#</code>.</p><pre class="code"><code class="language-python"># print(saturacion_oxigeno)</code></pre><p>A mensagem <code>NameError: name 'saturacion_oxigeno' is not defined</code> indica que a variável não existe. Ou nunca foi definida, ou não se executou a célula que a define.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="7. Formulários" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>7. Formulários</h2><p class="colab-cta">▶ No teu caderno: <b>7. Formulários</b>. Antes de executar, escreve o que esperas obter.</p><p>Os <strong>formulários</strong> do Colab transformam uma célula de código numa pequena aplicação com campos para introduzir dados. Basta acrescentar comentários especiais: <code>#@title</code> para o título e <code>#@param</code> para cada campo.</p>
+<p>Muda o peso e a altura no formulário e executa a célula.</p><pre class="code"><code class="language-python">peso_kg = 68    #@param {type:&quot;number&quot;}
+talla_m = 1.63  #@param {type:&quot;number&quot;}
+
+imc = peso_kg / talla_m ** 2
+
+if imc &lt; 18.5:
+    categoria = &quot;baixo peso&quot;
+elif imc &lt; 25:
+    categoria = &quot;peso normal&quot;
+elif imc &lt; 30:
+    categoria = &quot;excesso de peso&quot;
+else:
+    categoria = &quot;obesidade&quot;
+
+print(f&quot;IMC: {imc:.1f} kg/m² ({categoria}, segundo a classificação da OMS)&quot;)</code></pre><p>Com o menu de três pontos da célula podes esconder o código e deixar visível só o formulário. É assim que funcionam as células de configuração e de perguntas destes cadernos.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="8. Gráficos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>8. Gráficos</h2><p class="colab-cta">▶ No teu caderno: <b>8. Gráficos</b>. Antes de executar, escreve o que esperas obter.</p><p>Uma célula de código pode produzir gráficos. Ainda não precisas de entender este código; aprenderás a escrevê-lo no Tema 60.</p><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+
+dias = [1, 2, 3, 4, 5, 6, 7]
+glucemia_mg_dl = [142, 135, 128, 131, 120, 118, 112]
+
+plt.plot(dias, glucemia_mg_dl, marker=&quot;o&quot;)
+plt.axhline(100, linestyle=&quot;--&quot;, color=&quot;gray&quot;, label=&quot;Limite da normalidade em jejum&quot;)
+plt.xlabel(&quot;Dia de seguimento&quot;)
+plt.ylabel(&quot;Glicemia em jejum (mg/dL)&quot;)
+plt.title(&quot;Doente sintético 002: glicemia durante uma semana&quot;)
+plt.legend()
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="9. Secrets e assistente de inteligência artificial" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>9. Secrets e assistente de inteligência artificial</h2><h3>O assistente do Colab</h3><p class="colab-cta">▶ No teu caderno: <b>O assistente do Colab</b>. Antes de executar, escreve o que esperas obter.</p><p>O Colab inclui um assistente de inteligência artificial que pode gerar, explicar e corrigir código. É uma ajuda muito útil, com três regras que se aplicam em toda a unidade curricular:</p>
+<ol>
+<li><strong>Nunca</strong> introduzas dados reais de doentes: nem nomes, nem números de processo clínico, nem nenhum dado que identifique uma pessoa. Proíbem-no o Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679) e o dever de sigilo profissional.</li>
+<li><strong>Verifica sempre</strong> o que propõe: executa-o, confirma-o com um caso cujo resultado conheças e garante que entendes cada linha.</li>
+<li><strong>O responsável és tu.</strong> O assistente pode enganar-se com total segurança; um erro numa análise clínica tem consequências.</li>
+</ol>
+<h3>As chaves de acesso (API keys)</h3>
+<p>Para usar modelos de IA a partir do código ou da app da unidade curricular, precisas de uma <strong>chave de acesso</strong> pessoal. É como uma palavra-passe: quem a tiver pode usá-la em teu nome e gastar a tua quota.</p>
+<ul>
+<li>Nunca a escrevas numa célula de código nem a partilhes.</li>
+<li>Guarda-a no painel <strong>Secrets</strong> (ícone da chave na barra lateral). Carrega em <em>Adicionar novo secret</em> e escreve um nome (por exemplo <code>GEMINI_API_KEY</code>). Cola a chave no valor.</li>
+<li>Ativa o acesso do caderno a esse secret com o interruptor correspondente.</li>
+</ul>
+<p>O Tema 10 explica passo a passo como obter uma chave gratuita do Google Gemini ou uma paga da OpenAI.</p>
+<p>A célula seguinte verifica se a chave existe <strong>sem a mostrar</strong>.</p><pre class="code"><code class="language-python">try:
+    from google.colab import userdata
+    clave = userdata.get(&quot;GEMINI_API_KEY&quot;)
+    print(&quot;Chave configurada:&quot;, clave is not None)
+except Exception as error:
+    print(&quot;Não há chave configurada ou o caderno não está a correr no Colab:&quot;, type(error).__name__)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="10. Guardar, partilhar e descarregar" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>10. Guardar, partilhar e descarregar</h2><table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guardar a tua cópia</td>
+<td><strong>Ficheiro → Guardar uma cópia no Drive</strong> (da primeira vez); depois, <code>Ctrl + S</code></td>
+</tr>
+<tr>
+<td>Recuperar uma versão anterior</td>
+<td><strong>Ficheiro → Histórico de revisões</strong></td>
+</tr>
+<tr>
+<td>Partilhar</td>
+<td>Botão <strong>Partilhar</strong>, em cima à direita, como em qualquer documento da Google</td>
+</tr>
+<tr>
+<td>Descarregar</td>
+<td><strong>Ficheiro → Transferir → Transferir .ipynb</strong></td>
+</tr>
+<tr>
+<td>Comentar uma célula</td>
+<td>Ícone de comentário da célula</td>
+</tr>
+</tbody>
+</table>
+<p>Antes de partilhar um caderno, verifica que não contém chaves de acesso nem dados de pessoas reais.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="11. Atalhos de teclado" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>11. Atalhos de teclado</h2><table>
+<thead>
+<tr>
+<th>Atalho</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shift + Enter</code></td>
+<td>Executar a célula e passar à seguinte</td>
+</tr>
+<tr>
+<td><code>Ctrl + Enter</code></td>
+<td>Executar a célula sem sair dela</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, depois <code>B</code></td>
+<td>Inserir uma célula de código por baixo</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, depois <code>M</code></td>
+<td>Converter a célula em texto</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, depois <code>Y</code></td>
+<td>Converter a célula em código</td>
+</tr>
+<tr>
+<td><code>Ctrl + M</code>, depois <code>D</code></td>
+<td>Eliminar a célula</td>
+</tr>
+<tr>
+<td><code>Ctrl + /</code></td>
+<td>Transformar em comentário as linhas selecionadas</td>
+</tr>
+</tbody>
+</table>
+<p>No Mac, substitui <code>Ctrl</code> por <code>Cmd</code>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="12. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>12. Autoavaliação</h2><p>Executa a célula (se ainda não executaste a configuração, faz isso primeiro) e responde às perguntas.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="12. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>12. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q20-0"><p class="qq">Abres um caderno da unidade curricular com o botão «Abrir no Colab». O que deves fazer antes de o modificar?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o original é só de leitura e as tuas alterações perder-se-iam.">Guardar uma cópia no Drive e trabalhar nela</button><button type="button" class="op" data-ok="0" data-fb="O original não é teu; as tuas alterações não seriam guardadas.">Nada: as alterações guardam-se sozinhas no original</button><button type="button" class="op" data-ok="0" data-fb="Não é necessário: o Colab trabalha diretamente sobre a tua cópia no Drive.">Descarregá-lo e abri-lo com um editor de texto</button><button type="button" class="op" data-ok="0" data-fb="Reiniciar não cria uma cópia própria.">Reiniciar o ambiente de execução</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-1"><p class="qq">Defines a variável peso_kg na célula 3 mas não a executas. Ao executar a célula 4, que usa peso_kg, o que acontece?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: a variável só existe quando se executa a célula que a define.">Aparece um NameError</button><button type="button" class="op" data-ok="0" data-fb="O Python só conhece o que foi executado.">O Python usa o valor escrito na célula 3</button><button type="button" class="op" data-ok="0" data-fb="O Colab não executa células por iniciativa própria.">O Colab executa automaticamente a célula 3</button><button type="button" class="op" data-ok="0" data-fb="O Python não atribui valores por defeito a variáveis que não existem.">Obtém-se o valor 0</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-2"><p class="qq">Como se escreve numa célula de texto a palavra «hipertensão» a negrito?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: dois asteriscos de cada lado.">**hipertensão**</button><button type="button" class="op" data-ok="0" data-fb="Um só asterisco produz itálico.">*hipertensão*</button><button type="button" class="op" data-ok="0" data-fb="O cardinal no início da linha cria um título."># hipertensão</button><button type="button" class="op" data-ok="0" data-fb="O acento grave produz texto de código.">`hipertensão`</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-3"><p class="qq">Onde se deve guardar a chave de acesso a um modelo de IA?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o código lê-a sem a mostrar.">No painel Secrets do Colab</button><button type="button" class="op" data-ok="0" data-fb="Qualquer pessoa com acesso ao caderno a poderia ver.">Numa célula de código, para a ter à mão</button><button type="button" class="op" data-ok="0" data-fb="Continua visível para quem abrir o caderno.">Numa célula de texto com formato de código</button><button type="button" class="op" data-ok="0" data-fb="A chave nunca se partilha, nem com o assistente.">Na mensagem enviada ao assistente</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q20-4"><p class="qq">Qual destes pedidos ao assistente de IA cumpre as regras da unidade curricular?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: não identifica ninguém e produz código verificável.">«Escreve uma função em Python que calcule o IMC e explica cada linha»</button><button type="button" class="op" data-ok="0" data-fb="Nunca se introduzem dados reais de doentes.">«Resume este processo clínico» seguido do relatório de um doente real</button><button type="button" class="op" data-ok="0" data-fb="Contém dados identificativos.">«Calcula o IMC de Juan García, processo 123456»</button><button type="button" class="op" data-ok="0" data-fb="Toda a resposta do assistente é verificada.">«Dá-me o resultado sem explicações, não o vou rever»</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="13. Desafio: o teu primeiro caderno clínico" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>13. Desafio: o teu primeiro caderno clínico</h2><p>Cria um caderno novo (<strong>Ficheiro → Novo caderno no Drive</strong>), chama-lhe <code>Tema_000_reto_o_teu_nome.ipynb</code> e constrói nele:</p>
+<ol>
+<li>Uma célula de texto com um título de nível 1 e o teu nome a negrito.</li>
+<li>Uma célula de texto com a nota clínica de um doente inventado: motivo da consulta, lista de sinais vitais e tabela com duas medições.</li>
+<li>Uma célula de texto com a fórmula do IMC escrita em LaTeX.</li>
+<li>Uma célula de código que guarde o peso e a altura do teu doente em variáveis e mostre o seu IMC com uma casa decimal.</li>
+<li>Uma célula de código com um formulário que calcule a pressão arterial média a partir da sistólica e da diastólica:
+$$\text{PAM} \approx \text{PAD} + \frac{\text{PAS} - \text{PAD}}{3}$$</li>
+<li>Um comentário numa das células a explicar o que faz.</li>
+</ol>
+<p>No fim, verifica que o caderno não contém dados reais de ninguém nem nenhuma chave de acesso.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li><a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Perguntas frequentes do Google Colab</a></li>
+<li><a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener">Guia de Markdown</a></li>
+<li><a href="https://docs.python.org/pt-br/3/tutorial/" target="_blank" rel="noopener">Tutorial oficial de Python em português</a></li>
+</ul><hr />
+<p><em>Tema 0 · Bioestatística (1964) · Licenciatura em Medicina · Universidad Miguel Hernández de Elche · Fernando Borrás Rocher · CC BY 4.0</em></p></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_000_Guia_del_entorno_Google_Colab.ipynb" target="_blank" rel="noopener">Caderno do Tema 0 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">App de Bioestatística ↗</a><a class="btn ghost" href="../../videos/ver.html?t=0">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_010.html">→ Tema 10</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

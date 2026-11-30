@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 70. File management and health data exchange formats: CSV and JSON · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 70. File management and health data exchange formats: CSV and JSON</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 70</span>File management and health data exchange formats: CSV and JSON</h1>
+<p class="mod">Module 2. Programming with AI</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_070_Ficheros_y_formatos_de_datos_sanitarios_CSV_y_JSON.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-70" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Create, read and extend text files from Python.</li>
+<li>Save and read a table of patients in <strong>CSV</strong> format.</li>
+<li>Recognise the usual problems of Spanish-style CSV files: separator, decimal comma and encoding.</li>
+<li>Convert Python data to <strong>JSON</strong> and back, and extract information from a nested JSON.</li>
+<li>Recognise the structure of a resource of the <strong>HL7 FHIR</strong> health standard.</li>
+<li>Understand the response of an API, which arrives in JSON format.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: files, CSV and JSON <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_070.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_070.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">The CSV that opened wrongly</p><figure><img src="../../figuras/en/tema_070_csv_roto.png" alt="The CSV that opened wrongly" loading="lazy"></figure><ul class='puntos'><li>«;» separator, decimal comma and accents in UTF-8: if they are not stated when reading, the data get corrupted.</li><li>Data travel in <b>file formats</b>; knowing them prevents information from being lost.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A hospital research group takes part in a <strong>multicentre registry</strong> of heart failure. Every month it must send its patients' (pseudonymised) data in a <strong>CSV</strong> file. At the same time, the hospital laboratory delivers lab results to the health record system in <strong>JSON</strong>, following the international <strong>HL7 FHIR</strong> standard.</p>
+<p>A resident opens the CSV in a spreadsheet. All the columns appear together in a single one. The weights have lost their decimals. The accented letters show up as strange symbols.</p>
+<p>Data are not transmitted in a vacuum: they travel in <strong>file formats</strong>. Knowing them prevents information from being lost along the way. They are also essential for Topic 80, where an AI model will answer in JSON.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Text files</h3><figure><img src="../../figuras/en/tema_070_esquema.png" alt="Modes of open: &amp;quot;r&amp;quot; reads, &amp;quot;a&amp;quot; appends at the end and &amp;quot;w&amp;quot; deletes what was there. In Colab, files are deleted when the session closes." loading="lazy"></figure><p>A file is opened with <code>open(name, mode, encoding="utf-8")</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Meaning</th>
+<th>Careful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"r"</code></td>
+<td>Read</td>
+<td>Error if the file does not exist</td>
+</tr>
+<tr>
+<td><code>"w"</code></td>
+<td>Write</td>
+<td><strong>Deletes</strong> the previous content</td>
+</tr>
+<tr>
+<td><code>"a"</code></td>
+<td>Append at the end</td>
+<td>Keeps what was there</td>
+</tr>
+</tbody>
+</table>
+<p>It is always used with <code>with</code>, which closes the file automatically at the end. The <strong>UTF-8</strong> encoding correctly represents accents, «ñ» and symbols such as «µ» or «°».</p>
+<p>In Colab, files you create are saved in a temporary folder visible in the <strong>Files</strong> panel and <strong>are deleted when the session closes</strong>. To keep them, download them or save them to Drive.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 CSV</h3><p class="lema">CSV: a table written as text</p><figure><img src="../../figuras/en/tema_070_csv.png" alt="CSV: a table written as text" loading="lazy"></figure><ul class='puntos'><li>One line per patient; fields separated by a character.</li><li>The first line is usually the header with the variable names.</li><li>An empty field is a missing value, not a zero.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong>CSV</strong> (<em>comma-separated values</em>) is a table in plain text: one row per line and the columns separated by a character. It is the most widely used format for exchanging tabular data.</p>
+<pre><code>codigo,edad,sexo,peso_kg,fevi_pct
+IC-001,72,M,81.5,35
+IC-002,68,F,64.0,
+</code></pre>
+<p>(<code>codigo</code> patient code, <code>edad</code> age, <code>sexo</code> sex, <code>peso_kg</code> weight, <code>fevi_pct</code> left ventricular ejection fraction.) In Spain, many spreadsheets use the <strong>semicolon</strong> as separator and the <strong>comma</strong> as decimal separator. That is why you should always know which separator a file has before reading it. An empty cell indicates a <strong>missing value</strong>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 JSON</h3><p class="lema">JSON: nested data, like an HL7 FHIR lab result</p><figure><img src="../../figuras/en/tema_070_json.png" alt="JSON: nested data, like an HL7 FHIR lab result" loading="lazy"></figure><ul class='puntos'><li>Dictionaries inside dictionaries, and lists: the format of APIs and of the electronic health record.</li><li>To reach an item, follow the path of keys: obs["valueQuantity"]["value"].</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) represents structured data as text. Its syntax is almost the same as Python's dictionaries and lists. It allows <strong>nested</strong> data: dictionaries inside lists inside dictionaries.</p>
+<table>
+<thead>
+<tr>
+<th>JSON</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>object <code>{ }</code></td>
+<td>dictionary <code>dict</code></td>
+</tr>
+<tr>
+<td>array <code>[ ]</code></td>
+<td>list <code>list</code></td>
+</tr>
+<tr>
+<td><code>"text"</code></td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>12</code>, <code>12.5</code></td>
+<td><code>int</code>, <code>float</code></td>
+</tr>
+<tr>
+<td><code>true</code> / <code>false</code></td>
+<td><code>True</code> / <code>False</code></td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p>It is the format of web <strong>APIs</strong> and of AI models. It is also that of the <strong>HL7 FHIR</strong> health standard, which exchanges health records, lab results and prescriptions.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">You open a file that already contains data with open(&quot;datos.csv&quot;, &quot;w&quot;). What happens to the previous content?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: mode &quot;w&quot; creates the file anew. To append, use &quot;a&quot;.">It is deleted</button><button type="button" class="op" data-ok="0" data-fb="That is what mode &quot;a&quot; does.">It is kept and the new content is added at the end</button><button type="button" class="op" data-ok="0" data-fb="There is no error; it is simply overwritten.">An error is raised</button><button type="button" class="op" data-ok="0" data-fb="Python does not make automatic copies.">A backup copy is created</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 70 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_070_Ficheros_y_formatos_de_datos_sanitarios_CSV_y_JSON.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.1 Writing and reading a text file</h3><p class="colab-cta">▶ In your notebook: <b>3.1 Writing and reading a text file</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">informe = &quot;&quot;&quot;DISCHARGE REPORT (synthetic patient IC-001)
+Main diagnosis: heart failure with reduced ejection fraction.
+Treatment on discharge: sacubitril/valsartan, bisoprolol, dapagliflozin.
+Follow-up in the Cardiology clinic in 4 weeks.
+&quot;&quot;&quot;
+
+with open(&quot;informe_alta.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    fichero.write(informe)
+
+with open(&quot;informe_alta.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    contenido = fichero.read()
+
+print(contenido)</code></pre><p>With mode <code>"a"</code> a line is added without deleting what was there. Reading with <code>.readlines()</code> returns a list with one line per element.</p><pre class="code"><code class="language-python">with open(&quot;informe_alta.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    fichero.write(&quot;Allergies: none known.\n&quot;)
+
+with open(&quot;informe_alta.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    lineas = fichero.readlines()
+
+print(&quot;Number of lines:&quot;, len(lineas))
+print(&quot;Last line:&quot;, lineas[-1].strip())</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.2 Searching for information in the text</h3><p class="colab-cta">▶ In your notebook: <b>3.2 Searching for information in the text</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">texto = contenido.lower()
+for farmaco in [&quot;bisoprolol&quot;, &quot;furosemide&quot;, &quot;dapagliflozin&quot;]:
+    print(f&quot;{farmaco}: {&#x27;does&#x27; if farmaco in texto else &#x27;does not&#x27;} appear in the report&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.3 Saving a table as CSV</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Saving a table as CSV</b>. Before running, write down what you expect to get.</p><p>The <code>csv</code> module writes a list of dictionaries as a table. <code>DictWriter</code> uses the keys as column names.</p><pre class="code"><code class="language-python">import csv
+
+pacientes = [
+    {&quot;codigo&quot;: &quot;IC-001&quot;, &quot;edad&quot;: 72, &quot;sexo&quot;: &quot;M&quot;, &quot;peso_kg&quot;: 81.5, &quot;fevi_pct&quot;: 35},
+    {&quot;codigo&quot;: &quot;IC-002&quot;, &quot;edad&quot;: 68, &quot;sexo&quot;: &quot;F&quot;, &quot;peso_kg&quot;: 64.0, &quot;fevi_pct&quot;: None},
+    {&quot;codigo&quot;: &quot;IC-003&quot;, &quot;edad&quot;: 81, &quot;sexo&quot;: &quot;M&quot;, &quot;peso_kg&quot;: 70.2, &quot;fevi_pct&quot;: 28},
+]
+
+with open(&quot;registro_ic.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fichero:
+    escritor = csv.DictWriter(fichero, fieldnames=[&quot;codigo&quot;, &quot;edad&quot;, &quot;sexo&quot;, &quot;peso_kg&quot;, &quot;fevi_pct&quot;])
+    escritor.writeheader()
+    escritor.writerows(pacientes)
+
+print(open(&quot;registro_ic.csv&quot;, encoding=&quot;utf-8&quot;).read())</code></pre><p>Notice that IC-002's missing value is left as an empty cell.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.4 Reading a CSV</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Reading a CSV</b>. Before running, write down what you expect to get.</p><p><code>DictReader</code> reads each row as a dictionary. <strong>Everything arrives as text</strong>: numbers must be converted and empty cells handled.</p><pre class="code"><code class="language-python">with open(&quot;registro_ic.csv&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    lector = csv.DictReader(fichero)
+    for fila in lector:
+        edad = int(fila[&quot;edad&quot;])
+        fevi = float(fila[&quot;fevi_pct&quot;]) if fila[&quot;fevi_pct&quot;] != &quot;&quot; else None
+        print(fila[&quot;codigo&quot;], edad, &quot;years · LVEF:&quot;, fevi)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.5 The «Spanish-style» CSV</h3><p class="colab-cta">▶ In your notebook: <b>3.5 The «Spanish-style» CSV</b>. Before running, write down what you expect to get.</p><p>This is what a CSV exported from a spreadsheet set up in Spanish looks like: semicolon as separator and decimal comma.</p><pre class="code"><code class="language-python">csv_espanol = &quot;&quot;&quot;codigo;edad;peso_kg
+IC-004;77;68,4
+IC-005;59;92,1
+&quot;&quot;&quot;
+with open(&quot;registro_es.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    fichero.write(csv_espanol)
+
+with open(&quot;registro_es.csv&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    lector = csv.DictReader(fichero, delimiter=&quot;;&quot;)
+    for fila in lector:
+        peso = float(fila[&quot;peso_kg&quot;].replace(&quot;,&quot;, &quot;.&quot;))
+        print(fila[&quot;codigo&quot;], peso, &quot;kg&quot;)</code></pre><p>If it were read with the default separator (the comma), each line would be split at the decimal comma and the data would be jumbled. In Topic 100, Pandas will solve this with two parameters: <code>sep=";"</code> and <code>decimal=","</code>.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.6 JSON: from Python to text and back</h3><p class="colab-cta">▶ In your notebook: <b>3.6 JSON: from Python to text and back</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import json
+
+paciente = {&quot;codigo&quot;: &quot;IC-001&quot;, &quot;edad&quot;: 72, &quot;diabetes&quot;: True, &quot;fevi_pct&quot;: None,
+            &quot;farmacos&quot;: [&quot;bisoprolol&quot;, &quot;dapagliflozina&quot;]}
+
+texto_json = json.dumps(paciente, ensure_ascii=False, indent=2)
+print(texto_json)</code></pre><p>Notice the translation: <code>True</code> becomes <code>true</code> and <code>None</code> becomes <code>null</code>. With <code>json.loads()</code> the dictionary is recovered.</p><pre class="code"><code class="language-python">recuperado = json.loads(texto_json)
+print(type(recuperado), recuperado[&quot;farmacos&quot;][0])</code></pre><pre class="code"><code class="language-python">with open(&quot;paciente.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    json.dump(paciente, fichero, ensure_ascii=False, indent=2)
+
+with open(&quot;paciente.json&quot;, encoding=&quot;utf-8&quot;) as fichero:
+    print(json.load(fichero)[&quot;edad&quot;])</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.7 A lab result in HL7 FHIR</h3><p class="colab-cta">▶ In your notebook: <b>3.7 A lab result in HL7 FHIR</b>. Before running, write down what you expect to get.</p><p>FHIR organises clinical information into <strong>resources</strong> (Patient, Observation, MedicationRequest…). This is a simplified <em>Observation</em> resource with a glucose result, coded with the international <strong>LOINC</strong> system. To reach the value you have to go down the levels of nesting.</p><pre class="code"><code class="language-python">observacion_fhir = &quot;&quot;&quot;
+{
+  &quot;resourceType&quot;: &quot;Observation&quot;,
+  &quot;status&quot;: &quot;final&quot;,
+  &quot;code&quot;: {
+    &quot;coding&quot;: [{&quot;system&quot;: &quot;http://loinc.org&quot;, &quot;code&quot;: &quot;2339-0&quot;,
+                &quot;display&quot;: &quot;Glucose [Mass/volume] in Blood&quot;}]
+  },
+  &quot;subject&quot;: {&quot;reference&quot;: &quot;Patient/IC-001&quot;},
+  &quot;effectiveDateTime&quot;: &quot;2027-10-04T08:15:00+02:00&quot;,
+  &quot;valueQuantity&quot;: {&quot;value&quot;: 112, &quot;unit&quot;: &quot;mg/dL&quot;}
+}
+&quot;&quot;&quot;
+
+obs = json.loads(observacion_fhir)
+codigo = obs[&quot;code&quot;][&quot;coding&quot;][0]
+print(&quot;Test:&quot;, codigo[&quot;display&quot;], f&quot;(LOINC {codigo[&#x27;code&#x27;]})&quot;)
+print(&quot;Patient:&quot;, obs[&quot;subject&quot;][&quot;reference&quot;])
+print(&quot;Result:&quot;, obs[&quot;valueQuantity&quot;][&quot;value&quot;], obs[&quot;valueQuantity&quot;][&quot;unit&quot;])</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: files, CSV and JSON" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: files, CSV and JSON</h2><h3>3.8 The response of an API</h3><p class="colab-cta">▶ In your notebook: <b>3.8 The response of an API</b>. Before running, write down what you expect to get.</p><p>When, in Topic 80, we send a question to an AI model, the response will arrive as a JSON similar to this one (simplified). What matters is at the deepest level: the generated text and the number of tokens used, which determines the cost.</p><pre class="code"><code class="language-python">respuesta_api = json.loads(&quot;&quot;&quot;
+{
+  &quot;modelo&quot;: &quot;modelo-ejemplo&quot;,
+  &quot;candidatos&quot;: [
+    {&quot;contenido&quot;: {&quot;texto&quot;: &quot;A BMI of 25.6 kg/m² corresponds to overweight according to the WHO.&quot;},
+     &quot;motivo_fin&quot;: &quot;STOP&quot;}
+  ],
+  &quot;uso&quot;: {&quot;tokens_entrada&quot;: 18, &quot;tokens_salida&quot;: 16}
+}
+&quot;&quot;&quot;)
+
+print(respuesta_api[&quot;candidatos&quot;][0][&quot;contenido&quot;][&quot;texto&quot;])
+uso = respuesta_api[&quot;uso&quot;]
+print(&quot;Total tokens:&quot;, uso[&quot;tokens_entrada&quot;] + uso[&quot;tokens_salida&quot;])</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: uploading files and using Google Drive</h3><p>To work with a file from your computer:</p>
+<pre><code class="language-python">from google.colab import files
+subidos = files.upload()      # opens a dialog to choose the file
+</code></pre>
+<p>To read from and save to your Google Drive, so that files are not deleted when the session closes:</p>
+<pre><code class="language-python">from google.colab import drive
+drive.mount(&quot;/content/drive&quot;)
+# Your files are in /content/drive/MyDrive/
+</code></pre>
+<p>Remember: <strong>never</strong> upload files with real patient data to Colab.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Opening in <code>"w"</code> mode a file you wanted to keep:</strong> its content is deleted without warning.</p>
+<p><strong>Forgetting <code>encoding="utf-8"</code>:</strong> accented letters are read as strange symbols (for example, «Ã³» instead of «ó»).</p>
+<p><strong>Not stating the correct separator</strong> when reading a semicolon CSV.</p>
+<p><strong>Using CSV values without converting them:</strong> <code>"72" + "5"</code> is <code>"725"</code>, not <code>77</code>.</p>
+<p><strong>Confusing <code>json.dumps()</code> and <code>json.dump()</code>:</strong> the first returns a text; the second writes to a file.</p>
+<p><strong><code>FileNotFoundError</code>:</strong> the file does not exist in the current folder, or the session restarted and the temporary files were deleted.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: managing folders and files with os</h3><p>The <code>os</code> module creates folders, lists their contents, checks whether a file exists and deletes it. It is useful when there are many files: for example, one report per patient.</p>
+<p>Use <code>os.path.join()</code> to build paths. That way the code works the same on Windows, macOS and Linux.</p>
+<p><strong>In the SIMUSTAT materials (in Spanish):</strong> <a href="https://colab.research.google.com/drive/1q9hZcqKVktdQi5eDZGycieGFHDVABz2i" target="_blank" rel="noopener">Topic 100. Modules for handling files</a>, section 1.</p><pre class="code"><code class="language-python">import os
+
+os.makedirs(&quot;informes&quot;, exist_ok=True)        # no error if it already exists
+for codigo in [&quot;P01&quot;, &quot;P02&quot;, &quot;P03&quot;]:
+    ruta = os.path.join(&quot;informes&quot;, f&quot;{codigo}.txt&quot;)
+    with open(ruta, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(f&quot;Patient {codigo}: report pending review\n&quot;)
+
+print(&quot;Contents:&quot;, sorted(os.listdir(&quot;informes&quot;)))
+print(&quot;Does P02 exist?&quot;, os.path.exists(os.path.join(&quot;informes&quot;, &quot;P02.txt&quot;)))
+
+os.remove(os.path.join(&quot;informes&quot;, &quot;P03.txt&quot;))
+print(&quot;After deleting P03:&quot;, sorted(os.listdir(&quot;informes&quot;)))</code></pre><p><code>os.remove()</code> deletes the file without going through the recycle bin. Before deleting in a loop, print the list of files and check it.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 70 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> identify the separator, the decimal comma and the missing values in several CSV files.</li>
+<li><strong>Clinical mission (with hints):</strong> read a CSV from a synthetic registry. Calculate the mean age and the number of patients without a recorded LVEF.</li>
+<li><strong>Challenge mission (with assistant):</strong> extract the value, unit and date from a FHIR <em>Observation</em> resource. Check the code the assistant suggests against a second, different resource.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q23-0"><p class="qq">You open a file that already contains data with open(&quot;datos.csv&quot;, &quot;w&quot;). What happens to the previous content?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: mode &quot;w&quot; creates the file anew. To append, use &quot;a&quot;.">It is deleted</button><button type="button" class="op" data-ok="0" data-fb="That is what mode &quot;a&quot; does.">It is kept and the new content is added at the end</button><button type="button" class="op" data-ok="0" data-fb="There is no error; it is simply overwritten.">An error is raised</button><button type="button" class="op" data-ok="0" data-fb="Python does not make automatic copies.">A backup copy is created</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">When reading a CSV with csv.DictReader, age appears as &quot;72&quot;. What type is it?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: everything read from a CSV arrives as text and must be converted.">str</button><button type="button" class="op" data-ok="0" data-fb="It must be converted with int() to become an integer.">int</button><button type="button" class="op" data-ok="0" data-fb="csv does not convert numbers automatically.">float</button><button type="button" class="op" data-ok="0" data-fb="The whole row is a dictionary; each value is text.">dict</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">What does the value null of a JSON become when read with json.loads()?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: null is JSON&#x27;s null value and is equivalent to None.">None</button><button type="button" class="op" data-ok="0" data-fb="null is not a zero.">0</button><button type="button" class="op" data-ok="0" data-fb="json.loads translates it into None, not into a text.">&quot;null&quot;</button><button type="button" class="op" data-ok="0" data-fb="null and false are different values in JSON.">False</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">A CSV exported from a Spanish spreadsheet contains the line IC-004;77;68,4. What do you need when reading it?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the separator is ; and the decimals come with a comma.">Semicolon separator and converting the decimal comma into a point</button><button type="button" class="op" data-ok="0" data-fb="By default csv uses the comma as separator.">Nothing: csv detects it automatically</button><button type="button" class="op" data-ok="0" data-fb="It would split the weight 68,4 into two columns.">Comma separator</button><button type="button" class="op" data-ok="0" data-fb="The encoding affects accents, not the separator.">encoding=&quot;latin-1&quot;</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">In the FHIR resource of section 3.7, which expression gets the unit of the result?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: the unit is inside valueQuantity.">obs[&quot;valueQuantity&quot;][&quot;unit&quot;]</button><button type="button" class="op" data-ok="0" data-fb="unit is not at the first level of the resource.">obs[&quot;unit&quot;]</button><button type="button" class="op" data-ok="0" data-fb="code describes the test, not the result.">obs[&quot;code&quot;][&quot;unit&quot;]</button><button type="button" class="op" data-ok="0" data-fb="Dictionaries are accessed with square brackets and the key.">obs.unit</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>Files are opened with <code>with open(..., encoding="utf-8")</code>; mode <code>"w"</code> overwrites.</li>
+<li>CSV is the format for tables; everything is read as text, and the separator and decimal comma must be checked.</li>
+<li>JSON is the format for structured, nested data, for APIs and for the HL7 FHIR standard.</li>
+<li>To reach an item in a nested JSON, keys and indices are chained.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoding (UTF-8)</td>
+<td>Way of representing characters, including accents and symbols</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Plain-text table format with columns separated by a character</td>
+</tr>
+<tr>
+<td>Separator</td>
+<td>Character that separates the columns of a CSV (comma, semicolon, tab)</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Text format for structured, nested data</td>
+</tr>
+<tr>
+<td>Serialise</td>
+<td>Convert Python data into text (for example, JSON) to save or send it</td>
+</tr>
+<tr>
+<td>HL7 FHIR</td>
+<td>International standard for exchanging health information</td>
+</tr>
+<tr>
+<td>LOINC</td>
+<td>International coding system for lab tests and clinical observations</td>
+</tr>
+<tr>
+<td>Pseudonymise</td>
+<td>Replace identifying data with a code, such as IC-001</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li><a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener">Python tutorial: reading and writing files</a></li>
+<li><a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener">Documentation of the csv module</a></li>
+<li><a href="https://docs.python.org/3/library/json.html" target="_blank" rel="noopener">Documentation of the json module</a></li>
+<li><a href="https://hl7.org/fhir/" target="_blank" rel="noopener">HL7 FHIR specification</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1q9hZcqKVktdQi5eDZGycieGFHDVABz2i" target="_blank" rel="noopener">Tema 100. Módulos para el tratamiento de ficheros</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_070_Ficheros_y_formatos_de_datos_sanitarios_CSV_y_JSON.ipynb" target="_blank" rel="noopener">Topic 70 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-70" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=70">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_060.html">← Topic 60</a><a class="btn ghost" href="tema_080.html">→ Topic 80</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

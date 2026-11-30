@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 40. Estruturas iterativas para o processamento de séries de doentes · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 40. Estruturas iterativas para o processamento de séries de doentes</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 40</span>Estruturas iterativas para o processamento de séries de doentes</h1>
+<p class="mod">Módulo 1. Descobrindo o Python</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_040_Estructuras_iterativas_series_de_pacientes.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-40" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Percorrer uma série de medições ou uma coorte de doentes com um ciclo <code>for</code>.</li>
+<li>Usar acumuladores e contadores para calcular totais, médias e proporções.</li>
+<li>Combinar ciclos e condições para detetar valores de alarme.</li>
+<li>Percorrer várias listas ao mesmo tempo com <code>zip()</code> e numerar os elementos com <code>enumerate()</code>.</li>
+<li>Repetir um cálculo enquanto se cumprir uma condição com um ciclo <code>while</code>.</li>
+<li>Calcular a prevalência de uma condição numa coorte sintética.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: ciclos com dados clínicos <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_040.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_040.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Oito doentes, 40 glicemias: quem teve hipoglicemia?</p><ul class='puntos'><li>Rever à mão cada valor é lento e sujeito a erros, e amanhã será preciso repeti-lo.</li><li>A instrução é sempre a mesma: <b>para cada</b> doente e <b>para cada</b> glicemia, verifica se é < 70.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>A enfermeira-chefe de um serviço de Endocrinologia pede um relatório no fim do turno. Há 8 doentes com diabetes internados. Quantos tiveram alguma <strong>hipoglicemia</strong> (glicemia &lt; 70 mg/dL) nas últimas 24 horas? Qual foi a glicemia média de cada um?</p>
+<p>Cada doente tem entre 4 e 6 glicemias capilares. Revê-las uma a uma é lento e sujeito a erros, e amanhã será preciso repeti-lo. O que é preciso é uma instrução que diga: <strong>para cada doente</strong>, e <strong>para cada glicemia</strong> desse doente, verifica se é menor que 70.</p>
+<p>Um <strong>ciclo</strong> repete a mesma operação sobre todos os elementos de uma série. É a base de qualquer análise de dados.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 O ciclo for</h3><p class="lema">O ciclo for percorre a série elemento a elemento</p><figure><img src="../../figuras/pt/tema_040_for.png" alt="O ciclo for percorre a série elemento a elemento" loading="lazy"></figure><ul class='puntos'><li>Em cada volta, a variável toma o valor seguinte da lista.</li><li>O corpo do ciclo (indentado) repete-se tantas vezes quantos os elementos.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><pre><code class="language-python">for elemento in serie:
+    ações com elemento
+</code></pre>
+<ul>
+<li><code>serie</code> pode ser uma lista, uma cadeia, um <code>range()</code> ou qualquer coleção.</li>
+<li>Em cada volta (<strong>iteração</strong>), <code>elemento</code> toma o valor seguinte da série.</li>
+<li>As ações vão indentadas, como num <code>if</code>.</li>
+</ul></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 Acumuladores e contadores</h3><figure><img src="../../figuras/pt/tema_040_esquema.png" alt="Acumulador e contador com as glicemias 110, 65 e 140: total chega a 315, n_hipo a 1 e a média é 105." loading="lazy"></figure><p>Para resumir uma série usa-se uma variável que se inicializa <strong>antes</strong> do ciclo e se atualiza <strong>dentro</strong> dele:</p>
+<table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Inicialização</th>
+<th>Dentro do ciclo</th>
+<th>Exemplo clínico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acumulador</td>
+<td><code>total = 0</code></td>
+<td><code>total = total + valor</code></td>
+<td>Soma de glicemias para a média</td>
+</tr>
+<tr>
+<td>Contador</td>
+<td><code>n = 0</code></td>
+<td><code>n = n + 1</code> se se cumprir uma condição</td>
+<td>Número de hipoglicemias</td>
+</tr>
+<tr>
+<td>Lista de resultados</td>
+<td><code>resultados = []</code></td>
+<td><code>resultados.append(...)</code></td>
+<td>IMC de cada doente</td>
+</tr>
+</tbody>
+</table>
+<p><code>total = total + valor</code> pode abreviar-se como <code>total += valor</code>.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 O ciclo while</h3><p class="lema">while: repetir enquanto se cumprir uma condição</p><ul class='puntos'><li>Usa-se quando não se sabe de antemão quantas voltas são precisas.</li><li>Cuidado: se a condição nunca deixar de se cumprir, o ciclo não termina.</li></ul><figure><img src="../../figuras/pt/tema_040_e2_3.png" alt="Fluxograma de um while que divide a concentração por 2 enquanto for pelo menos 10 mg/L: 100, 50, 25, 12,5 e 6,25; 4 semividas." loading="lazy"></figure></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><pre><code class="language-python">while condição:
+    ações
+</code></pre>
+<p>Repete as ações <strong>enquanto</strong> a condição for verdadeira. Usa-se quando não se sabe de antemão quantas repetições são precisas. Por exemplo, quantas semividas demora um fármaco a descer abaixo de um nível. Dentro do ciclo algo tem de mudar para que a condição acabe por ser falsa; caso contrário, o ciclo nunca termina.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.4 Prevalência</h3><p class="lema">Prevalência = casos / total</p><figure><img src="../../figuras/pt/tema_040_prevalencia.png" alt="Prevalência = casos / total" loading="lazy"></figure><ul class='puntos'><li>Com um contador dentro de um ciclo calcula-se a primeira medida de frequência.</li><li>É uma proporção: entre 0 e 1, ou entre 0 % e 100 %, e sempre num dado momento.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>A <strong>prevalência</strong> é a proporção de indivíduos de uma população que apresentam uma condição num dado momento:</p>
+<p>$$\text{Prevalência} = \frac{\text{número de casos}}{\text{número total de indivíduos}}$$</p>
+<p>É o primeiro indicador que calcularemos com um ciclo: um contador de casos dividido pelo total.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Quantas vezes se executa print em: for h in range(0, 24, 6): print(h)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: range(0, 24, 6) gera 0, 6, 12 e 18; o 24 não se inclui.">4</button><button type="button" class="op" data-ok="0" data-fb="O fim de range não se inclui: o 24 não aparece.">5</button><button type="button" class="op" data-ok="0" data-fb="O passo é 6, não 1.">24</button><button type="button" class="op" data-ok="0" data-fb="Revê que números gera range com passo 6.">6</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 40.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_040_Estructuras_iterativas_series_de_pacientes.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.1 Percorrer uma série de medições</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Percorrer uma série de medições</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">glucemias_mg_dl = [182, 165, 64, 148, 139, 92]
+
+for glucemia in glucemias_mg_dl:
+    print(glucemia, &quot;mg/dL&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.2 Acumulador: a média</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Acumulador: a média</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">total = 0
+for glucemia in glucemias_mg_dl:
+    total += glucemia
+
+media = total / len(glucemias_mg_dl)
+print(f&quot;Glicemia média: {media:.1f} mg/dL&quot;)</code></pre><p>O Python tem a função <code>sum()</code>, que faz o mesmo numa linha. Escrever o ciclo serve para entender o que <code>sum()</code> faz por dentro e para quando o cálculo é mais complexo do que uma soma.</p><pre class="code"><code class="language-python">print(sum(glucemias_mg_dl) / len(glucemias_mg_dl))</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.3 Ciclo com condição: detetar hipoglicemias</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 Ciclo com condição: detetar hipoglicemias</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">hipoglucemias = 0
+for glucemia in glucemias_mg_dl:
+    if glucemia &lt; 70:
+        hipoglucemias += 1
+        print(f&quot;Hipoglicemia detetada: {glucemia} mg/dL&quot;)
+
+print(&quot;Total de hipoglicemias:&quot;, hipoglucemias)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.4 Numerar com enumerate() e emparelhar com zip()</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Numerar com enumerate() e emparelhar com zip()</b>. Antes de executar, escreve o que esperas obter.</p><p><code>enumerate()</code> dá ao mesmo tempo a posição e o valor. Aqui soma-se 1 à posição para numerar as medições a partir de 1, como se faria na folha de enfermagem.</p><pre class="code"><code class="language-python">for posicion, glucemia in enumerate(glucemias_mg_dl):
+    print(f&quot;Medição {posicion + 1}: {glucemia} mg/dL&quot;)</code></pre><p><code>zip()</code> percorre várias listas ao mesmo tempo, emparelhando os seus elementos. Útil quando a sistólica e a diastólica se guardam em listas separadas.</p><pre class="code"><code class="language-python">horas = [&quot;08:00&quot;, &quot;14:00&quot;, &quot;20:00&quot;]
+pas_mmHg = [152, 138, 145]
+pad_mmHg = [94, 86, 91]
+
+for hora, pas, pad in zip(horas, pas_mmHg, pad_mmHg):
+    pam = pad + (pas - pad) / 3
+    print(f&quot;{hora}  PA {pas}/{pad} mmHg  PAM {pam:.0f} mmHg&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.5 Repetir um número de vezes: range()</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 Repetir um número de vezes: range()</b>. Antes de executar, escreve o que esperas obter.</p><p><code>range(n)</code> gera os números de 0 a n − 1. <code>range(início, fim, passo)</code> permite escolher o início, o fim (não incluído) e o salto.</p><pre class="code"><code class="language-python"># Horas de administração de um antibiótico de 8 em 8 horas durante um dia
+for hora in range(0, 24, 8):
+    print(f&quot;Dose às {hora:02d}:00&quot;)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.6 Percorrer uma coorte</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 Percorrer uma coorte</b>. Antes de executar, escreve o que esperas obter.</p><p>A coorte do caso: cada doente é um dicionário com o seu código e as suas glicemias. Um ciclo <strong>dentro de outro</strong> (ciclos aninhados) percorre primeiro os doentes e, para cada um, as suas glicemias.</p><pre class="code"><code class="language-python">cohorte = [
+    {&quot;codigo&quot;: &quot;E-01&quot;, &quot;glucemias&quot;: [182, 165, 148, 139]},
+    {&quot;codigo&quot;: &quot;E-02&quot;, &quot;glucemias&quot;: [96, 64, 110, 128, 105]},
+    {&quot;codigo&quot;: &quot;E-03&quot;, &quot;glucemias&quot;: [210, 198, 176, 160, 155, 149]},
+    {&quot;codigo&quot;: &quot;E-04&quot;, &quot;glucemias&quot;: [88, 72, 69, 91]},
+    {&quot;codigo&quot;: &quot;E-05&quot;, &quot;glucemias&quot;: [140, 132, 151, 147]},
+    {&quot;codigo&quot;: &quot;E-06&quot;, &quot;glucemias&quot;: [120, 115, 98, 101, 110]},
+    {&quot;codigo&quot;: &quot;E-07&quot;, &quot;glucemias&quot;: [65, 58, 92, 140]},
+    {&quot;codigo&quot;: &quot;E-08&quot;, &quot;glucemias&quot;: [170, 162, 158, 149, 152]},
+]
+
+pacientes_con_hipoglucemia = 0
+
+for paciente in cohorte:
+    glucemias = paciente[&quot;glucemias&quot;]
+    media = sum(glucemias) / len(glucemias)
+
+    tuvo_hipoglucemia = False
+    for glucemia in glucemias:
+        if glucemia &lt; 70:
+            tuvo_hipoglucemia = True
+
+    if tuvo_hipoglucemia:
+        pacientes_con_hipoglucemia += 1
+
+    marca = &quot;  ← hipoglicemia&quot; if tuvo_hipoglucemia else &quot;&quot;
+    print(f&quot;{paciente[&#x27;codigo&#x27;]}: média {media:.0f} mg/dL{marca}&quot;)
+
+proporcion = pacientes_con_hipoglucemia / len(cohorte)
+print(f&quot;\nDoentes com alguma hipoglicemia: {pacientes_con_hipoglucemia} de {len(cohorte)} ({proporcion:.0%})&quot;)</code></pre><p>O formato <code>{proporcion:.0%}</code> multiplica por 100 e acrescenta o sinal de percentagem.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: ciclos com dados clínicos" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: ciclos com dados clínicos</h2><h3>3.7 O ciclo while: eliminação de um fármaco</h3><p class="colab-cta">▶ No teu caderno: <b>3.7 O ciclo while: eliminação de um fármaco</b>. Antes de executar, escreve o que esperas obter.</p><p>Um fármaco com uma <strong>semivida</strong> de 6 horas reduz a sua concentração plasmática para metade de 6 em 6 horas. Se a concentração inicial for 40 mg/L, quantas horas demorará a descer a 5 mg/L ou menos? Não sabemos de antemão quantas voltas serão precisas: é um caso típico de <code>while</code>.</p><pre class="code"><code class="language-python">concentracion_mg_l = 40
+vida_media_h = 6
+umbral_mg_l = 5
+horas = 0
+
+while concentracion_mg_l &gt; umbral_mg_l:
+    concentracion_mg_l = concentracion_mg_l / 2
+    horas += vida_media_h
+    print(f&quot;Às {horas} h: {concentracion_mg_l:.1f} mg/L&quot;)
+
+print(f&quot;Demora {horas} horas ({horas // vida_media_h} semividas) a chegar a {umbral_mg_l} mg/L&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: break e continue</h3><p><code>break</code> sai do ciclo assim que algo se cumpre; <code>continue</code> salta para a volta seguinte. Útil para parar no <strong>primeiro</strong> alarme ou para ignorar dados ausentes.</p><pre class="code"><code class="language-python">saturaciones = [97, 96, None, 94, 89, 95]
+
+for toma, sat in enumerate(saturaciones, start=1):
+    if sat is None:
+        print(f&quot;Medição {toma}: sem dado, omite-se&quot;)
+        continue
+    if sat &lt; 90:
+        print(f&quot;Medição {toma}: saturação {sat} %. Avisar o médico de urgência.&quot;)
+        break
+    print(f&quot;Medição {toma}: {sat} %&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: listas por compreensão</h3><p>Uma <strong>lista por compreensão</strong> constrói uma lista nova numa só linha a partir de outra. É uma forma compacta de escrever um ciclo com <code>append()</code>.</p><pre class="code"><code class="language-python">glucemias_mg_dl = [182, 165, 64, 148, 139, 92]
+
+glucemias_mmol_l = [round(g / 18, 1) for g in glucemias_mg_dl]
+hipoglucemias = [g for g in glucemias_mg_dl if g &lt; 70]
+
+print(glucemias_mmol_l)
+print(hipoglucemias)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Inicializar o acumulador dentro do ciclo.</strong> Se <code>total = 0</code> for escrito dentro do <code>for</code>, volta a zero em cada volta e no fim só contém o último valor.</p>
+<p><strong>Esquecer a indentação.</strong> O que não está indentado não faz parte do ciclo e executa-se uma só vez no fim.</p>
+<p><strong>Ciclos while infinitos.</strong> Se dentro do ciclo nada mudar que afete a condição, o ciclo não termina. No Colab para-se com o botão ■ da célula.</p>
+<p><strong>Modificar a lista que se percorre.</strong> Acrescentar ou retirar elementos de uma lista enquanto se percorre com <code>for</code> produz resultados imprevisíveis; é melhor construir uma lista nova.</p>
+<p><strong>Dividir por zero.</strong> Ao calcular uma média ou uma proporção, verifica que a série não está vazia: <code>len(lista) == 0</code> produz <code>ZeroDivisionError</code>.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 40 da app Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> prever quantas vezes se executa um ciclo e que valor final tem um acumulador.</li>
+<li><strong>Missão clínica (com pistas):</strong> calcular a prevalência de hipertensão numa coorte sintética e o IMC de cada doente.</li>
+<li><strong>Missão desafio (com assistente):</strong> programar com <code>while</code> quantas doses de manutenção são precisas para chegar ao estado estacionário de um fármaco. Verificar o código que o assistente propuser.</li>
+</ol>
+<p>No fim, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q23-0"><p class="qq">Quantas vezes se executa print em: for h in range(0, 24, 6): print(h)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: range(0, 24, 6) gera 0, 6, 12 e 18; o 24 não se inclui.">4</button><button type="button" class="op" data-ok="0" data-fb="O fim de range não se inclui: o 24 não aparece.">5</button><button type="button" class="op" data-ok="0" data-fb="O passo é 6, não 1.">24</button><button type="button" class="op" data-ok="0" data-fb="Revê que números gera range com passo 6.">6</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-1"><p class="qq">Quer-se contar as glicemias menores que 70 mg/dL. Onde deve ir contador = 0?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: se ficar dentro, o contador volta a zero em cada volta.">Antes do ciclo</button><button type="button" class="op" data-ok="0" data-fb="Reiniciar-se-ia em cada volta e só contaria a última glicemia.">Dentro do ciclo, antes do if</button><button type="button" class="op" data-ok="0" data-fb="Voltaria a zero cada vez que se detetasse um caso.">Dentro do if</button><button type="button" class="op" data-ok="0" data-fb="O ciclo tentaria usar uma variável que ainda não existe.">Depois do ciclo</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-2"><p class="qq">Numa coorte de 250 doentes, 45 têm diabetes. Qual é a prevalência da diabetes?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 45 / 250 = 0,18.">18 %</button><button type="button" class="op" data-ok="0" data-fb="45 é o número de casos, não a proporção.">45 %</button><button type="button" class="op" data-ok="0" data-fb="Resulta de dividir 250 por 45: a ordem da divisão está invertida.">5,6 %</button><button type="button" class="op" data-ok="0" data-fb="Essa é a proporção de doentes sem diabetes.">82 %</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-3"><p class="qq">Quando é preferível um ciclo while a um ciclo for?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: while repete enquanto se cumprir uma condição.">Quando não se sabe de antemão quantas repetições são precisas</button><button type="button" class="op" data-ok="0" data-fb="Para percorrer uma lista conhecida é mais claro um for.">Quando se percorre uma lista de doentes</button><button type="button" class="op" data-ok="0" data-fb="Não é mais rápido; cada um tem o seu uso.">Sempre, porque é mais rápido</button><button type="button" class="op" data-ok="0" data-fb="while é uma estrutura básica e útil.">Nunca: while é desaconselhado em Python</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q23-4"><p class="qq">Um fármaco tem uma semivida de 4 horas e uma concentração inicial de 80 mg/L. Que concentração tem às 12 horas?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: 12 horas são 3 semividas: 80 → 40 → 20 → 10.">10 mg/L</button><button type="button" class="op" data-ok="0" data-fb="Isso são só 2 semividas (8 horas).">20 mg/L</button><button type="button" class="op" data-ok="0" data-fb="A concentração não desce de forma linear: reduz-se para metade em cada semivida.">26,7 mg/L</button><button type="button" class="op" data-ok="0" data-fb="A concentração reduz-se para metade em cada semivida, mas nunca chega exatamente a zero.">0 mg/L</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Um ciclo <code>for</code> aplica a mesma operação a cada elemento de uma série.</li>
+<li>Os acumuladores e contadores inicializam-se antes do ciclo e atualizam-se dentro dele.</li>
+<li>Um ciclo com um <code>if</code> lá dentro deteta valores de alarme e calcula proporções como a prevalência.</li>
+<li><code>while</code> repete enquanto se cumprir uma condição; lá dentro, algo tem de mudar para que termine.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ciclo</td>
+<td>Estrutura que repete um bloco de instruções</td>
+</tr>
+<tr>
+<td>Iteração</td>
+<td>Cada uma das voltas de um ciclo</td>
+</tr>
+<tr>
+<td>Acumulador</td>
+<td>Variável que vai somando valores em cada iteração</td>
+</tr>
+<tr>
+<td>Contador</td>
+<td>Variável que conta quantas vezes se cumpre uma condição</td>
+</tr>
+<tr>
+<td>Ciclos aninhados</td>
+<td>Um ciclo dentro de outro</td>
+</tr>
+<tr>
+<td>Prevalência</td>
+<td>Proporção de indivíduos com uma condição num dado momento</td>
+</tr>
+<tr>
+<td>Semivida</td>
+<td>Tempo que a concentração de um fármaco demora a reduzir-se para metade</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#for-statements" target="_blank" rel="noopener">Tutorial de Python: a instrução for e a função range()</a></li>
+<li><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html#list-comprehensions" target="_blank" rel="noopener">Tutorial de Python: listas por compreensão</a></li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_040_Estructuras_iterativas_series_de_pacientes.ipynb" target="_blank" rel="noopener">Caderno do Tema 40 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-40" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=40">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_030.html">← Tema 30</a><a class="btn ghost" href="tema_050.html">→ Tema 50</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

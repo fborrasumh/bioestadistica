@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 100. Data structures with Pandas: handling missing values and outliers in clinical records · Presentation · Biostatistics (1964)</title>
+<meta name="description" content="Class presentation for the notebook. Lecture mode, Colab mode or full session. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="All notebooks">Bio<em>statistics</em></a>
+  <span class="tt">Topic 100. Data structures with Pandas: handling missing values and outliers in clinical records</span>
+  <div class="modos" role="group" aria-label="Session type">
+    <button type="button" data-m="todo" aria-pressed="true">Full</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Lecture</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Lecturer's notes (N)">Notes</button>
+  <button class="ico" type="button" id="bIndice" title="Contents (Esc)">Contents</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Title" aria-roledescription="slide"><div class="in"><p class="eyebrow">Biostatistics (1964) · Degree in Medicine · Academic year 2027-2028</p>
+<h1><span class="num">Topic 100</span>Data structures with Pandas: handling missing values and outliers in clinical records</h1>
+<p class="mod">Module 3. Initial data processing</p>
+
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-100" target="_blank" rel="noopener">Missions in the app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objectives" aria-roledescription="slide"><div class="in"><h2>Learning objectives</h2><p>By the end of this session you will be able to:</p>
+<ol>
+<li>Load a clinical registry into a Pandas <strong>DataFrame</strong> and explore its structure.</li>
+<li>Select columns, filter rows and create new variables.</li>
+<li>Detect and correct duplicate records and categories written in different ways.</li>
+<li>Quantify <strong>missing values</strong> and decide how to handle them without biasing the analysis.</li>
+<li>Distinguish a <strong>recording error</strong> from a real <strong>outlier</strong>, with physiological plausibility rules and the interquartile range criterion.</li>
+<li>Document each cleaning decision in an auditable log.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plan" aria-roledescription="slide"><div class="in"><h2>How to use this presentation</h2>
+<p>Use the selector at the top to teach the topic in <b>one full session</b> or in <b>two alternating sessions</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Lecture session</h3><ul><li><b>1.</b> Opening clinical case <span class=min>5 min</span></li><li><b>2.</b> Key concepts <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Explain the concepts, run the active break and close with the key ideas.</p></div>
+<div class="ses lab"><h3>💻 Colab session</h3><ul><li><b>3.</b> Demonstration: cleaning a clinical registry <span class=min>20 min</span></li><li><b>4.</b> Practice in the Biostatistics app <span class=min>10 min</span></li><li><b>5.</b> Self-assessment <span class=min>5 min</span></li></ul><p class="help">Each student opens their copy of the notebook, predicts the result and then runs the cell.</p></div></div>
+<p class="help">Keys: ← → to move · <kbd>N</kbd> lecturer's notes · <kbd>M</kbd> change mode · <kbd>F</kbd> full screen · <kbd>Esc</kbd> contents.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_100.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_100.vtt" default></video>
+<p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">A mean weight of 78 kg… with a patient of 680 kg</p><ul class='puntos'><li>A mean can always be calculated, even when the data are wrong: no error stops the arithmetic.</li><li>Before analysing, the data are cleaned, and every decision is documented in a cleaning log.</li></ul><pre class="code"><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+datos = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv&quot;)
+peso = datos[&quot;peso_kg&quot;].dropna()
+fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
+ejes[0].hist(peso, bins=60, color=&quot;steelblue&quot;)
+ejes[0].set_title(&quot;Recorded weight (kg)&quot;, fontweight=&quot;bold&quot;)
+ejes[0].annotate(&quot;680 kg&quot;, xy=(680, 1), xytext=(520, 40), fontsize=13, color=&quot;firebrick&quot;, arrowprops=dict(arrowstyle=&quot;-&gt;&quot;, color=&quot;firebrick&quot;))
+ejes[0].annotate(&quot;7.4 kg&quot;, xy=(7.4, 1), xytext=(60, 60), fontsize=13, color=&quot;firebrick&quot;, arrowprops=dict(arrowstyle=&quot;-&gt;&quot;, color=&quot;firebrick&quot;))
+ejes[0].set_xlabel(&quot;kg&quot;); ejes[0].set_ylabel(&quot;Patients&quot;)
+problemas = {&quot;Missing weight&quot;: datos[&quot;peso_kg&quot;].isna().sum(), &quot;Sex with several spellings&quot;: datos[&quot;sexo&quot;].nunique() - 2,
+             &quot;Duplicate patients&quot;: datos.duplicated(&quot;id&quot;).sum(), &quot;DBP &gt; SBP&quot;: (datos[&quot;pad_mmHg&quot;] &gt; datos[&quot;pas_mmHg&quot;]).sum()}
+ejes[1].barh(list(problemas), list(problemas.values()), color=&quot;firebrick&quot;)
+ejes[1].set_title(&quot;Other problems in the registry&quot;, fontweight=&quot;bold&quot;)
+plt.tight_layout()
+plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Three health centres have put together a <strong>cardiovascular risk registry</strong> with 400 patients followed up for five years (synthetic data). Before analysing it, a research nurse calculates the mean weight and gets 78.1 kg. It looks reasonable.</p>
+<p>But on reviewing the data, problems appear. One patient weighs <strong>680 kg</strong> and another <strong>7.4 kg</strong>. There are four heights of «1.6 cm» and a diastolic pressure higher than the systolic. There is a glucose of <strong>1,120 mg/dL</strong>, and sex appears both as «Mujer» and as «mujer». Eighteen weights are missing and two patients are recorded twice.</p>
+<p>None of these problems stops a mean from being calculated: Python calculates it without complaint. That is why they are dangerous. Preparing the data takes up most of the time in any analysis, and it is the part that most shapes its conclusions.</p>
+<p>(The dataset comes from a Spanish registry, so its category values are in Spanish: <code>Mujer</code>/<code>Hombre</code> woman/man, <code>Sí</code>/<code>No</code> yes/no, centres such as <code>CS Centro</code>.)</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Pandas and the DataFrame</h3><p class="lema">Anatomy of a DataFrame</p><figure><img src="../../figuras/en/tema_100_dataframe.png" alt="Anatomy of a DataFrame" loading="lazy"></figure><ul class='puntos'><li>Rows = patients; columns = variables; each column is a <b>Series</b> with its type.</li><li>NaN marks a missing value: pandas leaves it out of means and counts it with .isna().</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong>Pandas</strong> is the Python library for working with data in table form. Its central structure is the <strong>DataFrame</strong>: a table. Each <strong>row</strong> is a unit of observation (a patient) and each <strong>column</strong> is a variable. Each individual column is a <strong>Series</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pd.read_csv(path)</code></td>
+<td>Loads a CSV into a DataFrame</td>
+</tr>
+<tr>
+<td><code>df.head()</code></td>
+<td>Shows the first rows</td>
+</tr>
+<tr>
+<td><code>df.shape</code></td>
+<td>Number of rows and columns</td>
+</tr>
+<tr>
+<td><code>df.dtypes</code> / <code>df.info()</code></td>
+<td>Type of each column and non-null values</td>
+</tr>
+<tr>
+<td><code>df.describe()</code></td>
+<td>Numerical summary of each column</td>
+</tr>
+<tr>
+<td><code>df["col"]</code></td>
+<td>Selects a column</td>
+</tr>
+<tr>
+<td><code>df[df["edad"] &gt;= 65]</code></td>
+<td>Filters rows that meet a condition</td>
+</tr>
+<tr>
+<td><code>df["col"].value_counts()</code></td>
+<td>Frequencies of each value</td>
+</tr>
+</tbody>
+</table></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Missing values</h3><figure><img src="../../figuras/en/tema_100_esquema.png" alt="Tree: missing value according to its mechanism (completely at random, at random, not at random) and the consequence of each." loading="lazy"></figure><p>Pandas represents missing values as <code>NaN</code> (<em>not a number</em>). Before deciding what to do with them, ask <strong>why they are missing</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Meaning</th>
+<th>Clinical example</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing completely at random</td>
+<td>The absence depends on nothing</td>
+<td>A sample tube was lost</td>
+<td>Deleting the cases does not bias, it only reduces the sample</td>
+</tr>
+<tr>
+<td>Missing at random</td>
+<td>It depends on other recorded variables</td>
+<td>Younger patients are asked for cholesterol less often</td>
+<td>Those variables must be taken into account</td>
+</tr>
+<tr>
+<td>Missing not at random</td>
+<td>It depends on the missing value itself</td>
+<td>The most obese patients avoid being weighed</td>
+<td>Any simple treatment biases the result</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Filling with zero is never correct</strong> for a clinical variable. Filling with the mean (simple imputation) keeps the sample size but artificially reduces variability.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 Recording errors and outliers</h3><p class="lema">Recording error or real outlier?</p><figure><img src="../../figuras/en/tema_100_plausible.png" alt="Recording error or real outlier?" loading="lazy"></figure><ul class='puntos'><li>An error is impossible or inconsistent: it is corrected if this can be justified, or turned into NaN.</li><li>A real outlier is extreme but possible: it is kept. Removing it biases the analysis.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>
+<thead>
+<tr>
+<th></th>
+<th>Recording error</th>
+<th>Real outlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>An <strong>impossible</strong> or inconsistent value</td>
+<td>An <strong>extreme but possible</strong> value</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Weight of 680 kg, DBP higher than SBP</td>
+<td>Total cholesterol of 340 mg/dL</td>
+</tr>
+<tr>
+<td>How it is detected</td>
+<td>Physiological plausibility ranges and consistency rules</td>
+<td>Statistical criteria, such as the interquartile range</td>
+</tr>
+<tr>
+<td>What to do</td>
+<td>Correct if the cause is obvious; otherwise mark as missing</td>
+<td><strong>Keep it</strong>: it is clinical information</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>interquartile range</strong> (IQR) is the distance between the 25th percentile (Q1) and the 75th (Q3). Tukey's criterion considers outliers the values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. We will study it in detail in Topic 120.</p>
+<p><strong>Every cleaning decision is documented.</strong> An analysis that does not explain which data it changed is not reproducible.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Active break" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Active break</h2><p class='help'>Think for 30 seconds, discuss with the person next to you and vote.</p><div class="quiz" id="pausa-0"><p class="qq">In a registry, a patient weighs 680 kg. What is the most appropriate action?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is impossible and we do not know the real value for certain.">Mark it as missing and record it in the cleaning log</button><button type="button" class="op" data-ok="0" data-fb="It is not a possible extreme value: it is a recording error.">Keep it, because it is an outlier</button><button type="button" class="op" data-ok="0" data-fb="It is likely, but not certain; correcting without certainty introduces an invented value.">Replace it with 68 kg</button><button type="button" class="op" data-ok="0" data-fb="All their other data, which are valid, would be lost.">Remove the patient from the study</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Bridge to Colab" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>In the Colab session</h2>
+<p>What you have just seen is checked with data in the Topic 100 notebook.</p>
+<ol><li>Open the notebook and save your copy: <b>File → Save a copy in Drive</b>.</li><li>Run the setup cell.</li><li>Go to the demonstration and predict each result before running it.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb" target="_blank" rel="noopener">Open the notebook in Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.1 Loading and exploring</h3><p class="colab-cta">▶ In your notebook: <b>3.1 Loading and exploring</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">import pandas as pd
+import numpy as np
+
+URL = &quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv&quot;
+cohorte = pd.read_csv(URL)
+
+print(&quot;Rows and columns:&quot;, cohorte.shape)
+cohorte.head()</code></pre><pre class="code"><code class="language-python">cohorte.info()</code></pre><p>Notice in <code>info()</code> that some columns have fewer non-null values than rows: those are the <strong>missing values</strong>.</p><pre class="code"><code class="language-python">cohorte.describe().round(1)</code></pre><p><code>describe()</code> already shows the problems: a maximum weight of 680 kg and a minimum height of 1.6 cm. Also a maximum DBP of 163 mmHg and a maximum glucose of 1,120 mg/dL.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.2 Selecting, filtering and creating variables</h3><p class="colab-cta">▶ In your notebook: <b>3.2 Selecting, filtering and creating variables</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python"># One column
+print(cohorte[&quot;edad&quot;].head(3))
+
+# Several columns
+print(cohorte[[&quot;id&quot;, &quot;edad&quot;, &quot;pas_mmHg&quot;]].head(3))
+
+# Filter: patients aged 75 or over from CS Centro
+mayores = cohorte[(cohorte[&quot;edad&quot;] &gt;= 75) &amp; (cohorte[&quot;centro&quot;] == &quot;CS Centro&quot;)]
+print(&quot;Patients aged 75 or over at CS Centro:&quot;, len(mayores))</code></pre><p>When combining conditions in Pandas, use <code>&amp;</code> (and), <code>|</code> (or) and <code>~</code> (not), with <strong>each condition in parentheses</strong>.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.3 Cleaning log</h3><p class="colab-cta">▶ In your notebook: <b>3.3 Cleaning log</b>. Before running, write down what you expect to get.</p><p>Before changing anything, we create a list in which to record each decision.</p><pre class="code"><code class="language-python">registro_limpieza = []
+
+def anotar(problema, decision, filas_afectadas):
+    registro_limpieza.append({&quot;problem&quot;: problema, &quot;decision&quot;: decision, &quot;rows&quot;: filas_afectadas})</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.4 Duplicates</h3><p class="colab-cta">▶ In your notebook: <b>3.4 Duplicates</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">duplicados = cohorte.duplicated().sum()
+print(&quot;Duplicate rows:&quot;, duplicados)
+
+cohorte = cohorte.drop_duplicates()
+anotar(&quot;Duplicate rows&quot;, &quot;Removed&quot;, int(duplicados))
+print(&quot;Unique patients:&quot;, len(cohorte), &quot;·&quot;, cohorte[&quot;id&quot;].is_unique)</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.5 Categories written in different ways</h3><p class="colab-cta">▶ In your notebook: <b>3.5 Categories written in different ways</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">print(cohorte[&quot;sexo&quot;].value_counts())
+print(cohorte[&quot;fumador&quot;].value_counts(dropna=False))</code></pre><pre class="code"><code class="language-python">cambiados = (~cohorte[&quot;sexo&quot;].isin([&quot;Mujer&quot;, &quot;Hombre&quot;])).sum()
+cohorte[&quot;sexo&quot;] = cohorte[&quot;sexo&quot;].str.strip().str.lower().map(
+    {&quot;mujer&quot;: &quot;Mujer&quot;, &quot;m&quot;: &quot;Mujer&quot;, &quot;hombre&quot;: &quot;Hombre&quot;, &quot;h&quot;: &quot;Hombre&quot;}
+)
+anotar(&quot;Sex with different spellings&quot;, &quot;Unified to Mujer/Hombre&quot;, int(cambiados))
+
+cambiados = (cohorte[&quot;fumador&quot;].notna() &amp; ~cohorte[&quot;fumador&quot;].isin([&quot;Sí&quot;, &quot;No&quot;])).sum()
+cohorte[&quot;fumador&quot;] = cohorte[&quot;fumador&quot;].str.lower().map({&quot;sí&quot;: &quot;Sí&quot;, &quot;si&quot;: &quot;Sí&quot;, &quot;no&quot;: &quot;No&quot;})
+anotar(&quot;Smoker with different spellings&quot;, &quot;Unified to Sí/No&quot;, int(cambiados))
+
+print(cohorte[&quot;sexo&quot;].value_counts(), cohorte[&quot;fumador&quot;].value_counts(dropna=False), sep=&quot;\n\n&quot;)</code></pre><p><code>.map()</code> replaces each value according to a dictionary. A value not in the dictionary would become <code>NaN</code>; that is why it is worth checking with <code>value_counts()</code> before and after.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.6 Missing values</h3><p class="colab-cta">▶ In your notebook: <b>3.6 Missing values</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">perdidos = pd.DataFrame({
+    &quot;n_perdidos&quot;: cohorte.isna().sum(),
+    &quot;porcentaje&quot;: (cohorte.isna().mean() * 100).round(1),
+})
+perdidos[perdidos[&quot;n_perdidos&quot;] &gt; 0]</code></pre><p>Let us see how the mean weight changes depending on the decision we take. We will correct the weight errors first (section 3.7); here we only show the effect of <strong>filling with zero</strong>:</p><pre class="code"><code class="language-python">peso = cohorte[&quot;peso_kg&quot;]
+print(f&quot;Mean ignoring the missing values: {peso.mean():.1f} kg (n = {peso.notna().sum()})&quot;)
+print(f&quot;Mean filling with zero:           {peso.fillna(0).mean():.1f} kg (n = {len(peso)})  ← biased&quot;)</code></pre><p>Pandas <strong>ignores <code>NaN</code></strong> by default when calculating means and other statistics. That is correct if the data are missing at random; otherwise, the pattern of missingness must be studied. What is never done is replacing them with zero.</p></div></section>
+<section class="slide denso" data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.7 Recording errors: plausibility rules</h3><p class="colab-cta">▶ In your notebook: <b>3.7 Recording errors: plausibility rules</b>. Before running, write down what you expect to get.</p><p>We define physiologically plausible ranges for an adult and review the values outside them.</p><pre class="code"><code class="language-python">rangos = {
+    &quot;peso_kg&quot;: (30, 250),
+    &quot;talla_cm&quot;: (120, 220),
+    &quot;pas_mmHg&quot;: (70, 260),
+    &quot;pad_mmHg&quot;: (30, 150),
+    &quot;glucemia_mg_dl&quot;: (40, 600),
+}
+
+for variable, (minimo, maximo) in rangos.items():
+    fuera = cohorte[(cohorte[variable] &lt; minimo) | (cohorte[variable] &gt; maximo)]
+    print(f&quot;{variable}: {len(fuera)} values outside [{minimo}, {maximo}]&quot;)
+    if len(fuera) &gt; 0:
+        print(&quot;   &quot;, fuera[variable].tolist())</code></pre><p>Each error requires a reasoned decision:</p>
+<ul>
+<li><strong>Heights between 1 and 2:</strong> they were recorded in metres. The correction is obvious: multiply by 100.</li>
+<li><strong>Weights of 680 and 7.4 kg:</strong> probably a misplaced decimal point (68.0 and 74), but we cannot be sure. We mark them as missing.</li>
+<li><strong>Glucose of 1,120 mg/dL:</strong> probably an extra zero, but without certainty. We mark it as missing.</li>
+</ul><pre class="code"><code class="language-python">en_metros = cohorte[&quot;talla_cm&quot;] &lt; 3
+cohorte.loc[en_metros, &quot;talla_cm&quot;] = cohorte.loc[en_metros, &quot;talla_cm&quot;] * 100
+anotar(&quot;Height recorded in metres&quot;, &quot;Multiplied by 100&quot;, int(en_metros.sum()))
+
+imposible = (cohorte[&quot;peso_kg&quot;] &lt; 30) | (cohorte[&quot;peso_kg&quot;] &gt; 250)
+cohorte.loc[imposible, &quot;peso_kg&quot;] = np.nan
+anotar(&quot;Physiologically impossible weight&quot;, &quot;Marked as missing&quot;, int(imposible.sum()))
+
+imposible = cohorte[&quot;glucemia_mg_dl&quot;] &gt; 600
+cohorte.loc[imposible, &quot;glucemia_mg_dl&quot;] = np.nan
+anotar(&quot;Glucose &gt; 600 mg/dL&quot;, &quot;Marked as missing&quot;, int(imposible.sum()))</code></pre><p><strong>Consistency rule:</strong> diastolic pressure cannot be higher than systolic. If it is, the most likely explanation is that they were swapped.</p><pre class="code"><code class="language-python">invertidas = cohorte[&quot;pad_mmHg&quot;] &gt;= cohorte[&quot;pas_mmHg&quot;]
+print(cohorte.loc[invertidas, [&quot;id&quot;, &quot;pas_mmHg&quot;, &quot;pad_mmHg&quot;]])
+
+cohorte.loc[invertidas, [&quot;pas_mmHg&quot;, &quot;pad_mmHg&quot;]] = cohorte.loc[invertidas, [&quot;pad_mmHg&quot;, &quot;pas_mmHg&quot;]].values
+anotar(&quot;DBP higher than SBP&quot;, &quot;Values swapped&quot;, int(invertidas.sum()))</code></pre><p><code>.loc[rows, columns]</code> selects and modifies specific rows and columns at the same time. It is the safe way to change values in a DataFrame.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.8 Real outliers: the IQR criterion</h3><p class="colab-cta">▶ In your notebook: <b>3.8 Real outliers: the IQR criterion</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">q1, q3 = cohorte[&quot;colesterol_mg_dl&quot;].quantile([0.25, 0.75])
+ric = q3 - q1
+limite_inferior, limite_superior = q1 - 1.5 * ric, q3 + 1.5 * ric
+
+atipicos = cohorte[(cohorte[&quot;colesterol_mg_dl&quot;] &lt; limite_inferior) | (cohorte[&quot;colesterol_mg_dl&quot;] &gt; limite_superior)]
+print(f&quot;Tukey limits: {limite_inferior:.0f} to {limite_superior:.0f} mg/dL&quot;)
+print(&quot;Outliers:&quot;, sorted(atipicos[&quot;colesterol_mg_dl&quot;].tolist()))</code></pre><p>A total cholesterol of 84 mg/dL is unusual, but <strong>possible</strong>. It is a statistical outlier, not an error, and it is <strong>kept</strong>: removing such values would hide precisely the patients of greatest clinical interest.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstration: cleaning a clinical registry" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstration: cleaning a clinical registry</h2><h3>3.9 Derived variables and final result</h3><p class="colab-cta">▶ In your notebook: <b>3.9 Derived variables and final result</b>. Before running, write down what you expect to get.</p><pre class="code"><code class="language-python">cohorte[&quot;imc&quot;] = (cohorte[&quot;peso_kg&quot;] / (cohorte[&quot;talla_cm&quot;] / 100) ** 2).round(1)
+cohorte.describe().round(1)</code></pre><pre class="code"><code class="language-python">pd.DataFrame(registro_limpieza)</code></pre><pre class="code"><code class="language-python">cohorte.to_csv(&quot;cohorte_limpia.csv&quot;, index=False)
+print(&quot;Saved cohorte_limpia.csv with&quot;, len(cohorte), &quot;patients&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: auditing a cleaning done by AI</h3><p>If you ask the assistant to «clean this dataset», it will probably propose removing rows. For example, all rows with missing values (<code>dropna()</code>) or the outliers according to some criterion. Before accepting it:</p>
+<ol>
+<li>Ask it to <strong>explain each step</strong> and its clinical or statistical reason.</li>
+<li>Check <strong>how many rows</strong> are lost: <code>dropna()</code> on the whole table can remove a third of the patients.</li>
+<li>Check that no <strong>real outliers</strong> are removed.</li>
+<li>Compare five values before and after, by hand.</li>
+<li>Demand a <strong>cleaning log</strong> like the one in section 3.3.</li>
+</ol><pre class="code"><code class="language-python">original = pd.read_csv(URL)
+print(&quot;Original patients:&quot;, len(original))
+print(&quot;Patients after dropna() on the whole table:&quot;, len(original.dropna()))</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: mean imputation</h3><pre class="code"><code class="language-python">hdl = cohorte[&quot;hdl_mg_dl&quot;]
+hdl_imputado = hdl.fillna(hdl.mean())
+print(f&quot;Original standard deviation:  {hdl.std():.2f} mg/dL&quot;)
+print(f&quot;Imputed standard deviation:   {hdl_imputado.std():.2f} mg/dL  ← underestimated&quot;)</code></pre><p>Filling with the mean does not change the mean, but it <strong>reduces variability</strong>. Confidence intervals and statistical tests then look more precise than they are. There are better methods, such as multiple imputation, which are beyond this course.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: common mistakes</h3><p><strong>Filling with zero</strong> the missing values of a clinical variable.</p>
+<p><strong>Removing all outliers</strong> without distinguishing errors from real extreme values.</p>
+<p><strong>Using <code>and</code>/<code>or</code> instead of <code>&amp;</code>/<code>|</code></strong> when filtering with Pandas: it raises <code>ValueError</code>.</p>
+<p><strong>Forgetting the parentheses</strong> in combined conditions: <code>cohorte["edad"] &gt;= 65 &amp; cohorte["diabetes"] == "Sí"</code> does not do what it seems.</p>
+<p><strong>Modifying a copy instead of the original:</strong> to change values, always use <code>.loc[rows, column]</code>.</p>
+<p><strong>Not documenting</strong> the changes: the analysis stops being reproducible.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Going further" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>Going further</h2><h3>Going further: clinical dates with pandas</h3><p>Dates usually arrive as <strong>text</strong> ("03/02/2026"). With text you cannot subtract dates or group by month. <code>pd.to_datetime()</code> turns them into real dates.</p>
+<p>Always state the format (<code>format="%d/%m/%Y"</code>). Otherwise pandas may read 03/02 as 2 March. With <code>errors="coerce"</code>, an impossible date becomes a missing value (<code>NaT</code>) and does not stop the analysis.</p>
+<p><strong>In the SIMUSTAT materials (in Spanish):</strong> <a href="https://colab.research.google.com/drive/1s8vuaHhH94JDhDjfMf2DbsdpK7d29usU" target="_blank" rel="noopener">Topic 70. The math, random and time modules and installing external modules</a>, section 4. <a href="https://colab.research.google.com/drive/1f_m55KKTYuHCMu2ZrnnoDyw5lCkCgXhd" target="_blank" rel="noopener">Topic 170. Data management with Pandas and handling anomalous values</a>, section 4 (time series).</p><pre class="code"><code class="language-python">ingresos = pd.DataFrame({
+    &quot;id&quot;: [&quot;H1&quot;, &quot;H2&quot;, &quot;H3&quot;, &quot;H4&quot;],
+    &quot;ingreso&quot;: [&quot;03/02/2026&quot;, &quot;15/02/2026&quot;, &quot;28/02/2026&quot;, &quot;02/03/2026&quot;],
+    &quot;alta&quot;: [&quot;10/02/2026&quot;, &quot;16/02/2026&quot;, &quot;31/02/2026&quot;, &quot;09/03/2026&quot;],   # 31/02 does not exist
+})
+for col in [&quot;ingreso&quot;, &quot;alta&quot;]:
+    ingresos[col] = pd.to_datetime(ingresos[col], format=&quot;%d/%m/%Y&quot;, errors=&quot;coerce&quot;)
+
+ingresos[&quot;estancia_dias&quot;] = (ingresos[&quot;alta&quot;] - ingresos[&quot;ingreso&quot;]).dt.days
+ingresos[&quot;mes_ingreso&quot;] = ingresos[&quot;ingreso&quot;].dt.month
+print(ingresos)
+print(&quot;\nInvalid dates:&quot;, ingresos[&quot;alta&quot;].isna().sum())
+print(&quot;Mean length of stay:&quot;, ingresos[&quot;estancia_dias&quot;].mean().round(1), &quot;days&quot;)</code></pre><p>H3's discharge date does not exist; it is left as <code>NaT</code> and its length of stay as a missing value. As with any missing value, <strong>record it and check it at the source</strong>: do not fill it in.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Practice in the Biostatistics app" aria-roledescription="slide"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Practice in the Biostatistics app</h2><p>Open <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=en" target="_blank" rel="noopener">unit 100 of the Biostatistics app</a></strong> and complete its missions:</p>
+<ol>
+<li><strong>Basic mission (no assistant):</strong> classify values as recording error, real outlier or plausible value.</li>
+<li><strong>Clinical mission (with hints):</strong> clean a synthetic registry of patients with COPD and present its cleaning log.</li>
+<li><strong>Challenge mission (with assistant):</strong> ask the assistant to clean the registry. Audit its proposal with the five steps of the «going further» section and correct whatever is not acceptable.</li>
+</ol>
+<p>When you finish, export the <strong>unit report</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p>Answer without the assistant and without running code.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Self-assessment" aria-roledescription="slide"><div class="in"><h2>5. Self-assessment</h2><p class='help'>Choose an option to see the explanation.</p><div class="quiz" id="q25-0"><p class="qq">In a registry, a patient weighs 680 kg. What is the most appropriate action?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is impossible and we do not know the real value for certain.">Mark it as missing and record it in the cleaning log</button><button type="button" class="op" data-ok="0" data-fb="It is not a possible extreme value: it is a recording error.">Keep it, because it is an outlier</button><button type="button" class="op" data-ok="0" data-fb="It is likely, but not certain; correcting without certainty introduces an invented value.">Replace it with 68 kg</button><button type="button" class="op" data-ok="0" data-fb="All their other data, which are valid, would be lost.">Remove the patient from the study</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q25-1"><p class="qq">A patient has a total cholesterol of 340 mg/dL, above the Tukey limit. What do you do?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: it is a real outlier of clinical interest.">Keep it: it is an extreme but clinically possible value</button><button type="button" class="op" data-ok="0" data-fb="Removing it would hide the highest-risk patients.">Remove it because it is an outlier</button><button type="button" class="op" data-ok="0" data-fb="Real information would be lost.">Replace it with the median</button><button type="button" class="op" data-ok="0" data-fb="It is not a recording error.">Mark it as missing</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q25-2"><p class="qq">Which expression selects patients aged 65 or over who smoke?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: &amp; and each condition in parentheses.">cohorte[(cohorte[&quot;edad&quot;] &gt;= 65) &amp; (cohorte[&quot;fumador&quot;] == &quot;Sí&quot;)]</button><button type="button" class="op" data-ok="0" data-fb="In Pandas, &amp; is used instead of and.">cohorte[cohorte[&quot;edad&quot;] &gt;= 65 and cohorte[&quot;fumador&quot;] == &quot;Sí&quot;]</button><button type="button" class="op" data-ok="0" data-fb="| selects those who meet at least one condition.">cohorte[(cohorte[&quot;edad&quot;] &gt;= 65) | (cohorte[&quot;fumador&quot;] == &quot;Sí&quot;)]</button><button type="button" class="op" data-ok="0" data-fb="The columns must be compared, not their names.">cohorte[&quot;edad&quot; &gt;= 65 &amp; &quot;fumador&quot; == &quot;Sí&quot;]</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q25-3"><p class="qq">18 of 400 weights are missing. What is the effect of filling them with 0 before calculating the mean weight?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: 18 false weights of 0 kg are introduced.">It underestimates the mean weight</button><button type="button" class="op" data-ok="0" data-fb="Pandas ignores NaN, not zeros.">None, because Pandas ignores zeros</button><button type="button" class="op" data-ok="0" data-fb="The zeros drag the mean down.">It overestimates the mean weight</button><button type="button" class="op" data-ok="0" data-fb="It introduces bias.">It increases the precision of the result</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q25-4"><p class="qq">Why is it not advisable to remove all rows with any missing value (dropna on the whole table)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correct: in the example almost a quarter of the cohort is lost.">Because many patients with valid data in other variables are lost</button><button type="button" class="op" data-ok="0" data-fb="dropna works; the problem is what it removes.">Because dropna raises an error with clinical data</button><button type="button" class="op" data-ok="0" data-fb="dropna removes rows, it does not fill them.">Because dropna turns NaN into zeros</button><button type="button" class="op" data-ok="0" data-fb="It does allow it.">Because Pandas does not allow rows to be removed</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Key ideas" aria-roledescription="slide"><div class="in"><h2>Key ideas</h2><ul>
+<li>A DataFrame is a table: one row per patient, one column per variable.</li>
+<li><code>info()</code>, <code>describe()</code> and <code>value_counts()</code> are the first mandatory review of any dataset.</li>
+<li>Missing values are quantified and handled according to why they are missing; they are never filled with zero.</li>
+<li>A recording error is corrected or marked as missing; a real outlier is kept.</li>
+<li>Every cleaning decision is recorded in a log.</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossary" aria-roledescription="slide"><div class="in"><h2>Glossary</h2><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DataFrame</td>
+<td>Pandas data table, with rows and columns</td>
+</tr>
+<tr>
+<td>Series</td>
+<td>Column of a DataFrame</td>
+</tr>
+<tr>
+<td><code>NaN</code></td>
+<td>Missing value in Pandas</td>
+</tr>
+<tr>
+<td>Imputation</td>
+<td>Replacing a missing value with an estimated value</td>
+</tr>
+<tr>
+<td>Recording error</td>
+<td>Impossible or inconsistent value, due to a failure when recording the data</td>
+</tr>
+<tr>
+<td>Outlier</td>
+<td>Extreme value, far from the rest, but possible</td>
+</tr>
+<tr>
+<td>Interquartile range</td>
+<td>Difference between the 75th and 25th percentiles</td>
+</tr>
+<tr>
+<td>Cleaning log</td>
+<td>Document recording each change made to the data and its reason</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Further reading" aria-roledescription="slide"><div class="in"><h2>Further reading</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/getting_started/index.html" target="_blank" rel="noopener">Pandas getting started guide</a></li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener">Pandas: working with missing data</a></li>
+<li>Sterne JAC, <em>et al.</em> Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. <em>BMJ</em>. 2009;338:b2393. doi:<a href="https://doi.org/10.1136/bmj.b2393" target="_blank" rel="noopener">10.1136/bmj.b2393</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1s8vuaHhH94JDhDjfMf2DbsdpK7d29usU" target="_blank" rel="noopener">Tema 70. Módulos math, random, time e instalación de módulos externos</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/1f_m55KKTYuHCMu2ZrnnoDyw5lCkCgXhd" target="_blank" rel="noopener">Tema 170. Gestión de datos con Pandas y tratamiento de valores anómalos</a>. Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Wrap-up" aria-roledescription="slide"><div class="in"><h2>Next steps</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/en/Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb" target="_blank" rel="noopener">Topic 100 notebook in Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=en#tema-100" target="_blank" rel="noopener">Topic missions in the app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=100">Topic video (in Spanish)</a><a class="btn ghost" href="../../cuadernos.html">All notebooks</a></div>
+<div class="acc"><a class="btn ghost" href="tema_090.html">← Topic 90</a><a class="btn ghost" href="tema_110.html">→ Topic 110</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Previous slide">← Previous</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Next slide">Next →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>

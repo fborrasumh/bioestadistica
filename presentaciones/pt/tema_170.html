@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 170. Variáveis aleatórias discretas: as distribuições binomial e de Poisson · Apresentação · Bioestatística (1964)</title>
+<meta name="description" content="Apresentação de aula do caderno. Modo aula teórica, modo Colab ou sessão completa. Fernando Borrás Rocher, UMH. CC BY 4.0.">
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/hljs-github.min.css">
+<style>
+:root{--tinta:#0F2237;--suave:#5D7691;--acento:#C8461F;--naranja:#E4572E;--fondo:#F4F6FA;--borde:#D9E2EC;--mag:#1F5E99;--lab:#1E7A4C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);overflow:hidden}
+a{color:var(--acento)}
+.barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0F2237;color:#fff;z-index:5}
+.barra .logo{font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.barra .logo em{font-style:normal;color:var(--naranja)}
+.barra .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D6E3;font-size:14px}
+.modos{display:flex;border:1px solid #33475B;border-radius:10px;overflow:hidden}
+.modos button,.barra .ico{background:transparent;color:#fff;border:0;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.modos button[aria-pressed=true]{background:var(--naranja)}
+.barra .ico{border:1px solid #33475B;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.progreso{position:fixed;top:52px;left:0;height:4px;background:var(--naranja);transition:width .25s;z-index:5}
+.deck{position:fixed;top:56px;bottom:46px;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;padding:28px max(4vw,22px) 24px}
+.slide.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.progreso{transition:none}}
+.slide .in{max-width:1180px;margin:0 auto;font-size:clamp(17px,1.55vw,23px);line-height:1.5}
+.slide.denso .in{font-size:clamp(15px,1.25vw,19px)}
+.slide h1{font-size:clamp(30px,3.8vw,52px);line-height:1.12;margin:.2em 0 .3em}
+.slide h1 .num{display:block;font-size:.45em;color:var(--acento);letter-spacing:.04em;margin-bottom:.3em}
+.slide h2{font-size:clamp(24px,2.6vw,36px);margin:0 0 .4em;border-left:7px solid var(--naranja);padding-left:14px;line-height:1.2}
+.slide h3{font-size:1.15em;color:var(--mag);margin:.2em 0 .5em}
+.slide.portada .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.eyebrow,.autor,.help{color:var(--suave)}
+.help{font-size:.85em}
+.mod{font-weight:700;color:var(--mag);font-size:1.1em;margin:0}
+.lema{font-size:1.45em;font-weight:700;color:#1F3B57;margin:.1em 0 .5em;line-height:1.25}
+figure{margin:.4em 0 .8em;text-align:center}
+figure img{max-width:100%;max-height:48vh;height:auto;border-radius:8px;background:#fff}
+.puntos li{margin:.25em 0}
+.pregunta{background:#FFF4E5;border-left:6px solid #C98200;padding:.6em 1em;border-radius:8px;color:#7A4306}
+.colab-cta{background:#E8F5EE;border-left:6px solid var(--lab);padding:.5em 1em;border-radius:8px}
+pre.code{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;overflow:auto;font-size:.78em;line-height:1.45}
+pre.code code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}
+pre:not(.code){background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;overflow:auto;font-size:.75em}
+code{background:#EAF1F8;border-radius:4px;padding:0 4px;font-size:.9em}
+table{border-collapse:collapse;margin:.5em 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--borde);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#EAF1F8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:.6em 0}
+.ses{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px}
+.ses.mag{border-top:6px solid var(--mag)}.ses.lab{border-top:6px solid var(--lab)}
+.ses h3{margin:.2em 0}.ses.lab h3{color:var(--lab)}
+.min{color:var(--suave);font-size:.85em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.8em}
+.btn.ghost{background:#fff;color:var(--acento);border:1px solid var(--borde)}
+[class^=tag-]{position:sticky;top:-14px;float:right;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;z-index:1}
+.tag-magistral{background:var(--mag)}.tag-colab{background:var(--lab)}
+.quiz{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px 18px;margin:.6em 0}
+.qq{font-weight:600;margin:.2em 0 .5em}
+.ops{display:grid;gap:8px}
+.op{text-align:left;font:inherit;font-size:.9em;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;background:#F8FAFC;cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--mag)}
+.op.bien{background:#E3F4EA;border-color:var(--lab)}.op.mal{background:#FCE8E4;border-color:var(--acento)}
+.fb{margin:.5em 0 0;font-size:.9em}
+.notas{max-width:1180px;margin:18px auto 0;background:#FFFBEA;border:1px dashed #C98200;border-radius:12px;padding:10px 18px;font-size:16px;line-height:1.5}
+.notas h4{margin:.2em 0;color:#7A4306}
+.pie{position:fixed;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-top:1px solid var(--borde);font-size:14px;color:var(--suave);z-index:5}
+.pie button{font:inherit;padding:7px 14px;border:1px solid var(--borde);border-radius:9px;background:#fff;cursor:pointer;min-height:36px}
+#indice{position:fixed;inset:56px 0 46px 0;background:rgba(15,34,55,.96);color:#fff;overflow:auto;padding:24px;z-index:6}
+#indice ol{max-width:900px;margin:0 auto;columns:2;gap:30px}
+#indice li{margin:4px 0;break-inside:avoid}
+#indice a{color:#fff}
+#indice .m{font-size:12px;color:#9FB0C3}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.barra .tt,.barra .logo{display:none}.barra{gap:6px;padding:0 8px}.barra .ico{padding:6px 8px;font-size:12px}#indice ol{columns:1}.modos button{padding:6px 5px;font-size:12px}}
+@media print{.barra,.pie,.progreso{display:none}body{overflow:visible}.deck{position:static}.slide{display:block!important;position:relative;page-break-after:always;overflow:visible}.notas{display:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="../../cuadernos.html" title="Todos os cadernos">Bio<em>estatística</em></a>
+  <span class="tt">Tema 170. Variáveis aleatórias discretas: as distribuições binomial e de Poisson</span>
+  <div class="modos" role="group" aria-label="Tipo de sessão">
+    <button type="button" data-m="todo" aria-pressed="true">Completa</button>
+    <button type="button" data-m="magistral" aria-pressed="false">🎓 Teórica</button>
+    <button type="button" data-m="colab" aria-pressed="false">💻 Colab</button>
+  </div>
+  <button class="ico" type="button" id="bNotas" aria-pressed="false" title="Notas do professor (N)">Notas</button>
+  <button class="ico" type="button" id="bIndice" title="Índice (Esc)">Índice</button>
+</header>
+<div class="progreso" id="prog"></div>
+<main class="deck" id="deck">
+<section class="slide portada" data-modo="ambos" data-bloque="Capa" aria-roledescription="diapositivo"><div class="in"><p class="eyebrow">Bioestatística (1964) · Licenciatura em Medicina · Ano letivo 2027-2028</p>
+<h1><span class="num">Tema 170</span>Variáveis aleatórias discretas: as distribuições binomial e de Poisson</h1>
+<p class="mod">Módulo 4. Probabilidade</p>
+<p class="ev"><b>Avaliação:</b> o exame do Módulo 4 faz-se <strong>à mão</strong>. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.</p>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_170_Variables_aleatorias_discretas_binomial_y_Poisson.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a><a class="btn ghost" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-170" target="_blank" rel="noopener">Missões na app ↗</a></div>
+<p class="autor">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Objetivos" aria-roledescription="diapositivo"><div class="in"><h2>Objetivos de aprendizagem</h2><p>No fim desta sessão serás capaz de:</p>
+<ol>
+<li>Definir variável aleatória discreta, função de probabilidade e função de distribuição.</li>
+<li>Calcular o valor esperado e a variância de uma variável discreta.</li>
+<li>Reconhecer quando uma contagem clínica segue uma distribuição <strong>binomial</strong> e calcular as suas probabilidades.</li>
+<li>Reconhecer quando segue uma distribuição de <strong>Poisson</strong> e calcular as suas probabilidades.</li>
+<li>Usar a distribuição de Poisson para avaliar se um número de casos é invulgarmente alto.</li>
+<li>Calcular estas probabilidades à mão e verificá-las com <code>scipy.stats</code>.</li>
+</ol></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Plano" aria-roledescription="diapositivo"><div class="in"><h2>Como usar esta apresentação</h2>
+<p>Usa o seletor de cima para dar o tema numa <b>sessão completa</b> ou em <b>duas sessões intercaladas</b>.</p>
+<div class="dos"><div class="ses mag"><h3>🎓 Sessão de aula teórica</h3><ul><li><b>1.</b> Caso clínico de partida <span class=min>5 min</span></li><li><b>2.</b> Conceitos-chave <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Explica os conceitos, faz a pausa ativa e fecha com as ideias-chave.</p></div>
+<div class="ses lab"><h3>💻 Sessão de Colab</h3><ul><li><b>3.</b> Demonstração: binomial e Poisson <span class=min>20 min</span></li><li><b>4.</b> Prática na app Bioestatística <span class=min>10 min</span></li><li><b>5.</b> Autoavaliação <span class=min>5 min</span></li></ul><p class="help">Cada estudante abre a sua cópia do caderno, prevê o resultado e depois executa a célula.</p></div></div>
+<p class="help">Teclas: ← → para avançar · <kbd>N</kbd> notas do professor · <kbd>M</kbd> mudar de modo · <kbd>F</kbd> ecrã inteiro · <kbd>Esc</kbd> índice.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Vídeo" aria-roledescription="diapositivo"><div class="in"><h2>Vídeo do tema (3 minutos, em espanhol)</h2>
+<video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_170.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_170.vtt" default></video>
+<p class="help">Para a aula invertida: os estudantes veem-no antes da sessão. O vídeo está em espanhol, com legendas em espanhol (botão CC). Voz gerada com IA.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="1. Caso clínico de partida" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>1. Caso clínico de partida</h2><p class="lema">Oito infeções em março: surto ou acaso?</p><ul class='puntos'><li>Se nada tivesse mudado, 8 ou mais casos aconteceriam em cerca de 1 em cada 80 meses.</li><li>É raro sob o modelo do acaso: justifica investigar, não prova um surto.</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>O serviço de Medicina Preventiva de um hospital regista uma média de <strong>3 infeções da ferida cirúrgica por mês</strong> em Cirurgia Geral. Em março registam-se <strong>8</strong>.</p>
+<p>A enfermeira responsável pergunta se se deve ativar o protocolo de <strong>surto</strong>. Oito casos são mais do que três. Mas o número de infeções varia de mês para mês por puro acaso: nalguns meses haverá 1 e noutros 5. A pergunta certa é: <strong>se nada tivesse mudado, com que frequência veríamos 8 ou mais casos num mês?</strong></p>
+<p>Para responder precisamos de um <strong>modelo de probabilidade para contagens</strong>. As contagens são variáveis aleatórias discretas: casos, internamentos, respostas a um tratamento, efeitos adversos. Duas distribuições descrevem a maioria delas em medicina: a <strong>binomial</strong> e a de <strong>Poisson</strong>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.1 Variável aleatória discreta</h3><figure><img src="../../figuras/pt/tema_170_e2_1.png" alt="Função de probabilidade e função de distribuição do número de filhos afetados em 3, com E(X) = 0,75." loading="lazy"></figure><p>Uma <strong>variável aleatória</strong> atribui um número a cada resultado de uma experiência aleatória. É <strong>discreta</strong> se toma valores isolados, normalmente contagens: 0, 1, 2…</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Função de probabilidade</td>
+<td>$P(X = k)$ para cada valor <em>k</em></td>
+</tr>
+<tr>
+<td>Função de distribuição</td>
+<td>$F(k) = P(X \le k)$, a probabilidade acumulada</td>
+</tr>
+<tr>
+<td>Valor esperado (média)</td>
+<td>$E(X) = \sum k \cdot P(X = k)$</td>
+</tr>
+<tr>
+<td>Variância</td>
+<td>$\text{Var}(X) = \sum (k - E(X))^2 \cdot P(X = k)$</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.2 A distribuição binomial</h3><p class="lema">Binomial: êxitos em n ensaios independentes</p><figure><img src="../../figuras/pt/tema_170_binomial.png" alt="Binomial: êxitos em n ensaios independentes" loading="lazy"></figure><ul class='puntos'><li>n ensaios, mesma probabilidade p, independentes: número de êxitos ~ B(n, p).</li><li>Média n·p; variância n·p·(1 − p).</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Conta o número de <strong>êxitos</strong> em <em>n</em> ensaios quando:</p>
+<ol>
+<li>O número de ensaios <em>n</em> é fixo.</li>
+<li>Cada ensaio tem dois resultados possíveis (êxito ou fracasso).</li>
+<li>A probabilidade de êxito <em>p</em> é a mesma em todos.</li>
+<li>Os ensaios são independentes.</li>
+</ol>
+<p>$$P(X = k) = \binom{n}{k}\, p^k\, (1-p)^{n-k} \qquad E(X) = np \qquad \text{Var}(X) = np(1-p)$$</p>
+<p><strong>Exemplos clínicos:</strong> doentes que respondem a um tratamento entre 20 tratados. Filhos afetados entre 3 de um casal portador. Perguntas que um modelo de IA acerta em 50.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="2. Conceitos-chave" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>2. Conceitos-chave</h2><h3>2.3 A distribuição de Poisson</h3><p class="lema">Poisson: contagens de acontecimentos raros</p><figure><img src="../../figuras/pt/tema_170_poisson.png" alt="Poisson: contagens de acontecimentos raros" loading="lazy"></figure><ul class='puntos'><li>Número de acontecimentos num intervalo de tempo ou espaço, sem máximo fixo.</li><li>Média = variância = λ. Se a variância for muito maior, há sobredispersão (contágio, agrupamentos).</li></ul></div><aside class="notas" hidden><h4>Notas do professor · desenvolvimento para o estudo</h4><p>Conta o número de <strong>acontecimentos</strong> que ocorrem num intervalo de tempo ou espaço quando:</p>
+<ol>
+<li>Os acontecimentos ocorrem de forma independente.</li>
+<li>Ocorrem a uma taxa média constante λ.</li>
+<li>Dois acontecimentos não ocorrem exatamente ao mesmo tempo.</li>
+</ol>
+<p>$$P(X = k) = \frac{e^{-\lambda}\, \lambda^k}{k!} \qquad E(X) = \lambda \qquad \text{Var}(X) = \lambda$$</p>
+<p><strong>Exemplos clínicos:</strong> infeções por mês num serviço, internamentos em UCI por noite, casos anuais de uma doença rara num distrito.</p>
+<p>Se <em>n</em> for grande e <em>p</em> pequeno (por exemplo, <em>n</em> ≥ 50 e <em>np</em> ≤ 5), a binomial aproxima-se por uma Poisson com λ = <em>np</em>.</p></aside></section>
+<section class="slide " data-modo="magistral" data-bloque="Pausa ativa" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Pausa ativa</h2><p class='help'>Pensa 30 segundos, comenta com quem está ao teu lado e vota.</p><div class="quiz" id="pausa-0"><p class="qq">Um tratamento é eficaz em 70 % dos doentes. Em 10 doentes, quantos esperas que respondam?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o valor esperado de uma binomial é np = 10 × 0,7.">7</button><button type="button" class="op" data-ok="0" data-fb="Não respondem todos: a probabilidade de resposta é 0,7.">10</button><button type="button" class="op" data-ok="0" data-fb="Essa é a variância, np(1 − p).">2,1</button><button type="button" class="op" data-ok="0" data-fb="Essa é a probabilidade de um doente responder.">0,7</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Ponte para o Colab" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Na sessão de Colab</h2>
+<p>O que acabaste de ver verifica-se com dados no caderno do Tema 170.</p>
+<ol><li>Abre o caderno e guarda a tua cópia: <b>Ficheiro → Guardar uma cópia no Drive</b>.</li><li>Executa a célula de configuração.</li><li>Vai à demonstração e prevê cada resultado antes de executar.</li></ol>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_170_Variables_aleatorias_discretas_binomial_y_Poisson.ipynb" target="_blank" rel="noopener">Abrir o caderno no Colab ↗</a></div></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: binomial e Poisson" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: binomial e Poisson</h2><h3>3.1 Uma variável discreta à mão: filhos afetados</h3><p class="colab-cta">▶ No teu caderno: <b>3.1 Uma variável discreta à mão: filhos afetados</b>. Antes de executar, escreve o que esperas obter.</p><p>Um casal de portadores de fibrose quística (Tema 140) tem 3 filhos. <em>X</em> = número de filhos afetados segue uma binomial com <em>n</em> = 3 e <em>p</em> = 1/4.</p>
+<p><strong>À mão:</strong></p>
+<table>
+<thead>
+<tr>
+<th><em>k</em></th>
+<th>$\binom{3}{k}$</th>
+<th>$P(X = k)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1 × (3/4)³ = 27/64 ≈ 0,422</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>3 × (1/4) × (3/4)² = 27/64 ≈ 0,422</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>3 × (1/4)² × (3/4) = 9/64 ≈ 0,141</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>(1/4)³ = 1/64 ≈ 0,016</td>
+</tr>
+</tbody>
+</table>
+<p>$E(X) = 3 \times 1/4 = 0,75$ filhos afetados em média.</p><pre class="code"><code class="language-python">from scipy import stats
+import numpy as np
+
+X = stats.binom(n=3, p=0.25)
+for k in range(4):
+    print(f&quot;P(X = {k}) = {X.pmf(k):.3f}&quot;)
+print(f&quot;Média: {X.mean():.2f} · Variância: {X.var():.4f}&quot;)</code></pre><p><code>scipy.stats</code> define cada distribuição como um objeto com métodos:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Calcula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.pmf(k)</code></td>
+<td>$P(X = k)$</td>
+</tr>
+<tr>
+<td><code>.cdf(k)</code></td>
+<td>$P(X \le k)$</td>
+</tr>
+<tr>
+<td><code>.sf(k)</code></td>
+<td>$P(X &gt; k) = 1 - P(X \le k)$</td>
+</tr>
+<tr>
+<td><code>.mean()</code>, <code>.var()</code></td>
+<td>Valor esperado e variância</td>
+</tr>
+<tr>
+<td><code>.rvs(size, random_state)</code></td>
+<td>Valores simulados</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: binomial e Poisson" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: binomial e Poisson</h2><h3>3.2 Resposta a um tratamento</h3><p class="colab-cta">▶ No teu caderno: <b>3.2 Resposta a um tratamento</b>. Antes de executar, escreve o que esperas obter.</p><p>Um anti-hipertensor controla a tensão arterial em 60 % dos doentes. Tratam-se vinte. Qual é a probabilidade de que <strong>pelo menos 15</strong> fiquem controlados?</p>
+<p>$$P(X \ge 15) = 1 - P(X \le 14)$$</p><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
+
+X = stats.binom(n=20, p=0.6)
+print(f&quot;P(X ≥ 15) = {X.sf(14):.3f}&quot;)
+print(f&quot;Esperados: {X.mean():.0f} controlados · desvio padrão: {X.std():.2f}&quot;)
+
+k = np.arange(0, 21)
+colores = [&quot;firebrick&quot; if valor &gt;= 15 else &quot;steelblue&quot; for valor in k]
+plt.figure(figsize=(7, 4))
+plt.bar(k, X.pmf(k), color=colores)
+plt.xlabel(&quot;Doentes controlados em 20&quot;)
+plt.ylabel(&quot;Probabilidade&quot;)
+plt.title(&quot;Binomial(n = 20, p = 0,6); a vermelho, P(X ≥ 15)&quot;)
+plt.show()</code></pre><p><strong>Atenção ao «pelo menos»:</strong> $P(X \ge 15) = 1 - P(X \le 14)$, por isso usa-se <code>.sf(14)</code> e não <code>.sf(15)</code>.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: binomial e Poisson" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: binomial e Poisson</h2><h3>3.3 O modelo de IA perante 50 perguntas</h3><p class="colab-cta">▶ No teu caderno: <b>3.3 O modelo de IA perante 50 perguntas</b>. Antes de executar, escreve o que esperas obter.</p><p>Um modelo de linguagem acerta, segundo o fabricante, 80 % das perguntas de um banco de perguntas de exame. Fazemos-lhe 50 perguntas e acerta 34. Se os 80 % fossem verdade, seria raro acertar 34 ou menos?</p><pre class="code"><code class="language-python">aciertos = stats.binom(n=50, p=0.80)
+print(f&quot;Acertos esperados: {aciertos.mean():.0f} em 50&quot;)
+print(f&quot;P(X ≤ 34) = {aciertos.cdf(34):.4f}&quot;)</code></pre><p>Se a taxa real fosse 80 %, acertar 34 ou menos só aconteceria em 3 % das séries de 50 perguntas. Há motivos para duvidar dessa taxa nas <strong>nossas</strong> perguntas. Este raciocínio é o embrião do teste de hipóteses do Tema 210.</p>
+<p>No Tema 190 veremos que, se a dificuldade das perguntas for muito desigual, a binomial pode não ser o modelo adequado.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: binomial e Poisson" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: binomial e Poisson</h2><h3>3.4 Infeções por mês: a distribuição de Poisson</h3><p class="colab-cta">▶ No teu caderno: <b>3.4 Infeções por mês: a distribuição de Poisson</b>. Antes de executar, escreve o que esperas obter.</p><p><strong>À mão</strong>, com λ = 3 infeções por mês:</p>
+<ul>
+<li>$P(X = 0) = e^{-3} \approx 0,050$</li>
+<li>$P(X = 3) = e^{-3} \cdot 3^3 / 3! = 0,050 \times 27/6 \approx 0,224$</li>
+</ul><pre class="code"><code class="language-python">infecciones = stats.poisson(mu=3)
+print(f&quot;P(X = 0) = {infecciones.pmf(0):.3f}&quot;)
+print(f&quot;P(X = 3) = {infecciones.pmf(3):.3f}&quot;)
+
+k = np.arange(0, 13)
+plt.figure(figsize=(7, 4))
+plt.bar(k, infecciones.pmf(k), color=[&quot;firebrick&quot; if valor &gt;= 8 else &quot;steelblue&quot; for valor in k])
+plt.xlabel(&quot;Infeções da ferida cirúrgica num mês&quot;)
+plt.ylabel(&quot;Probabilidade&quot;)
+plt.title(&quot;Poisson(λ = 3); a vermelho, 8 ou mais casos&quot;)
+plt.show()</code></pre></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: binomial e Poisson" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: binomial e Poisson</h2><h3>3.5 É um surto?</h3><p class="colab-cta">▶ No teu caderno: <b>3.5 É um surto?</b>. Antes de executar, escreve o que esperas obter.</p><pre class="code"><code class="language-python">p_8_o_mas = infecciones.sf(7)
+print(f&quot;P(X ≥ 8 | λ = 3) = {p_8_o_mas:.4f}&quot;)
+print(f&quot;Esperaríamos um mês assim cerca de uma vez em cada {1 / p_8_o_mas:.0f} meses&quot;)</code></pre><p>Ver 8 ou mais infeções num mês, se a taxa continuasse em 3, aconteceria cerca de uma vez em cada 7 anos. É suficientemente improvável para <strong>investigar</strong>: rever técnicas, blocos operatórios e microrganismos. A estatística não confirma o surto, mas indica que é improvável que o excesso se deva ao acaso.</p>
+<p>Verificamos o resultado simulando 10 000 meses:</p><pre class="code"><code class="language-python">meses = infecciones.rvs(size=10_000, random_state=170)
+print(f&quot;Meses com 8 ou mais infeções: {(meses &gt;= 8).mean():.4f}&quot;)
+print(f&quot;Média simulada: {meses.mean():.2f} · Variância simulada: {meses.var():.2f}&quot;)</code></pre><p>Repara que a média e a variância simuladas são quase iguais, como corresponde a uma Poisson.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="3. Demonstração: binomial e Poisson" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>3. Demonstração: binomial e Poisson</h2><h3>3.6 A aproximação de Poisson à binomial</h3><p class="colab-cta">▶ No teu caderno: <b>3.6 A aproximação de Poisson à binomial</b>. Antes de executar, escreve o que esperas obter.</p><figure><img src="../../figuras/pt/tema_170_esquema.png" alt="Decisão: êxitos em n ensaios fixos, binomial; acontecimentos com taxa λ, Poisson; com n ≥ 50 e np ≤ 5, λ = np." loading="lazy"></figure><p>Um medicamento provoca uma reação adversa grave em 1 de cada 1000 doentes. Um hospital trata 2000. Qual é a probabilidade de observar pelo menos um caso?</p><pre class="code"><code class="language-python">exacta = stats.binom(n=2000, p=0.001).sf(0)
+aproximada = stats.poisson(mu=2000 * 0.001).sf(0)
+print(f&quot;Binomial exata:           {exacta:.4f}&quot;)
+print(f&quot;Aproximação de Poisson:   {aproximada:.4f}  (λ = np = 2)&quot;)
+print(f&quot;À mão: 1 − e^(−2) = {1 - np.exp(-2):.4f}&quot;)</code></pre></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: a regra de três</h3><p>Se <strong>não</strong> aparecer nenhum efeito adverso num estudo com <em>n</em> doentes, podemos dizer que o risco é zero? Não. A <strong>regra de três</strong> diz que, com 95 % de confiança, o risco verdadeiro é inferior a 3/<em>n</em>. Deduz-se da binomial: o maior risco <em>p</em> compatível com 0 casos cumpre $(1-p)^n = 0,05$.</p><pre class="code"><code class="language-python">for n in [30, 100, 1000]:
+    p_maximo = 1 - 0.05 ** (1 / n)
+    print(f&quot;n = {n:&gt;4}: limite exato {p_maximo:.4f} · regra de três {3 / n:.4f}&quot;)</code></pre><p>Um ensaio com 300 doentes e nenhum caso de hepatotoxicidade só permite afirmar que o risco é provavelmente inferior a 1 %. Por isso os efeitos adversos raros descobrem-se depois da comercialização, através da farmacovigilância.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: erros frequentes</h3><p><strong>Usar a binomial quando os ensaios não são independentes</strong>, por exemplo contando infeções em doentes do mesmo quarto durante um surto.</p>
+<p><strong>Usar a binomial quando <em>p</em> não é constante</strong>, como com perguntas de dificuldade muito diferente.</p>
+<p><strong>Confundir «pelo menos» e «mais de»:</strong> $P(X \ge 15) = 1 - P(X \le 14)$.</p>
+<p><strong>Aplicar a Poisson a contagens com variância muito maior do que a média</strong> (sobredispersão), frequente quando a taxa varia entre períodos ou unidades.</p>
+<p><strong>Concluir que um risco é zero</strong> porque não se observou nenhum caso.</p></div></section>
+<section class="slide " data-modo="magistral" data-bloque="Aprofundamento" aria-roledescription="diapositivo"><span class=tag-magistral>🎓 Aula teórica</span><div class="in"><h2>Aprofundamento</h2><h3>Aprofundamento: a distribuição geométrica</h3><p>A <strong>distribuição geométrica</strong> conta quantas tentativas são necessárias até ao <strong>primeiro êxito</strong>. Cada tentativa é independente e tem a mesma probabilidade de êxito <em>p</em>.</p>
+<ul>
+<li>Probabilidade de conseguir exatamente na tentativa <em>k</em>: $(1-p)^{k-1}\,p$.</li>
+<li>Número médio de tentativas: $1/p$.</li>
+</ul>
+<p><strong>Exemplo:</strong> uma enfermeira coloca com êxito um cateter periférico em 60 % das tentativas (<em>p</em> = 0,6) num doente com veias difíceis.</p>
+<p><strong>Nos materiais SIMUSTAT (em espanhol):</strong> <a href="https://colab.research.google.com/drive/15moQecMrAv4YYAcljLCkNV0M9Z3apCVn" target="_blank" rel="noopener">Tema 290. Variables aleatorias discretas</a>, secção 6.</p><pre class="code"><code class="language-python">p = 0.6
+X = stats.geom(p)                       # X = tentativas até ao primeiro êxito
+for k in range(1, 5):
+    print(f&quot;P(X = {k}) = {X.pmf(k):.3f}&quot;)
+print(f&quot;P(X ≤ 3) = {X.cdf(3):.3f}&quot;)
+print(f&quot;Média = {X.mean():.2f} tentativas&quot;)
+
+k = np.arange(1, 9)
+plt.bar(k, X.pmf(k), color=&quot;steelblue&quot;)
+plt.xlabel(&quot;Tentativa em que se coloca o cateter&quot;)
+plt.ylabel(&quot;Probabilidade&quot;)
+plt.title(&quot;Distribuição geométrica, p = 0,6&quot;)
+plt.show()</code></pre><p>A maior probabilidade está sempre na primeira tentativa e depois desce. O modelo supõe que <em>p</em> não muda; na prática, depois de várias falhas a veia pode piorar e <em>p</em> desce.</p></div></section>
+<section class="slide " data-modo="colab" data-bloque="4. Prática na app Bioestatística" aria-roledescription="diapositivo"><span class=tag-colab>💻 Colab</span><div class="in"><h2>4. Prática na app Bioestatística</h2><p>Abre a <strong><a href="https://fborrasumh.github.io/bioestadistica/?lang=pt" target="_blank" rel="noopener">unidade 170 da app de Bioestatística</a></strong> e completa as suas missões:</p>
+<ol>
+<li><strong>Missão básica (sem assistente):</strong> decide se cada contagem clínica é binomial, Poisson ou nenhuma, e justifica.</li>
+<li><strong>Missão clínica (com pistas):</strong> calcula a probabilidade de 4 ou mais internamentos em UCI numa noite com λ = 1,8. Fá-lo à mão e com <code>scipy.stats</code>.</li>
+<li><strong>Missão desafio (com assistente):</strong> simula os acertos de um modelo de IA em 40 perguntas. Compara a distribuição simulada com a binomial teórica.</li>
+</ol>
+<p>Quando terminares, exporta o <strong>relatório da unidade</strong>.</p></div></section>
+<section class="slide " data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p>Responde à mão, sem o assistente e sem executar código.</p></div></section>
+<section class="slide denso" data-modo="ambos" data-bloque="5. Autoavaliação" aria-roledescription="diapositivo"><div class="in"><h2>5. Autoavaliação</h2><p class='help'>Escolhe uma opção: verás a explicação.</p><div class="quiz" id="q21-0"><p class="qq">Um tratamento é eficaz em 70 % dos doentes. Em 10 doentes, quantos esperas que respondam?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: o valor esperado de uma binomial é np = 10 × 0,7.">7</button><button type="button" class="op" data-ok="0" data-fb="Não respondem todos: a probabilidade de resposta é 0,7.">10</button><button type="button" class="op" data-ok="0" data-fb="Essa é a variância, np(1 − p).">2,1</button><button type="button" class="op" data-ok="0" data-fb="Essa é a probabilidade de um doente responder.">0,7</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-1"><p class="qq">Que contagem segue melhor uma distribuição de Poisson?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: acontecimentos independentes num intervalo de tempo com uma taxa média.">Número de chamadas de urgência por cardiopatia isquémica numa hora</button><button type="button" class="op" data-ok="0" data-fb="Tem um número fixo de ensaios: é binomial.">Número de curados em 30 doentes tratados</button><button type="button" class="op" data-ok="0" data-fb="É uma variável contínua.">Peso de um recém-nascido</button><button type="button" class="op" data-ok="0" data-fb="É uma variável categórica.">Grupo sanguíneo de um dador</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-2"><p class="qq">Numa Poisson com λ = 2, quanto vale P(X = 0)?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: e^(−λ) λ⁰ / 0! = e^(−2).">e⁻² ≈ 0,135</button><button type="button" class="op" data-ok="0" data-fb="Que não ocorra nenhum acontecimento é perfeitamente possível.">0</button><button type="button" class="op" data-ok="0" data-fb="Revê a fórmula: e^(−2) ≈ 0,135.">0,5</button><button type="button" class="op" data-ok="0" data-fb="Uma probabilidade não pode ser maior do que 1.">2</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-3"><p class="qq">Como se calcula P(X ≥ 6) com scipy.stats para uma binomial?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: sf(k) = P(X &gt; k), e X &gt; 5 equivale a X ≥ 6.">X.sf(5)</button><button type="button" class="op" data-ok="0" data-fb="sf(6) = P(X &gt; 6) = P(X ≥ 7).">X.sf(6)</button><button type="button" class="op" data-ok="0" data-fb="cdf(6) = P(X ≤ 6).">X.cdf(6)</button><button type="button" class="op" data-ok="0" data-fb="pmf(6) = P(X = 6), só esse valor.">X.pmf(6)</button></div><p class="fb" aria-live="polite"></p></div><div class="quiz" id="q21-4"><p class="qq">Num ensaio com 150 doentes não há nenhum caso de anafilaxia. O que se pode afirmar com 95 % de confiança?</p><div class="ops"><button type="button" class="op" data-ok="1" data-fb="Correto: regra de três, 3 / 150 = 0,02.">Que o risco é provavelmente inferior a 2 %</button><button type="button" class="op" data-ok="0" data-fb="Não ter visto casos não prova que não existam.">Que o risco é zero</button><button type="button" class="op" data-ok="0" data-fb="A regra de três dá 3/n, não 1/n.">Que o risco é inferior a 1 em 150</button><button type="button" class="op" data-ok="0" data-fb="A regra de três dá um limite superior.">Nada: com zero casos não se pode calcular nada</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Ideias-chave" aria-roledescription="diapositivo"><div class="in"><h2>Ideias-chave</h2><ul>
+<li>Uma variável aleatória discreta descreve-se pela sua função de probabilidade, o seu valor esperado e a sua variância.</li>
+<li><strong>Binomial</strong>: êxitos em <em>n</em> ensaios independentes com o mesmo <em>p</em>; média <em>np</em>.</li>
+<li><strong>Poisson</strong>: acontecimentos num intervalo com taxa λ; média e variância ambas iguais a λ.</li>
+<li>Uma contagem muito improvável sob o modelo habitual é um sinal para investigar, não uma prova definitiva.</li>
+<li>Não observar casos não prova que o risco seja zero (regra de três).</li>
+</ul></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Glossário" aria-roledescription="diapositivo"><div class="in"><h2>Glossário</h2><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variável aleatória discreta</td>
+<td>Variável que toma valores isolados, normalmente contagens</td>
+</tr>
+<tr>
+<td>Função de probabilidade</td>
+<td>Probabilidade de cada valor da variável</td>
+</tr>
+<tr>
+<td>Função de distribuição</td>
+<td>Probabilidade acumulada até um valor</td>
+</tr>
+<tr>
+<td>Valor esperado</td>
+<td>Valor médio a longo prazo de uma variável aleatória</td>
+</tr>
+<tr>
+<td>Distribuição binomial</td>
+<td>Número de êxitos em <em>n</em> ensaios independentes com probabilidade constante</td>
+</tr>
+<tr>
+<td>Distribuição de Poisson</td>
+<td>Número de acontecimentos num intervalo com taxa média constante</td>
+</tr>
+<tr>
+<td>Taxa (λ)</td>
+<td>Número médio de acontecimentos por unidade de tempo ou espaço</td>
+</tr>
+<tr>
+<td>Sobredispersão</td>
+<td>Situação em que a variância observada é maior do que a prevista pelo modelo</td>
+</tr>
+<tr>
+<td>Regra de três</td>
+<td>Se não há casos em <em>n</em> sujeitos, o risco é provavelmente inferior a 3/<em>n</em></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide " data-modo="ambos" data-bloque="Para saber mais" aria-roledescription="diapositivo"><div class="in"><h2>Para saber mais</h2><ul>
+<li>Hanley JA, Lippman-Hand A. If nothing goes wrong, is everything all right? Interpreting zero numerators. <em>JAMA</em>. 1983;249(13):1743-1745. doi:<a href="https://doi.org/10.1001/jama.1983.03330370053031" target="_blank" rel="noopener">10.1001/jama.1983.03330370053031</a></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/stats.html" target="_blank" rel="noopener">Documentação de scipy.stats</a></li>
+<li>SIMUSTAT Unidigital UMH. <a href="https://colab.research.google.com/drive/15moQecMrAv4YYAcljLCkNV0M9Z3apCVn" target="_blank" rel="noopener">Tema 290. Variables aleatorias discretas</a>. Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.</li>
+</ul></div></section>
+<section class="slide portada" data-modo="ambos" data-bloque="Fecho" aria-roledescription="diapositivo"><div class="in"><h2>Para continuar</h2>
+<div class="acc"><a class="btn" href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/pt/Tema_170_Variables_aleatorias_discretas_binomial_y_Poisson.ipynb" target="_blank" rel="noopener">Caderno do Tema 170 no Colab ↗</a><a class="btn" href="https://fborrasumh.github.io/bioestadistica/?lang=pt#tema-170" target="_blank" rel="noopener">Missões do tema na app ↗</a><a class="btn ghost" href="../../videos/ver.html?t=170">Vídeo do tema (em espanhol)</a><a class="btn ghost" href="../../cuadernos.html">Todos os cadernos</a></div>
+<div class="acc"><a class="btn ghost" href="tema_160.html">← Tema 160</a><a class="btn ghost" href="tema_180.html">→ Tema 180</a></div></div></section>
+</main>
+<div id="indice" hidden><ol id="lista"></ol></div>
+<footer class="pie"><button type="button" id="bAnt" aria-label="Diapositivo anterior">← Anterior</button><span id="cont" aria-live="polite"></span><button type="button" id="bSig" aria-label="Diapositivo seguinte">Seguinte →</button></footer>
+<script src="../lib/katex.min.js"></script>
+<script src="../lib/auto-render.min.js"></script>
+<script src="../lib/highlight.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const todas = [...document.querySelectorAll('.slide')];
+let modo = 'todo', vis = [], pos = 0, notas = false;
+const guarda = (k, v) => { try { localStorage.setItem('bioest-pres-' + k, v); } catch (e) {} };
+const lee = k => { try { return localStorage.getItem('bioest-pres-' + k); } catch (e) { return null; } };
+function filtra(m, mantener) {
+  const actual = vis[pos];
+  modo = m;
+  vis = todas.filter(s => m === 'todo' || s.dataset.modo === 'ambos' || s.dataset.modo === m);
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  const i = mantener && actual ? vis.indexOf(actual) : -1;
+  pos = i >= 0 ? i : 0;
+  pintaIndice(); muestra();
+  guarda('modo', m);
+}
+function muestra() {
+  todas.forEach(s => s.classList.remove('on'));
+  const s = vis[pos]; if (!s) return;
+  s.classList.add('on'); s.scrollTop = 0;
+  s.querySelectorAll('.notas').forEach(n => n.hidden = !notas);
+  $('cont').textContent = `${pos + 1} / ${vis.length} · ${s.dataset.bloque}`;
+  $('prog').style.width = `${(pos + 1) / vis.length * 100}%`;
+  $('bAnt').disabled = pos === 0; $('bSig').disabled = pos === vis.length - 1;
+  history.replaceState(null, '', `#${modo}-${pos + 1}`);
+}
+const ir = d => { pos = Math.max(0, Math.min(vis.length - 1, pos + d)); muestra(); };
+function pintaIndice() {
+  $('lista').innerHTML = vis.map((s, i) => { const h = s.querySelector('h3, h2, h1'); return `<li><a href="#" data-i="${i}">${(h ? h.textContent : s.dataset.bloque)}</a> <span class="m">${s.dataset.bloque}</span></li>`; }).join('');
+}
+$('lista').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pos = +a.dataset.i; $('indice').hidden = true; muestra(); });
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => filtra(b.dataset.m, true));
+$('bAnt').onclick = () => ir(-1); $('bSig').onclick = () => ir(1);
+$('bNotas').onclick = () => { notas = !notas; $('bNotas').setAttribute('aria-pressed', notas); muestra(); };
+$('bIndice').onclick = () => { $('indice').hidden = !$('indice').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
+  else if (e.key === 'Home') { pos = 0; muestra(); } else if (e.key === 'End') { pos = vis.length - 1; muestra(); }
+  else if (e.key === 'n' || e.key === 'N') $('bNotas').click();
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'm' || e.key === 'M') { const ms = ['todo', 'magistral', 'colab']; filtra(ms[(ms.indexOf(modo) + 1) % 3], true); }
+  else if (e.key === 'Escape') $('bIndice').click();
+});
+let x0 = null;
+$('deck').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+$('deck').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); x0 = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const q = b.closest('.quiz');
+  q.querySelectorAll('.op').forEach(o => o.classList.remove('bien', 'mal'));
+  const ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'bien' : 'mal');
+  q.querySelector('.fb').textContent = (ok ? '✓ ' : '✗ ') + b.dataset.fb;
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
+  if (window.hljs) document.querySelectorAll('pre.code code').forEach(c => hljs.highlightElement(c));
+});
+const h = location.hash.match(/^#(todo|magistral|colab)-(\d+)$/);
+const q = new URLSearchParams(location.search).get('modo');
+filtra(h ? h[1] : (['todo', 'magistral', 'colab'].includes(q) ? q : (lee('modo') || 'todo')), false);
+if (h) { pos = Math.min(vis.length - 1, +h[2] - 1); muestra(); }
+</script>
+</body>
+</html>
