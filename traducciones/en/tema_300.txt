@@ -1,0 +1,377 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_300_Lectura_critica_de_la_evidencia_y_evaluacion_de_la_mejora_recursiva.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 300. Critical appraisal of scientific evidence and evaluation of recursive improvement</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 5. Generalising conclusions**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 300](https://fborrasumh.github.io/bioestadistica/#tema-300)
+
+**Assessment:** the Module 5 exam is done **with Colab**. Practise running and interpreting each analysis.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Critically read the abstract of a clinical study with a systematic list of questions.
+2. Identify the design, the PICO question and the main biases (selection, information and confounding).
+3. Match each design with its reporting guideline (CONSORT, STROBE, STARD, TRIPOD+AI, PRISMA).
+4. Use a language model as an aid to critical appraisal, **verifying** everything it states.
+5. Evaluate with statistical methods whether a cycle of **recursive improvement** (of an AI model or of your own learning) really improves.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: reading an abstract and evaluating an improvement | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">«Coffee cuts mortality by 30 %»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_cafe.png" width="780" alt="«Coffee cuts mortality by 30 %»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>It is an observational study: «was associated with», not «reduces».</li><li>Even if it were causal, the absolute difference would be about 2 points in 10 years.</li></ul></div>
+=== [11]
+A patient comes to the clinic with this headline on their phone: «A study shows that drinking coffee cuts mortality by 30 %». They also read the paper's abstract:
+
+> *Prospective cohort study of 52,000 adults followed for 10 years. Those who drank 3 or more cups of coffee a day had lower mortality than those who did not drink coffee (adjusted HR 0.70; 95 % CI: 0.62 to 0.79). Results were adjusted for age, sex and smoking.*
+
+With what you have learnt in the course, you can answer with judgement. It is an **observational study**: it does not prove causation. It has been adjusted for some confounders, but others may remain; coffee drinkers may be healthier, have higher incomes or other habits. The 30 % is a **relative** reduction; the absolute risk is missing. And the CI indicates a precise effect, but precision is not validity.
+
+This last session brings the whole course together. Read the evidence with judgement. Apply that same judgement to the improvement of AI models **and to your own learning**, with the app's reports.
+=== [13]
+### <font color='steelblue'>2.1 The PICO question and the design</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_esquema.png" width="760" alt="Decision: if the investigator assigns the exposure at random, a randomised trial; if not, an observational study, like the coffee one.">
+=== [15]
+| Element | Question | In the coffee case |
+| --- | --- | --- |
+| **P**opulation | In whom? | 52,000 adults |
+| **I**ntervention or exposure | What? | 3 or more cups of coffee a day |
+| **C**omparison | Against what? | Not drinking coffee |
+| **O**utcome | What is measured? | Mortality at 10 years |
+
+| Design | Does the investigator assign the exposure? | Can it prove causation | Reporting guideline |
+| --- | --- | --- | --- |
+| Randomised clinical trial | Yes, at random | Yes, if well done | CONSORT |
+| Cohort, case-control, cross-sectional | No | With great caution | STROBE |
+| Diagnostic test study | — | — | STARD |
+| Prediction model (including AI) | — | Does not aim to | TRIPOD+AI |
+| Systematic review and meta-analysis | — | Depending on the included studies | PRISMA |
+
+Reporting guidelines are also useful for **reading**: each item is a question the paper should answer.
+=== [16]
+### <font color='steelblue'>2.2 The three major biases</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Precision is not validity</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_diana.png" width="780" alt="Precision is not validity"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Sample size controls chance (precision); biases (validity) are not fixed with more patients.</li><li>A huge, biased study gives a precise and wrong answer.</li></ul></div>
+=== [19]
+| Bias | What it is | Example |
+| --- | --- | --- |
+| **Selection** | The participants do not represent the population, or the groups are formed differently | Healthier volunteers; unequal losses to follow-up |
+| **Information** (measurement) | Variables are measured with error, or differently according to group | Recall of coffee consumption; outcome assessed without blinding |
+| **Confounding** | A third variable explains the association (Topic 270) | Socioeconomic status; confounding by indication |
+
+Chance is controlled with sample size and quantified with the CI and the p-value. **Biases are not**: a huge, biased study gives a precise and wrong answer.
+=== [20]
+### <font color='steelblue'>2.3 Ten questions for reading an abstract</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_e2_3.png" width="760" alt="The ten critical appraisal questions grouped into four blocks: question and design, results, biases and application.">
+=== [22]
+1. What is the PICO question?
+2. What design is it? Does it allow causal conclusions?
+3. What is the primary outcome? Was it registered before the study?
+4. How many participants and how many events are there?
+5. Is the effect given with its CI, and in absolute measures (ARR, NNT) as well as relative ones?
+6. Is the effect clinically relevant, as well as statistically significant?
+7. Which selection, information or confounding biases are plausible?
+8. Are there many comparisons or unplanned subgroup analyses?
+9. To which patients can the results be applied (external validity)?
+10. Do the conclusions match the results, or do they exaggerate them?
+=== [23]
+### <font color='steelblue'>2.4 Evaluating recursive improvement</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">To improve and to measure, you need two sets of cases</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_mejora.png" width="780" alt="To improve and to measure, you need two sets of cases"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>You improve with some cases and measure, only once, with other held-out ones.</li><li>It applies to a prompt, an AI model… and to your own learning with the app's reports.</li></ul></div>
+=== [26]
+In Topic 090 we saw **recursive improvement**: generate, evaluate, correct and evaluate again. The statistical question is the same whether an AI model or a student is improving: **does the new version get more right than the previous one on the same tasks, beyond chance?**
+
+| Situation | Data | Analysis |
+| --- | --- | --- |
+| Two versions of a *prompt* or a model with the same cases | Paired right/wrong | McNemar (Topic 240) |
+| Your success at the first attempt and after the assistant's hint | Paired right/wrong by mission | McNemar |
+| How your mark evolves from one unit to another | Proportions over time | CI of each proportion, trend |
+
+And remember Goodhart's warning. If you improve again and again against **the same** test cases, the improvement measured on them is optimistic. Real improvement can only be measured with **held-out tests** that have not been used to decide.
+=== [27]
+## <font color='steelblue'>3. Demonstration: reading an abstract and evaluating an improvement (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 From relative to absolute risk</font>
+=== [29]
+Suppose that 10-year mortality in those who do not drink coffee is 8 %. If the effect were causal (a big «if»), what would an HR of 0.70 mean?
+=== [30]
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+riesgo_basal = 0.08
+for hr in [0.70, 0.62, 0.79]:
+    riesgo_cafe = 1 - (1 - riesgo_basal) ** hr   # approximation with proportional hazards
+    rar = riesgo_basal - riesgo_cafe
+    print(f"HR {hr:.2f}: mortality {riesgo_cafe:.1%} vs {riesgo_basal:.0%} · ARR {rar:.1%} · «NNT» {1 / rar:.0f} over 10 years")
+=== [31]
+Even accepting causation, about 40 people would need to drink coffee for 10 years to prevent one death. And since it is an observational study, that number is not an NNT: it has not been shown that changing the habit changes the risk.
+=== [32]
+### <font color='steelblue'>3.2 A language model as a critical appraisal assistant</font>
+=== [35]
+resumen = """Prospective cohort study of 52,000 adults followed for 10 years. Those who drank 3 or more
+cups of coffee a day had lower mortality than those who did not drink coffee (adjusted HR 0.70; 95 % CI:
+0.62 to 0.79). Results were adjusted for age, sex and smoking. Conclusion: coffee reduces mortality."""
+
+prompt = f"""You are an epidemiologist. Critically appraise this abstract, answering each of the following
+questions in one line: 1) PICO; 2) design and whether it allows causation; 3) main unadjusted confounders;
+4) which absolute measure is missing; 5) whether the conclusion is justified. Do not invent data that are not in the abstract.
+
+Abstract: {resumen}"""
+
+respuesta = preguntar(prompt)
+if respuesta is None:
+    respuesta = """1) P: 52,000 adults; I: ≥ 3 cups of coffee/day; C: no coffee; O: mortality at 10 years.
+2) Prospective cohort, observational: it does not allow causation to be claimed.
+3) Socioeconomic status, physical activity, diet, alcohol, previous illnesses (reverse causation).
+4) The absolute mortality in each group, the risk difference and the number of deaths are missing.
+5) No: «reduces» is causal language that the design does not support; it should say «was associated with».
+(Example answer: set up your key to get the model's own answer.)"""
+print(respuesta)
+=== [36]
+**Check each point** against the ten questions in section 2.3. Language models are useful for not forgetting any question, but they can:
+
+- **Invent** data or references that are not in the text («according to the study, follow-up was 95 %»).
+- Accept a conclusion if the *prompt* presents it as true.
+- Get calculations wrong (always check with code, as in 3.1).
+
+And patient data must never be given to them.
+=== [37]
+### <font color='steelblue'>3.3 Does the new version of the prompt improve? McNemar with held-out tests</font>
+=== [38]
+A team improves a *prompt* that classifies chest X-ray reports as «pneumonia yes/no». They test version 1 and version 2 with **the same 150 held-out reports**, never used during development.
+=== [39]
+from statsmodels.stats.contingency_tables import mcnemar
+
+#               v2 right   v2 wrong
+tabla = np.array([[112,         5],      # v1 right
+                  [17,          16]])    # v1 wrong
+n = tabla.sum()
+print(f"Accuracy v1: {tabla[0].sum() / n:.1%} · v2: {tabla[:, 0].sum() / n:.1%}")
+print(f"Discordant: only v2 right {tabla[1, 0]} · only v1 right {tabla[0, 1]}")
+print(f"Exact McNemar: p = {mcnemar(tabla, exact=True).pvalue:.3f}")
+=== [40]
+Version 2 gets 8 points more right, and of the 22 reports on which they disagree, it is right in 17. Because the 150 reports were held out, this improvement is an honest estimate.
+=== [41]
+### <font color='steelblue'>3.4 Goodhart: improving against the same test</font>
+=== [42]
+Now we simulate a common mistake. The team tries 30 *prompt* variants that are in reality **all equally good** (true accuracy of 80 %). It evaluates them with the same 40 cases and keeps the best one.
+=== [43]
+rng = np.random.default_rng(seed=300)
+exactitud_real = 0.80
+casos_desarrollo, casos_reservados, variantes = 40, 400, 30
+
+mejor_en_desarrollo, misma_en_reservados = [], []
+for _ in range(2000):
+    resultados = rng.binomial(casos_desarrollo, exactitud_real, size=variantes) / casos_desarrollo
+    mejor_en_desarrollo.append(resultados.max())
+    misma_en_reservados.append(rng.binomial(casos_reservados, exactitud_real) / casos_reservados)
+
+print(f"True accuracy of all variants: {exactitud_real:.0%}")
+print(f"Accuracy of the «best» on the 40 development cases: {np.mean(mejor_en_desarrollo):.1%} on average")
+print(f"Accuracy of that same variant on 400 held-out cases: {np.mean(misma_en_reservados):.1%}")
+=== [44]
+If the best of 30 variants is chosen with the same cases, an «improvement» of about 12 points appears that does not exist. It is the selection of the maximum of chance, the same logic as multiple comparisons (Topic 260). Recursive improvement needs **two** sets of cases: one to improve and another, held out, to measure.
+=== [45]
+### <font color='steelblue'>3.5 Your own recursive improvement: the app's reports</font>
+=== [46]
+Each report from the Biostatistics app records two data points per mission. Whether you solved it at the **first attempt** and whether you solved it **after the assistant's hint**. With the reports from the 30 units, your learning can be analysed just like a model's. Here, with simulated data from one student; in the challenge mission you will do it with your own.
+=== [47]
+unidades = np.repeat(np.arange(10, 310, 10), 3)
+mision = np.tile(["basic", "clinical", "challenge"], 30)
+dificultad = np.tile([0.5, 0.0, -0.7], 30)
+progreso = (unidades - 150) / 150 * 0.8   # the student improves over the course
+
+p_primero = 1 / (1 + np.exp(-(0.6 + dificultad + progreso)))
+primero = rng.random(90) < p_primero
+tras_pista = primero | (rng.random(90) < 0.6)
+
+informes = pd.DataFrame({"unidad": unidades, "mision": mision, "primer_intento": primero, "tras_pista": tras_pista})
+informes.head(6)
+=== [48]
+tabla_pista = pd.crosstab(informes["primer_intento"], informes["tras_pista"]).reindex(
+    index=[True, False], columns=[True, False], fill_value=0)
+print(tabla_pista, "\n")
+print(f"Success at the first attempt: {informes['primer_intento'].mean():.0%} · after the hint: {informes['tras_pista'].mean():.0%}")
+print(f"Exact McNemar: p = {mcnemar(tabla_pista.to_numpy(), exact=True).pvalue:.1e}")
+=== [49]
+The hint helps: that is to be expected. The more interesting question for your learning is a different one: do you **depend less** on the hint as the course progresses?
+=== [50]
+from statsmodels.stats.proportion import proportion_confint
+import matplotlib.pyplot as plt
+
+informes["modulo"] = pd.cut(informes["unidad"], [0, 40, 80, 130, 190, 300],
+                            labels=["M1 Python", "M2 AI", "M3 Data", "M4 Probability", "M5 Inference"])
+resumen = informes.groupby("modulo", observed=True)["primer_intento"].agg(["sum", "count"])
+resumen["proporcion"] = resumen["sum"] / resumen["count"]
+ic = [proportion_confint(s, n_, method="wilson") for s, n_ in zip(resumen["sum"], resumen["count"])]
+resumen["li"], resumen["ls"] = zip(*ic)
+
+plt.figure(figsize=(8, 4))
+plt.errorbar(range(len(resumen)), resumen["proporcion"],
+             yerr=[resumen["proporcion"] - resumen["li"], resumen["ls"] - resumen["proporcion"]],
+             marker="o", capsize=4)
+plt.xticks(range(len(resumen)), resumen.index)
+plt.ylim(0, 1)
+plt.ylabel("Success at the first attempt (95 % CI)")
+plt.title("Evolution of independent learning over the course")
+plt.show()
+resumen.round(2)
+=== [51]
+import statsmodels.formula.api as smf
+
+informes["acierto"] = informes["primer_intento"].astype(int)
+tendencia = smf.logit("acierto ~ unidad + C(mision)", data=informes).fit(disp=0)
+b = tendencia.params["unidad"]
+li, ls = tendencia.conf_int().loc["unidad"]
+print(f"OR of succeeding at the first attempt per 100 topics of progress: {np.exp(100 * b):.2f} "
+      f"(95 % CI: {np.exp(100 * li):.2f} to {np.exp(100 * ls):.2f}), adjusted for mission type")
+=== [52]
+A logistic model (Topic 280) adjusted for the difficulty of the mission estimates a trend: whether you solve more missions without help as the course goes on. With only 90 missions the CI is wide: one student is a small sample. By aggregating the reports of the whole class, the lecturer can see which units need improving: the course itself is also subject to recursive improvement.
+=== [53]
+### <font color='steelblue'>Going further: the pyramid is not everything</font>
+=== [54]
+Systematic reviews of trials are at the top of the evidence hierarchy, but:
+
+- A meta-analysis of biased trials is a more precise biased result.
+- For many questions (rare adverse effects, prognosis, risk factors that cannot be assigned) observational studies are the best evidence available.
+- Systems such as **GRADE** rate the certainty of the evidence by more criteria than the design. They are risk of bias, imprecision, inconsistency, indirectness and publication bias.
+=== [56]
+**Reading only the conclusions of the abstract.**
+
+**Confusing precision (narrow CI) with validity (absence of bias).**
+
+**Accepting causal language in observational studies.**
+
+**Trusting the references or data provided by a language model** without checking them at the source.
+
+**Measuring the improvement of a system with the same cases used to improve it.**
+
+**Judging your progress by a single unit:** use all the missions and their CI.
+=== [58]
+Open **[unit 300 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** apply the ten critical appraisal questions to three abstracts (a trial, a cohort and an AI model).
+2. **Clinical mission (with hints):** rewrite, with absolute measures and non-causal language, the press release of an observational study.
+3. **Challenge mission (with assistant):** load your reports from the 30 units and compare with McNemar your success at the first attempt and after the hint. Estimate your trend over the course and write a self-assessment paragraph.
+
+When you finish, export the **final report** and upload it together with the previous ones: they make up the course's continuous assessment (EC).
+=== [61]
+#@title Interactive question
+preguntas = [{'question': 'A cohort study of 200,000 people finds a very precise association '
+              '(narrow CI) between a food and lower mortality. What can be concluded?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That the association is probably not due to chance, but may be due to '
+                         'biases or confounding',
+               'correct': True,
+               'feedback': 'Correct: size controls chance, not biases.'},
+              {'answer': 'That the food reduces mortality',
+               'correct': False,
+               'feedback': 'An observational study does not prove causation.'},
+              {'answer': 'That the result is more reliable than that of a small randomised trial',
+               'correct': False,
+               'feedback': 'Precision is not validity.'},
+              {'answer': 'Nothing, because it is observational',
+               'correct': False,
+               'feedback': 'It provides evidence, with its limitations.'}]},
+ {'question': 'Which reporting guideline would you use to appraise a paper on an AI system '
+              'that predicts sepsis?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'TRIPOD+AI',
+               'correct': True,
+               'feedback': 'Correct: it is the guideline for prediction models, including AI ones.'},
+              {'answer': 'CONSORT',
+               'correct': False,
+               'feedback': 'CONSORT is for randomised trials.'},
+              {'answer': 'PRISMA',
+               'correct': False,
+               'feedback': 'PRISMA is for systematic reviews.'},
+              {'answer': 'STARD',
+               'correct': False,
+               'feedback': 'STARD is for diagnostic test studies.'}]},
+ {'question': 'A language model summarises a paper and cites «a follow-up rate of 96 %» '
+              'that does not appear in the text. What has happened?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It has invented a figure (hallucination); everything must be checked at the source',
+               'correct': True,
+               'feedback': 'Correct.'},
+              {'answer': 'It has found the figure somewhere else, so it is reliable',
+               'correct': False,
+               'feedback': 'There is no way to know without checking.'},
+              {'answer': 'It is a rounding error',
+               'correct': False,
+               'feedback': 'The figure was not in the text.'},
+              {'answer': 'It is normal and can be used',
+               'correct': False,
+               'feedback': 'An unverified figure is not used.'}]},
+ {'question': 'Two versions of a prompt are evaluated with the same 200 held-out cases. Which '
+              'test compares their accuracy?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'McNemar', 'correct': True, 'feedback': 'Correct: they are paired data.'},
+              {'answer': 'Two independent proportions z-test',
+               'correct': False,
+               'feedback': 'The cases are the same.'},
+              {'answer': 'Student\'s t', 'correct': False, 'feedback': 'The variable is binary.'},
+              {'answer': 'Cohen\'s kappa',
+               'correct': False,
+               'feedback': 'Kappa measures agreement; it does not compare accuracy.'}]},
+ {'question': '25 variants of a prompt are tested with the same 30 cases and the one with the most '
+              'correct answers is chosen. What will happen when it is evaluated with new cases?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It will probably get fewer right than on the 30 development cases',
+               'correct': True,
+               'feedback': 'Correct: choosing the maximum with the same cases overestimates '
+                           'performance (Goodhart).'},
+              {'answer': 'It will get the same number right',
+               'correct': False,
+               'feedback': 'Its advantage was partly chance.'},
+              {'answer': 'It will get more right',
+               'correct': False,
+               'feedback': 'Performance on the selection data is optimistic.'},
+              {'answer': 'It cannot be evaluated',
+               'correct': False,
+               'feedback': 'It can: with held-out cases.'}]}]
+display_quiz(preguntas)
+=== [63]
+- Read each study with the PICO question, the design, the biases and the effect in absolute measures with its CI.
+- Sample size controls chance, not biases: precision is not validity.
+- Reporting guidelines (CONSORT, STROBE, STARD, TRIPOD+AI, PRISMA) are also critical appraisal checklists.
+- A language model helps you read, but everything it states must be checked.
+- Recursive improvement is measured with paired data and held-out tests; so is your own learning.
+=== [65]
+| Term | Definition |
+| --- | --- |
+| Critical appraisal | Systematic evaluation of the validity, results and applicability of a study |
+| PICO question | Formulation of a clinical question as population, intervention, comparison and outcome |
+| Selection bias | Error due to the way participants are chosen or lost |
+| Information bias | Error in the measurement of the exposure or the outcome |
+| Internal validity | Absence of bias in the study |
+| External validity | Applicability of the results to other populations |
+| CONSORT, STROBE, STARD, PRISMA | Reporting guidelines for trials, observational studies, diagnostic tests and systematic reviews |
+| GRADE | System for rating the certainty of evidence and the strength of recommendations |
+| Hallucination | False information generated by a language model that looks true |
+| Recursive improvement | Cycle of generating, evaluating, correcting and evaluating again |
+| Held-out tests | Cases that are not used to improve a system and serve only to measure its performance |
+=== [67]
+- Greenhalgh T. *How to Read a Paper: The Basics of Evidence-Based Healthcare*. 6th ed. Hoboken: Wiley-Blackwell; 2019.
+- EQUATOR Network (*Enhancing the QUAlity and Transparency Of health Research*): reporting guidelines at [equator-network.org](https://www.equator-network.org).
+- Guyatt GH, *et al.* GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*. 2008;336(7650):924-926. doi:[10.1136/bmj.39489.470347.AD](https://doi.org/10.1136/bmj.39489.470347.AD)
+- Ioannidis JPA. Why most published research findings are false. *PLoS Med*. 2005;2(8):e124. doi:[10.1371/journal.pmed.0020124](https://doi.org/10.1371/journal.pmed.0020124)

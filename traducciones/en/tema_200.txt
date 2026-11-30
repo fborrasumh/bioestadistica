@@ -1,0 +1,372 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_200_Estimacion_puntual_e_intervalos_de_confianza.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 200. Point estimation and confidence intervals</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 5. Generalising conclusions**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 200](https://fborrasumh.github.io/bioestadistica/#tema-200)
+
+**Assessment:** the Module 5 exam is done **with Colab**. Practise running and interpreting each analysis.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Distinguish a parameter from its estimator and describe the properties of a good estimator.
+2. Calculate and interpret the confidence interval of a mean with Student's *t* distribution.
+3. Calculate the confidence interval of a proportion with the Wald and Wilson methods, and know when to use each.
+4. Interpret a 95 % confidence interval correctly.
+5. Explain what the width of an interval depends on.
+6. Calculate the sample size needed to estimate a mean or a proportion with a given precision.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: estimating with uncertainty | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">74 of 120 hypertensive patients controlled: do we meet the 65 % target?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_caso.png" width="780" alt="74 of 120 hypertensive patients controlled: do we meet the 65 % target?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>61.7 % is an estimate: with another 120 patients a different figure would come out.</li><li>The 95 % CI (52.7 % to 69.9 %) includes the target: with 120 patients we can neither claim nor deny that it is met.</li></ul></div>
+=== [11]
+A health centre wants to know what proportion of its patients with hypertension have their blood pressure **controlled** (< 140/90 mmHg). It cannot review all 3,000, so it chooses 120 at random and finds that 74 are controlled: **61.7 %**.
+
+The coordinator presents it like this: «61.7 % of our hypertensive patients are controlled». But that figure comes from a sample. If they had chosen another 120 patients, the result would have been different (Topic 190). The honest question is: **between what values, with reasonable confidence, does the true percentage of the 3,000 lie?**
+
+With today's methods the answer is: between 52.7 % and 69.9 %, with 95 % confidence. That interval says something that 61.7 % alone does not: the estimate is **imprecise**. With 120 patients we cannot say whether control exceeds management's 65 % target.
+=== [13]
+### <font color='steelblue'>2.1 Parameter, estimator and estimate</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_e2_1.png" width="760" alt="Four targets with estimates from different samples: unbiased or biased, efficient or inefficient.">
+=== [15]
+| Concept | Definition | Example |
+| --- | --- | --- |
+| Parameter | Unknown value in the population | True proportion of controlled hypertensive patients, *p* |
+| Estimator | Formula applied to the sample | Sample proportion, $\hat{p} = x/n$ |
+| Point estimate | Value given by the estimator in a particular sample | $\hat{p}$ = 74/120 = 0.617 |
+| Interval estimate | Range of values compatible with the data | 95 % CI: 0.527 to 0.699 |
+
+A good estimator has three properties. It is **unbiased**: its sampling distribution is centred on the parameter. It is **efficient**: it has little variability. It is **consistent**: it approaches the parameter as *n* increases. The sample mean and the sample proportion have all three properties.
+=== [16]
+### <font color='steelblue'>2.2 Confidence interval of a mean</font>
+=== [17]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_e2_2.png" width="760" alt="Normal and Student's t curves with 9 degrees of freedom, with their critical values ±1.96 and ±2.26.">
+=== [18]
+Since σ is unknown, *s* is used together with **Student's *t*** distribution with *n* − 1 degrees of freedom. Its tails are somewhat heavier than those of the normal, to make up for that extra uncertainty:
+
+$$CI_{95\%} = \bar{x} \pm t_{0.975;\, n-1} \cdot \frac{s}{\sqrt{n}}$$
+
+With large *n*, $t_{0.975}$ approaches 1.96. With *n* = 10 it is 2.26.
+=== [19]
+### <font color='steelblue'>2.3 Confidence interval of a proportion</font>
+=== [20]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_esquema.png" width="760" alt="With 1 case out of 20, Wald goes from −0.046 to 0.146 and Wilson from 0.009 to 0.236.">
+=== [21]
+**Wald method** (the one in classic textbooks):
+
+$$CI_{95\%} = \hat{p} \pm 1.96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
+
+It performs poorly with small samples or with proportions close to 0 or 1. It can give limits below 0 or above 1, and its real coverage is below 95 %. The **Wilson method** corrects these problems and is generally recommended.
+=== [22]
+### <font color='steelblue'>2.4 What «95 % confidence» means</font>
+=== [23]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The 95 % refers to the method, not to a particular interval</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_cien.png" width="780" alt="The 95 % refers to the method, not to a particular interval"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>If each resident calculates their 95 % CI, about 95 out of every 100 intervals contain the true value.</li><li>Nobody knows whether their interval is one of those that miss: that is why we speak of confidence.</li></ul></div>
+=== [25]
+The 95 % refers to the **method**, not to a particular interval. If the study were repeated many times, with an interval each time, **about 95 % of those intervals would contain the parameter**.
+
+| Interpretation | Correct? |
+| --- | --- |
+| «With this method, 95 % of the intervals contain the true value» | Yes |
+| «The values in the interval are compatible with the data; those outside, hardly compatible» | Yes |
+| «There is a 95 % probability that *p* is between 0.527 and 0.699» | Not strictly: *p* is fixed and the particular interval either contains it or not |
+| «95 % of patients have values in the interval» | **No**: that is a reference interval (Topic 180) |
+=== [26]
+### <font color='steelblue'>2.5 What the width depends on</font>
+=== [27]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">More patients, narrower interval (but slowly)</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_anchura.png" width="780" alt="More patients, narrower interval (but slowly)"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The width depends on 1/√n: to halve it you have to multiply n by 4.</li><li>It also grows with variability and with the confidence level.</li></ul></div>
+=== [29]
+| Factor | Effect on the width |
+| --- | --- |
+| Larger sample size *n* | Narrower (in proportion to $1/\sqrt{n}$) |
+| Greater variability *s* | Wider |
+| Higher confidence level (99 % vs 95 %) | Wider |
+=== [30]
+## <font color='steelblue'>3. Demonstration: estimating with uncertainty (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 Confidence interval of a mean, by hand and with scipy</font>
+=== [32]
+In 10 patients with chronic kidney disease, haemoglobin (g/dL) is: 10.2 · 11.5 · 9.8 · 12.1 · 10.7 · 11.0 · 9.5 · 10.9 · 11.8 · 10.4.
+
+**By hand:** $\bar{x}$ = 10.79; *s* = 0.85; SE = 0.85 / √10 = 0.268; $t_{0.975;9}$ = 2.262; margin = 2.262 × 0.268 = 0.61. 95 % CI: 10.18 to 11.40 g/dL.
+=== [33]
+import numpy as np
+from scipy import stats
+
+hb = np.array([10.2, 11.5, 9.8, 12.1, 10.7, 11.0, 9.5, 10.9, 11.8, 10.4])
+n, media, s = len(hb), hb.mean(), hb.std(ddof=1)
+ee = s / np.sqrt(n)
+t = stats.t.ppf(0.975, df=n - 1)
+
+print(f"Mean {media:.2f} · s {s:.2f} · SE {ee:.3f} · t {t:.3f}")
+print(f"95 % CI by hand: {media - t * ee:.2f} to {media + t * ee:.2f} g/dL")
+print("95 % CI with scipy:", np.round(stats.t.interval(0.95, df=n - 1, loc=media, scale=ee), 2))
+=== [34]
+### <font color='steelblue'>3.2 What the 95 % means: a hundred residents</font>
+=== [35]
+We simulate 100 residents estimating the mean SBP of a population with μ = 130 mmHg, each with their own sample of 25 patients.
+=== [36]
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=200)
+mu, sigma, n = 130, 15, 25
+
+plt.figure(figsize=(8, 6))
+fallos = 0
+for i in range(100):
+    muestra = rng.normal(mu, sigma, n)
+    li, ls = stats.t.interval(0.95, df=n - 1, loc=muestra.mean(), scale=muestra.std(ddof=1) / np.sqrt(n))
+    contiene = li <= mu <= ls
+    fallos += not contiene
+    plt.plot([li, ls], [i, i], color="steelblue" if contiene else "firebrick", linewidth=1.5)
+plt.axvline(mu, color="black", linestyle="--", label="μ = 130 mmHg")
+plt.xlabel("Systolic blood pressure (mmHg)")
+plt.ylabel("Resident")
+plt.title(f"100 95 % confidence intervals: {100 - fallos} contain μ")
+plt.legend()
+plt.show()
+=== [37]
+Each resident gets a different interval. Almost all contain μ; a few (in red) do not, and **none of them knows whether their interval is one of those that miss**. That is the uncertainty the confidence interval makes explicit.
+=== [38]
+### <font color='steelblue'>3.3 Confidence interval of a proportion: the case</font>
+=== [39]
+from statsmodels.stats.proportion import proportion_confint
+
+controlados, n = 74, 120
+print(f"Estimated proportion: {controlados / n:.3f}")
+for metodo in ["normal", "wilson"]:
+    li, ls = proportion_confint(controlados, n, alpha=0.05, method=metodo)
+    nombre = "Wald" if metodo == "normal" else "Wilson"
+    print(f"95 % CI {nombre:>6}: {li:.3f} to {ls:.3f}")
+=== [40]
+With 120 patients and an intermediate proportion, the two methods almost coincide. The 65 % target lies **inside** the interval. The data are compatible with control below the target and also with control above it.
+=== [41]
+### <font color='steelblue'>3.4 When Wald fails: extreme proportions</font>
+=== [42]
+In a trial with 40 patients, 1 has an allergic reaction. We estimate the proportion:
+=== [43]
+p_hat = 1 / 40
+margen = 1.96 * np.sqrt(p_hat * (1 - p_hat) / 40)
+print(f"95 % CI   Wald (formula): {p_hat - margen:.3f} to {p_hat + margen:.3f}")
+li, ls = proportion_confint(1, 40, alpha=0.05, method="wilson")
+print(f"95 % CI           Wilson: {li:.3f} to {ls:.3f}")
+=== [44]
+Wald gives a **negative** lower limit, which makes no sense for a proportion. Wilson gives an asymmetric, coherent interval. Use Wilson unless *n* is large and the proportion is far from 0 and 1.
+=== [45]
+### <font color='steelblue'>3.5 The accuracy of an AI model, with its interval</font>
+=== [46]
+A language model answers 50 Cardiology exam questions and gets 41 right (82 %). What can we say about its accuracy on the whole set of questions of that type?
+=== [47]
+li, ls = proportion_confint(41, 50, method="wilson")
+print(f"Accuracy: 82 % (95 % CI: {li:.1%} to {ls:.1%})")
+=== [48]
+An accuracy of 82 % on 50 questions is compatible with a true accuracy of between 69 % and 90 %. Sometimes a paper or a vendor gives the accuracy of an AI model **without an interval and without the number of questions**. With that figure alone there is no way to know how much uncertainty it carries.
+=== [49]
+### <font color='steelblue'>3.6 The width depends on the sample size</font>
+=== [50]
+tamanos = [30, 60, 120, 240, 480, 960]
+anchuras = []
+for n in tamanos:
+    li, ls = proportion_confint(round(0.617 * n), n, method="wilson")
+    anchuras.append(ls - li)
+    print(f"n = {n:>3}: 95 % CI from {li:.3f} to {ls:.3f} (width {ls - li:.3f})")
+=== [51]
+### <font color='steelblue'>3.7 How many patients are needed?</font>
+=== [52]
+To estimate a proportion with a margin of error *e* (half the width of the interval) and 95 % confidence:
+
+$$n = \frac{1.96^2 \cdot p(1-p)}{e^2}$$
+
+If *p* is unknown, *p* = 0.5 is used, which gives the largest *n* (the most cautious option).
+
+For a mean, with expected standard deviation σ: $n = \left(\dfrac{1.96\,\sigma}{e}\right)^2$.
+
+**By hand:** to estimate hypertension control with a margin of ±5 points, assuming *p* = 0.6: *n* = 1.96² × 0.6 × 0.4 / 0.05² ≈ 369 patients.
+=== [53]
+import math
+
+def n_proporcion(p, margen, z=1.96):
+    return math.ceil(z ** 2 * p * (1 - p) / margen ** 2)
+
+def n_media(sigma, margen, z=1.96):
+    return math.ceil((z * sigma / margen) ** 2)
+
+print("Proportion, p = 0.6, margin ±5 %:", n_proporcion(0.6, 0.05))
+print("Proportion, p unknown, margin ±5 %:", n_proporcion(0.5, 0.05))
+print("Mean SBP, σ = 15 mmHg, margin ±2 mmHg:", n_media(15, 2))
+=== [54]
+### <font color='steelblue'>Going further: the confidence interval of a mean in the cohort</font>
+=== [55]
+import pandas as pd
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+for variable, unidad in [("pas_mmHg", "mmHg"), ("imc", "kg/m²"), ("hdl_mg_dl", "mg/dL")]:
+    x = cohorte[variable].dropna()
+    li, ls = stats.t.interval(0.95, df=len(x) - 1, loc=x.mean(), scale=x.std() / np.sqrt(len(x)))
+    print(f"{variable:>10}: mean {x.mean():.1f} {unidad} (95 % CI: {li:.1f} to {ls:.1f}) · n = {len(x)}")
+=== [56]
+This is how an estimate is reported in a paper: **point estimate, confidence interval and sample size**.
+=== [58]
+**Giving an estimate without its confidence interval.**
+
+**Interpreting the CI as the range of the patients' values.** That is the reference interval.
+
+**Using the Wald method with extreme proportions or small samples.**
+
+**Using 1.96 instead of *t*** with small samples: the interval comes out too narrow.
+
+**Calculating the CI with the standard deviation instead of the standard error.**
+
+**Thinking that a 99 % CI is «better» than a 95 % one:** it is safer, but less precise.
+=== [59]
+### <font color='steelblue'>Going further: one-sided intervals and the interval of a variance</font>
+=== [60]
+**One-sided interval.** Sometimes only one side matters. For example: «mean cholesterol does not exceed X». The one-sided 95 % interval puts all the 5 % error on one side. That is why it uses the critical value for 0.05, not the one for 0.025. Decide whether it is one-sided **before** seeing the data.
+
+**Interval of a variance.** The precision of an SD can also be estimated. If the variable is normal, the interval uses the chi-squared distribution with *n* − 1 degrees of freedom. This interval is very sensitive to departures from normality.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 340. Confidence intervals](https://colab.research.google.com/drive/1E3ZnSADV8illRxGCETQRZ5WWA3Q30vQ-), section 3. **In the SIMUSTAT materials (in Spanish):** [Topic 390. Inference on a population mean](https://colab.research.google.com/drive/1R4EMXLhHqQMuq9OxEzunVhHCPrcKFxkR), section 4.
+=== [61]
+col = cohorte["colesterol_mg_dl"].dropna()
+n, media, de = len(col), col.mean(), col.std()
+ee = de / np.sqrt(n)
+
+t_bil, t_uni = stats.t.ppf(0.975, n - 1), stats.t.ppf(0.95, n - 1)
+print(f"n = {n}, mean = {media:.1f} mg/dL, SD = {de:.1f} mg/dL")
+print(f"Two-sided 95 % CI: {media - t_bil * ee:.1f} to {media + t_bil * ee:.1f} mg/dL")
+print(f"One-sided 95 % upper limit: the mean is at most {media + t_uni * ee:.1f} mg/dL")
+
+chi_inf, chi_sup = stats.chi2.ppf([0.025, 0.975], n - 1)
+var_ic = ((n - 1) * de**2 / chi_sup, (n - 1) * de**2 / chi_inf)
+print(f"95 % CI of the SD: {np.sqrt(var_ic[0]):.1f} to {np.sqrt(var_ic[1]):.1f} mg/dL")
+=== [62]
+The one-sided limit lies closer to the mean than the two-sided upper limit. The interval of the SD is not symmetric, because the chi-squared distribution is skewed.
+=== [64]
+Open **[unit 200 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** correctly interpret five confidence intervals taken from paper abstracts.
+2. **Clinical mission (with hints):** estimate, with their 95 % CI, the prevalence of obesity and the mean LDL cholesterol of the cohort. Calculate the sample size needed to repeat the study with more precision.
+3. **Challenge mission (with assistant):** evaluate an AI model with 30 questions and give its accuracy with a Wilson CI. Calculate how many questions would be needed for a margin of ±5 points.
+
+When you finish, export the **unit report**.
+=== [67]
+#@title Interactive question
+preguntas = [{'question': 'A study gives a mean LDL cholesterol of 128 mg/dL (95 % CI: 122 to 134). Which '
+              'statement is correct?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Values from 122 to 134 mg/dL are compatible with the data as the '
+                         'population mean',
+               'correct': True,
+               'feedback': 'Correct: the interval expresses the precision of the estimate of the '
+                           'mean.'},
+              {'answer': '95 % of patients have an LDL between 122 and 134 mg/dL',
+               'correct': False,
+               'feedback': 'That would be a reference interval; patients vary much more.'},
+              {'answer': 'The sample mean lies between 122 and 134 with 95 % probability',
+               'correct': False,
+               'feedback': 'The sample mean is known: it is 128.'},
+              {'answer': '95 % of studies will obtain a mean of 128 mg/dL',
+               'correct': False,
+               'feedback': 'Each study will obtain a different mean.'}]},
+ {'question': 'With the same confidence level, how does the width of the CI of a mean change if the '
+              'sample goes from 100 to 400 patients?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It is roughly halved',
+               'correct': True,
+               'feedback': 'Correct: the width depends on 1/√n, and √4 = 2.'},
+              {'answer': 'It falls to a quarter',
+               'correct': False,
+               'feedback': 'The sample would have to be multiplied by 16.'},
+              {'answer': 'It does not change',
+               'correct': False,
+               'feedback': 'With more patients the estimate is more precise.'},
+              {'answer': 'It doubles',
+               'correct': False,
+               'feedback': 'With more patients the interval narrows.'}]},
+ {'question': 'In 25 patients, 0 have a complication. Which CI method for the proportion '
+              'is most appropriate?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Wilson',
+               'correct': True,
+               'feedback': 'Correct: Wald would give an interval from 0 to 0, which reflects no '
+                           'uncertainty at all.'},
+              {'answer': 'Wald',
+               'correct': False,
+               'feedback': 'With 0 cases, Wald gives an interval of zero width.'},
+              {'answer': 'Neither: the proportion is 0',
+               'correct': False,
+               'feedback': 'The observed proportion is 0, but the true one may not be (Topic 170).'},
+              {'answer': 'The mean ± 1.96 SD',
+               'correct': False,
+               'feedback': 'That is not a CI method for proportions.'}]},
+ {'question': 'What happens to the width of the CI if the confidence level goes from 95 % to 99 '
+              '%?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It increases',
+               'correct': True,
+               'feedback': 'Correct: more confidence requires a wider interval.'},
+              {'answer': 'It decreases',
+               'correct': False,
+               'feedback': 'A narrower interval would give less confidence, not more.'},
+              {'answer': 'It does not change',
+               'correct': False,
+               'feedback': 'The critical value goes from 1.96 to 2.58.'},
+              {'answer': 'It depends on the sign of the mean',
+               'correct': False,
+               'feedback': 'The width does not depend on the sign.'}]},
+ {'question': 'You want to estimate an unknown prevalence with a margin of ±10 points and 95 % '
+              'confidence. Roughly how many patients do you need?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '97',
+               'correct': True,
+               'feedback': 'Correct: 1.96² × 0.5 × 0.5 / 0.1² ≈ 96.04, which is rounded '
+                           'up.'},
+              {'answer': '385',
+               'correct': False,
+               'feedback': 'That is the size for a margin of ±5 points.'},
+              {'answer': '10',
+               'correct': False,
+               'feedback': 'With 10 patients the margin would be much larger.'},
+              {'answer': '50', 'correct': False, 'feedback': 'Check the formula with p = 0.5.'}]}]
+display_quiz(preguntas)
+=== [69]
+- Every estimate is accompanied by its confidence interval and the sample size.
+- CI of a mean: $\bar{x} \pm t \cdot s/\sqrt{n}$; CI of a proportion: preferably Wilson.
+- The 95 % refers to the method: 95 % of the intervals built this way contain the parameter.
+- The width decreases with *n*, and increases with variability and with the confidence level.
+- The sample size is calculated before the study from the desired precision.
+=== [71]
+| Term | Definition |
+| --- | --- |
+| Parameter | Unknown numerical value of the population |
+| Estimator | Formula applied to the sample to approximate a parameter |
+| Point estimate | Single value that estimates a parameter |
+| Confidence interval | Range of values that, with a given method, contains the parameter in a known proportion of samples |
+| Confidence level | Proportion of intervals that would contain the parameter if sampling were repeated |
+| Student's *t* distribution | Distribution used instead of the normal when σ is estimated from the sample |
+| Degrees of freedom | Number of values that can vary freely; in the CI of a mean, *n* − 1 |
+| Margin of error | Half the width of the confidence interval |
+| Wilson method | Recommended method for the CI of a proportion |
+=== [73]
+- Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *Br Med J (Clin Res Ed)*. 1986;292(6522):746-750. doi:[10.1136/bmj.292.6522.746](https://doi.org/10.1136/bmj.292.6522.746)
+- Brown LD, Cai TT, DasGupta A. Interval estimation for a binomial proportion. *Stat Sci*. 2001;16(2):101-133. doi:[10.1214/ss/1009213286](https://doi.org/10.1214/ss/1009213286)
+- SIMUSTAT Unidigital UMH. [Tema 340. Intervalos de confianza](https://colab.research.google.com/drive/1E3ZnSADV8illRxGCETQRZ5WWA3Q30vQ-). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 390. Inferencia de una media poblacional](https://colab.research.google.com/drive/1R4EMXLhHqQMuq9OxEzunVhHCPrcKFxkR). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

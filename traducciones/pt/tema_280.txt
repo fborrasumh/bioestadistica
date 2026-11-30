@@ -1,0 +1,308 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_280_Modelo_de_regresion_logistica.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 280. Modelo de regressão logística</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 280](https://fborrasumh.github.io/bioestadistica/#tema-280)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Explicar porque é que a regressão linear não serve para uma variável de resposta binária e como a função logística o resolve.
+2. Ajustar um modelo de regressão logística e interpretar os seus coeficientes como **odds ratios ajustados** com o seu IC 95 %.
+3. Exprimir o OR de uma variável quantitativa para um incremento clinicamente útil (10 anos, 10 mmHg).
+4. Calcular com o modelo a probabilidade de um evento para um doente concreto.
+5. Avaliar se o número de eventos é suficiente para o número de variáveis do modelo.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: o risco cardiovascular da coorte | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+No Tema 230 vimos que, na coorte, os diabéticos têm mais eventos cardiovasculares a 5 anos (OR bruto 1,77). Mas os diabéticos são, em média, um pouco mais velhos do que os não diabéticos, e a idade é o fator de risco cardiovascular mais potente. Quanto desse excesso de risco se deve à diabetes e quanto à idade?
+
+Além disso, a equipa quer uma ferramenta simples. Introduzem-se a idade, o sexo, a tensão arterial, o tabaco e a diabetes de um doente. A ferramenta dá a sua **probabilidade** de evento a 5 anos. É a lógica das escalas de risco como a SCORE2 ou a de Framingham.
+
+As duas tarefas fazem-se com a **regressão logística**: estimar efeitos ajustados de fatores de risco e prever a probabilidade de um evento binário. É o modelo multivariável mais usado na investigação clínica.
+=== [11]
+### <font color='steelblue'>2.1 Porque não uma reta</font>
+=== [12]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Para um evento sim/não: a curva logística</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_280_logistica.png" width="780" alt="Para um evento sim/não: a curva logística"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Uma reta pode dar probabilidades negativas ou maiores do que 1.</li><li>A regressão logística modela o logaritmo da odds e devolve probabilidades entre 0 e 1.</li></ul></div>
+=== [14]
+Se a resposta for 0/1 (evento sim ou não), uma reta não serve, por duas razões. Pode prever «probabilidades» negativas ou maiores do que 1. E o efeito de cada fator não pode ser igual em toda a escala. Passar de 1 % para 2 % de risco não é o mesmo que passar de 50 % para 51 %.
+
+A regressão logística modela o **logaritmo da odds** (logit) como uma combinação linear dos preditores:
+
+$$\ln\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 X_1 + \dots + \beta_k X_k$$
+
+e a probabilidade recupera-se com a **função logística**, que dá sempre valores entre 0 e 1:
+
+$$p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \dots + \beta_k X_k)}}$$
+=== [15]
+### <font color='steelblue'>2.2 Os coeficientes são logaritmos de odds ratios</font>
+=== [16]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Os resultados leem-se como odds ratios ajustados</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_280_forest.png" width="780" alt="Os resultados leem-se como odds ratios ajustados"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>OR > 1: mais odds de evento; OR < 1: menos; IC que cruza o 1: não significativo.</li><li>Para variáveis quantitativas, OR por um incremento clínico: por 10 anos, por 10 mmHg.</li></ul></div>
+=== [18]
+| Coeficiente | Com exponencial | Interpretação |
+| --- | --- | --- |
+| $\beta_j$ de uma variável binária | $e^{\beta_j}$ = OR | Odds do evento na categoria face à de referência, em igualdade das restantes variáveis |
+| $\beta_j$ de uma variável quantitativa | $e^{\beta_j}$ = OR por unidade | Multiplicação da odds por cada unidade a mais |
+| A mesma, para *k* unidades | $e^{k \beta_j}$ | OR por *k* unidades (por exemplo, por 10 anos) |
+
+Um OR > 1 indica mais odds de evento; < 1, menos; = 1, nenhuma associação. Como no Tema 230, se o evento não for raro, o OR exagera o risco relativo.
+=== [19]
+### <font color='steelblue'>2.3 Quantas variáveis cabem no modelo</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Poucos eventos por variável: coeficientes instáveis</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_280_epv.png" width="780" alt="Poucos eventos por variável: coeficientes instáveis"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O que limita o modelo é o número de eventos, não o de doentes (orientação: ≥ 10 por variável).</li><li>Com poucos eventos, o OR estimado varia muitíssimo entre amostras e tende a exagerar-se.</li></ul></div>
+=== [22]
+O que limita uma regressão logística não é o número de doentes mas o número de **eventos** (ou de não eventos, se forem menos). A regra clássica pede pelo menos **10 eventos por variável** (EPV). Com menos, os coeficientes são instáveis e exagerados (sobreajustamento), e o modelo prevê pior em doentes novos (Tema 290). As recomendações atuais para modelos preditivos calculam o tamanho amostral necessário de forma mais precisa (Riley *et al.*, 2020).
+=== [23]
+## <font color='steelblue'>3. Demonstração: o risco cardiovascular da coorte (20 min)</font>
+=== [24]
+### <font color='steelblue'>3.1 A curva logística: idade e evento</font>
+=== [25]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+cohorte["evento"] = cohorte["evento_cv_5a"]
+
+m_edad = smf.logit("evento ~ edad", data=cohorte).fit(disp=0)
+lineal = smf.ols("evento ~ edad", data=cohorte).fit()
+
+x = np.linspace(20, 100, 200)
+plt.figure(figsize=(7, 4.5))
+plt.scatter(cohorte["edad"], cohorte["evento"] + np.random.default_rng(280).uniform(-0.03, 0.03, len(cohorte)),
+            alpha=0.25, s=12, label="Doentes (0 = sem evento, 1 = evento)")
+plt.plot(x, m_edad.predict(pd.DataFrame({"edad": x})), color="firebrick", label="Regressão logística")
+plt.plot(x, lineal.predict(pd.DataFrame({"edad": x})), color="gray", linestyle="--", label="Reta (inadequada)")
+plt.axhline(0, color="black", linewidth=0.5)
+plt.xlabel("Idade (anos)")
+plt.ylabel("Probabilidade de evento a 5 anos")
+plt.legend()
+plt.show()
+
+print(f"A reta prevê aos 25 anos uma probabilidade de {lineal.predict(pd.DataFrame({'edad': [25]}))[0]:.3f}")
+=== [26]
+Fora do intervalo dos dados, a reta prevê uma probabilidade **negativa**. A curva logística mantém-se entre 0 e 1 e cresce de forma multiplicativa com a idade.
+=== [27]
+### <font color='steelblue'>3.2 O OR da idade</font>
+=== [28]
+b = m_edad.params["edad"]
+li, ls = m_edad.conf_int().loc["edad"]
+print(f"Coeficiente β = {b:.4f}")
+print(f"OR por ano: {np.exp(b):.3f} (IC 95 %: {np.exp(li):.3f} a {np.exp(ls):.3f})")
+print(f"OR por 10 anos: {np.exp(10 * b):.2f} (IC 95 %: {np.exp(10 * li):.2f} a {np.exp(10 * ls):.2f})")
+=== [29]
+Cada ano multiplica a odds de evento por 1,085; cada **10 anos**, por mais de 2. Exprimir o OR por 10 anos é mais útil clinicamente do que por um ano. Atenção: o OR por 10 anos é $e^{10\beta}$, não 10 vezes o OR por ano.
+=== [30]
+### <font color='steelblue'>3.3 Diabetes ou idade? O OR ajustado</font>
+=== [31]
+def tabla_or(modelo):
+    ic = modelo.conf_int()
+    return pd.DataFrame({
+        "OR": np.exp(modelo.params),
+        "IC 95 % inf.": np.exp(ic[0]),
+        "IC 95 % sup.": np.exp(ic[1]),
+        "p": modelo.pvalues,
+    }).drop(index="Intercept").round(3)
+
+cruda = smf.logit("evento ~ diabetes", data=cohorte).fit(disp=0)
+ajustada = smf.logit("evento ~ diabetes + edad", data=cohorte).fit(disp=0)
+print("Diabetes: idade média", cohorte.groupby("diabetes")["edad"].mean().round(1).to_dict())
+print("\nOR bruto:")
+print(tabla_or(cruda))
+print("\nOR ajustado para a idade:")
+print(tabla_or(ajustada))
+=== [32]
+O OR da diabetes desce de 1,77 para 1,48 ao ajustar para a idade. Parte do excesso de risco dos diabéticos da coorte devia-se a serem mais velhos. Com 48 eventos, o IC continua muito largo. Não permite confirmar o efeito próprio da diabetes, que em estudos grandes está bem estabelecido.
+=== [33]
+### <font color='steelblue'>3.4 O modelo multivariável</font>
+=== [34]
+completo = smf.logit("evento ~ edad + sexo + fumador + diabetes + pas_mmHg + hdl_mg_dl", data=cohorte).fit(disp=0)
+eventos = int(completo.model.endog.sum())
+predictores = len(completo.params) - 1
+print(f"Doentes no modelo: {int(completo.nobs)} · eventos: {eventos} · preditores: {predictores} "
+      f"· eventos por variável: {eventos / predictores:.1f}")
+tabla_or(completo)
+=== [35]
+for variable, k, unidad in [("edad", 10, "10 anos"), ("pas_mmHg", 10, "10 mmHg"), ("hdl_mg_dl", 10, "10 mg/dL")]:
+    b = completo.params[variable]
+    li, ls = completo.conf_int().loc[variable]
+    print(f"{variable:>10}: OR por {unidad} = {np.exp(k * b):.2f} (IC 95 %: {np.exp(k * li):.2f} a {np.exp(k * ls):.2f})")
+=== [36]
+**Como se comunica:** «Na análise multivariável, três variáveis associaram-se de forma independente ao evento cardiovascular a 5 anos. Foram a idade (OR 2,06 por cada 10 anos), a PAS (OR 1,55 por cada 10 mmHg) e o sexo masculino (OR para mulheres 0,34)».
+
+Duas advertências:
+
+- Com cerca de 7 eventos por variável, o modelo está abaixo da regra de 10 EPV: os coeficientes podem estar **sobrestimados**. O OR da PAS é provavelmente maior do que o real.
+- O tabaco e o HDL não saem significativos, mas isso **não** significa que não sejam fatores de risco. Com 43 eventos, o modelo não tem potência para os detetar.
+=== [37]
+### <font color='steelblue'>3.5 A probabilidade de um doente</font>
+=== [38]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_280_esquema.png" width="760" alt="Passos: z = β₀ + β₁x₁ + …, odds = eᶻ, p = odds / (1 + odds); com z = −2, p = 0,119.">
+=== [39]
+pacientes = pd.DataFrame({
+    "edad": [52, 72],
+    "sexo": ["Mujer", "Hombre"],
+    "fumador": ["No", "Sí"],
+    "diabetes": ["No", "Sí"],
+    "pas_mmHg": [125, 155],
+    "hdl_mg_dl": [60, 38],
+})
+pacientes["probabilidad"] = completo.predict(pacientes)
+for _, f in pacientes.iterrows():
+    print(f"{f['sexo']} de {f['edad']} anos, fumador {f['fumador']}, diabetes {f['diabetes']}, PAS {f['pas_mmHg']}, "
+          f"HDL {f['hdl_mg_dl']}: probabilidade de evento a 5 anos {f['probabilidad']:.1%}")
+=== [40]
+É o que fazem as calculadoras de risco cardiovascular. Mas este modelo foi construído com 358 doentes e 43 eventos. E não foi **validado** em doentes diferentes dos que se usaram para o ajustar. Antes de o usar com um doente real seria preciso verificar a sua discriminação e a sua calibração noutra amostra (Tema 290). As escalas das normas foram desenvolvidas com centenas de milhares de pessoas.
+=== [41]
+### <font color='steelblue'>Aprofundamento: o sobreajustamento com poucos eventos</font>
+=== [42]
+Simulamos muitas coortes de tamanho diferente, todas com um OR real da PAS de 1,20 por 10 mmHg. Depois, vemos que OR estima o modelo.
+=== [43]
+rng = np.random.default_rng(seed=280)
+
+def simular(n):
+    edad = rng.uniform(40, 85, n)
+    pas = 110 + 0.5 * (edad - 40) + rng.normal(0, 14, n)
+    logit = -7.4 + 0.07 * edad + np.log(1.20) / 10 * (pas - 120)
+    evento = rng.random(n) < 1 / (1 + np.exp(-logit))
+    datos = pd.DataFrame({"evento": evento.astype(int), "edad": edad, "pas": pas})
+    for _ in range(4):  # quatro variáveis de ruído, sem relação com o evento
+        datos[f"ruido{_}"] = rng.normal(0, 1, n)
+    m = smf.logit("evento ~ edad + pas + ruido0 + ruido1 + ruido2 + ruido3", data=datos).fit(disp=0)
+    return evento.sum() / 6, np.exp(10 * m.params["pas"])
+
+for n in [300, 1000, 5000]:
+    resultados = np.array([simular(n) for _ in range(150)])
+    print(f"n = {n:>4}: eventos por variável ≈ {resultados[:, 0].mean():5.1f} · "
+          f"mediana do OR estimado = {np.median(resultados[:, 1]):.2f} · "
+          f"intervalo central de 90 %: {np.percentile(resultados[:, 1], 5):.2f} a {np.percentile(resultados[:, 1], 95):.2f}")
+=== [44]
+Com poucos eventos por variável, o OR estimado varia muitíssimo de uma coorte para outra. Com cerca de 4 EPV, uma coorte pode obter um OR «protetor» de 0,84 e outra um de 1,60. O real é 1,20. Os que saem significativos costumam ser os mais exagerados. Com milhares de doentes, concentra-se à volta do valor real (1,20). O tamanho amostral de um modelo decide-se **antes** de o ajustar.
+=== [46]
+**Interpretar o OR como um risco relativo** quando o evento é frequente.
+
+**Dar o OR de uma variável quantitativa por unidade** quando a unidade é diminuta (por mg/dL ou por ano); exprime-o por um incremento clínico.
+
+**Meter demasiadas variáveis para os eventos disponíveis.**
+
+**Selecionar as variáveis pela sua significância** em análises univariáveis prévias. Escolhe-as pelo conhecimento clínico.
+
+**Usar as probabilidades do modelo na clínica sem o validar.**
+
+**Interpretar os OR ajustados de um estudo observacional como efeitos causais.**
+=== [48]
+Abre a **[unidade 280 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** converter coeficientes em OR, OR por unidade em OR por 10 unidades, e logit em probabilidade.
+2. **Missão clínica (com pistas):** estimar o OR do tabaco sobre o evento, bruto e ajustado para idade e sexo, e interpretar a mudança.
+3. **Missão desafio (com assistente):** pedir ao assistente um modelo com todas as variáveis da coorte e calcular os eventos por variável. Propor um modelo mais simples, justificado clinicamente.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [51]
+#@title Pergunta interativa
+preguntas = [{'question': 'Numa regressão logística, o coeficiente do tabaco é 0,69. Qual é o OR?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Aproximadamente 2',
+               'correct': True,
+               'feedback': 'Correto: e^0,69 ≈ 2,0.'},
+              {'answer': '0,69',
+               'correct': False,
+               'feedback': 'O coeficiente é o logaritmo do OR.'},
+              {'answer': '1,69', 'correct': False, 'feedback': 'O OR não é 1 + β.'},
+              {'answer': '0,5', 'correct': False, 'feedback': 'Isso seria e^(−0,69).'}]},
+ {'question': 'O OR da idade é 1,07 por ano. Qual é o OR por 10 anos?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Aproximadamente 1,97',
+               'correct': True,
+               'feedback': 'Correto: 1,07¹⁰ ≈ 1,97.'},
+              {'answer': '10,7',
+               'correct': False,
+               'feedback': 'Os OR multiplicam-se, não se somam.'},
+              {'answer': '1,7', 'correct': False, 'feedback': 'Isso seria somar 10 × 0,07 a 1.'},
+              {'answer': '0,7', 'correct': False, 'feedback': 'Revê como se combinam os OR.'}]},
+ {'question': 'O que significa um OR ajustado de 1,48 para a diabetes num modelo com a idade?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que em igualdade de idade, a odds de evento dos diabéticos é 1,48 '
+                         'vezes a dos não diabéticos',
+               'correct': True,
+               'feedback': 'Correto: é um OR ajustado.'},
+              {'answer': 'Que 48 % dos diabéticos têm um evento',
+               'correct': False,
+               'feedback': 'O OR não é uma probabilidade.'},
+              {'answer': 'Que a diabetes causa mais 48 % de eventos',
+               'correct': False,
+               'feedback': 'É uma associação ajustada, não necessariamente causal.'},
+              {'answer': 'Que a diabetes é significativa',
+               'correct': False,
+               'feedback': 'A significância depende do IC.'}]},
+ {'question': 'Um modelo tem 30 eventos e 8 variáveis. Que problema tem?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Poucos eventos por variável: risco de sobreajustamento e coeficientes '
+                         'instáveis',
+               'correct': True,
+               'feedback': 'Correto: menos de 4 eventos por variável.'},
+              {'answer': 'Nenhum, se houver 1000 doentes',
+               'correct': False,
+               'feedback': 'O que limita é o número de eventos.'},
+              {'answer': 'Que os OR não se podem calcular',
+               'correct': False,
+               'feedback': 'Calculam-se, mas são pouco fiáveis.'},
+              {'answer': 'Que é preciso usar regressão linear',
+               'correct': False,
+               'feedback': 'A resposta continua a ser binária.'}]},
+ {'question': 'Porque não se usa a regressão linear para prever um evento binário?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Porque pode prever probabilidades menores do que 0 ou maiores do que 1',
+               'correct': True,
+               'feedback': 'Correto: a função logística mantém a probabilidade entre 0 e 1.'},
+              {'answer': 'Porque a regressão linear não admite variáveis qualitativas',
+               'correct': False,
+               'feedback': 'Admite-as como indicadoras.'},
+              {'answer': 'Porque a regressão linear não tem IC',
+               'correct': False,
+               'feedback': 'Tem.'},
+              {'answer': 'Porque a regressão logística dá sempre coeficientes maiores',
+               'correct': False,
+               'feedback': 'Não é o motivo.'}]}]
+display_quiz(preguntas)
+=== [53]
+- A regressão logística modela o logit da probabilidade de um evento binário.
+- $e^{\beta}$ é o OR ajustado; para variáveis quantitativas, exprime-o por um incremento clínico ($e^{k\beta}$).
+- O modelo permite estimar a probabilidade de evento de um doente, mas antes é preciso validá-lo.
+- O número de eventos limita o número de variáveis (como orientação, 10 eventos por variável).
+- Um fator não significativo num modelo pequeno não fica descartado.
+=== [55]
+| Termo | Definição |
+| --- | --- |
+| Regressão logística | Modelo para uma resposta binária que relaciona o logit da probabilidade com os preditores |
+| Logit | Logaritmo da odds: $\ln(p / (1 - p))$ |
+| Função logística | Função que transforma o logit numa probabilidade entre 0 e 1 |
+| Odds ratio ajustado | OR de uma variável controlando para as restantes variáveis do modelo |
+| Eventos por variável (EPV) | Número de eventos dividido pelo número de preditores do modelo |
+| Sobreajustamento | Ajuste excessivo à amostra, que exagera os efeitos e piora a predição em dados novos |
+| Probabilidade prevista | Probabilidade de evento que o modelo atribui a um doente segundo as suas características |
+=== [57]
+- Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. *J Clin Epidemiol*. 1996;49(12):1373-1379. doi:[10.1016/S0895-4356(96)00236-3](https://doi.org/10.1016/S0895-4356%2896%2900236-3)
+- Riley RD, *et al.* Calculating the sample size required for developing a clinical prediction model. *BMJ*. 2020;368:m441. doi:[10.1136/bmj.m441](https://doi.org/10.1136/bmj.m441)
+- Sperandei S. Understanding logistic regression analysis. *Biochem Med (Zagreb)*. 2014;24(1):12-18. doi:[10.11613/BM.2014.003](https://doi.org/10.11613/BM.2014.003)

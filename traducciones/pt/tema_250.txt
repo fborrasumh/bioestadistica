@@ -1,0 +1,363 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_250_Inferencia_sobre_medias_pruebas_t_independientes_y_relacionadas.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 250. Inferência sobre médias: testes t para amostras independentes e emparelhadas</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 250](https://fborrasumh.github.io/bioestadistica/#tema-250)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Escolher entre o teste *t* para uma amostra, para duas amostras independentes e para amostras emparelhadas.
+2. Aplicar o teste *t* de Welch e saber porque é a opção recomendada para dois grupos independentes.
+3. Estimar a diferença de médias com o seu intervalo de confiança e o tamanho do efeito (*d* de Cohen).
+4. Verificar as condições de aplicação de forma gráfica e fundamentada.
+5. Reconhecer quando convém uma alternativa não paramétrica.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: os três testes t | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">HDL em homens e mulheres da coorte</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Dois grupos diferentes de doentes: teste t de Welch.</li><li>Comunica-se a diferença de médias com o seu IC, o valor p e o tamanho do efeito.</li></ul></div>
+=== [10]
+#@title Figura: HDL em homens e mulheres da coorte
+import pandas as pd
+import matplotlib.pyplot as plt
+
+datos = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv").dropna(subset=["hdl_mg_dl"])
+grupos = [datos.loc[datos["sexo"] == s, "hdl_mg_dl"] for s in ["Hombre", "Mujer"]]
+plt.figure(figsize=(9, 4.5))
+plt.boxplot(grupos, widths=0.5, patch_artist=True, boxprops=dict(facecolor="lightsteelblue"), medianprops=dict(color="firebrick", lw=2))
+for i, g in enumerate(grupos, start=1):
+    plt.scatter([i] * len(g) + (pd.Series(range(len(g))) % 7 - 3) * 0.03, g, s=8, alpha=0.4, color="steelblue")
+    plt.text(i + 0.3, g.mean(), f"média {g.mean():.1f}", fontsize=12, va="center")
+plt.xticks([1, 2], ["Homens", "Mulheres"])
+plt.ylabel("HDL (mg/dL)")
+plt.title("Diferença real ou acaso da amostragem? De que tamanho?", fontweight="bold")
+plt.show()
+=== [12]
+Na coorte cardiovascular, o colesterol HDL médio é de cerca de 49 mg/dL nos homens e de cerca de 58 mg/dL nas mulheres. Antes de propor pontos de corte diferentes por sexo no protocolo do centro, a equipa quer saber duas coisas. Essa diferença é real na população? **De que tamanho** é?
+
+Além disso, uma enfermeira mediu a tensão arterial de 30 hipertensos **antes e depois** de 8 semanas de um programa de redução de sal. Quer saber se a PAS desceu.
+
+As duas perguntas comparam **médias**, mas a segunda usa os **mesmos** doentes duas vezes. Cada uma requer uma versão diferente do teste *t* de Student.
+=== [14]
+### <font color='steelblue'>2.1 Os três testes t</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Três testes t para três desenhos</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_250_tres.png" width="780" alt="Três testes t para três desenhos"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Uma média face a um valor de referência · dois grupos independentes · os mesmos doentes duas vezes.</li><li>É o desenho, e não os dados, que decide o teste.</li></ul></div>
+=== [17]
+| Teste | Pergunta | Hipótese nula | Exemplo |
+| --- | --- | --- | --- |
+| *t* para uma amostra | A média é diferente de um valor de referência? | μ = μ₀ | A HbA1c média dos nossos diabéticos difere do objetivo de 7 %? |
+| *t* para duas amostras independentes | As médias de dois grupos diferentes diferem? | μ₁ = μ₂ | HDL em homens e mulheres |
+| *t* para amostras emparelhadas | A média muda nos mesmos indivíduos? | μ das diferenças = 0 | PAS antes e depois do programa |
+
+Em todos, a estatística tem a mesma estrutura:
+
+$$t = \frac{\text{diferença observada} - \text{diferença sob } H_0}{\text{erro padrão da diferença}}$$
+=== [18]
+### <font color='steelblue'>2.2 Welch ou Student clássico</font>
+=== [19]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_250_e2_2.png" width="760" alt="Simulação com médias iguais e variâncias diferentes: o t clássico dá muitos mais falsos positivos do que os 5 % nominais; Welch, cerca de 5 %.">
+=== [20]
+O teste *t* clássico para duas amostras supõe que as **variâncias são iguais** nos dois grupos. A versão de **Welch** não o supõe e ajusta os graus de liberdade. Quando as variâncias são iguais, os dois dão quase o mesmo; quando não são, o clássico pode enganar-se. Por isso recomenda-se usar **Welch por defeito**, sem testar antes a igualdade de variâncias.
+=== [21]
+### <font color='steelblue'>2.3 Amostras emparelhadas</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Antes e depois nos mesmos doentes</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_250_apareados.png" width="780" alt="Antes e depois nos mesmos doentes"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A variabilidade entre doentes é muito maior do que a da mudança dentro de cada doente.</li><li>O teste emparelhado analisa as diferenças: elimina essa variabilidade e ganha potência.</li></ul></div>
+=== [24]
+Com dados emparelhados calcula-se para cada doente a **diferença** (depois − antes) e aplica-se o *t* para uma amostra a essas diferenças. O teste emparelhado elimina a variabilidade entre doentes. Por isso é muito mais potente do que comparar os dois momentos como grupos independentes (tal como o McNemar face ao *z* no Tema 240).
+=== [25]
+### <font color='steelblue'>2.4 Condições de aplicação</font>
+=== [26]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_250_esquema.png" width="760" alt="Três verificações antes do teste t: independência, normalidade ou n ≥ 30 e ausência de valores atípicos extremos, com a alternativa de cada uma.">
+=== [27]
+| Condição | Como avaliá-la | Se não se cumprir |
+| --- | --- | --- |
+| Observações independentes (dentro de cada grupo) | Pelo desenho | Outro método (dados agrupados, medidas repetidas) |
+| Normalidade da variável (ou das diferenças) | Histograma e gráfico Q-Q; com *n* ≥ 30 por grupo o teste é robusto pelo teorema do limite central | Transformação (logaritmo) ou teste não paramétrico |
+| Ausência de valores atípicos extremos | Diagrama de caixa | Verificar se são erros (Tema 100); teste não paramétrico |
+
+Os testes formais de normalidade (Shapiro-Wilk) têm pouco valor: com amostras pequenas quase nunca detetam nada, e com amostras grandes detetam desvios irrelevantes.
+=== [28]
+### <font color='steelblue'>2.5 Tamanho do efeito: d de Cohen</font>
+=== [29]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_250_e2_5.png" width="760" alt="Três pares de curvas normais com d de Cohen 0,2, 0,5 e 0,8 e a sua sobreposição.">
+=== [30]
+$$d = \frac{\bar{x}_1 - \bar{x}_2}{s_{\text{conjunto}}}$$
+
+Exprime a diferença em unidades de desvio padrão. Orientação habitual: 0,2 pequeno, 0,5 médio, 0,8 grande. Para decidir a relevância clínica, porém, importa mais a diferença nas **unidades originais** (mg/dL, mmHg) comparada com a diferença mínima clinicamente importante.
+=== [31]
+## <font color='steelblue'>3. Demonstração: os três testes t (20 min)</font>
+=== [32]
+### <font color='steelblue'>3.1 Duas amostras independentes: HDL por sexo</font>
+=== [33]
+import numpy as np
+import pandas as pd
+from scipy import stats
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+hdl = cohorte.dropna(subset=["hdl_mg_dl"])
+hombres = hdl.loc[hdl["sexo"] == "Hombre", "hdl_mg_dl"]
+mujeres = hdl.loc[hdl["sexo"] == "Mujer", "hdl_mg_dl"]
+
+print(hdl.groupby("sexo")["hdl_mg_dl"].agg(["count", "mean", "std"]).round(1))
+
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4))
+sns.boxplot(data=hdl, x="sexo", y="hdl_mg_dl", ax=ejes[0])
+ejes[0].set_ylabel("HDL (mg/dL)")
+for grupo, color in [(hombres, "steelblue"), (mujeres, "indianred")]:
+    stats.probplot(grupo, plot=ejes[1])
+ejes[1].set_title("Gráfico Q-Q dos dois grupos")
+plt.tight_layout()
+plt.show()
+=== [34]
+Os diagramas de caixa mostram distribuições razoavelmente simétricas e os pontos do gráfico Q-Q seguem aproximadamente uma reta. Com mais de 170 doentes por grupo, o teste *t* é além disso robusto a desvios moderados da normalidade.
+=== [35]
+welch = stats.ttest_ind(mujeres, hombres, equal_var=False)
+clasica = stats.ttest_ind(mujeres, hombres, equal_var=True)
+ic = welch.confidence_interval()
+
+n1, n2 = len(mujeres), len(hombres)
+s_conjunta = np.sqrt(((n1 - 1) * mujeres.var() + (n2 - 1) * hombres.var()) / (n1 + n2 - 2))
+d = (mujeres.mean() - hombres.mean()) / s_conjunta
+
+print(f"Diferença (mulheres − homens): {mujeres.mean() - hombres.mean():.1f} mg/dL "
+      f"(IC 95 %: {ic.low:.1f} a {ic.high:.1f})")
+print(f"Welch:    t = {welch.statistic:.2f}, gl = {welch.df:.0f}, p = {welch.pvalue:.1e}")
+print(f"Clássico: t = {clasica.statistic:.2f}, gl = {clasica.df:.0f}, p = {clasica.pvalue:.1e}")
+print(f"d de Cohen = {d:.2f}")
+=== [36]
+**Como se comunica:** «O HDL médio foi de 58,4 mg/dL (DP 12,5) nas mulheres e de 48,8 mg/dL (DP 9,7) nos homens. Diferença de 9,6 mg/dL (IC 95 %: 7,3 a 11,9; teste *t* de Welch, *p* < 0,001; *d* = 0,86)».
+
+Uma diferença de quase 10 mg/dL é grande e clinicamente relevante. Por isso as normas usam limiares de HDL baixo diferentes por sexo (< 40 mg/dL nos homens e < 50 mg/dL nas mulheres).
+=== [37]
+### <font color='steelblue'>3.2 Amostras emparelhadas: o programa de redução de sal</font>
+=== [38]
+rng = np.random.default_rng(seed=250)
+antes = rng.normal(148, 14, 30).round()
+despues = (antes - rng.normal(5, 6, 30)).round()
+diferencias = despues - antes
+
+apareada = stats.ttest_rel(despues, antes)
+ic = apareada.confidence_interval()
+print(f"PAS média antes: {antes.mean():.1f} · depois: {despues.mean():.1f} mmHg")
+print(f"Mudança média: {diferencias.mean():.1f} mmHg (IC 95 %: {ic.low:.1f} a {ic.high:.1f})")
+print(f"t emparelhado: t = {apareada.statistic:.2f}, gl = {apareada.df:.0f}, p = {apareada.pvalue:.1e}")
+
+uno = stats.ttest_1samp(diferencias, 0)
+print(f"t para uma amostra sobre as diferenças: t = {uno.statistic:.2f}, p = {uno.pvalue:.1e} (idêntico)")
+=== [39]
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4))
+for a, d_ in zip(antes, despues):
+    ejes[0].plot([0, 1], [a, d_], color="gray", alpha=0.5)
+ejes[0].set_xticks([0, 1], ["Antes", "Depois"])
+ejes[0].set_ylabel("PAS (mmHg)")
+ejes[0].set_title("Cada linha é um doente")
+ejes[1].hist(diferencias, bins=10, color="lightsteelblue", edgecolor="white")
+ejes[1].axvline(0, color="black", linestyle="--")
+ejes[1].set_xlabel("Mudança da PAS (mmHg)")
+ejes[1].set_title("Distribuição das diferenças")
+plt.tight_layout()
+plt.show()
+=== [40]
+### <font color='steelblue'>3.3 O erro de ignorar o emparelhamento</font>
+=== [41]
+indep = stats.ttest_ind(despues, antes, equal_var=False)
+print(f"Como se fossem grupos independentes: p = {indep.pvalue:.3f}")
+print(f"Teste emparelhado (correto):         p = {apareada.pvalue:.1e}")
+print(f"DP da PAS entre doentes: {antes.std(ddof=1):.1f} · DP das diferenças: {diferencias.std(ddof=1):.1f} mmHg")
+=== [42]
+A variabilidade **entre doentes** (DP de cerca de 13 mmHg) é muito maior do que a variabilidade da **mudança** dentro de cada doente. O teste emparelhado elimina-a; o independente deixa-a como ruído e não deteta o efeito.
+
+Como no Tema 240: sem grupo de controlo não se pode atribuir a redução ao programa. Parte pode dever-se à regressão à média, porque se escolheram doentes com a PAS alta.
+=== [43]
+### <font color='steelblue'>3.4 Uma amostra: HbA1c dos diabéticos face ao objetivo</font>
+=== [44]
+analiticas = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/analiticas.csv")
+datos = cohorte.merge(analiticas, on="id")
+hba1c = datos.loc[datos["diabetes"] == "Sí", "hba1c_pct"].dropna()
+
+r = stats.ttest_1samp(hba1c, popmean=7.0)
+ic = r.confidence_interval()
+print(f"Diabéticos com HbA1c: {len(hba1c)}")
+print(f"HbA1c média: {hba1c.mean():.2f} % (IC 95 %: {ic.low:.2f} a {ic.high:.2f})")
+print(f"Face ao objetivo de 7 %: t = {r.statistic:.2f}, p = {r.pvalue:.3f}")
+print(f"Doentes acima do objetivo: {(hba1c > 7).mean():.0%}")
+=== [45]
+A média está acima do objetivo. Mas o dado clinicamente útil é também **que proporção de doentes** não o atinge. Uma média próxima do objetivo pode esconder muitos doentes mal controlados.
+=== [46]
+### <font color='steelblue'>Aprofundamento: quando a normalidade falha</font>
+=== [47]
+Com amostras pequenas e variáveis muito assimétricas (como a creatinina ou o NT-proBNP), há duas opções:
+
+- **Transformar** a variável com o logaritmo e aplicar o *t* aos logaritmos. A diferença de médias dos logaritmos, com a exponencial aplicada, é um **quociente de médias geométricas**.
+- Usar um teste **não paramétrico**: Mann-Whitney para dois grupos independentes e Wilcoxon dos postos com sinal para dados emparelhados (Tema 260).
+=== [48]
+creatinina = datos.dropna(subset=["creatinina_mg_dl"])
+diab = creatinina.loc[creatinina["diabetes"] == "Sí", "creatinina_mg_dl"]
+no_diab = creatinina.loc[creatinina["diabetes"] == "No", "creatinina_mg_dl"]
+
+r_log = stats.ttest_ind(np.log(diab), np.log(no_diab), equal_var=False)
+ic = r_log.confidence_interval()
+cociente = np.exp(np.log(diab).mean() - np.log(no_diab).mean())
+print(f"Quociente de médias geométricas (diabéticos / não diabéticos): {cociente:.2f} "
+      f"(IC 95 %: {np.exp(ic.low):.2f} a {np.exp(ic.high):.2f}), p = {r_log.pvalue:.3f}")
+print(f"Mann-Whitney: p = {stats.mannwhitneyu(diab, no_diab).pvalue:.3f}")
+=== [50]
+**Usar o *t* para amostras independentes com dados emparelhados.**
+
+**Testar a igualdade de variâncias para escolher o teste.** Usa Welch diretamente.
+
+**Exigir um Shapiro-Wilk não significativo** com amostras grandes: o *t* é robusto.
+
+**Dar só o valor p.** Dá as médias, a diferença, o seu IC e o tamanho do efeito.
+
+**Fazer muitos testes *t* entre vários grupos** em vez de uma análise de variância (Tema 260).
+=== [51]
+### <font color='steelblue'>Aprofundamento: comparar as variâncias de dois grupos</font>
+=== [52]
+O *t* clássico supõe que os dois grupos têm a **mesma variância**. Há dois testes para o verificar:
+
+- **Teste F:** compara o quociente das duas variâncias. Exige normalidade.
+- **Teste de Levene:** é mais robusto se os dados não forem normais.
+
+Em ambos, H₀ diz que as variâncias são iguais. Muitos autores recomendam usar **Welch sempre**: funciona bem com variâncias iguais e com variâncias diferentes. Assim a decisão não depende de outro teste prévio.
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 400. Contraste de dos medias poblacionales](https://colab.research.google.com/drive/1URRViPWC_adC8BGr6Kn_Z8fjV4UGjgcA), secção 2.
+=== [53]
+f = mujeres.var() / hombres.var()
+gl1, gl2 = len(mujeres) - 1, len(hombres) - 1
+p_f = 2 * min(stats.f.sf(f, gl1, gl2), stats.f.cdf(f, gl1, gl2))
+lev = stats.levene(mujeres, hombres)
+
+print(f"DP do HDL: mulheres {mujeres.std():.1f} | homens {hombres.std():.1f} mg/dL")
+print(f"Teste F:   F = {f:.2f}, p = {p_f:.3f}")
+print(f"Levene:    W = {lev.statistic:.2f}, p = {lev.pvalue:.3f}")
+=== [54]
+Se as variâncias diferirem, o *t* clássico pode dar um valor p errado. Welch, pelo contrário, continua a ser válido. Usa a comparação de variâncias para descrever os grupos, não para escolher o teste.
+=== [56]
+Abre a **[unidade 250 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** escolher o teste *t* adequado para seis desenhos e calcular à mão uma estatística *t*.
+2. **Missão clínica (com pistas):** comparar o IMC entre diabéticos e não diabéticos da coorte. Dar a diferença, o IC 95 %, o *d* de Cohen e uma frase de resultados.
+3. **Missão desafio (com assistente):** pedir ao assistente a análise de um ensaio antes-depois, detetar se usou o teste errado e corrigi-lo.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [59]
+#@title Pergunta interativa
+preguntas = [{'question': 'Mede-se a glicemia a 25 doentes antes e depois de um tratamento. Que teste '
+              'usas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 't para amostras emparelhadas',
+               'correct': True,
+               'feedback': 'Correto: são os mesmos doentes medidos duas vezes.'},
+              {'answer': 't de Welch para amostras independentes',
+               'correct': False,
+               'feedback': 'Ignoraria o emparelhamento e perderia potência.'},
+              {'answer': 'Qui-quadrado',
+               'correct': False,
+               'feedback': 'A variável é quantitativa.'},
+              {'answer': 'McNemar',
+               'correct': False,
+               'feedback': 'O McNemar é para variáveis binárias emparelhadas.'}]},
+ {'question': 'Porque se recomenda o teste t de Welch para dois grupos independentes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Porque não supõe variâncias iguais e funciona bem quer o sejam quer '
+                         'não',
+               'correct': True,
+               'feedback': 'Correto: evita testar antes a igualdade de variâncias.'},
+              {'answer': 'Porque não supõe normalidade',
+               'correct': False,
+               'feedback': 'O Welch também se baseia na distribuição t.'},
+              {'answer': 'Porque serve para dados emparelhados',
+               'correct': False,
+               'feedback': 'É para amostras independentes.'},
+              {'answer': 'Porque dá sempre valores p mais pequenos',
+               'correct': False,
+               'feedback': 'Não é assim.'}]},
+ {'question': 'Uma diferença de médias de PAS é de 4 mmHg (IC 95 %: −1 a 9). O que concluis?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Não é estatisticamente significativa; o efeito real poderia ser nulo ou '
+                         'de até 9 mmHg',
+               'correct': True,
+               'feedback': 'Correto: o IC contém o 0.'},
+              {'answer': 'A diferença é de 4 mmHg com certeza',
+               'correct': False,
+               'feedback': '4 mmHg é a estimativa pontual.'},
+              {'answer': 'O tratamento piora a PAS',
+               'correct': False,
+               'feedback': 'O IC inclui valores nos dois sentidos.'},
+              {'answer': 'É significativa porque 4 > 0',
+               'correct': False,
+               'feedback': 'A significância depende do IC.'}]},
+ {'question': 'O que exprime um d de Cohen de 0,8?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Uma diferença de médias de 0,8 desvios padrão, considerada grande',
+               'correct': True,
+               'feedback': 'Correto.'},
+              {'answer': 'Uma diferença de 0,8 nas unidades da variável',
+               'correct': False,
+               'feedback': 'O d está padronizado.'},
+              {'answer': 'Uma probabilidade de 80 % de a diferença ser real',
+               'correct': False,
+               'feedback': 'Não é uma probabilidade.'},
+              {'answer': 'Uma correlação de 0,8',
+               'correct': False,
+               'feedback': 'Não é uma correlação.'}]},
+ {'question': 'Com 12 doentes por grupo e uma variável muito assimétrica com valores atípicos, o que é o '
+              'mais adequado?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Transformar com logaritmos ou usar o teste de Mann-Whitney',
+               'correct': True,
+               'feedback': 'Correto: com amostras pequenas o t não é robusto a essa assimetria.'},
+              {'answer': 'O t clássico, porque n é pequeno',
+               'correct': False,
+               'feedback': 'Com n pequeno a normalidade importa mais.'},
+              {'answer': 'Eliminar os valores atípicos e fazer o t',
+               'correct': False,
+               'feedback': 'Só se eliminam se forem erros comprovados.'},
+              {'answer': 'O t emparelhado',
+               'correct': False,
+               'feedback': 'Os grupos são independentes.'}]}]
+display_quiz(preguntas)
+=== [61]
+- *t* para uma amostra, para duas independentes (Welch) ou para emparelhadas, segundo o desenho.
+- O *t* emparelhado é o *t* para uma amostra aplicado às diferenças.
+- Dá sempre a diferença de médias com o seu IC e o tamanho do efeito.
+- Com *n* moderado o *t* é robusto; com *n* pequeno e assimetria, logaritmos ou testes não paramétricos.
+- Antes-depois sem grupo de controlo não demonstra causalidade.
+=== [63]
+| Termo | Definição |
+| --- | --- |
+| Teste *t* para uma amostra | Teste de uma média face a um valor de referência |
+| Teste *t* para duas amostras independentes | Teste da igualdade das médias de dois grupos diferentes |
+| Teste *t* de Welch | Versão do *t* para duas amostras que não supõe variâncias iguais |
+| Teste *t* para amostras emparelhadas | Teste da média das diferenças emparelhadas face a 0 |
+| Gráfico Q-Q | Gráfico que compara os quantis dos dados com os de uma distribuição normal |
+| *d* de Cohen | Diferença de médias dividida pelo desvio padrão conjunto |
+| Média geométrica | Exponencial da média dos logaritmos |
+| Teste de Mann-Whitney | Alternativa não paramétrica ao *t* para duas amostras independentes |
+=== [65]
+- Ruxton GD. The unequal variance t-test is an underused alternative to Student's t-test and the Mann-Whitney U test. *Behav Ecol*. 2006;17(4):688-690. doi:[10.1093/beheco/ark016](https://doi.org/10.1093/beheco/ark016)
+- Bland JM, Altman DG. Transformations, means, and confidence intervals. *BMJ*. 1996;312(7038):1079. doi:[10.1136/bmj.312.7038.1079](https://doi.org/10.1136/bmj.312.7038.1079)
+- SIMUSTAT Unidigital UMH. [Tema 400. Contraste de dos medias poblacionales](https://colab.research.google.com/drive/1URRViPWC_adC8BGr6Kn_Z8fjV4UGjgcA). Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

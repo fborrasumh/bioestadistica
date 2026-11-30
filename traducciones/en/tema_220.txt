@@ -1,0 +1,307 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_220_Inferencia_sobre_proporciones_en_una_y_dos_poblaciones.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 220. Inference on proportions in one and two populations</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 5. Generalising conclusions**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 220](https://fborrasumh.github.io/bioestadistica/#tema-220)
+
+**Assessment:** the Module 5 exam is done **with Colab**. Practise running and interpreting each analysis.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Test whether an observed proportion is compatible with a reference value, with the exact binomial test.
+2. Compare two independent proportions with the *z*-test and estimate the confidence interval of their difference.
+3. Choose Fisher's exact test when frequencies are small.
+4. Calculate the sample size needed to compare two proportions.
+5. Report the comparison with the difference, its confidence interval and the p-value.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: proportions in the cardiovascular cohort | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Smoking in the cohort: different from 22 %? different between the sexes?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_caso.png" width="780" alt="Smoking in the cohort: different from 22 %? different between the sexes?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>One proportion against a reference value: binomial test.</li><li>Two proportions from different groups: difference with its CI and z-test (or chi-squared).</li></ul></div>
+=== [11]
+The cardiovascular cohort of the three health centres (Topics 100 to 130) includes 400 patients. The prevention nurse asks two questions before designing an anti-smoking campaign:
+
+1. The health plan uses a smoking prevalence of **22 %** in adults as its reference. Is ours different?
+2. In the cohort, 28 % of men and 18 % of women smoke. Is this a real difference, or could it be due to sampling chance? If it is real, how large could it be?
+
+These are the two typical situations of inference with proportions: comparing **one** proportion with a reference value, and comparing **two** proportions from independent groups.
+=== [13]
+### <font color='steelblue'>2.1 One proportion against a reference value</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_e2_1.png" width="760" alt="Binomial distribution of the number of smokers if the prevalence were 22 %, with the value observed in the cohort.">
+=== [15]
+- $H_0$: *p* = $p_0$ (the population proportion is the reference one).
+- $H_1$: *p* ≠ $p_0$.
+
+If $H_0$ is true, the number of cases in *n* patients follows a **binomial** distribution B(*n*, $p_0$) (Topic 170). The **exact binomial test** calculates the p-value directly with that distribution. With large *n* the normal approximation can be used:
+
+$$z = \frac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}}$$
+=== [16]
+### <font color='steelblue'>2.2 Two independent proportions</font>
+=== [17]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_e2_2.png" width="760" alt="Proportion of smokers in men and women with their 95 % CIs, and the difference with its CI.">
+=== [18]
+- $H_0$: $p_1 = p_2$.
+- Effect estimate: the **difference in proportions** $\hat{p}_1 - \hat{p}_2$, with its 95 % CI.
+
+The **two-proportion *z*-test** compares the observed difference with its standard error under $H_0$, calculated with the pooled proportion $\hat{p}$ of both groups:
+
+$$z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}$$
+
+This test is equivalent to the **chi-squared** test of a 2 × 2 table (Topic 230): $z^2 = \chi^2$.
+=== [19]
+### <font color='steelblue'>2.3 Which test to use</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Which test to use with proportions</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_decision.png" width="780" alt="Which test to use with proportions"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The key question: are they the same patients (paired) or different groups?</li><li>With small expected frequencies, Fisher.</li></ul></div>
+=== [22]
+| Situation | Test |
+| --- | --- |
+| One proportion, any *n* | Exact binomial |
+| Two proportions, expected frequencies ≥ 5 in all cells | Two-proportion *z* or chi-squared |
+| Two proportions with small expected frequencies | **Fisher's exact** |
+| Two proportions measured in the **same** patients | McNemar (Topic 240) |
+
+As well as the difference, two proportions can be compared with their **ratio** (relative risk) or with the odds ratio: we will see this in Topic 230.
+=== [23]
+## <font color='steelblue'>3. Demonstration: proportions in the cardiovascular cohort (20 min)</font>
+=== [24]
+### <font color='steelblue'>3.1 The data</font>
+=== [25]
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+tabaco = cohorte.dropna(subset=["fumador"])
+
+fumadores, n = (tabaco["fumador"] == "Sí").sum(), len(tabaco)
+print(f"Patients with smoking data: {n} ({len(cohorte) - n} missing)")
+print(f"Smokers: {fumadores} ({fumadores / n:.1%})")
+=== [26]
+### <font color='steelblue'>3.2 One proportion: is it different from 22 %?</font>
+=== [27]
+from statsmodels.stats.proportion import proportion_confint
+
+prueba = stats.binomtest(fumadores, n, p=0.22)
+li, ls = proportion_confint(fumadores, n, method="wilson")
+
+print(f"Prevalence: {fumadores / n:.1%} (95 % CI: {li:.1%} to {ls:.1%})")
+print(f"Exact binomial test against 22 %: p = {prueba.pvalue:.3f}")
+=== [28]
+**Interpretation:** the smoking prevalence in the cohort is compatible with the reference one; the 95 % CI includes 22 %. With these data there is **no** evidence that our population smokes more or less than the reference one. Nor has it been shown that it smokes the same: the interval allows differences of a few points in either direction.
+=== [29]
+### <font color='steelblue'>3.3 Two proportions: men and women</font>
+=== [30]
+tabla = pd.crosstab(tabaco["sexo"], tabaco["fumador"])
+print(tabla, "\n")
+
+casos = tabla["Sí"].loc[["Hombre", "Mujer"]].to_numpy()
+totales = tabla.sum(axis=1).loc[["Hombre", "Mujer"]].to_numpy()
+p_h, p_m = casos / totales
+print(f"Men: {casos[0]}/{totales[0]} = {p_h:.1%}")
+print(f"Women: {casos[1]}/{totales[1]} = {p_m:.1%}")
+print(f"Difference: {p_h - p_m:.1%}")
+=== [31]
+from statsmodels.stats.proportion import proportions_ztest, confint_proportions_2indep
+
+z, p_valor = proportions_ztest(casos, totales)
+li, ls = confint_proportions_2indep(casos[0], totales[0], casos[1], totales[1], method="newcomb")
+
+print(f"Two-proportion z-test: z = {z:.2f}, p = {p_valor:.3f}")
+print(f"Difference: {p_h - p_m:.1%} (95 % CI: {li:.1%} to {ls:.1%})")
+
+chi2, p_chi, _, _ = stats.chi2_contingency(tabla, correction=False)
+print(f"Chi-squared without correction: χ² = {chi2:.2f} (= z² = {z ** 2:.2f}), p = {p_chi:.3f}")
+=== [32]
+**How it is reported:** «The prevalence of smoking was 28.4 % in men and 18.3 % in women (difference: 10.1 points; 95 % CI: 1.7 to 18.3; *p* = 0.018)».
+
+The CI says that the true difference could be small (2 points) or considerable (18 points). For the campaign, the result suggests prioritising men, but the size of the excess is poorly determined.
+=== [33]
+### <font color='steelblue'>3.4 Small frequencies: Fisher's exact test</font>
+=== [34]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_esquema.png" width="760" alt="2 × 2 table of the pilot trial with observed and expected counts; two expected counts of 3.5, below 5: Fisher's exact test.">
+=== [35]
+In a pilot trial with 15 patients per group, 1 patient has nausea with regimen A and 6 with regimen B.
+=== [36]
+piloto = np.array([[1, 14],
+                   [6, 9]])
+esperadas = stats.contingency.expected_freq(piloto)
+print("Expected frequencies under H₀:")
+print(esperadas.round(1), "\n")
+
+_, p_fisher = stats.fisher_exact(piloto)
+_, p_chi, _, _ = stats.chi2_contingency(piloto, correction=False)
+print(f"Fisher's exact: p = {p_fisher:.3f}")
+print(f"Chi-squared (not reliable here): p = {p_chi:.3f}")
+=== [37]
+There are cells with expected frequencies below 5. That is why the chi-squared approximation is not reliable: it would give a smaller p-value than it should. Fisher's test calculates the exact probability and is the one that should be used.
+=== [38]
+### <font color='steelblue'>3.5 Two AI models with different questions</font>
+=== [39]
+Model A gets 41 of 50 Cardiology questions right; model B, evaluated with **another** 50 questions, gets 33 right. Is A better?
+=== [40]
+aciertos, preguntas = np.array([41, 33]), np.array([50, 50])
+z, p_valor = proportions_ztest(aciertos, preguntas)
+li, ls = confint_proportions_2indep(41, 50, 33, 50, method="newcomb")
+print(f"Accuracy: A {41 / 50:.0%} · B {33 / 50:.0%}")
+print(f"Difference: {41 / 50 - 33 / 50:.0%} (95 % CI: {li:.1%} to {ls:.1%}) · p = {p_valor:.3f}")
+=== [41]
+A difference of 16 points in accuracy does **not** reach significance with 50 questions per model. The CI ranges from a slightly negative difference to more than 30 points. Moreover, with different questions the difference may be because one set was easier. The correct design is to evaluate both models with **the same** questions and analyse it as paired data (Topic 240).
+=== [42]
+### <font color='steelblue'>3.6 How many patients are needed to compare two proportions?</font>
+=== [43]
+from statsmodels.stats.power import NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
+
+potencia = NormalIndPower()
+for p1, p2 in [(0.28, 0.18), (0.30, 0.20), (0.20, 0.15)]:
+    h = proportion_effectsize(p1, p2)
+    n = potencia.solve_power(effect_size=h, alpha=0.05, power=0.80)
+    print(f"{p1:.0%} vs {p2:.0%}: {np.ceil(n):.0f} patients per group (80 % power)")
+=== [44]
+Detecting small differences between proportions requires large samples: going from 20 % to 15 % requires about 900 patients per group.
+=== [45]
+### <font color='steelblue'>Going further: the one-proportion test by simulation</font>
+=== [46]
+The p-value of the binomial test can be obtained by simulation (Topic 190). Simulate many cohorts with a true prevalence of exactly 22 %.
+=== [47]
+rng = np.random.default_rng(seed=220)
+n_tabaco = len(tabaco)
+simulados = rng.binomial(n_tabaco, 0.22, size=100_000)
+esperado = n_tabaco * 0.22
+p_sim = (np.abs(simulados - esperado) >= abs(fumadores - esperado)).mean()
+print(f"Expected smokers under H₀: {esperado:.0f} · observed: {fumadores}")
+print(f"Simulation p-value: {p_sim:.3f} · exact test: {prueba.pvalue:.3f}")
+=== [49]
+**Using chi-squared with small expected frequencies.** Use Fisher.
+
+**Comparing proportions from the same patients as if they were independent.** Use McNemar.
+
+**Giving only the p-value.** Give the two proportions, their difference and the CI.
+
+**Ignoring missing values.** State how many patients enter the analysis and why the others are missing.
+
+**Concluding that two proportions are equal because *p* > 0.05.**
+=== [51]
+Open **[unit 220 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** choose the appropriate test for six clinical situations involving proportions.
+2. **Clinical mission (with hints):** compare the prevalence of diabetes between the rural centre and the urban ones. Give the difference, its 95 % CI and the p-value.
+3. **Challenge mission (with assistant):** ask the assistant for the code to compare the incidence of cardiovascular events between smokers and non-smokers. Check that it chooses the right test and write up the result as in a paper.
+
+When you finish, export the **unit report**.
+=== [54]
+#@title Interactive question
+preguntas = [{'question': 'You want to know whether the prevalence of obesity in your centre (52 of 200) differs '
+              'from the national 22 %. Which test do you use?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Exact binomial test against p₀ = 0.22',
+               'correct': True,
+               'feedback': 'Correct: it is one proportion against a reference value.'},
+              {'answer': 'Two-proportion z-test',
+               'correct': False,
+               'feedback': 'There is only one sample; 22 % is a fixed value.'},
+              {'answer': 'McNemar\'s test',
+               'correct': False,
+               'feedback': 'McNemar is for paired data.'},
+              {'answer': 'Student\'s t-test',
+               'correct': False,
+               'feedback': 'The variable is binary, not quantitative.'}]},
+ {'question': 'The difference between two proportions is 8 points (95 % CI: −2 to 18). What can you '
+              'say?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It is not statistically significant and the data are compatible both '
+                         'with a small effect against and with a large effect in favour',
+               'correct': True,
+               'feedback': 'Correct: the CI contains 0 and is wide.'},
+              {'answer': 'It proves that the two proportions are equal',
+               'correct': False,
+               'feedback': 'A CI that contains 0 does not prove equality.'},
+              {'answer': 'It is significant because the difference is positive',
+               'correct': False,
+               'feedback': 'Significance depends on whether the CI contains 0.'},
+              {'answer': 'The CI is wrongly calculated because it includes negative values',
+               'correct': False,
+               'feedback': 'A difference can be negative.'}]},
+ {'question': 'In a 2 × 2 table, one cell has an expected frequency of 2.1. Which test '
+              'do you use?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Fisher\'s exact',
+               'correct': True,
+               'feedback': 'Correct: with expected frequencies below 5, the chi-squared approximation '
+                           'is not reliable.'},
+              {'answer': 'Chi-squared',
+               'correct': False,
+               'feedback': 'The approximation fails with small expected frequencies.'},
+              {'answer': 'Two-proportion z-test',
+               'correct': False,
+               'feedback': 'It is equivalent to chi-squared and has the same problem.'},
+              {'answer': 'Binomial test',
+               'correct': False,
+               'feedback': 'The binomial test is for a single proportion.'}]},
+ {'question': 'Two AI models are evaluated with the same 100 questions. How do you compare their '
+              'accuracy?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'As paired data, with McNemar\'s test',
+               'correct': True,
+               'feedback': 'Correct: each question is answered by both models (Topic 240).'},
+              {'answer': 'With the z-test for two independent proportions',
+               'correct': False,
+               'feedback': 'The samples are not independent: they are the same questions.'},
+              {'answer': 'With the binomial test',
+               'correct': False,
+               'feedback': 'There are two proportions to compare.'},
+              {'answer': 'By comparing their percentages without a test',
+               'correct': False,
+               'feedback': 'Chance has to be taken into account.'}]},
+ {'question': 'What is the relationship between the two-proportion z-test and the chi-squared test of the '
+              '2 × 2 table (without correction)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The chi-squared statistic is the square of z and the p-value is the same',
+               'correct': True,
+               'feedback': 'Correct: they are the same test expressed in two ways.'},
+              {'answer': 'They are unrelated', 'correct': False, 'feedback': 'They are equivalent.'},
+              {'answer': 'Chi-squared always gives a smaller p-value',
+               'correct': False,
+               'feedback': 'Without correction they give the same p-value.'},
+              {'answer': 'z is used with small samples and chi-squared with large ones',
+               'correct': False,
+               'feedback': 'Both have the same conditions of use.'}]}]
+display_quiz(preguntas)
+=== [56]
+- One proportion against a reference value: exact binomial test and Wilson CI.
+- Two independent proportions: difference with its CI and *z*-test (equivalent to chi-squared).
+- With small expected frequencies, Fisher's exact test.
+- With the same patients measured twice, McNemar.
+- Comparing similar proportions requires very large samples.
+=== [58]
+| Term | Definition |
+| --- | --- |
+| Exact binomial test | Test of a proportion against a reference value, using the binomial distribution |
+| Pooled proportion | Proportion of cases in both groups together, used in the *z*-test under $H_0$ |
+| Two-proportion *z*-test | Test of the equality of two independent proportions |
+| Difference in proportions | $\hat{p}_1 - \hat{p}_2$; also called the risk difference |
+| Expected frequency | Number of cases there would be in a cell if $H_0$ were true |
+| Fisher's exact test | Test of a 2 × 2 table that calculates exact probabilities, suitable with small frequencies |
+| Newcombe method | Recommended method for the CI of the difference between two proportions |
+=== [60]
+- Newcombe RG. Interval estimation for the difference between independent proportions: comparison of eleven methods. *Stat Med*. 1998;17(8):873-890. doi:[10.1002/(SICI)1097-0258(19980430)17:8&lt;873::AID-SIM779&gt;3.0.CO;2-I](https://doi.org/10.1002/%28SICI%291097-0258%2819980430%2917:8%3C873::AID-SIM779%3E3.0.CO;2-I)
+- Altman DG. *Practical Statistics for Medical Research*. London: Chapman & Hall; 1991. Chapter 10. doi:[10.1201/9780429258589](https://doi.org/10.1201/9780429258589)

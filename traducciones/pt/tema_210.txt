@@ -1,0 +1,350 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_210_Contraste_de_hipotesis_significacion_errores_y_potencia.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 210. Fundamentos do teste de hipóteses: significância estatística, erros e potência</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 210](https://fborrasumh.github.io/bioestadistica/#tema-210)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Formular a hipótese nula e a alternativa de uma pergunta clínica.
+2. Definir e interpretar corretamente o **valor p**.
+3. Distinguir os erros de tipo I e de tipo II, e definir a **potência** de um estudo.
+4. Relacionar um teste de hipóteses com o intervalo de confiança correspondente.
+5. Distinguir significância estatística de relevância clínica.
+6. Calcular o tamanho amostral necessário para atingir uma dada potência, e reconhecer o risco das comparações múltiplas.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: testar por simulação e com fórmulas | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">5 mmHg de diferença, p = 0,03: o que significa?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_permutacion.png" width="780" alt="5 mmHg de diferença, p = 0,03: o que significa?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Se o fármaco não fizesse nada, com que frequência o acaso daria uma diferença assim ou maior?</li><li>Essa frequência é o <b>valor p</b>. Não é a probabilidade de o fármaco não funcionar.</li></ul></div>
+=== [11]
+Um laboratório apresenta um novo anti-hipertensor. Num ensaio com 40 doentes por grupo, a pressão sistólica desceu em média **8 mmHg** com o fármaco e **3 mmHg** com placebo. O resumo do artigo conclui: «diferença estatisticamente significativa, *p* = 0,03».
+
+Três perguntas que um médico deve saber fazer:
+
+1. O que significa exatamente *p* = 0,03? (Pista: **não** é a probabilidade de o fármaco não funcionar.)
+2. Uma diferença de 5 mmHg é clinicamente relevante? Com que precisão foi estimada?
+3. Se o ensaio tivesse dado *p* = 0,20, demonstraria que o fármaco não serve?
+
+O **teste de hipóteses** é o método que quase todos os ensaios clínicos usam para decidir se uma diferença observada pode ser atribuída ao acaso. É também o conceito estatístico pior interpretado da literatura médica.
+=== [13]
+### <font color='steelblue'>2.1 As hipóteses</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_esquema.png" width="760" alt="Fluxo do teste: formular H₀ e H₁, supor H₀, calcular p, comparar com α e decidir.">
+=== [15]
+| Hipótese | O que afirma | No caso |
+| --- | --- | --- |
+| **Nula** ($H_0$) | Não há efeito nem diferença: o observado deve-se ao acaso | A redução média da PAS é igual com fármaco e com placebo |
+| **Alternativa** ($H_1$) | Há um efeito ou uma diferença | As reduções médias são diferentes |
+
+O teste supõe que $H_0$ é verdadeira e mede até que ponto os dados são **compatíveis** com ela. Se forem muito pouco compatíveis, rejeita-se $H_0$.
+
+O teste é **bilateral** se $H_1$ admitir diferenças em qualquer sentido, e **unilateral** se só num. Em Medicina usam-se quase sempre testes bilaterais.
+=== [16]
+### <font color='steelblue'>2.2 O valor p</font>
+=== [17]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_e2_2.png" width="760" alt="Distribuição da estatística se H₀ for verdadeira, com as duas caudas para lá do valor observado sombreadas: a sua soma é o valor p.">
+=== [18]
+O **valor p** é a probabilidade de obter um resultado **igual ou mais extremo** do que o observado **se a hipótese nula fosse verdadeira**.
+
+- *p* pequeno: os dados seriam raros se $H_0$ fosse verdadeira; há evidência contra $H_0$.
+- *p* grande: os dados são compatíveis com $H_0$; **não** demonstra que $H_0$ seja verdadeira.
+
+Por convenção, fixa-se um **nível de significância** α = 0,05: se *p* < α, diz-se que o resultado é «estatisticamente significativo». O limiar é arbitrário; *p* = 0,049 e *p* = 0,051 trazem praticamente a mesma evidência.
+
+**O que o valor p NÃO é:**
+
+| Afirmação errada | Porque é errada |
+| --- | --- |
+| «É a probabilidade de $H_0$ ser verdadeira» | Calcula-se **supondo** que $H_0$ é verdadeira |
+| «1 − *p* é a probabilidade de o fármaco funcionar» | O mesmo erro no sentido inverso |
+| «Um *p* pequeno indica um efeito grande» | Com amostras grandes, efeitos mínimos dão *p* muito pequenos |
+| «*p* > 0,05 demonstra que não há efeito» | Pode faltar potência: ausência de evidência não é evidência de ausência |
+=== [19]
+### <font color='steelblue'>2.3 Erros e potência</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Dois erros possíveis e a potência</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_errores.png" width="780" alt="Dois erros possíveis e a potência"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>α: rejeitar H₀ sendo verdadeira (falso positivo). β: não detetar um efeito real (falso negativo).</li><li>Potência = 1 − β: a probabilidade de detetar o efeito. Aumenta com n e com o tamanho do efeito.</li></ul></div>
+=== [22]
+| | $H_0$ é verdadeira (não há efeito) | $H_0$ é falsa (há efeito) |
+| --- | --- | --- |
+| **Rejeita-se $H_0$** | **Erro de tipo I** (falso positivo), probabilidade α | Decisão correta, probabilidade 1 − β = **potência** |
+| **Não se rejeita $H_0$** | Decisão correta | **Erro de tipo II** (falso negativo), probabilidade β |
+
+A **potência** é a probabilidade de detetar um efeito que existe realmente. Os ensaios clínicos desenham-se habitualmente com uma potência de 80 % ou de 90 %. Aumenta com:
+
+- Um tamanho amostral maior.
+- Um efeito real maior.
+- Uma variabilidade menor.
+- Um α maior (à custa de mais falsos positivos).
+=== [23]
+### <font color='steelblue'>2.4 Teste e intervalo de confiança</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">O intervalo de confiança diz mais do que o valor p</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_ic_p.png" width="780" alt="O intervalo de confiança diz mais do que o valor p"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Se o IC 95 % da diferença não contiver o 0, p < 0,05; se o contiver, p > 0,05.</li><li>Mas só o IC diz se o efeito pode ser clinicamente relevante ou trivial.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Qual destes quatro estudos mudaria a vossa prática?</p></div>
+=== [26]
+Um teste bilateral com α = 0,05 e o IC de 95 % dão a mesma informação sobre o valor nulo: **se o IC 95 % de uma diferença não contiver o 0, *p* < 0,05**, e vice-versa. Mas o IC diz, além disso, **quanto** pode valer o efeito. Por isso as normas de publicação pedem que se dê sempre o intervalo, e não só o valor p.
+=== [27]
+## <font color='steelblue'>3. Demonstração: testar por simulação e com fórmulas (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 Os dados do ensaio</font>
+=== [29]
+import numpy as np
+from scipy import stats
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=197)
+farmaco = rng.normal(8, 10, 40).round(1)     # redução da PAS (mmHg)
+placebo = rng.normal(3, 10, 40).round(1)
+
+diferencia_observada = farmaco.mean() - placebo.mean()
+print(f"Redução média: fármaco {farmaco.mean():.1f} mmHg · placebo {placebo.mean():.1f} mmHg")
+print(f"Diferença observada: {diferencia_observada:.1f} mmHg")
+=== [30]
+### <font color='steelblue'>3.2 O valor p por simulação: o teste de permutações</font>
+=== [31]
+Se $H_0$ fosse verdadeira, o rótulo «fármaco» ou «placebo» seria irrelevante: cada doente teria tido a mesma redução com qualquer dos dois. Podemos **baralhar os rótulos** muitas vezes e ver que diferenças produz o acaso por si só. O valor p é a proporção de baralhamentos com uma diferença tão grande ou maior do que a observada.
+=== [32]
+todos = np.concatenate([farmaco, placebo])
+diferencias_azar = []
+for _ in range(10_000):
+    barajado = rng.permutation(todos)
+    diferencias_azar.append(barajado[:40].mean() - barajado[40:].mean())
+diferencias_azar = np.array(diferencias_azar)
+
+p_permutacion = (np.abs(diferencias_azar) >= abs(diferencia_observada)).mean()
+
+plt.figure(figsize=(7, 4))
+plt.hist(diferencias_azar, bins=60, color="lightsteelblue", edgecolor="white")
+plt.axvline(diferencia_observada, color="firebrick", label=f"Observada: {diferencia_observada:.1f} mmHg")
+plt.axvline(-diferencia_observada, color="firebrick", linestyle="--")
+plt.xlabel("Diferença de médias se H₀ fosse verdadeira (mmHg)")
+plt.ylabel("Frequência")
+plt.title(f"Distribuição sob H₀ · valor p ≈ {p_permutacion:.3f}")
+plt.legend()
+plt.show()
+=== [33]
+### <font color='steelblue'>3.3 O mesmo teste com a fórmula: o teste t</font>
+=== [34]
+O teste *t* de Student para duas amostras independentes (Tema 250) chega ao mesmo resultado sem simular. Calculamos também o IC 95 % da diferença.
+=== [35]
+resultado = stats.ttest_ind(farmaco, placebo)
+ic = resultado.confidence_interval(confidence_level=0.95)
+
+print(f"Teste t: t = {resultado.statistic:.2f}, p = {resultado.pvalue:.3f}")
+print(f"Valor p por permutação: {p_permutacion:.3f}")
+print(f"Diferença: {diferencia_observada:.1f} mmHg (IC 95 %: {ic.low:.1f} a {ic.high:.1f})")
+=== [36]
+**Interpretação completa:** o fármaco reduziu a PAS em média cerca de 5 mmHg mais do que o placebo. Se na realidade não houvesse diferença, uma diferença tão grande ocorreria em poucos ensaios de cada cem. O IC 95 % indica que o efeito real poderia estar entre pouco mais de 0 e cerca de 10 mmHg. É compatível com um efeito clinicamente pequeno e com um relevante.
+=== [37]
+### <font color='steelblue'>3.4 Se H₀ for verdadeira, 5 % dos estudos saem «significativos»</font>
+=== [38]
+Simulamos 10 000 ensaios de um fármaco que **não faz nada**: os dois grupos saem da mesma população.
+=== [39]
+valores_p = np.array([stats.ttest_ind(rng.normal(3, 10, 40), rng.normal(3, 10, 40)).pvalue
+                      for _ in range(10_000)])
+
+print(f"Ensaios com p < 0,05: {(valores_p < 0.05).mean():.1%}")
+
+plt.figure(figsize=(7, 3.5))
+plt.hist(valores_p, bins=20, color="lightsteelblue", edgecolor="white")
+plt.axvline(0.05, color="firebrick", linestyle="--", label="α = 0,05")
+plt.xlabel("Valor p")
+plt.ylabel("Número de ensaios")
+plt.title("Sob H₀, os valores p distribuem-se de forma uniforme")
+plt.legend()
+plt.show()
+=== [40]
+É o **erro de tipo I**: com α = 0,05, um em cada 20 ensaios de um fármaco inútil sairá significativo. Se só esses forem publicados (**viés de publicação**), a literatura sobrestima a eficácia.
+=== [41]
+### <font color='steelblue'>3.5 A potência</font>
+=== [42]
+Agora o fármaco **reduz** de facto a PAS 5 mmHg mais do que o placebo. Que proporção de ensaios o deteta, consoante o número de doentes por grupo?
+=== [43]
+tamanos = [10, 20, 40, 64, 100, 150]
+potencias = []
+for n in tamanos:
+    p = np.array([stats.ttest_ind(rng.normal(8, 10, n), rng.normal(3, 10, n)).pvalue for _ in range(2000)])
+    potencias.append((p < 0.05).mean())
+    print(f"n = {n:>3} por grupo: potência ≈ {potencias[-1]:.0%}")
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, potencias, marker="o")
+plt.axhline(0.8, color="gray", linestyle="--", label="Potência de 80 %")
+plt.xlabel("Doentes por grupo")
+plt.ylabel("Potência")
+plt.ylim(0, 1)
+plt.title("Potência para detetar uma diferença de 5 mmHg (σ = 10)")
+plt.legend()
+plt.show()
+=== [44]
+Com 40 doentes por grupo, a potência é de cerca de 60 %: **quatro em cada dez ensaios como o do caso não teriam detetado um efeito real**. Um resultado não significativo num estudo com pouca potência não permite concluir nada.
+=== [45]
+### <font color='steelblue'>3.6 O tamanho amostral para uma dada potência</font>
+=== [46]
+A biblioteca `statsmodels` calcula o tamanho amostral a partir do **tamanho do efeito** padronizado (*d* de Cohen = diferença / σ), de α e da potência desejada.
+=== [47]
+from statsmodels.stats.power import TTestIndPower
+
+analisis = TTestIndPower()
+d = 5 / 10
+for potencia in [0.8, 0.9]:
+    n = analisis.solve_power(effect_size=d, alpha=0.05, power=potencia)
+    print(f"Potência {potencia:.0%}: {np.ceil(n):.0f} doentes por grupo")
+=== [48]
+### <font color='steelblue'>3.7 Significância estatística não é relevância clínica</font>
+=== [49]
+Com uma amostra enorme, uma diferença trivial resulta «muito significativa»:
+=== [50]
+grande_a = rng.normal(130.0, 15, 20_000)
+grande_b = rng.normal(130.8, 15, 20_000)
+r = stats.ttest_ind(grande_a, grande_b)
+ic = r.confidence_interval()
+print(f"Diferença: {grande_b.mean() - grande_a.mean():.2f} mmHg · p = {r.pvalue:.2e}")
+print(f"IC 95 % da diferença: {-ic.high:.2f} a {-ic.low:.2f} mmHg")
+=== [51]
+Uma diferença de menos de 1 mmHg é estatisticamente significativa, mas **clinicamente irrelevante**. A pergunta clínica não é «*p* < 0,05?», mas «o efeito é suficientemente grande para importar ao doente, e com que precisão o conhecemos?».
+=== [52]
+### <font color='steelblue'>Aprofundamento: comparações múltiplas</font>
+=== [53]
+Supõe um estudo que compara 20 variáveis entre dois grupos sem nenhuma diferença real. A probabilidade de encontrar **pelo menos uma** com *p* < 0,05 é $1 - 0{,}95^{20} \approx 0{,}64$ (Temas 140 e 180). Procurar até encontrar algo significativo chama-se *p-hacking*. Vê-lo-emos no Tema 260, juntamente com as correções.
+=== [55]
+**Interpretar *p* como a probabilidade de $H_0$ ser verdadeira.**
+
+**Concluir «não há diferenças» a partir de *p* > 0,05** sem avaliar a potência nem o intervalo de confiança.
+
+**Confundir significância estatística com importância clínica.**
+
+**Dar só o valor p**, sem a estimativa do efeito e o seu intervalo.
+
+**Decidir a hipótese ou o tipo de teste depois de ver os dados.**
+
+**Tratar 0,05 como uma fronteira mágica:** *p* = 0,049 e *p* = 0,051 são praticamente a mesma evidência.
+=== [57]
+Abre a **[unidade 210 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** identificar interpretações corretas e incorretas do valor p em frases retiradas de artigos.
+2. **Missão clínica (com pistas):** calcular o valor p de uma diferença de HbA1c entre dois esquemas, por permutação e com o teste *t*. Interpretar o seu IC.
+3. **Missão desafio (com assistente):** calcular com o assistente o tamanho amostral de um ensaio e verificá-lo por simulação da potência. Redigir a justificação para a comissão de ética.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [60]
+#@title Pergunta interativa
+preguntas = [{'question': 'Um ensaio obtém p = 0,03. O que significa?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que, se não houvesse diferença real, um resultado tão extremo ocorreria '
+                         'em 3 % dos estudos',
+               'correct': True,
+               'feedback': 'Correto: é a definição do valor p.'},
+              {'answer': 'Que há 3 % de probabilidade de o fármaco não funcionar',
+               'correct': False,
+               'feedback': 'O valor p calcula-se supondo H₀ verdadeira; não dá a probabilidade de '
+                           'H₀.'},
+              {'answer': 'Que há 97 % de probabilidade de o fármaco funcionar',
+               'correct': False,
+               'feedback': 'É o mesmo erro no sentido inverso.'},
+              {'answer': 'Que o efeito do fármaco é grande',
+               'correct': False,
+               'feedback': 'O valor p não mede o tamanho do efeito.'}]},
+ {'question': 'Um ensaio com 30 doentes por grupo não encontra diferenças significativas (p = '
+              '0,25). O que se pode concluir?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que não há evidência suficiente; o estudo pode não ter potência para '
+                         'detetar o efeito',
+               'correct': True,
+               'feedback': 'Correto: ausência de evidência não é evidência de ausência.'},
+              {'answer': 'Que o fármaco não é eficaz',
+               'correct': False,
+               'feedback': 'Um estudo pequeno pode não detetar um efeito real.'},
+              {'answer': 'Que os dois tratamentos são equivalentes',
+               'correct': False,
+               'feedback': 'Demonstrar equivalência exige outro desenho.'},
+              {'answer': 'Que há 25 % de probabilidade de serem iguais',
+               'correct': False,
+               'feedback': 'Essa não é a interpretação do valor p.'}]},
+ {'question': 'O que é a potência de um estudo?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A probabilidade de detetar um efeito que existe realmente',
+               'correct': True,
+               'feedback': 'Correto: 1 − β.'},
+              {'answer': 'A probabilidade de um falso positivo',
+               'correct': False,
+               'feedback': 'Isso é α, o erro de tipo I.'},
+              {'answer': 'O tamanho do efeito observado',
+               'correct': False,
+               'feedback': 'A potência é uma probabilidade, não um efeito.'},
+              {'answer': 'A probabilidade de H₀ ser verdadeira',
+               'correct': False,
+               'feedback': 'A potência calcula-se supondo que H₁ é verdadeira.'}]},
+ {'question': 'A diferença de PAS entre dois tratamentos é de 6 mmHg (IC 95 %: −1 a 13). O que '
+              'podes dizer do valor p bilateral?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'É maior do que 0,05, porque o intervalo contém o 0',
+               'correct': True,
+               'feedback': 'Correto: um IC 95 % que inclui o valor nulo equivale a p > 0,05.'},
+              {'answer': 'É menor do que 0,05',
+               'correct': False,
+               'feedback': 'Para isso o IC não deveria conter o 0.'},
+              {'answer': 'É exatamente 0,05',
+               'correct': False,
+               'feedback': 'Isso aconteceria se um extremo do IC estivesse exatamente em 0.'},
+              {'answer': 'Não se pode saber nada',
+               'correct': False,
+               'feedback': 'A relação entre IC e teste permite-o.'}]},
+ {'question': 'Comparam-se 10 variáveis entre dois grupos que na realidade não diferem. Que '
+              'probabilidade há de pelo menos um resultado com p < 0,05?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Cerca de 40 %',
+               'correct': True,
+               'feedback': 'Correto: 1 − 0,95¹⁰ ≈ 0,40.'},
+              {'answer': '5 %',
+               'correct': False,
+               'feedback': 'Esse é o risco de cada comparação em separado.'},
+              {'answer': '50 %',
+               'correct': False,
+               'feedback': 'Seria 10 × 0,05, mas as probabilidades não se somam assim.'},
+              {'answer': '0,5 %',
+               'correct': False,
+               'feedback': 'O risco aumenta com o número de comparações.'}]}]
+display_quiz(preguntas)
+=== [62]
+- O teste mede a compatibilidade dos dados com $H_0$; o valor p **não** é a probabilidade de $H_0$ ser verdadeira.
+- *p* > 0,05 não demonstra a ausência de efeito, sobretudo se a potência for baixa.
+- α é o risco de falso positivo; β, o de falso negativo; 1 − β é a potência.
+- O intervalo de confiança dá a mesma decisão que o teste e, além disso, a magnitude do efeito.
+- Significância estatística não é relevância clínica.
+=== [64]
+| Termo | Definição |
+| --- | --- |
+| Hipótese nula ($H_0$) | Afirmação de ausência de efeito ou diferença |
+| Hipótese alternativa ($H_1$) | Afirmação de que existe efeito ou diferença |
+| Valor p | Probabilidade de um resultado igual ou mais extremo do que o observado se $H_0$ fosse verdadeira |
+| Nível de significância (α) | Limiar de *p* abaixo do qual se rejeita $H_0$ |
+| Erro de tipo I | Rejeitar $H_0$ sendo verdadeira (falso positivo) |
+| Erro de tipo II | Não rejeitar $H_0$ sendo falsa (falso negativo) |
+| Potência | Probabilidade de rejeitar $H_0$ quando é falsa |
+| Tamanho do efeito | Magnitude da diferença, frequentemente padronizada (*d* de Cohen) |
+| Teste de permutações | Teste que obtém a distribuição sob $H_0$ baralhando os rótulos dos grupos |
+| *p-hacking* | Multiplicar análises até obter um resultado significativo |
+=== [66]
+- Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70(2):129-133. doi:[10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108)
+- Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485. doi:[10.1136/bmj.311.7003.485](https://doi.org/10.1136/bmj.311.7003.485)
+- Greenland S, *et al.* Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31(4):337-350. doi:[10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)

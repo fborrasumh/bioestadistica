@@ -1,0 +1,307 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_220_Inferencia_sobre_proporciones_en_una_y_dos_poblaciones.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 220. Inferência sobre proporções numa e em duas populações</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 220](https://fborrasumh.github.io/bioestadistica/#tema-220)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Testar se uma proporção observada é compatível com um valor de referência, com o teste binomial exato.
+2. Comparar duas proporções independentes com o teste *z* e estimar o intervalo de confiança da sua diferença.
+3. Escolher o teste exato de Fisher quando as frequências são pequenas.
+4. Calcular o tamanho amostral necessário para comparar duas proporções.
+5. Comunicar a comparação com a diferença, o seu intervalo de confiança e o valor p.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: proporções na coorte cardiovascular | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Tabagismo na coorte: diferente de 22 %? diferente entre sexos?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_caso.png" width="780" alt="Tabagismo na coorte: diferente de 22 %? diferente entre sexos?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Uma proporção face a um valor de referência: teste binomial.</li><li>Duas proporções de grupos diferentes: diferença com o seu IC e teste z (ou qui-quadrado).</li></ul></div>
+=== [11]
+A coorte cardiovascular dos três centros de saúde (Temas 100 a 130) inclui 400 doentes. A enfermeira de prevenção coloca duas perguntas antes de desenhar uma campanha antitabágica:
+
+1. O plano de saúde usa como referência uma prevalência de tabagismo de **22 %** em adultos. A da nossa população é diferente?
+2. Na coorte fumam 28 % dos homens e 18 % das mulheres. É uma diferença real ou pode dever-se ao acaso da amostragem? Se for real, quanto pode valer?
+
+São as duas situações típicas de inferência com proporções: comparar **uma** proporção com um valor de referência, e comparar **duas** proporções de grupos independentes.
+=== [13]
+### <font color='steelblue'>2.1 Uma proporção face a um valor de referência</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_e2_1.png" width="760" alt="Distribuição binomial do número de fumadores se a prevalência fosse de 22 %, com o valor observado da coorte.">
+=== [15]
+- $H_0$: *p* = $p_0$ (a proporção da população é a de referência).
+- $H_1$: *p* ≠ $p_0$.
+
+Se $H_0$ for verdadeira, o número de casos em *n* doentes segue uma distribuição **binomial** B(*n*, $p_0$) (Tema 170). O **teste binomial exato** calcula o valor p diretamente com essa distribuição. Com *n* grande pode usar-se a aproximação normal:
+
+$$z = \frac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}}$$
+=== [16]
+### <font color='steelblue'>2.2 Duas proporções independentes</font>
+=== [17]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_e2_2.png" width="760" alt="Proporção de fumadores em homens e mulheres com os seus IC 95 %, e a diferença com o seu IC.">
+=== [18]
+- $H_0$: $p_1 = p_2$.
+- Estimativa do efeito: a **diferença de proporções** $\hat{p}_1 - \hat{p}_2$, com o seu IC 95 %.
+
+O teste ***z* de duas proporções** compara a diferença observada com o seu erro padrão sob $H_0$, calculado com a proporção conjunta $\hat{p}$ dos dois grupos:
+
+$$z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}$$
+
+Este teste é equivalente ao **qui-quadrado** de uma tabela 2 × 2 (Tema 230): $z^2 = \chi^2$.
+=== [19]
+### <font color='steelblue'>2.3 Que teste usar</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Que teste usar com proporções</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_decision.png" width="780" alt="Que teste usar com proporções"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A pergunta-chave: são os mesmos doentes (emparelhados) ou grupos diferentes?</li><li>Com frequências esperadas pequenas, Fisher.</li></ul></div>
+=== [22]
+| Situação | Teste |
+| --- | --- |
+| Uma proporção, qualquer *n* | Binomial exato |
+| Duas proporções, frequências esperadas ≥ 5 em todas as células | *z* de duas proporções ou qui-quadrado |
+| Duas proporções com frequências esperadas pequenas | **Exato de Fisher** |
+| Duas proporções medidas nos **mesmos** doentes | McNemar (Tema 240) |
+
+Além da diferença, duas proporções podem comparar-se com o seu **quociente** (risco relativo) ou com o odds ratio: vê-lo-emos no Tema 230.
+=== [23]
+## <font color='steelblue'>3. Demonstração: proporções na coorte cardiovascular (20 min)</font>
+=== [24]
+### <font color='steelblue'>3.1 Os dados</font>
+=== [25]
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+tabaco = cohorte.dropna(subset=["fumador"])
+
+fumadores, n = (tabaco["fumador"] == "Sí").sum(), len(tabaco)
+print(f"Doentes com dado de tabagismo: {n} (faltam {len(cohorte) - n})")
+print(f"Fumadores: {fumadores} ({fumadores / n:.1%})")
+=== [26]
+### <font color='steelblue'>3.2 Uma proporção: é diferente de 22 %?</font>
+=== [27]
+from statsmodels.stats.proportion import proportion_confint
+
+prueba = stats.binomtest(fumadores, n, p=0.22)
+li, ls = proportion_confint(fumadores, n, method="wilson")
+
+print(f"Prevalência: {fumadores / n:.1%} (IC 95 %: {li:.1%} a {ls:.1%})")
+print(f"Teste binomial exato face a 22 %: p = {prueba.pvalue:.3f}")
+=== [28]
+**Interpretação:** a prevalência de tabagismo na coorte é compatível com a de referência; o IC 95 % inclui os 22 %. Com estes dados **não** há evidência de que a nossa população fume mais nem menos do que a de referência. Também não se demonstrou que fume o mesmo: o intervalo admite diferenças de alguns pontos em ambos os sentidos.
+=== [29]
+### <font color='steelblue'>3.3 Duas proporções: homens e mulheres</font>
+=== [30]
+tabla = pd.crosstab(tabaco["sexo"], tabaco["fumador"])
+print(tabla, "\n")
+
+casos = tabla["Sí"].loc[["Hombre", "Mujer"]].to_numpy()
+totales = tabla.sum(axis=1).loc[["Hombre", "Mujer"]].to_numpy()
+p_h, p_m = casos / totales
+print(f"Homens: {casos[0]}/{totales[0]} = {p_h:.1%}")
+print(f"Mulheres: {casos[1]}/{totales[1]} = {p_m:.1%}")
+print(f"Diferença: {p_h - p_m:.1%}")
+=== [31]
+from statsmodels.stats.proportion import proportions_ztest, confint_proportions_2indep
+
+z, p_valor = proportions_ztest(casos, totales)
+li, ls = confint_proportions_2indep(casos[0], totales[0], casos[1], totales[1], method="newcomb")
+
+print(f"Teste z de duas proporções: z = {z:.2f}, p = {p_valor:.3f}")
+print(f"Diferença: {p_h - p_m:.1%} (IC 95 %: {li:.1%} a {ls:.1%})")
+
+chi2, p_chi, _, _ = stats.chi2_contingency(tabla, correction=False)
+print(f"Qui-quadrado sem correção: χ² = {chi2:.2f} (= z² = {z ** 2:.2f}), p = {p_chi:.3f}")
+=== [32]
+**Como se comunica:** «A prevalência de tabagismo foi de 28,4 % nos homens e de 18,3 % nas mulheres (diferença: 10,1 pontos; IC 95 %: 1,7 a 18,3; *p* = 0,018)».
+
+O IC diz que a diferença real poderia ser pequena (2 pontos) ou considerável (18 pontos). Para a campanha, o resultado sugere dar prioridade aos homens, mas a magnitude do excesso está pouco determinada.
+=== [33]
+### <font color='steelblue'>3.4 Frequências pequenas: o teste exato de Fisher</font>
+=== [34]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_220_esquema.png" width="760" alt="Tabela 2 × 2 do ensaio piloto com observados e esperados; duas esperadas de 3,5, menores de 5: teste exato de Fisher.">
+=== [35]
+Num ensaio piloto com 15 doentes por grupo, apresentam náuseas 1 com o esquema A e 6 com o esquema B.
+=== [36]
+piloto = np.array([[1, 14],
+                   [6, 9]])
+esperadas = stats.contingency.expected_freq(piloto)
+print("Frequências esperadas sob H₀:")
+print(esperadas.round(1), "\n")
+
+_, p_fisher = stats.fisher_exact(piloto)
+_, p_chi, _, _ = stats.chi2_contingency(piloto, correction=False)
+print(f"Exato de Fisher: p = {p_fisher:.3f}")
+print(f"Qui-quadrado (não fiável aqui): p = {p_chi:.3f}")
+=== [37]
+Há células com frequências esperadas menores de 5. Por isso, a aproximação do qui-quadrado não é fiável: daria um valor p mais pequeno do que o devido. O teste de Fisher calcula a probabilidade exata e é o que se deve usar.
+=== [38]
+### <font color='steelblue'>3.5 Dois modelos de IA com perguntas diferentes</font>
+=== [39]
+O modelo A acerta 41 de 50 perguntas de Cardiologia; o modelo B, avaliado com **outras** 50 perguntas, acerta 33. A é melhor?
+=== [40]
+aciertos, preguntas = np.array([41, 33]), np.array([50, 50])
+z, p_valor = proportions_ztest(aciertos, preguntas)
+li, ls = confint_proportions_2indep(41, 50, 33, 50, method="newcomb")
+print(f"Exatidão: A {41 / 50:.0%} · B {33 / 50:.0%}")
+print(f"Diferença: {41 / 50 - 33 / 50:.0%} (IC 95 %: {li:.1%} a {ls:.1%}) · p = {p_valor:.3f}")
+=== [41]
+Uma diferença de 16 pontos na exatidão **não** atinge a significância com 50 perguntas por modelo. O IC vai desde uma diferença ligeiramente negativa até mais de 30 pontos. Além disso, com perguntas diferentes a diferença pode dever-se a um conjunto ser mais fácil. O desenho correto é avaliar os dois modelos com **as mesmas** perguntas e analisá-lo como dados emparelhados (Tema 240).
+=== [42]
+### <font color='steelblue'>3.6 Quantos doentes são precisos para comparar duas proporções?</font>
+=== [43]
+from statsmodels.stats.power import NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
+
+potencia = NormalIndPower()
+for p1, p2 in [(0.28, 0.18), (0.30, 0.20), (0.20, 0.15)]:
+    h = proportion_effectsize(p1, p2)
+    n = potencia.solve_power(effect_size=h, alpha=0.05, power=0.80)
+    print(f"{p1:.0%} face a {p2:.0%}: {np.ceil(n):.0f} doentes por grupo (potência 80 %)")
+=== [44]
+Detetar diferenças pequenas entre proporções exige amostras grandes: passar de 20 % para 15 % requer cerca de 900 doentes por grupo.
+=== [45]
+### <font color='steelblue'>Aprofundamento: o teste de uma proporção por simulação</font>
+=== [46]
+O valor p do teste binomial pode obter-se por simulação (Tema 190). Simula muitas coortes com uma prevalência real de exatamente 22 %.
+=== [47]
+rng = np.random.default_rng(seed=220)
+n_tabaco = len(tabaco)
+simulados = rng.binomial(n_tabaco, 0.22, size=100_000)
+esperado = n_tabaco * 0.22
+p_sim = (np.abs(simulados - esperado) >= abs(fumadores - esperado)).mean()
+print(f"Fumadores esperados sob H₀: {esperado:.0f} · observados: {fumadores}")
+print(f"Valor p por simulação: {p_sim:.3f} · teste exato: {prueba.pvalue:.3f}")
+=== [49]
+**Usar o qui-quadrado com frequências esperadas pequenas.** Usa Fisher.
+
+**Comparar proporções dos mesmos doentes como se fossem independentes.** Usa McNemar.
+
+**Dar só o valor p.** Dá as duas proporções, a sua diferença e o IC.
+
+**Ignorar os valores em falta.** Indica quantos doentes entram na análise e porque faltam os restantes.
+
+**Concluir que duas proporções são iguais porque *p* > 0,05.**
+=== [51]
+Abre a **[unidade 220 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** escolher o teste adequado para seis situações clínicas com proporções.
+2. **Missão clínica (com pistas):** comparar a prevalência de diabetes entre o centro rural e os urbanos. Dar a diferença, o seu IC 95 % e o valor p.
+3. **Missão desafio (com assistente):** pedir ao assistente o código para comparar a incidência de eventos cardiovasculares entre fumadores e não fumadores. Verificar que escolhe bem o teste e redigir o resultado como num artigo.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [54]
+#@title Pergunta interativa
+preguntas = [{'question': 'Queres saber se a prevalência de obesidade no teu centro (52 de 200) é diferente '
+              'dos 22 % nacionais. Que teste usas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Teste binomial exato face a p₀ = 0,22',
+               'correct': True,
+               'feedback': 'Correto: é uma proporção face a um valor de referência.'},
+              {'answer': 'Teste z de duas proporções',
+               'correct': False,
+               'feedback': 'Só há uma amostra; os 22 % são um valor fixo.'},
+              {'answer': 'Teste de McNemar',
+               'correct': False,
+               'feedback': 'McNemar é para dados emparelhados.'},
+              {'answer': 'Teste t de Student',
+               'correct': False,
+               'feedback': 'A variável é binária, não quantitativa.'}]},
+ {'question': 'A diferença de duas proporções é de 8 pontos (IC 95 %: −2 a 18). O que podes '
+              'dizer?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Não é estatisticamente significativa e os dados são compatíveis tanto '
+                         'com um pequeno efeito contra como com um grande a favor',
+               'correct': True,
+               'feedback': 'Correto: o IC contém o 0 e é largo.'},
+              {'answer': 'Demonstra que as duas proporções são iguais',
+               'correct': False,
+               'feedback': 'Um IC que contém o 0 não demonstra igualdade.'},
+              {'answer': 'É significativa porque a diferença é positiva',
+               'correct': False,
+               'feedback': 'A significância depende de o IC conter ou não o 0.'},
+              {'answer': 'O IC está mal calculado porque inclui valores negativos',
+               'correct': False,
+               'feedback': 'Uma diferença pode ser negativa.'}]},
+ {'question': 'Numa tabela 2 × 2, uma célula tem uma frequência esperada de 2,1. Que teste '
+              'usas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Exato de Fisher',
+               'correct': True,
+               'feedback': 'Correto: com frequências esperadas menores de 5, a aproximação do '
+                           'qui-quadrado não é fiável.'},
+              {'answer': 'Qui-quadrado',
+               'correct': False,
+               'feedback': 'A aproximação falha com frequências esperadas pequenas.'},
+              {'answer': 'Teste z de duas proporções',
+               'correct': False,
+               'feedback': 'É equivalente ao qui-quadrado e tem o mesmo problema.'},
+              {'answer': 'Teste binomial',
+               'correct': False,
+               'feedback': 'O binomial é para uma só proporção.'}]},
+ {'question': 'Dois modelos de IA são avaliados com as mesmas 100 perguntas. Como comparas a sua '
+              'exatidão?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Como dados emparelhados, com o teste de McNemar',
+               'correct': True,
+               'feedback': 'Correto: cada pergunta é respondida pelos dois modelos (Tema 240).'},
+              {'answer': 'Com o teste z de duas proporções independentes',
+               'correct': False,
+               'feedback': 'As amostras não são independentes: são as mesmas perguntas.'},
+              {'answer': 'Com o teste binomial',
+               'correct': False,
+               'feedback': 'Há duas proporções a comparar.'},
+              {'answer': 'Comparando as suas percentagens sem teste',
+               'correct': False,
+               'feedback': 'É preciso ter em conta o acaso.'}]},
+ {'question': 'Que relação há entre o teste z de duas proporções e o qui-quadrado da '
+              'tabela 2 × 2 (sem correção)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A estatística qui-quadrado é o quadrado de z e o valor p é o mesmo',
+               'correct': True,
+               'feedback': 'Correto: são o mesmo teste expresso de duas formas.'},
+              {'answer': 'Não têm relação', 'correct': False, 'feedback': 'São equivalentes.'},
+              {'answer': 'O qui-quadrado dá sempre um valor p menor',
+               'correct': False,
+               'feedback': 'Sem correção dão o mesmo valor p.'},
+              {'answer': 'O z usa-se com amostras pequenas e o qui-quadrado com grandes',
+               'correct': False,
+               'feedback': 'Os dois têm as mesmas condições de utilização.'}]}]
+display_quiz(preguntas)
+=== [56]
+- Uma proporção face a um valor de referência: teste binomial exato e IC de Wilson.
+- Duas proporções independentes: diferença com o seu IC e teste *z* (equivalente ao qui-quadrado).
+- Com frequências esperadas pequenas, teste exato de Fisher.
+- Com os mesmos doentes medidos duas vezes, McNemar.
+- Comparar proporções parecidas exige amostras muito grandes.
+=== [58]
+| Termo | Definição |
+| --- | --- |
+| Teste binomial exato | Teste de uma proporção face a um valor de referência, com a distribuição binomial |
+| Proporção conjunta | Proporção de casos dos dois grupos juntos, usada no teste *z* sob $H_0$ |
+| Teste *z* de duas proporções | Teste da igualdade de duas proporções independentes |
+| Diferença de proporções | $\hat{p}_1 - \hat{p}_2$; também chamada diferença de riscos |
+| Frequência esperada | Número de casos que haveria numa célula se $H_0$ fosse verdadeira |
+| Teste exato de Fisher | Teste de uma tabela 2 × 2 que calcula probabilidades exatas, adequado com frequências pequenas |
+| Método de Newcombe | Método recomendado para o IC da diferença de duas proporções |
+=== [60]
+- Newcombe RG. Interval estimation for the difference between independent proportions: comparison of eleven methods. *Stat Med*. 1998;17(8):873-890. doi:[10.1002/(SICI)1097-0258(19980430)17:8&lt;873::AID-SIM779&gt;3.0.CO;2-I](https://doi.org/10.1002/%28SICI%291097-0258%2819980430%2917:8%3C873::AID-SIM779%3E3.0.CO;2-I)
+- Altman DG. *Practical Statistics for Medical Research*. Londres: Chapman & Hall; 1991. Capítulo 10. doi:[10.1201/9780429258589](https://doi.org/10.1201/9780429258589)

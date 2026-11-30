@@ -1,0 +1,353 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_290_Modelos_predictivos_e_IA_en_la_practica_clinica_desarrollo_validacion_y_comunicacion.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 290. Prediction models and artificial intelligence in clinical practice: development, validation and reporting</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 5. Generalising conclusions**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 290](https://fborrasumh.github.io/bioestadistica/#tema-290)
+
+**Assessment:** the Module 5 exam is done **with Colab**. Practise running and interpreting each analysis.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Distinguish an **explanatory** model (Topics 270 and 280) from a **predictive** model.
+2. Separate development and validation data, and explain why **apparent** performance is optimistic.
+3. Evaluate a model by its **discrimination** (AUC) and its **calibration** (calibration plot, Brier score).
+4. Recognise the deterioration of a model when it is applied in another population (**external validation**) and check its performance by subgroup.
+5. Use the **TRIPOD+AI** statement to report and critically appraise a prediction model, whether statistical or machine learning.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: developing and validating a model | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">«89 % accuracy»: is it impressive?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_290_exactitud.png" width="780" alt="«89 % accuracy»: is it impressive?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>If the event occurs in 11 %, always saying «there will be no event» is right 89 % of the time.</li><li>You have to ask about discrimination, calibration and which patients they were measured on.</li></ul></div>
+=== [11]
+A company offers the hospital an AI system that predicts which patients will have a cardiovascular event within 5 years. The brochure says: «Trained on data from 600 patients and 16 clinical variables. **89 % accuracy. AUC of 0.90**».
+
+As a doctor on the committee that decides whether to buy it, you must know how to ask the questions the brochure does not answer:
+
+1. Was the AUC measured on the **same** patients it was trained on, or on new patients?
+2. Are the probabilities it gives **reliable**? If it says «30 %», do 30 out of 100 such patients have an event?
+3. Does it work in **our** population, which is older than that of the hospital where it was developed?
+4. Does it work equally well in men and women?
+5. If the event occurs in 11 % of patients, what does 89 % accuracy mean?
+
+(Hint for the fifth: a «model» that always says «there will be no event» is right 89 % of the time.)
+=== [13]
+### <font color='steelblue'>2.1 Explaining or predicting</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_290_e2_1.png" width="760" alt="Two diagrams: explaining, with X, Y and a confounder Z; predicting, with several predictors entering a model that gives a risk.">
+=== [15]
+| | Explanatory model | Predictive model |
+| --- | --- | --- |
+| Question | Is X associated with Y, adjusting for confounders? | What probability of Y does this patient have? |
+| What matters | Unbiased coefficients, with their CI | That predictions are good in **new** patients |
+| Evaluated by | Design, control of confounding | Discrimination and calibration in validation data |
+| Examples | Does diabetes increase the risk? | SCORE2, qSOFA, an AI triage system |
+
+A predictive model does not need its variables to be causes: it is enough that they predict. That is why its coefficients should not be interpreted as effects.
+=== [16]
+### <font color='steelblue'>2.2 Apparent performance and validation</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Apparent performance is optimistic</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_290_aparente.png" width="780" alt="Apparent performance is optimistic"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A model evaluated on its own training data has also adapted to their noise.</li><li>What counts is performance in held-out patients and, better still, patients from another centre.</li></ul></div>
+=== [19]
+If a model is evaluated with the same data it was fitted with, the model has also adapted to their **noise**. Its **apparent** performance is optimistic (overfitting, Topic 280). It must be measured in patients the model has not seen:
+
+| Validation | How | What it evaluates |
+| --- | --- | --- |
+| Internal: split | Hold out part of the data (for example, 30 %) | Optimism, in the same population |
+| Internal: cross-validation or *bootstrap* | Repeat the fit with subsets | The same, making better use of the data |
+| **External** | Patients from another centre, another country or another period | **Transportability**: whether it works in another population |
+
+Validation data must be **held out** until the end. If they are used to choose the model, they stop being an independent test (Goodhart's law, Topic 090).
+=== [20]
+### <font color='steelblue'>2.3 Discrimination and calibration</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Discriminating is not being well calibrated</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_290_calibracion.png" width="780" alt="Discriminating is not being well calibrated"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Discrimination: ranking patients correctly by their risk (AUC).</li><li>Calibration: that a predicted 20 % is an observed 20 %. Without it, absolute risk is misleading.</li></ul></div>
+=== [23]
+| Property | Question | Measure |
+| --- | --- | --- |
+| **Discrimination** | Does it assign more risk to those who have the event than to those who do not? | AUC or C statistic (Topic 160): 0.5 = chance, 1 = perfect |
+| **Calibration** | Do the probabilities match the observed frequencies? | Calibration plot; observed/expected ratio |
+| Overall | Both at once | Brier score: mean of (probability − outcome)²; lower is better |
+
+A model can discriminate well and be poorly calibrated: rank patients correctly but double all their risks. To decide treatments according to absolute risk (Topic 230), calibration is as important as discrimination.
+
+**Accuracy** (percentage of correct predictions at a threshold) is a poor measure when the event is uncommon.
+=== [24]
+### <font color='steelblue'>2.4 TRIPOD+AI</font>
+=== [25]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_290_e2_4.png" width="760" alt="Stages of a prediction study with what TRIPOD+AI asks for in each: data, variables, development, evaluation, fairness and use.">
+=== [26]
+The **TRIPOD+AI** statement (*BMJ*, 2024) is the international guideline for reporting prediction model studies, both regression and machine learning. Some of its items:
+
+| Item | What must be reported |
+| --- | --- |
+| Data source | Origin, dates, inclusion criteria |
+| Outcome | Definition of the event and time horizon |
+| Predictors | Definition and time of measurement |
+| Sample size | How it was justified; number of events |
+| Missing data | How many and how they were handled |
+| Development | Type of model, hyperparameter tuning |
+| Evaluation | Discrimination **and** calibration, with CIs, in internal and external validation |
+| Fairness | Performance in subgroups (sex, age, ethnicity, socioeconomic status) |
+| Intended use | Population, point of care and decision it supports |
+| Availability | Code and model accessible |
+=== [27]
+## <font color='steelblue'>3. Demonstration: developing and validating a model (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 The data: a development hospital and an external one</font>
+=== [29]
+We simulate two groups of patients. The first is a register of 600 patients from the hospital where the model is developed. It has 6 real predictors and 10 variables unrelated to the event. The second is 2,000 patients from another hospital. Its population is older and more hypertensive. It also has more risk from factors that the model does not include (for example, more familial dyslipidaemia or poorer access to primary care).
+=== [30]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.metrics import roc_auc_score, brier_score_loss
+from sklearn.calibration import calibration_curve
+
+rng = np.random.default_rng(seed=290)
+PREDICTORES = ["edad", "mujer", "fumador", "diabetes", "pas", "hdl"] + [f"ruido_{i}" for i in range(10)]
+
+def generar(n, edad_media=60, pas_extra=0, riesgo_no_medido=0.0):
+    d = pd.DataFrame({
+        "edad": rng.normal(edad_media, 10, n).clip(40, 90),
+        "mujer": rng.random(n) < 0.5,
+        "fumador": rng.random(n) < 0.25,
+        "diabetes": rng.random(n) < 0.18,
+    })
+    d["pas"] = 105 + 0.5 * d["edad"] + pas_extra + rng.normal(0, 14, n)
+    d["hdl"] = 48 + 9 * d["mujer"] + rng.normal(0, 11, n)
+    for i in range(10):
+        d[f"ruido_{i}"] = rng.normal(0, 1, n)
+    logit = (-7.5 + riesgo_no_medido + 0.075 * d["edad"] - 0.5 * d["mujer"] + 0.6 * d["fumador"] + 0.7 * d["diabetes"]
+             + 0.02 * (d["pas"] - 120) - 0.02 * (d["hdl"] - 50))
+    d["evento"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+    return d.astype(float)
+
+desarrollo = generar(600)
+externo = generar(2000, edad_media=68, pas_extra=8, riesgo_no_medido=0.5)
+print(f"Development: {len(desarrollo)} patients, {desarrollo['evento'].mean():.1%} with an event")
+print(f"External:    {len(externo)} patients, {externo['evento'].mean():.1%} with an event")
+=== [31]
+### <font color='steelblue'>3.2 Accuracy is misleading</font>
+=== [32]
+y = desarrollo["evento"]
+print(f"«Model» that always says «no event»: accuracy {(y == 0).mean():.1%}, AUC 0.50")
+=== [33]
+### <font color='steelblue'>3.3 Apparent performance versus internal validation</font>
+=== [34]
+entreno, prueba = train_test_split(desarrollo, test_size=0.3, random_state=290, stratify=desarrollo["evento"])
+
+modelos = {
+    "Logistic regression": LogisticRegression(max_iter=1000),
+    "Random forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=1, random_state=290),
+}
+for nombre, modelo in modelos.items():
+    modelo.fit(entreno[PREDICTORES], entreno["evento"])
+    auc_aparente = roc_auc_score(entreno["evento"], modelo.predict_proba(entreno[PREDICTORES])[:, 1])
+    auc_prueba = roc_auc_score(prueba["evento"], modelo.predict_proba(prueba[PREDICTORES])[:, 1])
+    print(f"{nombre:>20}: apparent AUC {auc_aparente:.3f} · AUC in held-out patients {auc_prueba:.3f}")
+=== [35]
+The random forest, a very flexible machine learning algorithm, **memorises** the training patients: its apparent AUC is almost perfect. In new patients it performs like logistic regression, or worse. With tabular data and few clinical variables, complex algorithms rarely outperform a well-specified logistic regression (Christodoulou *et al.*, 2019). That is why the brochure's AUC, without saying which patients it was measured on, is worthless.
+=== [36]
+### <font color='steelblue'>3.4 Cross-validation</font>
+=== [37]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_290_esquema.png" width="760" alt="Five rounds: in each one a different fold is evaluated and the model is fitted with the other four; 5 AUCs are obtained.">
+=== [38]
+logistica = LogisticRegression(max_iter=1000)
+auc_cv = cross_val_score(logistica, desarrollo[PREDICTORES], desarrollo["evento"], cv=5, scoring="roc_auc")
+print("AUC in each of the 5 folds:", auc_cv.round(3))
+print(f"Mean cross-validated AUC: {auc_cv.mean():.3f}")
+=== [39]
+Cross-validation splits the data into 5 parts, trains with 4 and evaluates with the fifth, rotating. It uses all the data and shows how much performance varies from one fold to another. With 600 patients and about 60 events, the AUC ranges from below 0.60 to above 0.80 depending on the fold. The estimate is imprecise.
+=== [40]
+### <font color='steelblue'>3.5 External validation: discrimination and calibration</font>
+=== [41]
+final = modelos["Logistic regression"]  # the model developed with the training data
+
+for nombre, datos in [("Development (held out)", prueba), ("External hospital", externo)]:
+    p = final.predict_proba(datos[PREDICTORES])[:, 1]
+    print(f"{nombre:>24}: AUC {roc_auc_score(datos['evento'], p):.3f} · Brier {brier_score_loss(datos['evento'], p):.3f} · "
+          f"expected events {p.sum():.0f} · observed {datos['evento'].sum():.0f} (O/E = {datos['evento'].sum() / p.sum():.2f})")
+=== [42]
+p_ext = final.predict_proba(externo[PREDICTORES])[:, 1]
+observado, predicho = calibration_curve(externo["evento"], p_ext, n_bins=8, strategy="quantile")
+
+plt.figure(figsize=(5.5, 5.5))
+plt.plot([0, 0.6], [0, 0.6], color="gray", linestyle="--", label="Perfect calibration")
+plt.plot(predicho, observado, marker="o", label="Model in the external hospital")
+plt.xlabel("Predicted probability")
+plt.ylabel("Observed proportion of events")
+plt.title("Calibration plot")
+plt.legend()
+plt.show()
+=== [43]
+In the external hospital:
+
+- **Discrimination** remains similar (AUC around 0.70): the model still ranks patients by their risk.
+- **Calibration** worsens: about 480 events occur where the model expected about 420 (O/E = 1.15). At high risks, the points of the plot lie above the diagonal. The model **underestimates** the risk of this population, because it does not include factors that are more common here. Used without adjustment, it would leave high-risk patients untreated.
+
+The usual solution is to **recalibrate** the model with local data before using it. That is what was done with SCORE2, which has different versions for European regions of low, moderate, high and very high risk.
+=== [44]
+### <font color='steelblue'>3.6 Fairness: performance by subgroup</font>
+=== [45]
+externo["p"] = p_ext
+for nombre, grupo in [("Men", externo[externo["mujer"] == 0]), ("Women", externo[externo["mujer"] == 1])]:
+    print(f"{nombre}: n = {len(grupo)} · events {grupo['evento'].sum():.0f} · AUC {roc_auc_score(grupo['evento'], grupo['p']):.3f} · "
+          f"O/E {grupo['evento'].sum() / grupo['p'].sum():.2f}")
+=== [46]
+Overall, the calibration error seemed moderate (O/E = 1.15). But by sex it is very different. The model **underestimates** the risk of men (O/E ≈ 1.5) and **overestimates** that of women (O/E ≈ 0.85). The errors cancelled out in the total. TRIPOD+AI asks for performance to be given by subgroup. A model can work well overall and badly in a group that is poorly represented in the development data. In this way it can reproduce or widen inequalities in care.
+=== [47]
+### <font color='steelblue'>Going further: communicating risk to the patient</font>
+=== [48]
+paciente = pd.DataFrame([{**{v: 0.0 for v in PREDICTORES}, "edad": 66, "mujer": 0, "fumador": 1, "diabetes": 0,
+                          "pas": 150, "hdl": 42}])
+riesgo = final.predict_proba(paciente[PREDICTORES])[0, 1]
+print(f"Estimated 5-year risk: {riesgo:.0%}")
+print(f"Of every 100 people like you, about {riesgo * 100:.0f} will have a cardiovascular event within 5 years "
+      f"and about {100 - riesgo * 100:.0f} will not.")
+=== [49]
+**Natural frequencies** («of every 100 people like you…») are better understood than percentages and much better than odds (Topic 150).
+=== [51]
+**Giving the apparent performance** as if it were the real performance.
+
+**Using the validation data to choose the model** and then presenting them as an independent test.
+
+**Evaluating only discrimination**, without calibration.
+
+**Using accuracy** with uncommon events.
+
+**Applying a model in another population without validating or recalibrating it.**
+
+**Interpreting the variables of a predictive model as causes.**
+
+**Believing that an AI algorithm is better because it is more complex.**
+=== [53]
+Open **[unit 290 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** classify ten statements from brochures and abstracts of AI models as discrimination, calibration, apparent or validated performance.
+2. **Clinical mission (with hints):** develop a model with the cardiovascular cohort and validate it with a held-out split. Present its AUC and its calibration plot.
+3. **Challenge mission (with assistant):** evaluate with the TRIPOD+AI checklist the abstract of a paper on an AI model. Write the five questions you would ask the company in the case.
+
+When you finish, export the **unit report**.
+=== [56]
+#@title Interactive question
+preguntas = [{'question': 'A model has an AUC of 0.97 on the training data and 0.71 in held-out '
+              'patients. What is happening?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It is overfitted; its real performance is that in the held-out '
+                         'patients',
+               'correct': True,
+               'feedback': 'Correct: apparent performance is optimistic.'},
+              {'answer': 'The held-out patients are badly chosen',
+               'correct': False,
+               'feedback': 'The difference is the typical sign of overfitting.'},
+              {'answer': 'Its real performance is the average, 0.84',
+               'correct': False,
+               'feedback': 'What counts is the performance on the data not used in the fit.'},
+              {'answer': 'It is an excellent model',
+               'correct': False,
+               'feedback': 'Only with the patients it already knows.'}]},
+ {'question': 'A model discriminates well in another hospital (AUC 0.80) but predicts 50 events where '
+              '100 occur. What is wrong with it?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It is poorly calibrated: it underestimates the risk in that population',
+               'correct': True,
+               'feedback': 'Correct: O/E = 2; it should be recalibrated.'},
+              {'answer': 'It discriminates poorly',
+               'correct': False,
+               'feedback': 'An AUC of 0.80 is acceptable discrimination.'},
+              {'answer': 'It is perfectly validated',
+               'correct': False,
+               'feedback': 'The calibration is poor.'},
+              {'answer': 'It overestimates the risk',
+               'correct': False,
+               'feedback': 'It predicts fewer events than occur.'}]},
+ {'question': 'The event occurs in 5 % of patients and a model has 95 % '
+              'accuracy. What do you conclude?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Nothing: always saying «no event» also gives 95 % accuracy',
+               'correct': True,
+               'feedback': 'Correct: with rare events accuracy is useless; AUC and '
+                           'calibration are needed.'},
+              {'answer': 'That it is an excellent model',
+               'correct': False,
+               'feedback': 'Accuracy is uninformative with rare events.'},
+              {'answer': 'That its AUC is 0.95',
+               'correct': False,
+               'feedback': 'Accuracy and AUC are different measures.'},
+              {'answer': 'That it is well calibrated',
+               'correct': False,
+               'feedback': 'Accuracy does not measure calibration.'}]},
+ {'question': 'What does external validation provide that internal validation does not?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Checking whether the model works in another population, centre or '
+                         'period',
+               'correct': True,
+               'feedback': 'Correct: it evaluates transportability.'},
+              {'answer': 'More patients for training',
+               'correct': False,
+               'feedback': 'External data are not used for training.'},
+              {'answer': 'An AUC that is always higher', 'correct': False, 'feedback': 'It is usually lower.'},
+              {'answer': 'It removes the need to calibrate',
+               'correct': False,
+               'feedback': 'It is precisely what detects the need to recalibrate.'}]},
+ {'question': 'According to TRIPOD+AI, what must be reported about a model\'s performance?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Discrimination and calibration with CIs, in validation, and by relevant '
+                         'subgroups',
+               'correct': True,
+               'feedback': 'Correct.'},
+              {'answer': 'Only the apparent AUC',
+               'correct': False,
+               'feedback': 'Apparent performance is optimistic.'},
+              {'answer': 'Only the overall accuracy',
+               'correct': False,
+               'feedback': 'It is an insufficient measure.'},
+              {'answer': 'Only the coefficients of the model',
+               'correct': False,
+               'feedback': 'In a predictive model, what matters is performance.'}]}]
+display_quiz(preguntas)
+=== [58]
+- A predictive model is judged by how it predicts in patients it has not seen.
+- Apparent performance is optimistic; validation data are held out until the end.
+- Discrimination (AUC) and calibration must be evaluated; accuracy is misleading with uncommon events.
+- When the population changes, calibration usually worsens: validate externally and recalibrate.
+- TRIPOD+AI is the guideline for reporting and appraising prediction models, including AI ones.
+=== [60]
+| Term | Definition |
+| --- | --- |
+| Predictive model | Model whose aim is to estimate the probability of an outcome in individual patients |
+| Apparent performance | Performance measured with the same data used to fit the model |
+| Internal validation | Evaluation with data from the same population not used in the fit |
+| Cross-validation | Internal validation that rotates the training and evaluation folds |
+| External validation | Evaluation in a population different from the development one |
+| Discrimination | Ability to assign more risk to those who have the event |
+| Calibration | Agreement between predicted probabilities and observed frequencies |
+| Brier score | Mean of the squared difference between predicted probability and outcome |
+| Recalibration | Adjustment of an existing model to a new population |
+| Random forest | Machine learning algorithm that combines many decision trees |
+| TRIPOD+AI | Guideline for reporting prediction model studies, including AI ones |
+=== [62]
+- Collins GS, *et al.* TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ*. 2024;385:e078378. doi:[10.1136/bmj-2023-078378](https://doi.org/10.1136/bmj-2023-078378)
+- Van Calster B, *et al.* Calibration: the Achilles heel of predictive analytics. *BMC Med*. 2019;17(1):230. doi:[10.1186/s12916-019-1466-7](https://doi.org/10.1186/s12916-019-1466-7)
+- Christodoulou E, *et al.* A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models. *J Clin Epidemiol*. 2019;110:12-22. doi:[10.1016/j.jclinepi.2019.02.004](https://doi.org/10.1016/j.jclinepi.2019.02.004)

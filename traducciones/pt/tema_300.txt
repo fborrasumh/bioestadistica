@@ -1,0 +1,377 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_300_Lectura_critica_de_la_evidencia_y_evaluacion_de_la_mejora_recursiva.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 300. Leitura crítica da evidência científica e avaliação da melhoria recursiva</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 300](https://fborrasumh.github.io/bioestadistica/#tema-300)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Ler criticamente o resumo de um estudo clínico com uma lista de perguntas sistemática.
+2. Identificar o desenho, a pergunta PICO e os principais vieses (seleção, informação e confundimento).
+3. Relacionar cada desenho com a sua norma de publicação (CONSORT, STROBE, STARD, TRIPOD+AI, PRISMA).
+4. Usar um modelo de linguagem como ajuda na leitura crítica **verificando** tudo o que afirma.
+5. Avaliar com métodos estatísticos se um ciclo de **melhoria recursiva** (de um modelo de IA ou da tua própria aprendizagem) melhora de verdade.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: ler um resumo e avaliar uma melhoria | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">«O café reduz em 30 % a mortalidade»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_cafe.png" width="780" alt="«O café reduz em 30 % a mortalidade»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>É um estudo observacional: «associou-se a», não «reduz».</li><li>Mesmo que fosse causal, a diferença absoluta seria de cerca de 2 pontos em 10 anos.</li></ul></div>
+=== [11]
+Um doente chega à consulta com este título no telemóvel: «Um estudo demonstra que tomar café reduz em 30 % a mortalidade». Lê também o resumo do artigo:
+
+> *Estudo de coorte prospetivo com 52 000 adultos seguidos durante 10 anos. Os que tomavam 3 ou mais cafés por dia tiveram uma mortalidade menor do que os que não tomavam café (HR ajustado 0,70; IC 95 %: 0,62 a 0,79). Os resultados foram ajustados para idade, sexo e tabaco.*
+
+Com o que aprendeste no curso, podes responder com critério. É um **estudo observacional**: não demonstra causalidade. Foi ajustado para alguns confundidores, mas podem ficar outros; quem toma café pode ter mais saúde, mais rendimentos ou outros hábitos. Os 30 % são uma redução **relativa**; falta o risco absoluto. E o IC indica um efeito preciso, mas precisão não é validade.
+
+Esta última sessão reúne todo o curso. Lê a evidência com critério. Aplica esse mesmo critério à melhoria dos modelos de IA **e à tua própria aprendizagem**, com os relatórios da app.
+=== [13]
+### <font color='steelblue'>2.1 A pergunta PICO e o desenho</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_esquema.png" width="760" alt="Decisão: se o investigador atribui a exposição ao acaso, ensaio aleatorizado; se não, estudo observacional, como o do café.">
+=== [15]
+| Elemento | Pergunta | No caso do café |
+| --- | --- | --- |
+| **P**opulação | Em quem? | 52 000 adultos |
+| **I**ntervenção ou exposição | O quê? | 3 ou mais cafés por dia |
+| **C**omparação | Face a quê? | Não tomar café |
+| **O** (resultado, *outcome*) | O que se mede? | Mortalidade a 10 anos |
+
+| Desenho | O investigador atribui a exposição? | Pode demonstrar causalidade | Norma de publicação |
+| --- | --- | --- | --- |
+| Ensaio clínico aleatorizado | Sim, ao acaso | Sim, se for bem feito | CONSORT |
+| Coorte, caso-controlo, transversal | Não | Com muita cautela | STROBE |
+| Estudo de testes diagnósticos | — | — | STARD |
+| Modelo preditivo (também de IA) | — | Não pretende | TRIPOD+AI |
+| Revisão sistemática e meta-análise | — | Segundo os estudos incluídos | PRISMA |
+
+As normas de publicação servem também para **ler**: cada item é uma pergunta a que o artigo deveria responder.
+=== [16]
+### <font color='steelblue'>2.2 Os três grandes vieses</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Precisão não é validade</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_diana.png" width="780" alt="Precisão não é validade"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O tamanho amostral controla o acaso (precisão); os vieses (validade) não se resolvem com mais doentes.</li><li>Um estudo enorme e enviesado dá uma resposta precisa e errada.</li></ul></div>
+=== [19]
+| Viés | O que é | Exemplo |
+| --- | --- | --- |
+| **Seleção** | Os participantes não representam a população, ou os grupos formam-se de maneira diferente | Voluntários mais saudáveis; perdas de seguimento desiguais |
+| **Informação** (medição) | As variáveis medem-se com erro, ou de forma diferente segundo o grupo | Recordação do consumo de café; resultado avaliado sem ocultação |
+| **Confundimento** | Uma terceira variável explica a associação (Tema 270) | Nível socioeconómico; confundimento por indicação |
+
+O acaso controla-se com o tamanho amostral e quantifica-se com o IC e o valor p. **Os vieses não**: um estudo enorme e enviesado dá uma resposta precisa e errada.
+=== [20]
+### <font color='steelblue'>2.3 Dez perguntas para ler um resumo</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_e2_3.png" width="760" alt="As dez perguntas de leitura crítica agrupadas em quatro blocos: pergunta e desenho, resultados, vieses e aplicação.">
+=== [22]
+1. Qual é a pergunta PICO?
+2. Que desenho é? Permite conclusões causais?
+3. Qual é a variável principal? Estava registada antes do estudo?
+4. Quantos participantes e quantos eventos há?
+5. O efeito é dado com o seu IC, e em medidas absolutas (RAR, NNT) além de relativas?
+6. O efeito é clinicamente relevante, além de estatisticamente significativo?
+7. Que vieses de seleção, informação ou confundimento são plausíveis?
+8. Há muitas comparações ou análises de subgrupos não previstas?
+9. A que doentes se podem aplicar os resultados (validade externa)?
+10. As conclusões concordam com os resultados, ou exageram-nos?
+=== [23]
+### <font color='steelblue'>2.4 Avaliar a melhoria recursiva</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Para melhorar e para medir são precisos dois conjuntos de casos</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_300_mejora.png" width="780" alt="Para melhorar e para medir são precisos dois conjuntos de casos"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Melhora-se com uns casos e mede-se, uma só vez, com outros reservados.</li><li>Vale para um prompt, um modelo de IA… e para a tua própria aprendizagem com os relatórios da app.</li></ul></div>
+=== [26]
+No Tema 090 vimos a **melhoria recursiva**: gerar, avaliar, corrigir e voltar a avaliar. A pergunta estatística é a mesma, quer melhore um modelo de IA quer melhore um estudante: **a versão nova acerta mais do que a anterior nas mesmas tarefas, para lá do acaso?**
+
+| Situação | Dados | Análise |
+| --- | --- | --- |
+| Duas versões de um *prompt* ou de um modelo com os mesmos casos | Acerto/erro emparelhado | McNemar (Tema 240) |
+| O teu acerto na primeira tentativa e depois da pista do assistente | Acerto/erro emparelhado por missão | McNemar |
+| Evolução da tua nota de uma unidade para outra | Proporções ao longo do tempo | IC de cada proporção, tendência |
+
+E lembra-te da advertência de Goodhart. Se se melhorar uma e outra vez face aos **mesmos** casos de teste, a melhoria medida neles é otimista. A melhoria real só se mede com **testes reservados** que não foram usados para decidir.
+=== [27]
+## <font color='steelblue'>3. Demonstração: ler um resumo e avaliar uma melhoria (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 Do risco relativo ao absoluto</font>
+=== [29]
+Suponhamos que a mortalidade a 10 anos nos que não tomam café é de 8 %. Se o efeito fosse causal (grande «se»), o que significaria um HR de 0,70?
+=== [30]
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+riesgo_basal = 0.08
+for hr in [0.70, 0.62, 0.79]:
+    riesgo_cafe = 1 - (1 - riesgo_basal) ** hr   # aproximação com riscos proporcionais
+    rar = riesgo_basal - riesgo_cafe
+    print(f"HR {hr:.2f}: mortalidade {riesgo_cafe:.1%} face a {riesgo_basal:.0%} · RAR {rar:.1%} · «NNT» {1 / rar:.0f} a 10 anos")
+=== [31]
+Mesmo aceitando a causalidade, seriam precisas cerca de 40 pessoas a tomar café durante 10 anos para evitar uma morte. E como é um estudo observacional, esse número não é um NNT: não se demonstrou que mudar o hábito mude o risco.
+=== [32]
+### <font color='steelblue'>3.2 Um modelo de linguagem como ajudante de leitura crítica</font>
+=== [35]
+resumen = """Estudo de coorte prospetivo com 52 000 adultos seguidos durante 10 anos. Os que tomavam 3 ou mais
+cafés por dia tiveram uma mortalidade menor do que os que não tomavam café (HR ajustado 0,70; IC 95 %:
+0,62 a 0,79). Os resultados foram ajustados para idade, sexo e tabaco. Conclusão: o café reduz a mortalidade."""
+
+prompt = f"""És um epidemiologista. Analisa criticamente este resumo respondendo, numa linha cada uma,
+a estas perguntas: 1) PICO; 2) desenho e se permite causalidade; 3) principais confundidores não ajustados;
+4) que medida absoluta falta; 5) se a conclusão está justificada. Não inventes dados que não estejam no resumo.
+
+Resumo: {resumen}"""
+
+respuesta = preguntar(prompt)
+if respuesta is None:
+    respuesta = """1) P: 52 000 adultos; I: ≥ 3 cafés/dia; C: não tomar café; O: mortalidade a 10 anos.
+2) Coorte prospetivo, observacional: não permite afirmar causalidade.
+3) Nível socioeconómico, atividade física, dieta, álcool, doenças prévias (causalidade inversa).
+4) Falta a mortalidade absoluta em cada grupo, a diferença de riscos e o número de mortes.
+5) Não: «reduz» é uma linguagem causal que o desenho não suporta; deveria dizer «associou-se a».
+(Resposta de exemplo: configura a tua chave para obter a do modelo.)"""
+print(respuesta)
+=== [36]
+**Verifica cada ponto** com as dez perguntas da secção 2.3. Os modelos de linguagem são úteis para não esquecer nenhuma pergunta, mas podem:
+
+- **Inventar** dados ou referências que não estão no texto («segundo o estudo, o seguimento foi de 95 %»).
+- Dar por boa uma conclusão se o *prompt* a apresentar como verdadeira.
+- Falhar nos cálculos (verifica sempre com código, como em 3.1).
+
+E nunca se lhes devem dar dados de doentes.
+=== [37]
+### <font color='steelblue'>3.3 A versão nova do prompt melhora? McNemar com testes reservados</font>
+=== [38]
+Uma equipa melhora um *prompt* que classifica relatórios de radiografia do tórax como «pneumonia sim/não». Testam a versão 1 e a versão 2 com **os mesmos 150 relatórios reservados**, nunca usados durante o desenvolvimento.
+=== [39]
+from statsmodels.stats.contingency_tables import mcnemar
+
+#               v2 acerta   v2 falha
+tabla = np.array([[112,         5],      # v1 acerta
+                  [17,          16]])    # v1 falha
+n = tabla.sum()
+print(f"Exatidão v1: {tabla[0].sum() / n:.1%} · v2: {tabla[:, 0].sum() / n:.1%}")
+print(f"Discordantes: só v2 acerta {tabla[1, 0]} · só v1 acerta {tabla[0, 1]}")
+print(f"McNemar exato: p = {mcnemar(tabla, exact=True).pvalue:.3f}")
+=== [40]
+A versão 2 acerta mais 8 pontos, e entre os 22 relatórios em que discordam, acerta em 17. Como os 150 relatórios estavam reservados, esta melhoria é uma estimativa honesta.
+=== [41]
+### <font color='steelblue'>3.4 Goodhart: melhorar face ao mesmo teste</font>
+=== [42]
+Agora simulamos um erro frequente. A equipa testa 30 variantes de *prompt* que na realidade são **todas igualmente boas** (exatidão real de 80 %). Avalia-as com os mesmos 40 casos e fica com a melhor.
+=== [43]
+rng = np.random.default_rng(seed=300)
+exactitud_real = 0.80
+casos_desarrollo, casos_reservados, variantes = 40, 400, 30
+
+mejor_en_desarrollo, misma_en_reservados = [], []
+for _ in range(2000):
+    resultados = rng.binomial(casos_desarrollo, exactitud_real, size=variantes) / casos_desarrollo
+    mejor_en_desarrollo.append(resultados.max())
+    misma_en_reservados.append(rng.binomial(casos_reservados, exactitud_real) / casos_reservados)
+
+print(f"Exatidão real de todas as variantes: {exactitud_real:.0%}")
+print(f"Exatidão da «melhor» nos 40 casos de desenvolvimento: {np.mean(mejor_en_desarrollo):.1%} em média")
+print(f"Exatidão dessa mesma variante em 400 casos reservados: {np.mean(misma_en_reservados):.1%}")
+=== [44]
+Se se escolher a melhor de 30 variantes com os mesmos casos, aparece uma «melhoria» de cerca de 12 pontos que não existe. É a seleção do máximo do acaso, a mesma lógica das comparações múltiplas (Tema 260). A melhoria recursiva precisa de **dois** conjuntos de casos: um para melhorar e outro, reservado, para medir.
+=== [45]
+### <font color='steelblue'>3.5 A tua própria melhoria recursiva: os relatórios da app</font>
+=== [46]
+Cada relatório da app de Bioestatística regista dois dados por missão. Se a resolveste na **primeira tentativa** e se a resolveste **depois da pista** do assistente. Com os relatórios das 30 unidades pode analisar-se a tua aprendizagem tal como a de um modelo. Aqui, com dados simulados de um estudante; na missão desafio fá-lo-ás com os teus.
+=== [47]
+unidades = np.repeat(np.arange(10, 310, 10), 3)
+mision = np.tile(["básica", "clínica", "desafio"], 30)
+dificultad = np.tile([0.5, 0.0, -0.7], 30)
+progreso = (unidades - 150) / 150 * 0.8   # o estudante melhora ao longo do curso
+
+p_primero = 1 / (1 + np.exp(-(0.6 + dificultad + progreso)))
+primero = rng.random(90) < p_primero
+tras_pista = primero | (rng.random(90) < 0.6)
+
+informes = pd.DataFrame({"unidad": unidades, "mision": mision, "primer_intento": primero, "tras_pista": tras_pista})
+informes.head(6)
+=== [48]
+tabla_pista = pd.crosstab(informes["primer_intento"], informes["tras_pista"]).reindex(
+    index=[True, False], columns=[True, False], fill_value=0)
+print(tabla_pista, "\n")
+print(f"Acerto na primeira tentativa: {informes['primer_intento'].mean():.0%} · depois da pista: {informes['tras_pista'].mean():.0%}")
+print(f"McNemar exato: p = {mcnemar(tabla_pista.to_numpy(), exact=True).pvalue:.1e}")
+=== [49]
+A pista ajuda: é o esperável. A pergunta mais interessante para a tua aprendizagem é outra: **dependes menos** da pista à medida que o curso avança?
+=== [50]
+from statsmodels.stats.proportion import proportion_confint
+import matplotlib.pyplot as plt
+
+informes["modulo"] = pd.cut(informes["unidad"], [0, 40, 80, 130, 190, 300],
+                            labels=["M1 Python", "M2 IA", "M3 Dados", "M4 Probabilidade", "M5 Inferência"])
+resumen = informes.groupby("modulo", observed=True)["primer_intento"].agg(["sum", "count"])
+resumen["proporcion"] = resumen["sum"] / resumen["count"]
+ic = [proportion_confint(s, n_, method="wilson") for s, n_ in zip(resumen["sum"], resumen["count"])]
+resumen["li"], resumen["ls"] = zip(*ic)
+
+plt.figure(figsize=(8, 4))
+plt.errorbar(range(len(resumen)), resumen["proporcion"],
+             yerr=[resumen["proporcion"] - resumen["li"], resumen["ls"] - resumen["proporcion"]],
+             marker="o", capsize=4)
+plt.xticks(range(len(resumen)), resumen.index)
+plt.ylim(0, 1)
+plt.ylabel("Acerto na primeira tentativa (IC 95 %)")
+plt.title("Evolução da aprendizagem autónoma ao longo do curso")
+plt.show()
+resumen.round(2)
+=== [51]
+import statsmodels.formula.api as smf
+
+informes["acierto"] = informes["primer_intento"].astype(int)
+tendencia = smf.logit("acierto ~ unidad + C(mision)", data=informes).fit(disp=0)
+b = tendencia.params["unidad"]
+li, ls = tendencia.conf_int().loc["unidad"]
+print(f"OR de acertar na primeira tentativa por cada 100 temas de avanço: {np.exp(100 * b):.2f} "
+      f"(IC 95 %: {np.exp(100 * li):.2f} a {np.exp(100 * ls):.2f}), ajustado para o tipo de missão")
+=== [52]
+Um modelo logístico (Tema 280) ajustado para a dificuldade da missão estima uma tendência: se resolves mais missões sem ajuda ao longo do curso. Com só 90 missões o IC é largo: um estudante é uma amostra pequena. Agregando os relatórios de toda a turma, o professor pode ver que unidades precisam de ser melhoradas: a unidade curricular também está sujeita a melhoria recursiva.
+=== [53]
+### <font color='steelblue'>Aprofundamento: a pirâmide não é tudo</font>
+=== [54]
+As revisões sistemáticas de ensaios estão no topo da hierarquia da evidência, mas:
+
+- Uma meta-análise de ensaios enviesados é um resultado enviesado mais preciso.
+- Para muitas perguntas (efeitos adversos raros, prognóstico, fatores de risco que não se podem atribuir) os estudos observacionais são a melhor evidência disponível.
+- Os sistemas como o **GRADE** avaliam a certeza da evidência por mais critérios do que o desenho. São o risco de viés, a imprecisão, a inconsistência, a evidência indireta e o viés de publicação.
+=== [56]
+**Ler só as conclusões do resumo.**
+
+**Confundir precisão (IC estreito) com validade (ausência de viés).**
+
+**Aceitar linguagem causal em estudos observacionais.**
+
+**Confiar nas referências ou nos dados que um modelo de linguagem fornece** sem os verificar na fonte.
+
+**Medir a melhoria de um sistema com os mesmos casos usados para o melhorar.**
+
+**Julgar o teu progresso por uma só unidade:** usa todas as missões e o seu IC.
+=== [58]
+Abre a **[unidade 300 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** aplicar as dez perguntas de leitura crítica a três resumos (um ensaio, uma coorte e um modelo de IA).
+2. **Missão clínica (com pistas):** reescrever com medidas absolutas e linguagem não causal o comunicado de imprensa de um estudo observacional.
+3. **Missão desafio (com assistente):** carregar os teus relatórios das 30 unidades e comparar com McNemar o teu acerto na primeira tentativa e depois da pista. Estimar a tua tendência ao longo do curso e escrever um parágrafo de autoavaliação.
+
+Quando terminares, exporta o **relatório final** e envia-o juntamente com os anteriores: formam a avaliação contínua (EC) da unidade curricular.
+=== [61]
+#@title Pergunta interativa
+preguntas = [{'question': 'Um estudo de coorte com 200 000 pessoas encontra uma associação muito precisa '
+              '(IC estreito) entre um alimento e menor mortalidade. O que se pode concluir?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que a associação provavelmente não se deve ao acaso, mas pode dever-se a '
+                         'vieses ou confundimento',
+               'correct': True,
+               'feedback': 'Correto: o tamanho controla o acaso, não os vieses.'},
+              {'answer': 'Que o alimento reduz a mortalidade',
+               'correct': False,
+               'feedback': 'Um estudo observacional não demonstra causalidade.'},
+              {'answer': 'Que o resultado é mais fiável do que o de um ensaio aleatorizado pequeno',
+               'correct': False,
+               'feedback': 'Precisão não é validade.'},
+              {'answer': 'Nada, porque é observacional',
+               'correct': False,
+               'feedback': 'Traz evidência, com as suas limitações.'}]},
+ {'question': 'Que norma de publicação usarias para avaliar um artigo sobre um sistema de IA '
+              'que prevê a sépsis?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'TRIPOD+AI',
+               'correct': True,
+               'feedback': 'Correto: é a norma para modelos preditivos, incluindo os de IA.'},
+              {'answer': 'CONSORT',
+               'correct': False,
+               'feedback': 'A CONSORT é para ensaios aleatorizados.'},
+              {'answer': 'PRISMA',
+               'correct': False,
+               'feedback': 'A PRISMA é para revisões sistemáticas.'},
+              {'answer': 'STARD',
+               'correct': False,
+               'feedback': 'A STARD é para estudos de testes diagnósticos.'}]},
+ {'question': 'Um modelo de linguagem resume um artigo e cita «uma taxa de seguimento de 96 %» '
+              'que não aparece no texto. O que aconteceu?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Inventou um dado (alucinação); é preciso verificar tudo na fonte',
+               'correct': True,
+               'feedback': 'Correto.'},
+              {'answer': 'Encontrou o dado noutro sítio, por isso é fiável',
+               'correct': False,
+               'feedback': 'Não se pode saber sem verificar.'},
+              {'answer': 'É um erro de arredondamento',
+               'correct': False,
+               'feedback': 'O dado não estava no texto.'},
+              {'answer': 'É normal e pode usar-se',
+               'correct': False,
+               'feedback': 'Um dado não verificado não se usa.'}]},
+ {'question': 'Duas versões de um prompt são avaliadas com os mesmos 200 casos reservados. Que '
+              'teste compara a sua exatidão?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'McNemar', 'correct': True, 'feedback': 'Correto: são dados emparelhados.'},
+              {'answer': 'Teste z de duas proporções independentes',
+               'correct': False,
+               'feedback': 'Os casos são os mesmos.'},
+              {'answer': 't de Student', 'correct': False, 'feedback': 'A variável é binária.'},
+              {'answer': 'Kappa de Cohen',
+               'correct': False,
+               'feedback': 'O kappa mede concordância, não compara exatidão.'}]},
+ {'question': 'Testam-se 25 variantes de um prompt com os mesmos 30 casos e escolhe-se a que mais '
+              'acerta. O que acontecerá ao avaliá-la com casos novos?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Provavelmente acertará menos do que nos 30 casos de desenvolvimento',
+               'correct': True,
+               'feedback': 'Correto: escolher o máximo com os mesmos casos sobrestima o '
+                           'desempenho (Goodhart).'},
+              {'answer': 'Acertará o mesmo',
+               'correct': False,
+               'feedback': 'A sua vantagem era em parte acaso.'},
+              {'answer': 'Acertará mais',
+               'correct': False,
+               'feedback': 'O desempenho com os dados de seleção é otimista.'},
+              {'answer': 'Não se pode avaliar',
+               'correct': False,
+               'feedback': 'Pode: com casos reservados.'}]}]
+display_quiz(preguntas)
+=== [63]
+- Lê cada estudo com a pergunta PICO, o desenho, os vieses e o efeito em medidas absolutas com o seu IC.
+- O tamanho amostral controla o acaso, não os vieses: precisão não é validade.
+- As normas de publicação (CONSORT, STROBE, STARD, TRIPOD+AI, PRISMA) são também listas de leitura crítica.
+- Um modelo de linguagem ajuda a ler, mas tudo o que afirma verifica-se.
+- A melhoria recursiva mede-se com dados emparelhados e com testes reservados; a tua aprendizagem também.
+=== [65]
+| Termo | Definição |
+| --- | --- |
+| Leitura crítica | Avaliação sistemática da validade, dos resultados e da aplicabilidade de um estudo |
+| Pergunta PICO | Formulação de uma pergunta clínica em população, intervenção, comparação e resultado |
+| Viés de seleção | Erro pela forma como se escolhem ou se perdem os participantes |
+| Viés de informação | Erro na medição da exposição ou do resultado |
+| Validade interna | Ausência de vieses no estudo |
+| Validade externa | Aplicabilidade dos resultados a outras populações |
+| CONSORT, STROBE, STARD, PRISMA | Normas de publicação de ensaios, estudos observacionais, testes diagnósticos e revisões sistemáticas |
+| GRADE | Sistema para avaliar a certeza da evidência e a força das recomendações |
+| Alucinação | Informação falsa gerada por um modelo de linguagem com aparência de verdadeira |
+| Melhoria recursiva | Ciclo de gerar, avaliar, corrigir e voltar a avaliar |
+| Testes reservados | Casos que não se usam para melhorar um sistema e servem só para medir o seu desempenho |
+=== [67]
+- Greenhalgh T. *How to Read a Paper: The Basics of Evidence-Based Healthcare*. 6.ª ed. Hoboken: Wiley-Blackwell; 2019.
+- Rede EQUATOR (*Enhancing the QUAlity and Transparency Of health Research*): normas de publicação em [equator-network.org](https://www.equator-network.org).
+- Guyatt GH, *et al.* GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*. 2008;336(7650):924-926. doi:[10.1136/bmj.39489.470347.AD](https://doi.org/10.1136/bmj.39489.470347.AD)
+- Ioannidis JPA. Why most published research findings are false. *PLoS Med*. 2005;2(8):e124. doi:[10.1371/journal.pmed.0020124](https://doi.org/10.1371/journal.pmed.0020124)

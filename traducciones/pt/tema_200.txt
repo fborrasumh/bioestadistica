@@ -1,0 +1,372 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_200_Estimacion_puntual_e_intervalos_de_confianza.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 200. Estimação pontual e intervalos de confiança</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 200](https://fborrasumh.github.io/bioestadistica/#tema-200)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Distinguir um parâmetro do seu estimador e descrever as propriedades de um bom estimador.
+2. Calcular e interpretar o intervalo de confiança de uma média com a distribuição *t* de Student.
+3. Calcular o intervalo de confiança de uma proporção com os métodos de Wald e de Wilson, e saber quando usar cada um.
+4. Interpretar corretamente um intervalo de confiança de 95 %.
+5. Explicar de que depende a amplitude de um intervalo.
+6. Calcular o tamanho amostral necessário para estimar uma média ou uma proporção com uma dada precisão.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: estimar com incerteza | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">74 de 120 hipertensos controlados: cumprimos o objetivo de 65 %?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_caso.png" width="780" alt="74 de 120 hipertensos controlados: cumprimos o objetivo de 65 %?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>61,7 % é uma estimativa: com outros 120 doentes sairia outro número.</li><li>O IC 95 % (52,7 % a 69,9 %) inclui o objetivo: com 120 doentes não se pode afirmar nem negar que se cumpra.</li></ul></div>
+=== [11]
+Um centro de saúde quer saber que proporção dos seus doentes com hipertensão tem a tensão arterial **controlada** (< 140/90 mmHg). Não pode rever os 3000, por isso escolhe ao acaso 120 e verifica que 74 estão controlados: **61,7 %**.
+
+O coordenador apresenta-o assim: «61,7 % dos nossos hipertensos estão controlados». Mas esse número vem de uma amostra. Se tivessem escolhido outros 120 doentes, o resultado teria sido diferente (Tema 190). A pergunta honesta é: **entre que valores está, com uma confiança razoável, a percentagem real dos 3000?**
+
+Com os métodos de hoje a resposta é: entre 52,7 % e 69,9 %, com uma confiança de 95 %. Esse intervalo diz algo que os 61,7 % sozinhos não dizem: a estimativa é **imprecisa**. Com 120 doentes não se pode afirmar se o controlo ultrapassa o objetivo de 65 % da administração.
+=== [13]
+### <font color='steelblue'>2.1 Parâmetro, estimador e estimativa</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_e2_1.png" width="760" alt="Quatro alvos com estimativas de amostras diferentes: centrado ou enviesado, eficiente ou pouco eficiente.">
+=== [15]
+| Conceito | Definição | Exemplo |
+| --- | --- | --- |
+| Parâmetro | Valor desconhecido da população | Proporção real de hipertensos controlados, *p* |
+| Estimador | Fórmula que se aplica à amostra | Proporção amostral, $\hat{p} = x/n$ |
+| Estimativa pontual | Valor que o estimador dá numa amostra concreta | $\hat{p}$ = 74/120 = 0,617 |
+| Estimativa por intervalo | Intervalo de valores compatíveis com os dados | IC 95 %: 0,527 a 0,699 |
+
+Um bom estimador tem três propriedades. É **centrado** (não enviesado): a sua distribuição amostral está centrada no parâmetro. É **eficiente**: tem pouca variabilidade. É **consistente**: aproxima-se do parâmetro ao aumentar *n*. A média e a proporção amostrais cumprem as três propriedades.
+=== [16]
+### <font color='steelblue'>2.2 Intervalo de confiança de uma média</font>
+=== [17]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_e2_2.png" width="760" alt="Curvas normal e t de Student com 9 graus de liberdade, com os seus valores críticos ±1,96 e ±2,26.">
+=== [18]
+Como não se conhece σ, usa-se *s* e a distribuição ***t* de Student** com *n* − 1 graus de liberdade. As suas caudas são um pouco mais pesadas do que as da normal, para compensar essa incerteza adicional:
+
+$$IC_{95\%} = \bar{x} \pm t_{0{,}975;\, n-1} \cdot \frac{s}{\sqrt{n}}$$
+
+Com *n* grande, $t_{0,975}$ aproxima-se de 1,96. Com *n* = 10 vale 2,26.
+=== [19]
+### <font color='steelblue'>2.3 Intervalo de confiança de uma proporção</font>
+=== [20]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_esquema.png" width="760" alt="Com 1 caso em 20, Wald vai de −0,046 a 0,146 e Wilson de 0,009 a 0,236.">
+=== [21]
+**Método de Wald** (o dos livros clássicos):
+
+$$IC_{95\%} = \hat{p} \pm 1{,}96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
+
+Funciona mal com amostras pequenas ou com proporções próximas de 0 ou de 1. Pode dar limites negativos ou maiores do que 1, e a sua cobertura real é inferior a 95 %. O **método de Wilson** corrige estes problemas e é o recomendado em geral.
+=== [22]
+### <font color='steelblue'>2.4 O que significa «confiança de 95 %»</font>
+=== [23]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Os 95 % referem-se ao método, não a um intervalo concreto</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_cien.png" width="780" alt="Os 95 % referem-se ao método, não a um intervalo concreto"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Se cada interno calcular o seu IC 95 %, cerca de 95 em cada 100 intervalos contêm o valor real.</li><li>Ninguém sabe se o seu intervalo é dos que falham: por isso se fala de confiança.</li></ul></div>
+=== [25]
+Os 95 % referem-se ao **método**, não a um intervalo concreto. Se o estudo se repetisse muitas vezes, com um intervalo de cada vez, **cerca de 95 % desses intervalos conteriam o parâmetro**.
+
+| Interpretação | Correta? |
+| --- | --- |
+| «Com este método, 95 % dos intervalos contêm o valor real» | Sim |
+| «Os valores do intervalo são compatíveis com os dados; os de fora, pouco compatíveis» | Sim |
+| «Há 95 % de probabilidade de *p* estar entre 0,527 e 0,699» | Não, em sentido estrito: *p* é fixo e o intervalo concreto contém-no ou não |
+| «95 % dos doentes têm valores no intervalo» | **Não**: isso é um intervalo de referência (Tema 180) |
+=== [26]
+### <font color='steelblue'>2.5 De que depende a amplitude</font>
+=== [27]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Mais doentes, intervalo mais estreito (mas devagar)</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_200_anchura.png" width="780" alt="Mais doentes, intervalo mais estreito (mas devagar)"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A amplitude depende de 1/√n: para a reduzir para metade é preciso multiplicar n por 4.</li><li>Também cresce com a variabilidade e com o nível de confiança.</li></ul></div>
+=== [29]
+| Fator | Efeito sobre a amplitude |
+| --- | --- |
+| Maior tamanho amostral *n* | Mais estreito (em proporção a $1/\sqrt{n}$) |
+| Maior variabilidade *s* | Mais largo |
+| Maior nível de confiança (99 % face a 95 %) | Mais largo |
+=== [30]
+## <font color='steelblue'>3. Demonstração: estimar com incerteza (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 Intervalo de confiança de uma média, à mão e com scipy</font>
+=== [32]
+Em 10 doentes com doença renal crónica, a hemoglobina (g/dL) é: 10,2 · 11,5 · 9,8 · 12,1 · 10,7 · 11,0 · 9,5 · 10,9 · 11,8 · 10,4.
+
+**À mão:** $\bar{x}$ = 10,79; *s* = 0,85; EP = 0,85 / √10 = 0,268; $t_{0,975;9}$ = 2,262; margem = 2,262 × 0,268 = 0,61. IC 95 %: 10,18 a 11,40 g/dL.
+=== [33]
+import numpy as np
+from scipy import stats
+
+hb = np.array([10.2, 11.5, 9.8, 12.1, 10.7, 11.0, 9.5, 10.9, 11.8, 10.4])
+n, media, s = len(hb), hb.mean(), hb.std(ddof=1)
+ee = s / np.sqrt(n)
+t = stats.t.ppf(0.975, df=n - 1)
+
+print(f"Média {media:.2f} · s {s:.2f} · EP {ee:.3f} · t {t:.3f}")
+print(f"IC 95 % à mão: {media - t * ee:.2f} a {media + t * ee:.2f} g/dL")
+print("IC 95 % com scipy:", np.round(stats.t.interval(0.95, df=n - 1, loc=media, scale=ee), 2))
+=== [34]
+### <font color='steelblue'>3.2 O que significam os 95 %: cem internos</font>
+=== [35]
+Simulamos que 100 internos estimam a PAS média de uma população com μ = 130 mmHg, cada um com a sua amostra de 25 doentes.
+=== [36]
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=200)
+mu, sigma, n = 130, 15, 25
+
+plt.figure(figsize=(8, 6))
+fallos = 0
+for i in range(100):
+    muestra = rng.normal(mu, sigma, n)
+    li, ls = stats.t.interval(0.95, df=n - 1, loc=muestra.mean(), scale=muestra.std(ddof=1) / np.sqrt(n))
+    contiene = li <= mu <= ls
+    fallos += not contiene
+    plt.plot([li, ls], [i, i], color="steelblue" if contiene else "firebrick", linewidth=1.5)
+plt.axvline(mu, color="black", linestyle="--", label="μ = 130 mmHg")
+plt.xlabel("Pressão arterial sistólica (mmHg)")
+plt.ylabel("Interno")
+plt.title(f"100 intervalos de confiança de 95 %: {100 - fallos} contêm μ")
+plt.legend()
+plt.show()
+=== [37]
+Cada interno obtém um intervalo diferente. Quase todos contêm μ; alguns (a vermelho) não, e **nenhum deles sabe se o seu intervalo é dos que falham**. Essa é a incerteza que o intervalo de confiança torna explícita.
+=== [38]
+### <font color='steelblue'>3.3 Intervalo de confiança de uma proporção: o caso</font>
+=== [39]
+from statsmodels.stats.proportion import proportion_confint
+
+controlados, n = 74, 120
+print(f"Proporção estimada: {controlados / n:.3f}")
+for metodo in ["normal", "wilson"]:
+    li, ls = proportion_confint(controlados, n, alpha=0.05, method=metodo)
+    nombre = "Wald" if metodo == "normal" else "Wilson"
+    print(f"IC 95 % {nombre:>6}: {li:.3f} a {ls:.3f}")
+=== [40]
+Com 120 doentes e uma proporção intermédia, os dois métodos quase coincidem. O objetivo de 65 % fica **dentro** do intervalo. Os dados são compatíveis com um controlo inferior ao objetivo e também com um superior.
+=== [41]
+### <font color='steelblue'>3.4 Quando Wald falha: proporções extremas</font>
+=== [42]
+Num ensaio com 40 doentes, 1 sofre uma reação alérgica. Estimamos a proporção:
+=== [43]
+p_hat = 1 / 40
+margen = 1.96 * np.sqrt(p_hat * (1 - p_hat) / 40)
+print(f"IC 95 %   Wald (fórmula): {p_hat - margen:.3f} a {p_hat + margen:.3f}")
+li, ls = proportion_confint(1, 40, alpha=0.05, method="wilson")
+print(f"IC 95 %           Wilson: {li:.3f} a {ls:.3f}")
+=== [44]
+Wald dá um limite inferior **negativo**, que não faz sentido para uma proporção. Wilson dá um intervalo assimétrico e coerente. Usa Wilson, a não ser que *n* seja grande e a proporção esteja longe de 0 e de 1.
+=== [45]
+### <font color='steelblue'>3.5 A exatidão de um modelo de IA, com o seu intervalo</font>
+=== [46]
+Um modelo de linguagem responde a 50 perguntas de exame de Cardiologia e acerta 41 (82 %). O que podemos dizer da sua exatidão no conjunto de perguntas desse tipo?
+=== [47]
+li, ls = proportion_confint(41, 50, method="wilson")
+print(f"Exatidão: 82 % (IC 95 %: {li:.1%} a {ls:.1%})")
+=== [48]
+Uma exatidão de 82 % em 50 perguntas é compatível com uma exatidão real entre 69 % e 90 %. Por vezes, um artigo ou um fabricante dá a exatidão de um modelo de IA **sem intervalo e sem o número de perguntas**. Com esse número não se pode saber quanta incerteza tem.
+=== [49]
+### <font color='steelblue'>3.6 A amplitude depende do tamanho amostral</font>
+=== [50]
+tamanos = [30, 60, 120, 240, 480, 960]
+anchuras = []
+for n in tamanos:
+    li, ls = proportion_confint(round(0.617 * n), n, method="wilson")
+    anchuras.append(ls - li)
+    print(f"n = {n:>3}: IC 95 % de {li:.3f} a {ls:.3f} (amplitude {ls - li:.3f})")
+=== [51]
+### <font color='steelblue'>3.7 Quantos doentes são precisos?</font>
+=== [52]
+Para estimar uma proporção com uma margem de erro *e* (metade da amplitude do intervalo) e uma confiança de 95 %:
+
+$$n = \frac{1{,}96^2 \cdot p(1-p)}{e^2}$$
+
+Se não se conhecer *p*, usa-se *p* = 0,5, que dá o *n* maior (a opção mais prudente).
+
+Para uma média, com desvio padrão esperado σ: $n = \left(\dfrac{1{,}96\,\sigma}{e}\right)^2$.
+
+**À mão:** para estimar o controlo da hipertensão com uma margem de ±5 pontos, supondo *p* = 0,6: *n* = 1,96² × 0,6 × 0,4 / 0,05² ≈ 369 doentes.
+=== [53]
+import math
+
+def n_proporcion(p, margen, z=1.96):
+    return math.ceil(z ** 2 * p * (1 - p) / margen ** 2)
+
+def n_media(sigma, margen, z=1.96):
+    return math.ceil((z * sigma / margen) ** 2)
+
+print("Proporção, p = 0,6, margem ±5 %:", n_proporcion(0.6, 0.05))
+print("Proporção, p desconhecida, margem ±5 %:", n_proporcion(0.5, 0.05))
+print("Média da PAS, σ = 15 mmHg, margem ±2 mmHg:", n_media(15, 2))
+=== [54]
+### <font color='steelblue'>Aprofundamento: o intervalo de confiança de uma média na coorte</font>
+=== [55]
+import pandas as pd
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+for variable, unidad in [("pas_mmHg", "mmHg"), ("imc", "kg/m²"), ("hdl_mg_dl", "mg/dL")]:
+    x = cohorte[variable].dropna()
+    li, ls = stats.t.interval(0.95, df=len(x) - 1, loc=x.mean(), scale=x.std() / np.sqrt(len(x)))
+    print(f"{variable:>10}: média {x.mean():.1f} {unidad} (IC 95 %: {li:.1f} a {ls:.1f}) · n = {len(x)}")
+=== [56]
+É assim que se comunica uma estimativa num artigo: **estimativa pontual, intervalo de confiança e tamanho da amostra**.
+=== [58]
+**Dar uma estimativa sem o seu intervalo de confiança.**
+
+**Interpretar o IC como o intervalo de valores dos doentes.** Isso é o intervalo de referência.
+
+**Usar o método de Wald com proporções extremas ou amostras pequenas.**
+
+**Usar 1,96 em vez de *t*** com amostras pequenas: o intervalo sai demasiado estreito.
+
+**Calcular o IC com o desvio padrão em vez do erro padrão.**
+
+**Pensar que um IC de 99 % é «melhor» do que um de 95 %:** é mais seguro, mas menos preciso.
+=== [59]
+### <font color='steelblue'>Aprofundamento: intervalos unilaterais e intervalo de uma variância</font>
+=== [60]
+**Intervalo unilateral.** Por vezes só interessa um lado. Por exemplo: «o colesterol médio não ultrapassa X». O intervalo unilateral a 95 % põe todo o erro de 5 % num lado. Por isso usa o valor crítico de 0,05, não o de 0,025. Decide se é unilateral **antes** de ver os dados.
+
+**Intervalo de uma variância.** A precisão de um DP também se estima. Se a variável for normal, o intervalo usa a distribuição qui-quadrado com *n* − 1 graus de liberdade. Este intervalo é muito sensível à falta de normalidade.
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 340. Intervalos de confianza](https://colab.research.google.com/drive/1E3ZnSADV8illRxGCETQRZ5WWA3Q30vQ-), secção 3. **Nos materiais SIMUSTAT (em espanhol):** [Tema 390. Inferencia de una media poblacional](https://colab.research.google.com/drive/1R4EMXLhHqQMuq9OxEzunVhHCPrcKFxkR), secção 4.
+=== [61]
+col = cohorte["colesterol_mg_dl"].dropna()
+n, media, de = len(col), col.mean(), col.std()
+ee = de / np.sqrt(n)
+
+t_bil, t_uni = stats.t.ppf(0.975, n - 1), stats.t.ppf(0.95, n - 1)
+print(f"n = {n}, média = {media:.1f} mg/dL, DP = {de:.1f} mg/dL")
+print(f"IC 95 % bilateral: {media - t_bil * ee:.1f} a {media + t_bil * ee:.1f} mg/dL")
+print(f"Limite superior unilateral 95 %: a média é no máximo {media + t_uni * ee:.1f} mg/dL")
+
+chi_inf, chi_sup = stats.chi2.ppf([0.025, 0.975], n - 1)
+var_ic = ((n - 1) * de**2 / chi_sup, (n - 1) * de**2 / chi_inf)
+print(f"IC 95 % do DP: {np.sqrt(var_ic[0]):.1f} a {np.sqrt(var_ic[1]):.1f} mg/dL")
+=== [62]
+O limite unilateral fica mais perto da média do que o limite superior bilateral. O intervalo do DP não é simétrico, porque a qui-quadrado é assimétrica.
+=== [64]
+Abre a **[unidade 200 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** interpretar corretamente cinco intervalos de confiança retirados de resumos de artigos.
+2. **Missão clínica (com pistas):** estimar com o seu IC 95 % a prevalência de obesidade e o colesterol LDL médio da coorte. Calcular o tamanho amostral para repetir o estudo com mais precisão.
+3. **Missão desafio (com assistente):** avaliar um modelo de IA com 30 perguntas e dar a sua exatidão com IC de Wilson. Calcular quantas perguntas seriam precisas para uma margem de ±5 pontos.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [67]
+#@title Pergunta interativa
+preguntas = [{'question': 'Um estudo dá uma média de colesterol LDL de 128 mg/dL (IC 95 %: 122 a 134). Que '
+              'afirmação é correta?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Os valores de 122 a 134 mg/dL são compatíveis com os dados como média '
+                         'da população',
+               'correct': True,
+               'feedback': 'Correto: o intervalo exprime a precisão da estimativa da '
+                           'média.'},
+              {'answer': '95 % dos doentes têm um LDL entre 122 e 134 mg/dL',
+               'correct': False,
+               'feedback': 'Isso seria um intervalo de referência; os doentes variam muito mais.'},
+              {'answer': 'A média da amostra está entre 122 e 134 com 95 % de probabilidade',
+               'correct': False,
+               'feedback': 'A média amostral conhece-se: é 128.'},
+              {'answer': '95 % dos estudos obterão uma média de 128 mg/dL',
+               'correct': False,
+               'feedback': 'Cada estudo obterá uma média diferente.'}]},
+ {'question': 'Com o mesmo nível de confiança, como muda a amplitude do IC de uma média se a '
+              'amostra passar de 100 para 400 doentes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Reduz-se aproximadamente para metade',
+               'correct': True,
+               'feedback': 'Correto: a amplitude depende de 1/√n, e √4 = 2.'},
+              {'answer': 'Reduz-se para um quarto',
+               'correct': False,
+               'feedback': 'Seria preciso multiplicar a amostra por 16.'},
+              {'answer': 'Não muda',
+               'correct': False,
+               'feedback': 'Com mais doentes a estimativa é mais precisa.'},
+              {'answer': 'Duplica',
+               'correct': False,
+               'feedback': 'Com mais doentes o intervalo estreita-se.'}]},
+ {'question': 'Em 25 doentes, 0 apresentam uma complicação. Que método de IC da proporção '
+              'é mais adequado?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Wilson',
+               'correct': True,
+               'feedback': 'Correto: Wald daria um intervalo de 0 a 0, que não reflete nenhuma '
+                           'incerteza.'},
+              {'answer': 'Wald',
+               'correct': False,
+               'feedback': 'Com 0 casos, Wald dá um intervalo de amplitude zero.'},
+              {'answer': 'Nenhum: a proporção é 0',
+               'correct': False,
+               'feedback': 'A proporção observada é 0, mas a real pode não ser (Tema 170).'},
+              {'answer': 'A média ± 1,96 DP',
+               'correct': False,
+               'feedback': 'Esse não é um método de IC para proporções.'}]},
+ {'question': 'O que acontece à amplitude do IC se se passar de um nível de confiança de 95 % para 99 '
+              '%?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Aumenta',
+               'correct': True,
+               'feedback': 'Correto: mais confiança exige um intervalo mais largo.'},
+              {'answer': 'Diminui',
+               'correct': False,
+               'feedback': 'Um intervalo mais estreito daria menos confiança, não mais.'},
+              {'answer': 'Não muda',
+               'correct': False,
+               'feedback': 'O valor crítico passa de 1,96 para 2,58.'},
+              {'answer': 'Depende do sinal da média',
+               'correct': False,
+               'feedback': 'A amplitude não depende do sinal.'}]},
+ {'question': 'Queres estimar uma prevalência desconhecida com uma margem de ±10 pontos e 95 % de '
+              'confiança. De quantos doentes precisas aproximadamente?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '97',
+               'correct': True,
+               'feedback': 'Correto: 1,96² × 0,5 × 0,5 / 0,1² ≈ 96,04, que se arredonda para '
+                           'cima.'},
+              {'answer': '385',
+               'correct': False,
+               'feedback': 'Esse é o tamanho para uma margem de ±5 pontos.'},
+              {'answer': '10',
+               'correct': False,
+               'feedback': 'Com 10 doentes a margem seria muito maior.'},
+              {'answer': '50', 'correct': False, 'feedback': 'Revê a fórmula com p = 0,5.'}]}]
+display_quiz(preguntas)
+=== [69]
+- Toda a estimativa se acompanha do seu intervalo de confiança e do tamanho da amostra.
+- IC de uma média: $\bar{x} \pm t \cdot s/\sqrt{n}$; IC de uma proporção: de preferência Wilson.
+- Os 95 % referem-se ao método: 95 % dos intervalos assim construídos contêm o parâmetro.
+- A amplitude diminui com *n*, e aumenta com a variabilidade e com o nível de confiança.
+- O tamanho amostral calcula-se antes do estudo a partir da precisão desejada.
+=== [71]
+| Termo | Definição |
+| --- | --- |
+| Parâmetro | Valor numérico desconhecido da população |
+| Estimador | Fórmula que se aplica à amostra para aproximar um parâmetro |
+| Estimativa pontual | Valor único que estima um parâmetro |
+| Intervalo de confiança | Intervalo de valores que, com um dado método, contém o parâmetro numa proporção conhecida das amostras |
+| Nível de confiança | Proporção de intervalos que conteriam o parâmetro se se repetisse a amostragem |
+| Distribuição *t* de Student | Distribuição que se usa em vez da normal quando se estima σ com a amostra |
+| Graus de liberdade | Número de valores que podem variar livremente; no IC de uma média, *n* − 1 |
+| Margem de erro | Metade da amplitude do intervalo de confiança |
+| Método de Wilson | Método recomendado para o IC de uma proporção |
+=== [73]
+- Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *Br Med J (Clin Res Ed)*. 1986;292(6522):746-750. doi:[10.1136/bmj.292.6522.746](https://doi.org/10.1136/bmj.292.6522.746)
+- Brown LD, Cai TT, DasGupta A. Interval estimation for a binomial proportion. *Stat Sci*. 2001;16(2):101-133. doi:[10.1214/ss/1009213286](https://doi.org/10.1214/ss/1009213286)
+- SIMUSTAT Unidigital UMH. [Tema 340. Intervalos de confianza](https://colab.research.google.com/drive/1E3ZnSADV8illRxGCETQRZ5WWA3Q30vQ-). Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 390. Inferencia de una media poblacional](https://colab.research.google.com/drive/1R4EMXLhHqQMuq9OxEzunVhHCPrcKFxkR). Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

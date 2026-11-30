@@ -1,0 +1,334 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_230_Tablas_de_contingencia_y_medidas_de_asociacion_RR_OR_y_NNT.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 230. Análise de tabelas de contingência e medidas de associação epidemiológica: risco relativo, odds ratio e número necessário tratar</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 230](https://fborrasumh.github.io/bioestadistica/#tema-230)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Aplicar e interpretar o teste qui-quadrado de independência em tabelas de contingência.
+2. Calcular e interpretar o **risco relativo** (RR), o **odds ratio** (OR) e a **diferença de riscos**, com os seus intervalos de confiança.
+3. Escolher a medida de associação segundo o desenho do estudo (coorte, ensaio clínico ou caso-controlo).
+4. Calcular e interpretar o **número necessário tratar** (NNT).
+5. Distinguir a redução relativa do risco da redução absoluta, e reconhecer como se usa cada uma para comunicar resultados.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: medidas de associação com Python | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">«Reduz em 33 % o risco de enfarte»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_230_caso.png" width="780" alt="«Reduz em 33 % o risco de enfarte»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>De 3 % para 2 %: a redução <b>relativa</b> é de 33 %; a <b>absoluta</b>, de 1 ponto.</li><li>É preciso tratar 100 pessoas durante 5 anos para evitar um enfarte (NNT = 100).</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> De qual dos dois números precisa o vosso doente para decidir?</p></div>
+=== [11]
+Um título de jornal diz: «Um novo fármaco **reduz em 33 % o risco de enfarte**». Um doente de 58 anos com colesterol moderadamente alto pergunta-te se o deveria tomar.
+
+No ensaio, aos 5 anos tiveram um enfarte **3 %** dos doentes com placebo e **2 %** dos tratados. As duas frases seguintes descrevem o mesmo resultado:
+
+- «O fármaco reduz o risco em 33 %» (redução **relativa**).
+- «O fármaco reduz o risco em 1 ponto percentual. É preciso tratar **100 doentes durante 5 anos** para evitar um enfarte» (redução **absoluta** e NNT).
+
+A primeira impressiona mais; a segunda é a de que o doente precisa para decidir, tendo em conta os efeitos adversos e o custo. Hoje vais aprender a calcular e a interpretar todas estas medidas.
+=== [13]
+### <font color='steelblue'>2.1 A tabela 2 × 2</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_230_e2_1.png" width="760" alt="Tabela 2 × 2 com as fórmulas de risco e odds de cada linha, e do RR e do OR.">
+=== [15]
+| | Evento sim | Evento não | Total |
+| --- | --- | --- | --- |
+| **Expostos** | *a* | *b* | *a* + *b* |
+| **Não expostos** | *c* | *d* | *c* + *d* |
+
+- Risco nos expostos: $R_1 = a/(a+b)$. Risco nos não expostos: $R_0 = c/(c+d)$.
+- Odds nos expostos: $a/b$. Odds nos não expostos: $c/d$.
+=== [16]
+### <font color='steelblue'>2.2 Medidas de associação</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A mesma redução relativa, NNT muito diferentes</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_230_nnt.png" width="780" alt="A mesma redução relativa, NNT muito diferentes"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O efeito relativo costuma ser parecido em doentes de risco diferente; o benefício absoluto, não.</li><li>Por isso as normas tratam segundo o <b>risco absoluto</b> (SCORE2), não só segundo o colesterol.</li></ul></div>
+=== [19]
+| Medida | Fórmula | Valor nulo | Interpretação |
+| --- | --- | --- | --- |
+| Risco relativo (RR) | $R_1 / R_0$ | 1 | Quantas vezes mais risco têm os expostos |
+| Odds ratio (OR) | $(a \cdot d)/(b \cdot c)$ | 1 | Quociente de odds; parece-se com o RR se o evento for raro (< 10 %) |
+| Diferença de riscos (DR) | $R_1 - R_0$ | 0 | Excesso (ou redução) absoluto de risco |
+| Redução relativa do risco (RRR) | $1 - RR$ | 0 | Proporção do risco que o tratamento elimina |
+| Número necessário tratar (NNT) | $1 / |DR|$ | ∞ | Doentes que é preciso tratar para evitar um evento |
+
+Se o tratamento **aumentar** o risco de um efeito adverso, $1/DR$ chama-se **número necessário para causar dano** (NND).
+=== [20]
+### <font color='steelblue'>2.3 Que medida segundo o desenho</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Coortes face a estudos caso-controlo</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_230_disenos.png" width="780" alt="Coortes face a estudos caso-controlo"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Em coortes e ensaios segue-se os doentes e contam-se eventos: RR, DR, NNT.</li><li>Em estudos caso-controlo o investigador fixa quantos casos inclui: só o OR.</li></ul></div>
+=== [23]
+| Desenho | Pode calcular-se o risco? | Medida |
+| --- | --- | --- |
+| Coortes e ensaios clínicos | Sim: segue-se os doentes e contam-se os eventos | RR, DR, NNT (e OR) |
+| Caso-controlo | Não: o investigador fixa quantos casos e controlos inclui | **Só o OR** |
+| Transversal | Prevalências, não riscos | Razão de prevalências ou OR |
+=== [24]
+### <font color='steelblue'>2.4 O qui-quadrado de independência</font>
+=== [25]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_230_esquema.png" width="760" alt="Fluxo: tabela observada, tabela esperada (linha × coluna / N) e estatística qui-quadrado.">
+=== [26]
+Testa $H_0$: «as duas variáveis qualitativas são independentes». Compara as frequências observadas com as **esperadas** se fossem independentes:
+
+$$\chi^2 = \sum \frac{(O - E)^2}{E}, \qquad E = \frac{\text{total da linha} \times \text{total da coluna}}{N}$$
+
+Serve para tabelas de qualquer tamanho (*r* × *c*), com (*r* − 1)(*c* − 1) graus de liberdade. Exige frequências esperadas ≥ 5 na maioria das células; se não, Fisher (Tema 220).
+=== [27]
+## <font color='steelblue'>3. Demonstração: medidas de associação com Python (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 Diabetes e eventos cardiovasculares na coorte</font>
+=== [29]
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+
+tabla = pd.crosstab(cohorte["diabetes"], cohorte["evento_cv_5a"], margins=True)
+tabla.columns = ["Sem evento", "Com evento", "Total"]
+tabla = tabla.loc[["Sí", "No", "All"]].rename(index={"Sí": "Sim", "No": "Não", "All": "Total"})
+tabla
+=== [30]
+**À mão:** risco nos diabéticos = 13/74 = 0,176; nos não diabéticos = 35/326 = 0,107.
+
+- RR = 0,176 / 0,107 = **1,64**: os diabéticos têm um risco 64 % maior.
+- DR = 0,176 − 0,107 = **0,068**: 6,8 eventos a mais por cada 100 diabéticos em 5 anos.
+- OR = (13 × 291) / (61 × 35) = **1,77**.
+=== [31]
+### <font color='steelblue'>3.2 As medidas com os seus intervalos de confiança</font>
+=== [32]
+from statsmodels.stats.contingency_tables import Table2x2
+
+# Linhas: expostos (diabetes) e não expostos; colunas: evento sim e evento não
+a, b = 13, 61
+c_, d = 35, 291
+t = Table2x2(np.array([[a, b], [c_, d]]))
+
+rr, (rr_li, rr_ls) = t.riskratio, t.riskratio_confint()
+or_, (or_li, or_ls) = t.oddsratio, t.oddsratio_confint()
+r1, r0 = a / (a + b), c_ / (c_ + d)
+
+print(f"Risco nos diabéticos: {r1:.1%} · nos não diabéticos: {r0:.1%}")
+print(f"RR = {rr:.2f} (IC 95 %: {rr_li:.2f} a {rr_ls:.2f})")
+print(f"OR = {or_:.2f} (IC 95 %: {or_li:.2f} a {or_ls:.2f})")
+print(f"DR = {r1 - r0:.1%}")
+
+chi2, p, gl, esperadas = stats.chi2_contingency([[a, b], [c_, d]], correction=False)
+print(f"Qui-quadrado = {chi2:.2f}, gl = {gl}, p = {p:.3f}")
+=== [33]
+**Interpretação:** o risco de evento cardiovascular a 5 anos foi maior nos diabéticos (RR estimado 1,64). Mas o IC 95 % inclui o 1 e o qui-quadrado não é significativo. Com 74 diabéticos, a coorte **não tem potência** para confirmar um aumento de risco que a literatura estabeleceu com estudos muito maiores. Repara que o OR (1,77) é um pouco maior do que o RR. O evento afeta 12 % da coorte, e com essa frequência o OR já exagera um pouco a associação.
+=== [34]
+### <font color='steelblue'>3.3 Uma função própria para qualquer tabela 2 × 2</font>
+=== [35]
+def medidas_2x2(a, b, c, d, z=1.96):
+    """a, b: expostos com e sem evento; c, d: não expostos com e sem evento."""
+    r1, r0 = a / (a + b), c / (c + d)
+    rr = r1 / r0
+    ee_log_rr = np.sqrt(1 / a - 1 / (a + b) + 1 / c - 1 / (c + d))
+    or_ = (a * d) / (b * c)
+    ee_log_or = np.sqrt(1 / a + 1 / b + 1 / c + 1 / d)
+    dr = r1 - r0
+    ee_dr = np.sqrt(r1 * (1 - r1) / (a + b) + r0 * (1 - r0) / (c + d))
+    return {
+        "RR": (rr, rr * np.exp(-z * ee_log_rr), rr * np.exp(z * ee_log_rr)),
+        "OR": (or_, or_ * np.exp(-z * ee_log_or), or_ * np.exp(z * ee_log_or)),
+        "DR": (dr, dr - z * ee_dr, dr + z * ee_dr),
+    }
+
+for medida, (valor, li, ls) in medidas_2x2(13, 61, 35, 291).items():
+    print(f"{medida}: {valor:.3f} (IC 95 %: {li:.3f} a {ls:.3f})")
+=== [36]
+Os IC do RR e do OR calculam-se em **escala logarítmica** e depois aplica-se a exponencial: por isso são assimétricos à volta da estimativa.
+=== [37]
+### <font color='steelblue'>3.4 Um ensaio clínico: RRR, RAR e NNT</font>
+=== [38]
+Ensaio hipotético de uma estatina em prevenção primária: 2000 doentes por grupo, seguidos durante 5 anos.
+=== [39]
+eventos_trat, n_trat = 160, 2000      # 8 %
+eventos_plac, n_plac = 240, 2000      # 12 %
+
+r_t, r_p = eventos_trat / n_trat, eventos_plac / n_plac
+rr = r_t / r_p
+rar = r_p - r_t
+nnt = 1 / rar
+
+ee = np.sqrt(r_t * (1 - r_t) / n_trat + r_p * (1 - r_p) / n_plac)
+rar_li, rar_ls = rar - 1.96 * ee, rar + 1.96 * ee
+
+print(f"Risco: tratados {r_t:.1%} · placebo {r_p:.1%}")
+print(f"RR = {rr:.2f} · Redução relativa do risco = {1 - rr:.0%}")
+print(f"Redução absoluta do risco = {rar:.1%} (IC 95 %: {rar_li:.1%} a {rar_ls:.1%})")
+print(f"NNT = {nnt:.0f} (IC 95 %: {1 / rar_ls:.0f} a {1 / rar_li:.0f}) durante 5 anos")
+=== [40]
+**Como se comunica a um doente:** «Em cada 100 pessoas como o senhor que não tomam o fármaco, cerca de 12 terão um evento cardiovascular em 5 anos. Com o fármaco, cerca de 8. É preciso tratar cerca de 25 pessoas durante 5 anos para evitar um evento».
+
+O IC do NNT obtém-se invertendo os limites do IC da redução absoluta.
+=== [41]
+### <font color='steelblue'>3.5 A mesma RRR, NNT muito diferentes</font>
+=== [42]
+O efeito relativo de um tratamento costuma ser parecido em doentes de risco basal diferente, mas o benefício absoluto **depende do risco de partida**.
+=== [43]
+rrr = 1 / 3
+print(f"Redução relativa do risco constante: {rrr:.0%}\n")
+print(f"{'Risco basal a 5 anos':>24} {'Risco com tratamento':>24} {'RAR':>7} {'NNT':>6}")
+for basal in [0.03, 0.06, 0.12, 0.24]:
+    tratado = basal * (1 - rrr)
+    print(f"{basal:>24.0%} {tratado:>24.1%} {basal - tratado:>7.1%} {1 / (basal - tratado):>6.0f}")
+=== [44]
+O doente do caso, com um risco de 3 %, tem um NNT de 100; um de alto risco, com 24 %, de 13. Por isso as normas de prevenção cardiovascular recomendam tratar segundo o **risco absoluto** estimado (escalas como a SCORE2). Não basta o valor do colesterol.
+=== [45]
+### <font color='steelblue'>3.6 Tabelas maiores: centro de saúde e eventos</font>
+=== [46]
+tabla_centros = pd.crosstab(cohorte["centro"], cohorte["evento_cv_5a"])
+chi2, p, gl, esperadas = stats.chi2_contingency(tabla_centros)
+print(tabla_centros, "\n")
+print(f"Qui-quadrado = {chi2:.2f}, gl = {gl}, p = {p:.3f}")
+print(f"Frequência esperada mínima: {esperadas.min():.1f}")
+print((tabla_centros[1] / tabla_centros.sum(axis=1)).round(3).rename("Risco"))
+=== [47]
+### <font color='steelblue'>Aprofundamento: estudos caso-controlo, só o OR</font>
+=== [48]
+Num estudo caso-controlo escolhem-se, por exemplo, 100 doentes com enfarte e 200 sem enfarte, e pergunta-se se fumavam. O número de casos é fixado pelo investigador, por isso o «risco» da tabela não estima o risco real. O OR, pelo contrário, não depende dessa escolha:
+=== [49]
+# Expostos (fumadores): 45 casos e 50 controlos; não expostos: 55 casos e 150 controlos
+for controles_por_caso in [2, 4]:
+    a, c_ = 45, 55
+    b, d = 50 * controles_por_caso // 2, 150 * controles_por_caso // 2
+    m = medidas_2x2(a, b, c_, d)
+    print(f"{controles_por_caso} controlos por caso: «RR» = {m['RR'][0]:.2f} · OR = {m['OR'][0]:.2f}")
+=== [50]
+Ao duplicar o número de controlos, o falso «RR» muda; o OR não. Em estudos caso-controlo, só o OR faz sentido.
+=== [52]
+**Calcular um RR num estudo caso-controlo.**
+
+**Interpretar o OR como um RR quando o evento é frequente:** o OR exagera a associação.
+
+**Comunicar só a redução relativa do risco.** Dá sempre a absoluta e o NNT.
+
+**Dar o NNT sem o período de tempo.** Um NNT de 25 a 5 anos não é um NNT de 25 a 1 ano.
+
+**Interpretar uma associação como causal.** A coorte é observacional: a associação entre diabetes e eventos pode estar confundida, por exemplo, pela idade (Tema 270).
+=== [54]
+Abre a **[unidade 230 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** calcular à mão o RR, o OR, a RAR e o NNT de três tabelas 2 × 2 de ensaios publicados.
+2. **Missão clínica (com pistas):** estimar com IC o RR de evento cardiovascular dos fumadores e dos hipertensos tratados da coorte. Interpretá-los.
+3. **Missão desafio (com assistente):** um comunicado de imprensa dá só a redução relativa do risco. Reescrevê-lo com o assistente para que inclua a absoluta e o NNT. Verificar os números.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [57]
+#@title Pergunta interativa
+preguntas = [{'question': 'Num ensaio, o evento ocorre em 10 % com placebo e em 6 % com tratamento. '
+              'Qual é o NNT?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '25',
+               'correct': True,
+               'feedback': 'Correto: RAR = 0,10 − 0,06 = 0,04; NNT = 1/0,04 = 25.'},
+              {'answer': '40',
+               'correct': False,
+               'feedback': 'Essa seria a redução relativa em percentagem.'},
+              {'answer': '4',
+               'correct': False,
+               'feedback': 'O NNT é o inverso da RAR expressa como proporção.'},
+              {'answer': '1,67',
+               'correct': False,
+               'feedback': 'Esse é o quociente de riscos 10/6.'}]},
+ {'question': 'No mesmo ensaio (10 % face a 6 %), qual é a redução relativa do risco?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '40 %',
+               'correct': True,
+               'feedback': 'Correto: RR = 0,6; RRR = 1 − 0,6 = 0,4.'},
+              {'answer': '4 %', 'correct': False, 'feedback': 'Essa é a redução absoluta.'},
+              {'answer': '60 %',
+               'correct': False,
+               'feedback': 'Esse é o risco relativo expresso em percentagem.'},
+              {'answer': '25 %', 'correct': False, 'feedback': '25 é o NNT.'}]},
+ {'question': 'Num estudo caso-controlo sobre tabaco e cancro da bexiga, que medida de '
+              'associação deves usar?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'O odds ratio',
+               'correct': True,
+               'feedback': 'Correto: em estudos caso-controlo não se pode estimar o risco.'},
+              {'answer': 'O risco relativo',
+               'correct': False,
+               'feedback': 'O número de casos é fixado pelo investigador, por isso os riscos não são '
+                           'estimáveis.'},
+              {'answer': 'O NNT',
+               'correct': False,
+               'feedback': 'O NNT requer riscos absolutos.'},
+              {'answer': 'A diferença de riscos',
+               'correct': False,
+               'feedback': 'Também requer riscos.'}]},
+ {'question': 'Um estudo dá um RR de 1,8 (IC 95 %: 0,9 a 3,6). O que concluis?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A associação não é estatisticamente significativa; os dados são '
+                         'compatíveis com nenhum efeito ou com um grande',
+               'correct': True,
+               'feedback': 'Correto: o IC do RR contém o 1.'},
+              {'answer': 'O fator duplica o risco de forma significativa',
+               'correct': False,
+               'feedback': 'O IC inclui o 1.'},
+              {'answer': 'O fator protege',
+               'correct': False,
+               'feedback': 'O RR estimado é maior do que 1.'},
+              {'answer': 'O IC está mal calculado porque é assimétrico',
+               'correct': False,
+               'feedback': 'O IC do RR é assimétrico por ser construído em escala logarítmica.'}]},
+ {'question': 'Um tratamento com a mesma redução relativa do risco aplica-se a um doente '
+              'de risco basal de 2 % e a outro de 20 %. Em qual é menor o NNT?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'No de risco basal de 20 %',
+               'correct': True,
+               'feedback': 'Correto: a redução absoluta é 10 vezes maior, e o NNT 10 vezes '
+                           'menor.'},
+              {'answer': 'No de risco basal de 2 %',
+               'correct': False,
+               'feedback': 'Com pouco risco de partida, o benefício absoluto é pequeno.'},
+              {'answer': 'É igual nos dois',
+               'correct': False,
+               'feedback': 'O NNT depende do risco basal.'},
+              {'answer': 'Não se pode saber sem o OR',
+               'correct': False,
+               'feedback': 'Basta o risco basal e a RRR.'}]}]
+display_quiz(preguntas)
+=== [59]
+- O qui-quadrado testa a independência de duas variáveis qualitativas.
+- RR e DR em coortes e ensaios; em estudos caso-controlo, só o OR.
+- O OR parece-se com o RR só se o evento for raro.
+- Comunica sempre a redução absoluta e o NNT, com o seu período de tempo, além da relativa.
+- O benefício absoluto de um tratamento depende do risco basal do doente.
+=== [61]
+| Termo | Definição |
+| --- | --- |
+| Tabela de contingência | Tabela de frequências cruzadas de duas variáveis qualitativas |
+| Risco | Proporção de indivíduos que apresentam o evento num período |
+| Odds | Quociente entre os que apresentam o evento e os que não |
+| Risco relativo (RR) | Quociente de riscos entre expostos e não expostos |
+| Odds ratio (OR) | Quociente de odds entre expostos e não expostos |
+| Diferença de riscos (DR) | Diferença de riscos entre expostos e não expostos |
+| Redução relativa do risco (RRR) | 1 − RR, quando o tratamento reduz o risco |
+| Redução absoluta do risco (RAR) | Diferença de riscos entre controlo e tratamento |
+| Número necessário tratar (NNT) | Inverso da RAR: doentes a tratar para evitar um evento |
+| Número necessário para causar dano (NND) | Inverso do aumento absoluto do risco de um efeito adverso |
+=== [63]
+- Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. *N Engl J Med*. 1988;318(26):1728-1733. doi:[10.1056/NEJM198806303182605](https://doi.org/10.1056/NEJM198806303182605)
+- Altman DG. Confidence intervals for the number needed to treat. *BMJ*. 1998;317(7168):1309-1312. doi:[10.1136/bmj.317.7168.1309](https://doi.org/10.1136/bmj.317.7168.1309)
+- SCORE2 working group and ESC Cardiovascular risk collaboration. SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe. *Eur Heart J*. 2021;42(25):2439-2454. doi:[10.1093/eurheartj/ehab309](https://doi.org/10.1093/eurheartj/ehab309)

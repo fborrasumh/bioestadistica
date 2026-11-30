@@ -1,0 +1,350 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_210_Contraste_de_hipotesis_significacion_errores_y_potencia.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 210. Fundamentals of hypothesis testing: statistical significance, errors and power</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 5. Generalising conclusions**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 210](https://fborrasumh.github.io/bioestadistica/#tema-210)
+
+**Assessment:** the Module 5 exam is done **with Colab**. Practise running and interpreting each analysis.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. State the null and alternative hypotheses of a clinical question.
+2. Define and correctly interpret the **p-value**.
+3. Distinguish type I and type II errors, and define the **power** of a study.
+4. Relate a hypothesis test to the corresponding confidence interval.
+5. Distinguish statistical significance from clinical relevance.
+6. Calculate the sample size needed to reach a given power, and recognise the risk of multiple comparisons.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: testing by simulation and with formulas | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A 5 mmHg difference, p = 0.03: what does it mean?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_permutacion.png" width="780" alt="A 5 mmHg difference, p = 0.03: what does it mean?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>If the drug did nothing, how often would chance give a difference this large or larger?</li><li>That frequency is the <b>p-value</b>. It is not the probability that the drug does not work.</li></ul></div>
+=== [11]
+A pharmaceutical company presents a new antihypertensive. In a trial with 40 patients per group, systolic pressure fell on average by **8 mmHg** with the drug and **3 mmHg** with placebo. The paper's abstract concludes: «statistically significant difference, *p* = 0.03».
+
+Three questions a doctor should know how to ask:
+
+1. What exactly does *p* = 0.03 mean? (Hint: it is **not** the probability that the drug does not work.)
+2. Is a difference of 5 mmHg clinically relevant? How precisely has it been estimated?
+3. If the trial had given *p* = 0.20, would it prove that the drug is useless?
+
+**Hypothesis testing** is the method used by almost all clinical trials to decide whether an observed difference can be attributed to chance. It is also the most misinterpreted statistical concept in the medical literature.
+=== [13]
+### <font color='steelblue'>2.1 The hypotheses</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_esquema.png" width="760" alt="Testing flow: state H₀ and H₁, assume H₀, calculate p, compare with α and decide.">
+=== [15]
+| Hypothesis | What it states | In the case |
+| --- | --- | --- |
+| **Null** ($H_0$) | There is no effect or difference: what is observed is due to chance | The mean reduction in SBP is the same with drug and with placebo |
+| **Alternative** ($H_1$) | There is an effect or a difference | The mean reductions are different |
+
+The test assumes that $H_0$ is true and measures how **compatible** the data are with it. If they are hardly compatible, $H_0$ is rejected.
+
+The test is **two-sided** if $H_1$ allows differences in either direction, and **one-sided** if only in one. In Medicine two-sided tests are almost always used.
+=== [16]
+### <font color='steelblue'>2.2 The p-value</font>
+=== [17]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_e2_2.png" width="760" alt="Distribution of the statistic if H₀ is true, with both tails beyond the observed value shaded: their sum is the p-value.">
+=== [18]
+The **p-value** is the probability of obtaining a result **as extreme as or more extreme than** the one observed **if the null hypothesis were true**.
+
+- Small *p*: the data would be rare if $H_0$ were true; there is evidence against $H_0$.
+- Large *p*: the data are compatible with $H_0$; it does **not** prove that $H_0$ is true.
+
+By convention, a **significance level** α = 0.05 is set: if *p* < α, the result is said to be «statistically significant». The threshold is arbitrary; *p* = 0.049 and *p* = 0.051 provide practically the same evidence.
+
+**What the p-value is NOT:**
+
+| Wrong statement | Why it is wrong |
+| --- | --- |
+| «It is the probability that $H_0$ is true» | It is calculated **assuming** that $H_0$ is true |
+| «1 − *p* is the probability that the drug works» | The same error the other way round |
+| «A small *p* indicates a large effect» | With large samples, tiny effects give very small *p* |
+| «*p* > 0.05 proves there is no effect» | Power may be lacking: absence of evidence is not evidence of absence |
+=== [19]
+### <font color='steelblue'>2.3 Errors and power</font>
+=== [20]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Two possible errors and power</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_errores.png" width="780" alt="Two possible errors and power"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>α: rejecting H₀ when it is true (false positive). β: failing to detect a real effect (false negative).</li><li>Power = 1 − β: the probability of detecting the effect. It increases with n and with the effect size.</li></ul></div>
+=== [22]
+| | $H_0$ is true (no effect) | $H_0$ is false (there is an effect) |
+| --- | --- | --- |
+| **$H_0$ is rejected** | **Type I error** (false positive), probability α | Correct decision, probability 1 − β = **power** |
+| **$H_0$ is not rejected** | Correct decision | **Type II error** (false negative), probability β |
+
+**Power** is the probability of detecting an effect that really exists. Clinical trials are usually designed with 80 % or 90 % power. It increases with:
+
+- A larger sample size.
+- A larger true effect.
+- Less variability.
+- A larger α (at the cost of more false positives).
+=== [23]
+### <font color='steelblue'>2.4 Test and confidence interval</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The confidence interval says more than the p-value</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_210_ic_p.png" width="780" alt="The confidence interval says more than the p-value"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>If the 95 % CI of the difference does not contain 0, p < 0.05; if it does, p > 0.05.</li><li>But only the CI says whether the effect could be clinically relevant or trivial.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Question for the class:</b> Which of these four studies would change your practice?</p></div>
+=== [26]
+A two-sided test with α = 0.05 and the 95 % CI give the same information about the null value: **if the 95 % CI of a difference does not contain 0, *p* < 0.05**, and vice versa. But the CI also says **how large** the effect could be. That is why reporting guidelines ask for the interval always to be given, not just the p-value.
+=== [27]
+## <font color='steelblue'>3. Demonstration: testing by simulation and with formulas (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 The trial data</font>
+=== [29]
+import numpy as np
+from scipy import stats
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=197)
+farmaco = rng.normal(8, 10, 40).round(1)     # reduction in SBP (mmHg)
+placebo = rng.normal(3, 10, 40).round(1)
+
+diferencia_observada = farmaco.mean() - placebo.mean()
+print(f"Mean reduction: drug {farmaco.mean():.1f} mmHg · placebo {placebo.mean():.1f} mmHg")
+print(f"Observed difference: {diferencia_observada:.1f} mmHg")
+=== [30]
+### <font color='steelblue'>3.2 The p-value by simulation: the permutation test</font>
+=== [31]
+If $H_0$ were true, the «drug» or «placebo» label would be irrelevant: each patient would have had the same reduction with either. We can **shuffle the labels** many times and see what differences chance alone produces. The p-value is the proportion of shuffles with a difference as large as or larger than the observed one.
+=== [32]
+todos = np.concatenate([farmaco, placebo])
+diferencias_azar = []
+for _ in range(10_000):
+    barajado = rng.permutation(todos)
+    diferencias_azar.append(barajado[:40].mean() - barajado[40:].mean())
+diferencias_azar = np.array(diferencias_azar)
+
+p_permutacion = (np.abs(diferencias_azar) >= abs(diferencia_observada)).mean()
+
+plt.figure(figsize=(7, 4))
+plt.hist(diferencias_azar, bins=60, color="lightsteelblue", edgecolor="white")
+plt.axvline(diferencia_observada, color="firebrick", label=f"Observed: {diferencia_observada:.1f} mmHg")
+plt.axvline(-diferencia_observada, color="firebrick", linestyle="--")
+plt.xlabel("Difference in means if H₀ were true (mmHg)")
+plt.ylabel("Frequency")
+plt.title(f"Distribution under H₀ · p-value ≈ {p_permutacion:.3f}")
+plt.legend()
+plt.show()
+=== [33]
+### <font color='steelblue'>3.3 The same test with the formula: the t-test</font>
+=== [34]
+Student's *t*-test for two independent samples (Topic 250) reaches the same result without simulating. We also calculate the 95 % CI of the difference.
+=== [35]
+resultado = stats.ttest_ind(farmaco, placebo)
+ic = resultado.confidence_interval(confidence_level=0.95)
+
+print(f"t-test: t = {resultado.statistic:.2f}, p = {resultado.pvalue:.3f}")
+print(f"Permutation p-value: {p_permutacion:.3f}")
+print(f"Difference: {diferencia_observada:.1f} mmHg (95 % CI: {ic.low:.1f} to {ic.high:.1f})")
+=== [36]
+**Full interpretation:** the drug reduced SBP by an average of about 5 mmHg more than placebo. If there were really no difference, a difference this large would occur in only a few trials out of every hundred. The 95 % CI indicates that the true effect could lie between just above 0 and about 10 mmHg. It is compatible with a clinically small effect and with a relevant one.
+=== [37]
+### <font color='steelblue'>3.4 If H₀ is true, 5 % of studies come out «significant»</font>
+=== [38]
+We simulate 10,000 trials of a drug that **does nothing**: both groups come from the same population.
+=== [39]
+valores_p = np.array([stats.ttest_ind(rng.normal(3, 10, 40), rng.normal(3, 10, 40)).pvalue
+                      for _ in range(10_000)])
+
+print(f"Trials with p < 0.05: {(valores_p < 0.05).mean():.1%}")
+
+plt.figure(figsize=(7, 3.5))
+plt.hist(valores_p, bins=20, color="lightsteelblue", edgecolor="white")
+plt.axvline(0.05, color="firebrick", linestyle="--", label="α = 0.05")
+plt.xlabel("p-value")
+plt.ylabel("Number of trials")
+plt.title("Under H₀, p-values are spread uniformly")
+plt.legend()
+plt.show()
+=== [40]
+This is the **type I error**: with α = 0.05, one in every 20 trials of a useless drug will come out significant. If only those are published (**publication bias**), the literature overestimates efficacy.
+=== [41]
+### <font color='steelblue'>3.5 Power</font>
+=== [42]
+Now the drug **does** reduce SBP by 5 mmHg more than placebo. What proportion of trials detects it, depending on the number of patients per group?
+=== [43]
+tamanos = [10, 20, 40, 64, 100, 150]
+potencias = []
+for n in tamanos:
+    p = np.array([stats.ttest_ind(rng.normal(8, 10, n), rng.normal(3, 10, n)).pvalue for _ in range(2000)])
+    potencias.append((p < 0.05).mean())
+    print(f"n = {n:>3} per group: power ≈ {potencias[-1]:.0%}")
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, potencias, marker="o")
+plt.axhline(0.8, color="gray", linestyle="--", label="80 % power")
+plt.xlabel("Patients per group")
+plt.ylabel("Power")
+plt.ylim(0, 1)
+plt.title("Power to detect a difference of 5 mmHg (σ = 10)")
+plt.legend()
+plt.show()
+=== [44]
+With 40 patients per group, power is about 60 %: **four out of ten trials like the one in the case would not have detected a real effect**. A non-significant result in a study with little power allows no conclusion at all.
+=== [45]
+### <font color='steelblue'>3.6 Sample size for a given power</font>
+=== [46]
+The `statsmodels` library calculates the sample size from the standardised **effect size** (Cohen's *d* = difference / σ), α and the desired power.
+=== [47]
+from statsmodels.stats.power import TTestIndPower
+
+analisis = TTestIndPower()
+d = 5 / 10
+for potencia in [0.8, 0.9]:
+    n = analisis.solve_power(effect_size=d, alpha=0.05, power=potencia)
+    print(f"Power {potencia:.0%}: {np.ceil(n):.0f} patients per group")
+=== [48]
+### <font color='steelblue'>3.7 Statistical significance is not clinical relevance</font>
+=== [49]
+With a huge sample, a trivial difference turns out «highly significant»:
+=== [50]
+grande_a = rng.normal(130.0, 15, 20_000)
+grande_b = rng.normal(130.8, 15, 20_000)
+r = stats.ttest_ind(grande_a, grande_b)
+ic = r.confidence_interval()
+print(f"Difference: {grande_b.mean() - grande_a.mean():.2f} mmHg · p = {r.pvalue:.2e}")
+print(f"95 % CI of the difference: {-ic.high:.2f} to {-ic.low:.2f} mmHg")
+=== [51]
+A difference of less than 1 mmHg is statistically significant, but **clinically irrelevant**. The clinical question is not «is *p* < 0.05?», but «is the effect large enough to matter to the patient, and how precisely do we know it?».
+=== [52]
+### <font color='steelblue'>Going further: multiple comparisons</font>
+=== [53]
+Suppose a study compares 20 variables between two groups with no real difference. The probability of finding **at least one** with *p* < 0.05 is $1 - 0.95^{20} \approx 0.64$ (Topics 140 and 180). Searching until something significant turns up is called *p-hacking*. We will see it in Topic 260, together with the corrections.
+=== [55]
+**Interpreting *p* as the probability that $H_0$ is true.**
+
+**Concluding «there are no differences» from *p* > 0.05** without assessing power or the confidence interval.
+
+**Confusing statistical significance with clinical importance.**
+
+**Giving only the p-value**, without the estimate of the effect and its interval.
+
+**Deciding the hypothesis or the type of test after seeing the data.**
+
+**Treating 0.05 as a magic boundary:** *p* = 0.049 and *p* = 0.051 are practically the same evidence.
+=== [57]
+Open **[unit 210 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** identify correct and incorrect interpretations of the p-value in sentences taken from papers.
+2. **Clinical mission (with hints):** calculate the p-value of a difference in HbA1c between two regimens, by permutation and with the *t*-test. Interpret its CI.
+3. **Challenge mission (with assistant):** calculate the sample size of a trial with the assistant and check it by simulating power. Write the justification for the ethics committee.
+
+When you finish, export the **unit report**.
+=== [60]
+#@title Interactive question
+preguntas = [{'question': 'A trial obtains p = 0.03. What does it mean?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That, if there were no real difference, a result this extreme would occur '
+                         'in 3 % of studies',
+               'correct': True,
+               'feedback': 'Correct: that is the definition of the p-value.'},
+              {'answer': 'That there is a 3 % probability that the drug does not work',
+               'correct': False,
+               'feedback': 'The p-value is calculated assuming H₀ is true; it does not give the probability of '
+                           'H₀.'},
+              {'answer': 'That there is a 97 % probability that the drug works',
+               'correct': False,
+               'feedback': 'It is the same error the other way round.'},
+              {'answer': 'That the effect of the drug is large',
+               'correct': False,
+               'feedback': 'The p-value does not measure the size of the effect.'}]},
+ {'question': 'A trial with 30 patients per group finds no significant differences (p = '
+              '0.25). What can be concluded?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That there is not enough evidence; the study may lack the power to '
+                         'detect the effect',
+               'correct': True,
+               'feedback': 'Correct: absence of evidence is not evidence of absence.'},
+              {'answer': 'That the drug is not effective',
+               'correct': False,
+               'feedback': 'A small study may fail to detect a real effect.'},
+              {'answer': 'That the two treatments are equivalent',
+               'correct': False,
+               'feedback': 'Proving equivalence requires a different design.'},
+              {'answer': 'That there is a 25 % probability that they are the same',
+               'correct': False,
+               'feedback': 'That is not the interpretation of the p-value.'}]},
+ {'question': 'What is the power of a study?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The probability of detecting an effect that really exists',
+               'correct': True,
+               'feedback': 'Correct: 1 − β.'},
+              {'answer': 'The probability of a false positive',
+               'correct': False,
+               'feedback': 'That is α, the type I error.'},
+              {'answer': 'The size of the observed effect',
+               'correct': False,
+               'feedback': 'Power is a probability, not an effect.'},
+              {'answer': 'The probability that H₀ is true',
+               'correct': False,
+               'feedback': 'Power is calculated assuming that H₁ is true.'}]},
+ {'question': 'The difference in SBP between two treatments is 6 mmHg (95 % CI: −1 to 13). What '
+              'can you say about the two-sided p-value?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It is greater than 0.05, because the interval contains 0',
+               'correct': True,
+               'feedback': 'Correct: a 95 % CI that includes the null value is equivalent to p > 0.05.'},
+              {'answer': 'It is less than 0.05',
+               'correct': False,
+               'feedback': 'For that, the CI should not contain 0.'},
+              {'answer': 'It is exactly 0.05',
+               'correct': False,
+               'feedback': 'That would happen if one end of the CI were exactly at 0.'},
+              {'answer': 'Nothing can be known',
+               'correct': False,
+               'feedback': 'The relationship between CI and test makes it possible.'}]},
+ {'question': '10 variables are compared between two groups that do not really differ. What is the '
+              'probability of at least one result with p < 0.05?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'About 40 %',
+               'correct': True,
+               'feedback': 'Correct: 1 − 0.95¹⁰ ≈ 0.40.'},
+              {'answer': '5 %',
+               'correct': False,
+               'feedback': 'That is the risk of each comparison separately.'},
+              {'answer': '50 %',
+               'correct': False,
+               'feedback': 'It would be 10 × 0.05, but probabilities do not add up like that.'},
+              {'answer': '0.5 %',
+               'correct': False,
+               'feedback': 'The risk increases with the number of comparisons.'}]}]
+display_quiz(preguntas)
+=== [62]
+- The test measures the compatibility of the data with $H_0$; the p-value is **not** the probability that $H_0$ is true.
+- *p* > 0.05 does not prove the absence of an effect, especially if power is low.
+- α is the risk of a false positive; β, that of a false negative; 1 − β is the power.
+- The confidence interval gives the same decision as the test and, in addition, the size of the effect.
+- Statistical significance is not clinical relevance.
+=== [64]
+| Term | Definition |
+| --- | --- |
+| Null hypothesis ($H_0$) | Statement that there is no effect or difference |
+| Alternative hypothesis ($H_1$) | Statement that there is an effect or difference |
+| p-value | Probability of a result as extreme as or more extreme than the one observed if $H_0$ were true |
+| Significance level (α) | Threshold of *p* below which $H_0$ is rejected |
+| Type I error | Rejecting $H_0$ when it is true (false positive) |
+| Type II error | Not rejecting $H_0$ when it is false (false negative) |
+| Power | Probability of rejecting $H_0$ when it is false |
+| Effect size | Magnitude of the difference, often standardised (Cohen's *d*) |
+| Permutation test | Test that obtains the distribution under $H_0$ by shuffling the group labels |
+| *p-hacking* | Running more and more analyses until a significant result is obtained |
+=== [66]
+- Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70(2):129-133. doi:[10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108)
+- Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485. doi:[10.1136/bmj.311.7003.485](https://doi.org/10.1136/bmj.311.7003.485)
+- Greenland S, *et al.* Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31(4):337-350. doi:[10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)

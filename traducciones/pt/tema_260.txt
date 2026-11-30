@@ -1,0 +1,328 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_260_Comparacion_de_mas_de_dos_grupos_ANOVA_y_pruebas_no_parametricas.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 260. Comparação de mais de dois grupos: análise de variância e testes não paramétricos</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 5. Generalização de conclusões**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 260](https://fborrasumh.github.io/bioestadistica/#tema-260)
+
+**Avaliação:** o exame do Módulo 5 faz-se **com o Colab**. Pratica executando e interpretando cada análise.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Explicar porque não se devem fazer muitos testes *t* para comparar mais de dois grupos.
+2. Aplicar e interpretar a **análise de variância (ANOVA) a um fator** e o seu tamanho do efeito (η²).
+3. Identificar que grupos diferem com **comparações post hoc** (Tukey) e corrigir as comparações múltiplas (Bonferroni e Holm).
+4. Aplicar os testes não paramétricos de **Mann-Whitney**, **Wilcoxon** e **Kruskal-Wallis** quando for o caso.
+5. Reconhecer o *p-hacking* e a importância de registar a análise antes de ver os dados.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: ANOVA, post hoc e alternativas | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Procurar até encontrar algo «significativo»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_260_multiples.png" width="780" alt="Procurar até encontrar algo «significativo»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Com 20 comparações sem nenhum efeito real, a probabilidade de algum p < 0,05 é de 64 %.</li><li>O que se encontra a procurar sem plano é uma hipótese, não uma conclusão.</li></ul></div>
+=== [11]
+Na coorte cardiovascular, a pressão sistólica média parece aumentar com o peso. É de cerca de 122 mmHg com peso normal, 126 com excesso de peso e 133 nos obesos. Um interno propõe comparar os grupos dois a dois com três testes *t*.
+
+Outro interno reviu a base de dados. Comparou entre os três centros de saúde a glicemia, o colesterol, o HDL, o IMC, a PAS… A glicemia «sai significativa» (*p* = 0,04). Quer enviá-lo para um congresso.
+
+Os dois têm o mesmo problema: **quanto mais comparações se fazem, mais provável é encontrar um resultado significativo por acaso**. Hoje veremos como comparar vários grupos com um só teste, como localizar depois as diferenças e como nos protegermos dos falsos positivos.
+=== [13]
+### <font color='steelblue'>2.1 O problema das comparações múltiplas</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_260_e2_1.png" width="760" alt="Curva da probabilidade de pelo menos um falso positivo segundo o número de comparações: 5 %, 14 %, 40 % e 64 % com 1, 3, 10 e 20.">
+=== [15]
+Supõe que cada teste tem α = 0,05 e que as hipóteses nulas são verdadeiras. A probabilidade de **pelo menos um falso positivo** em *k* testes independentes é $1 - 0{,}95^k$:
+
+| Comparações | Probabilidade de pelo menos um falso positivo |
+| --- | --- |
+| 1 | 5 % |
+| 3 (três grupos dois a dois) | 14 % |
+| 10 (cinco grupos dois a dois) | 40 % |
+| 20 | 64 % |
+=== [16]
+### <font color='steelblue'>2.2 A ANOVA a um fator</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">ANOVA: variabilidade entre grupos face a dentro dos grupos</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_260_anova.png" width="780" alt="ANOVA: variabilidade entre grupos face a dentro dos grupos"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>F = variância entre grupos / variância dentro dos grupos.</li><li>Uma ANOVA significativa diz que alguma média difere; o Tukey diz quais.</li></ul></div>
+=== [19]
+Testa com **um só teste** $H_0$: μ₁ = μ₂ = … = μₖ. Decompõe a variabilidade total em duas partes:
+
+- **Entre grupos**: quanto se afastam as médias dos grupos da média global.
+- **Dentro dos grupos**: quanto variam os doentes à volta da média do seu grupo.
+
+$$F = \frac{\text{variância entre grupos}}{\text{variância dentro dos grupos}}$$
+
+Se $H_0$ for verdadeira, *F* será próximo de 1. Um *F* grande indica que as médias diferem mais do que explicaria a variabilidade entre doentes. O tamanho do efeito é $\eta^2$ = SQ entre / SQ total: a proporção da variabilidade explicada pelo grupo.
+
+Uma ANOVA significativa diz que **pelo menos uma média é diferente**, mas não qual. Para isso fazem-se as **comparações post hoc**, que controlam o erro global (Tukey para todos os pares).
+
+**Condições:** independência, normalidade aproximada em cada grupo e variâncias parecidas. Se as variâncias diferirem muito, usa-se a **ANOVA de Welch**.
+=== [20]
+### <font color='steelblue'>2.3 Correções para comparações múltiplas</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_260_esquema.png" width="760" alt="Quatro valores p: Bonferroni declara 1 significativo e Holm 3.">
+=== [22]
+| Método | Como funciona | Característica |
+| --- | --- | --- |
+| Bonferroni | Multiplica cada *p* pelo número de comparações *k* | Simples, muito conservador |
+| Holm | Ordena os *p* e aplica limiares escalonados | Sempre pelo menos tão potente como Bonferroni; recomendado |
+| Tukey | Específico para todos os pares depois de uma ANOVA | O padrão post hoc |
+=== [23]
+### <font color='steelblue'>2.4 Testes não paramétricos</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Os testes não paramétricos trabalham com postos</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_260_rangos.png" width="780" alt="Os testes não paramétricos trabalham com postos"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Ordenam os valores e usam a sua posição: não supõem normalidade e resistem aos valores atípicos.</li><li>Úteis com amostras pequenas, dados muito assimétricos e escalas ordinais (dor, Rankin).</li></ul></div>
+=== [26]
+Trabalham com os **postos** (a ordem) dos dados, não com os seus valores. Por isso não supõem normalidade e são robustos aos valores atípicos. Testam se uma distribuição tende a dar valores maiores do que outra.
+
+| Desenho | Paramétrico | Não paramétrico |
+| --- | --- | --- |
+| Dois grupos independentes | *t* de Welch | **Mann-Whitney** |
+| Duas medidas emparelhadas | *t* emparelhado | **Wilcoxon** dos postos com sinal |
+| Mais de dois grupos independentes | ANOVA | **Kruskal-Wallis** |
+
+Usa-os em três casos. Amostras pequenas com distribuições muito assimétricas. Valores atípicos que não são erros. Variáveis **ordinais** (escalas de dor, de Rankin, níveis de triagem).
+=== [27]
+## <font color='steelblue'>3. Demonstração: ANOVA, post hoc e alternativas (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 PAS segundo a categoria de IMC</font>
+=== [29]
+import numpy as np
+import pandas as pd
+from scipy import stats
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+categorias = ["Peso normal", "Excesso de peso", "Obesidade"]
+cohorte["categoria_imc"] = pd.cut(cohorte["imc"], [0, 25, 30, 100], labels=categorias, right=False)
+datos = cohorte.dropna(subset=["pas_mmHg", "categoria_imc"])
+
+print(datos.groupby("categoria_imc", observed=True)["pas_mmHg"].agg(["count", "mean", "std"]).round(1))
+
+plt.figure(figsize=(7, 4))
+sns.boxplot(data=datos, x="categoria_imc", y="pas_mmHg", order=categorias)
+plt.xlabel("Categoria de IMC (< 25 · 25 a 29,9 · ≥ 30 kg/m²)")
+plt.ylabel("PAS (mmHg)")
+plt.show()
+=== [30]
+Os desvios padrão são parecidos (o maior não chega a 1,5 vezes o menor) e as distribuições são razoavelmente simétricas: a ANOVA clássica é adequada.
+=== [31]
+### <font color='steelblue'>3.2 A ANOVA</font>
+=== [32]
+grupos = [datos.loc[datos["categoria_imc"] == k, "pas_mmHg"] for k in categorias]
+anova = stats.f_oneway(*grupos)
+
+media_global = datos["pas_mmHg"].mean()
+sc_entre = sum(len(g) * (g.mean() - media_global) ** 2 for g in grupos)
+sc_total = ((datos["pas_mmHg"] - media_global) ** 2).sum()
+k, n = len(grupos), len(datos)
+
+print(f"F = {anova.statistic:.2f} com {k - 1} e {n - k} graus de liberdade, p = {anova.pvalue:.1e}")
+print(f"η² = {sc_entre / sc_total:.3f}")
+=== [33]
+Há evidência de que a PAS média não é igual nas três categorias. Mas η² indica que a categoria de IMC explica só uma pequena parte da variabilidade da PAS. Influem muitos outros fatores: idade, tratamento, sal, genética. Isto é habitual em Medicina: um fator pode ter um efeito real e relevante sobre a média sem explicar grande parte da variabilidade individual.
+=== [34]
+### <font color='steelblue'>3.3 Que grupos diferem? Tukey</font>
+=== [35]
+tukey = stats.tukey_hsd(*grupos)
+ic = tukey.confidence_interval(confidence_level=0.95)
+for i in range(k):
+    for j in range(i + 1, k):
+        print(f"{categorias[j]:>15} − {categorias[i]:<15}: {-tukey.statistic[i, j]:5.1f} mmHg "
+              f"(IC 95 %: {-ic.high[i, j]:5.1f} a {-ic.low[i, j]:5.1f}) · p ajustado = {tukey.pvalue[i, j]:.4f}")
+=== [36]
+Os obesos têm uma PAS média cerca de 11 mmHg maior do que os doentes com peso normal e cerca de 7 mmHg maior do que os que têm excesso de peso. A diferença entre excesso de peso e peso normal (4 mmHg) não atinge a significância depois do ajuste: o seu IC inclui o 0.
+=== [37]
+### <font color='steelblue'>3.4 A alternativa não paramétrica: Kruskal-Wallis</font>
+=== [38]
+kw = stats.kruskal(*grupos)
+print(f"Kruskal-Wallis: H = {kw.statistic:.2f}, p = {kw.pvalue:.1e}")
+print("Medianas:", datos.groupby("categoria_imc", observed=True)["pas_mmHg"].median().to_dict())
+=== [39]
+Com dados bem comportados, a ANOVA e o Kruskal-Wallis chegam à mesma conclusão. A ANOVA dá além disso as diferenças de médias com os seus intervalos, que são mais fáceis de interpretar clinicamente.
+=== [40]
+### <font color='steelblue'>3.5 A busca do interno: corrigir as comparações múltiplas</font>
+=== [41]
+from statsmodels.stats.multitest import multipletests
+
+variables = ["pas_mmHg", "pad_mmHg", "colesterol_mg_dl", "hdl_mg_dl", "glucemia_mg_dl", "imc", "peso_kg", "edad"]
+valores_p = []
+for v in variables:
+    x = cohorte.dropna(subset=[v])
+    valores_p.append(stats.f_oneway(*[x.loc[x["centro"] == ce, v] for ce in x["centro"].unique()]).pvalue)
+
+_, p_bonf, _, _ = multipletests(valores_p, method="bonferroni")
+_, p_holm, _, _ = multipletests(valores_p, method="holm")
+resultados = pd.DataFrame({"p sem correção": valores_p, "p Bonferroni": p_bonf, "p Holm": p_holm}, index=variables)
+resultados.round(3)
+=== [42]
+A glicemia «significativa» deixa de o ser ao ter em conta que se fizeram 8 comparações. Com 8 variáveis sem nenhuma diferença real, o esperável é que alguma saia com *p* < 0,05 um terço das vezes. O resultado pode ser real, mas é uma **hipótese para um novo estudo**, não uma conclusão.
+=== [43]
+### <font color='steelblue'>3.6 Simulação: o p-hacking funciona</font>
+=== [44]
+rng = np.random.default_rng(seed=260)
+estudios_con_hallazgo = 0
+for _ in range(2000):
+    # 20 variáveis sem nenhuma diferença real entre 3 centros de 50 doentes
+    p = [stats.f_oneway(*rng.normal(0, 1, (3, 50))).pvalue for _ in range(20)]
+    estudios_con_hallazgo += min(p) < 0.05
+print(f"Estudos com pelo menos um «achado» significativo: {estudios_con_hallazgo / 2000:.0%}")
+=== [45]
+Quase dois em cada três estudos encontram algo «significativo» em dados que são puro ruído. Por isso os ensaios clínicos devem **registar** a sua variável principal e o seu plano de análise antes de começar (ClinicalTrials.gov, EU CTR). As análises não previstas apresentam-se como exploratórias.
+=== [46]
+### <font color='steelblue'>Aprofundamento: Mann-Whitney e Wilcoxon</font>
+=== [47]
+Dor numa escala de 0 a 10 depois de duas técnicas analgésicas, em 14 e 15 doentes (variável ordinal, amostras pequenas). E em 12 doentes antes e depois de uma sessão de fisioterapia.
+=== [48]
+tecnica_a = np.array([2, 3, 3, 4, 2, 5, 3, 1, 4, 3, 2, 6, 3, 2])
+tecnica_b = np.array([4, 5, 6, 3, 5, 7, 4, 6, 5, 8, 4, 5, 6, 3, 5])
+mw = stats.mannwhitneyu(tecnica_a, tecnica_b)
+print(f"Medianas: A {np.median(tecnica_a):.0f} · B {np.median(tecnica_b):.0f} · Mann-Whitney p = {mw.pvalue:.4f}")
+
+antes = np.array([7, 6, 8, 5, 7, 9, 6, 7, 8, 6, 5, 7])
+despues = np.array([5, 5, 6, 5, 4, 7, 6, 5, 6, 4, 4, 6])
+w = stats.wilcoxon(despues, antes)
+print(f"Mediana da mudança: {np.median(despues - antes):.1f} pontos · Wilcoxon p = {w.pvalue:.4f}")
+=== [50]
+**Fazer todos os testes *t* dois a dois** sem corrigir.
+
+**Concluir que grupos diferem a partir da ANOVA**, sem post hoc.
+
+**Procurar significância variável a variável** e apresentar só a que sai.
+
+**Acreditar que os testes não paramétricos «não têm pressupostos»:** requerem independência, e o Mann-Whitney compara distribuições, não exatamente medianas.
+
+**Usar testes não paramétricos por defeito** com amostras grandes e dados razoáveis: perde-se a estimativa do efeito em unidades clínicas.
+=== [51]
+### <font color='steelblue'>Aprofundamento: que grupos diferem? O teste de Tukey</font>
+=== [52]
+A ANOVA só diz se **alguma** média é diferente. Não diz qual. O teste **HSD de Tukey** compara todos os pares de grupos. Além disso, mantém em 5 % a probabilidade de **pelo menos um** falso positivo no conjunto de comparações.
+
+Usa-o depois de uma ANOVA, com grupos de tamanho parecido e variáveis aproximadamente normais.
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 410. Comparación de k medias](https://colab.research.google.com/drive/1hIecxDRGXpjn11UQhI6Fou-cZyzPfjwB), secção 3.
+=== [54]
+Lê cada linha assim: `meandiff` é a diferença de médias (segundo grupo menos primeiro). `lower` e `upper` dão o seu IC 95 % ajustado. `reject = True` indica que a diferença é significativa depois de ajustar para todas as comparações.
+=== [56]
+Abre a **[unidade 260 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** escolher o teste adequado para oito desenhos e calcular a probabilidade de falsos positivos com *k* comparações.
+2. **Missão clínica (com pistas):** comparar a PAS entre os quatro grupos etários da coorte com ANOVA e Tukey, e redigir o resultado.
+3. **Missão desafio (com assistente):** pedir ao assistente que «encontre algo significativo» na coorte. Aplicar a correção de Holm a tudo o que tiver testado e escrever o parágrafo de limitações.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [59]
+#@title Pergunta interativa
+preguntas = [{'question': 'Queres comparar a HbA1c média entre quatro esquemas de insulina. Que análise '
+              'fazes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Uma ANOVA e, se for significativa, comparações post hoc de Tukey',
+               'correct': True,
+               'feedback': 'Correto: um só teste global e depois os pares com controlo do '
+                           'erro.'},
+              {'answer': 'Seis testes t, um por par',
+               'correct': False,
+               'feedback': 'A probabilidade de algum falso positivo seria próxima de 26 %.'},
+              {'answer': 'Um qui-quadrado',
+               'correct': False,
+               'feedback': 'A variável é quantitativa.'},
+              {'answer': 'McNemar',
+               'correct': False,
+               'feedback': 'O McNemar é para proporções emparelhadas.'}]},
+ {'question': 'Uma ANOVA dá p = 0,002. O que podes concluir?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que pelo menos uma média difere das restantes',
+               'correct': True,
+               'feedback': 'Correto: para saber quais são precisas as comparações post hoc.'},
+              {'answer': 'Que todas as médias são diferentes entre si',
+               'correct': False,
+               'feedback': 'Pode ser que só um grupo difira.'},
+              {'answer': 'Que o fator explica 99,8 % da variabilidade',
+               'correct': False,
+               'feedback': 'Isso é indicado pelo η², não pelo valor p.'},
+              {'answer': 'Que a diferença é clinicamente relevante',
+               'correct': False,
+               'feedback': 'É preciso ver a magnitude das diferenças.'}]},
+ {'question': 'Fazes 5 testes e obténs p = 0,012 num deles. Com a correção de Bonferroni, '
+              'qual é o seu valor p ajustado?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0,06',
+               'correct': True,
+               'feedback': 'Correto: 0,012 × 5 = 0,06, que já não é menor do que 0,05.'},
+              {'answer': '0,012',
+               'correct': False,
+               'feedback': 'É preciso ajustar para o número de comparações.'},
+              {'answer': '0,0024',
+               'correct': False,
+               'feedback': 'Multiplica-se por k, não se divide.'},
+              {'answer': '0,05', 'correct': False, 'feedback': 'Revê a regra.'}]},
+ {'question': 'Comparas a pontuação da escala de Rankin (0 a 6) entre três tratamentos com '
+              '15 doentes cada. Que teste usas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Kruskal-Wallis',
+               'correct': True,
+               'feedback': 'Correto: variável ordinal e mais de dois grupos independentes.'},
+              {'answer': 'ANOVA',
+               'correct': False,
+               'feedback': 'Com uma escala ordinal de poucos valores, é melhor um teste de postos.'},
+              {'answer': 'Wilcoxon dos postos com sinal',
+               'correct': False,
+               'feedback': 'É para duas medidas emparelhadas.'},
+              {'answer': 'Mann-Whitney', 'correct': False, 'feedback': 'É para dois grupos.'}]},
+ {'question': 'Porque devem os ensaios clínicos e a sua análise principal ser registados antes de '
+              'começar?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Para evitar escolher, depois de ver os dados, a variável ou a análise '
+                         'que saem significativas',
+               'correct': True,
+               'feedback': 'Correto: protege contra o p-hacking e o viés de publicação.'},
+              {'answer': 'Porque assim o valor p é sempre menor',
+               'correct': False,
+               'feedback': 'Não altera o valor p.'},
+              {'answer': 'Para poder usar testes não paramétricos',
+               'correct': False,
+               'feedback': 'Não tem relação.'},
+              {'answer': 'Para não ter de corrigir para comparações múltiplas',
+               'correct': False,
+               'feedback': 'Se houver várias variáveis principais, continua a ser necessário '
+                           'corrigir.'}]}]
+display_quiz(preguntas)
+=== [61]
+- Comparar *k* grupos dois a dois multiplica os falsos positivos.
+- A ANOVA testa com um só teste se alguma média difere; o Tukey localiza que pares.
+- Com muitas comparações, corrige com Holm (ou Bonferroni).
+- Mann-Whitney, Wilcoxon e Kruskal-Wallis para variáveis ordinais, amostras pequenas ou dados muito assimétricos.
+- O que se encontra a procurar sem plano é uma hipótese, não uma conclusão.
+=== [63]
+| Termo | Definição |
+| --- | --- |
+| Análise de variância (ANOVA) | Teste da igualdade das médias de mais de dois grupos |
+| Estatística *F* | Quociente entre a variância entre grupos e a variância dentro dos grupos |
+| η² (eta quadrado) | Proporção da variabilidade total explicada pelo fator |
+| Comparações post hoc | Comparações entre pares de grupos depois de uma ANOVA significativa, com controlo do erro |
+| Teste de Tukey | Método post hoc para todos os pares de grupos |
+| Correção de Bonferroni | Ajuste que multiplica cada valor p pelo número de comparações |
+| Método de Holm | Ajuste escalonado dos valores p, mais potente do que Bonferroni |
+| Teste de Kruskal-Wallis | Alternativa não paramétrica à ANOVA a um fator |
+| Teste de Wilcoxon dos postos com sinal | Alternativa não paramétrica ao *t* emparelhado |
+| *p-hacking* | Multiplicar as análises até encontrar um resultado significativo |
+=== [65]
+- Bland JM, Altman DG. Multiple significance tests: the Bonferroni method. *BMJ*. 1995;310(6973):170. doi:[10.1136/bmj.310.6973.170](https://doi.org/10.1136/bmj.310.6973.170)
+- Holm S. A simple sequentially rejective multiple test procedure. *Scand J Stat*. 1979;6(2):65-70. Disponível em: [JSTOR](https://www.jstor.org/stable/4615733).
+- Simmons JP, Nelson LD, Simonsohn U. False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychol Sci*. 2011;22(11):1359-1366. doi:[10.1177/0956797611417632](https://doi.org/10.1177/0956797611417632)
+- SIMUSTAT Unidigital UMH. [Tema 410. Comparación de k medias](https://colab.research.google.com/drive/1hIecxDRGXpjn11UQhI6Fou-cZyzPfjwB). Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

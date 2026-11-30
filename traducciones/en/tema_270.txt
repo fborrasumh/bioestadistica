@@ -1,0 +1,365 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_270_Modelos_de_regresion_lineal_simple_y_multiple.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 270. Simple and multiple linear regression models</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 5. Generalising conclusions**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 270](https://fborrasumh.github.io/bioestadistica/#tema-270)
+
+**Assessment:** the Module 5 exam is done **with Colab**. Practise running and interpreting each analysis.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Fit a simple linear regression model and interpret its slope, its confidence interval and its R².
+2. Fit a **multiple** linear regression model with quantitative and qualitative variables, and interpret each coefficient **adjusted** for the others.
+3. Recognise **confounding** and use multiple regression to control for it.
+4. Check the conditions of the model with residual analysis.
+5. Recognise the limits of statistical adjustment: residual confounding and confounding by indication.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: from the line to the multiple model | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">SBP and creatinine: or is it age?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_270_confusion.png" width="780" alt="SBP and creatinine: or is it age?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Across the whole cohort, higher SBP is associated with higher creatinine.</li><li>Within each age group, the relationship almost disappears: age was confounding the association.</li></ul></div>
+=== [11]
+In the cardiovascular cohort, the patients with the highest systolic pressure also have the highest creatinine. A resident interprets this as proof that hypertension damages these patients' kidneys. He proposes intensifying antihypertensive treatment to protect kidney function.
+
+Before accepting this, we must ask: is there **another variable** that raises both SBP and creatinine? Age is the obvious candidate: with the years blood pressure rises and kidney function declines (Topic 130). If age explains the association, among patients of **the same age** SBP and creatinine should not be related.
+
+**Multiple linear regression** makes that «same age» comparison possible and estimates the effect of each variable **adjusted** for the others.
+=== [13]
+### <font color='steelblue'>2.1 Simple linear regression</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The regression line</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_270_recta.png" width="780" alt="The regression line"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Slope: mean change in Y for each unit of X.</li><li>Least squares: the line that minimises the sum of squared residuals.</li></ul></div>
+=== [16]
+$$Y = \beta_0 + \beta_1 X + \varepsilon$$
+
+| Element | Meaning | In SBP = β₀ + β₁ · age |
+| --- | --- | --- |
+| β₀ (intercept) | Mean value of *Y* when *X* = 0 | SBP at age 0: no clinical meaning, outside the range of the data |
+| β₁ (slope) | Mean change in *Y* for each unit of *X* | mmHg that SBP rises for each year |
+| ε (error or residual) | What the model does not explain | Variability between patients of the same age |
+| R² | Proportion of the variability of *Y* explained by the model | Between 0 and 1 |
+
+It is estimated by **least squares**: the line that minimises the sum of squared residuals. For β₁ a 95 % CI and a test of $H_0$: β₁ = 0 are calculated. Topic 130 covered correlation; regression also quantifies how much *Y* changes.
+=== [17]
+### <font color='steelblue'>2.2 Multiple linear regression</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_270_e2_2.png" width="760" alt="Points of SBP against age by sex with two parallel lines from the adjusted model; the distance between them is the coefficient for women.">
+=== [19]
+$$Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_k X_k + \varepsilon$$
+
+Each coefficient $\beta_j$ is the mean change in *Y* per unit of $X_j$ **holding the other variables in the model constant**. It is an **adjusted** effect.
+
+**Qualitative** variables enter as indicator variables (0/1). With `sexo`, the coefficient for «Mujer» (woman) is the mean difference between women and men (the reference category), with the other variables held equal.
+=== [20]
+### <font color='steelblue'>2.3 Confounding</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_270_e2_3.png" width="760" alt="Causal diagram in which age causes SBP and creatinine, and bars of the crude and age-adjusted SBP coefficient.">
+=== [22]
+A variable is a **confounder** if it is associated with the exposure and with the outcome, and is not an intermediate step between them. It distorts the observed association.
+
+```
+           Age
+         ↙      ↘
+      SBP   ···?···   Creatinine
+```
+
+Sign of confounding: the coefficient of the exposure **changes a lot** when the variable is added to the model (as a guide, by more than 10 %).
+
+Adjustment only controls the variables that are **measured and included**. There can always be **residual confounding** from unmeasured or poorly measured variables. That is why observational studies, even adjusted ones, do not prove causation. The randomised clinical trial remains the reference: randomisation also balances the factors that have not been measured.
+=== [23]
+### <font color='steelblue'>2.4 Conditions of the model</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Look at the residuals</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_270_residuos.png" width="780" alt="Look at the residuals"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A cloud with no pattern: the model is adequate.</li><li>A curve indicates lack of linearity; a funnel, non-constant variance.</li></ul></div>
+=== [26]
+| Condition | How to check it |
+| --- | --- |
+| Linearity | Residuals against fitted values: no curved pattern |
+| Independence of observations | From the design |
+| Constant variance of the residuals (homoscedasticity) | Residuals against fitted values: no funnel shape |
+| Normality of the residuals | Q-Q plot of the residuals (matters little with large *n*) |
+| No extreme collinearity between predictors | Correlation between the predictors |
+=== [27]
+## <font color='steelblue'>3. Demonstration: from the line to the multiple model (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 Simple regression: SBP and age</font>
+=== [29]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+
+cohorte = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv")
+
+simple = smf.ols("pas_mmHg ~ edad", data=cohorte).fit()
+b0, b1 = simple.params
+li, ls = simple.conf_int().loc["edad"]
+print(f"SBP = {b0:.1f} + {b1:.3f} · age")
+print(f"Slope: {b1:.3f} mmHg per year (95 % CI: {li:.3f} to {ls:.3f}), p = {simple.pvalues['edad']:.1e}")
+print(f"Per 10 years: {10 * b1:.1f} mmHg more")
+print(f"R² = {simple.rsquared:.3f} · n = {int(simple.nobs)}")
+=== [30]
+x = np.linspace(cohorte["edad"].min(), cohorte["edad"].max(), 100)
+prediccion = simple.get_prediction(pd.DataFrame({"edad": x})).summary_frame(alpha=0.05)
+
+plt.figure(figsize=(7, 4.5))
+plt.scatter(cohorte["edad"], cohorte["pas_mmHg"], alpha=0.35, s=15)
+plt.plot(x, prediccion["mean"], color="firebrick", label="Fitted line")
+plt.fill_between(x, prediccion["mean_ci_lower"], prediccion["mean_ci_upper"], color="firebrick", alpha=0.25,
+                 label="95 % CI of the mean")
+plt.fill_between(x, prediccion["obs_ci_lower"], prediccion["obs_ci_upper"], color="gray", alpha=0.12,
+                 label="95 % prediction interval (patients)")
+plt.xlabel("Age (years)")
+plt.ylabel("SBP (mmHg)")
+plt.legend()
+plt.show()
+=== [31]
+There are two different bands. The **CI of the mean** (narrow) says where the mean SBP of patients of each age lies. The **prediction interval** (wide) says where the SBP of **a particular patient** will lie. Age explains about a quarter of the variability in SBP. It is an important predictor, but a patient's age does not let you guess their blood pressure.
+=== [32]
+### <font color='steelblue'>3.2 Multiple regression: SBP, age, BMI, sex and diabetes</font>
+=== [33]
+multiple = smf.ols("pas_mmHg ~ edad + imc + sexo + diabetes", data=cohorte).fit()
+tabla = pd.DataFrame({
+    "Coefficient": multiple.params,
+    "95 % CI low": multiple.conf_int()[0],
+    "95 % CI high": multiple.conf_int()[1],
+    "p": multiple.pvalues,
+}).round(3)
+print(f"n = {int(multiple.nobs)} · R² = {multiple.rsquared:.3f} · adjusted R² = {multiple.rsquared_adj:.3f}")
+tabla
+=== [34]
+**Interpreting the coefficients:**
+
+- **Age:** with BMI, sex and diabetes held equal, each additional year is associated with a mean SBP about 0.55 mmHg higher.
+- **BMI:** with age, sex and diabetes held equal, each additional kg/m² is associated with about 0.85 mmHg more SBP. That is about 4 mmHg per 5 kg/m².
+- **Sex and diabetes:** their CIs include 0; with these data there is no evidence of differences in SBP with the other variables held equal.
+
+Notice that the model is fitted with 380 patients, not 400: those with any missing data are excluded. The *n* of the model must always be reported.
+=== [35]
+### <font color='steelblue'>3.3 Confounding: SBP and creatinine</font>
+=== [36]
+analiticas = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/analiticas.csv")
+renal = cohorte.merge(analiticas, on="id").dropna(subset=["creatinina_mg_dl"])
+
+cruda = smf.ols("creatinina_mg_dl ~ pas_mmHg", data=renal).fit()
+ajustada = smf.ols("creatinina_mg_dl ~ pas_mmHg + edad", data=renal).fit()
+
+for nombre, m in [("Unadjusted", cruda), ("Adjusted for age", ajustada)]:
+    b = m.params["pas_mmHg"] * 10
+    li, ls = m.conf_int().loc["pas_mmHg"] * 10
+    print(f"{nombre:>18}: {b:.3f} mg/dL per 10 mmHg (95 % CI: {li:.3f} to {ls:.3f}), p = {m.pvalues['pas_mmHg']:.3f}")
+
+cambio = 1 - ajustada.params["pas_mmHg"] / cruda.params["pas_mmHg"]
+print(f"The SBP coefficient falls by {cambio:.0%} when adjusting for age")
+=== [37]
+When comparing patients of the same age, the association between SBP and creatinine falls by more than two thirds and is no longer significant. Much of the crude association was due to age: older patients have both higher SBP and higher creatinine. In this cohort, the adjusted association is small. This does **not** prove that hypertension does not damage the kidney (it does, in the long term). It shows that the crude association was not valid as proof.
+=== [38]
+### <font color='steelblue'>3.4 Model diagnostics: the residuals</font>
+=== [39]
+import scipy.stats as stats
+
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4))
+ejes[0].scatter(multiple.fittedvalues, multiple.resid, alpha=0.4, s=15)
+ejes[0].axhline(0, color="black", linestyle="--")
+ejes[0].set_xlabel("SBP fitted by the model (mmHg)")
+ejes[0].set_ylabel("Residual (mmHg)")
+ejes[0].set_title("Residuals against fitted values")
+stats.probplot(multiple.resid, plot=ejes[1])
+ejes[1].set_title("Q-Q plot of the residuals")
+plt.tight_layout()
+plt.show()
+=== [40]
+The residuals are spread evenly around 0, with no curves or funnel shape. In addition, they roughly follow the line of the Q-Q plot: the linear model is adequate.
+=== [41]
+### <font color='steelblue'>3.5 A trap: confounding by indication</font>
+=== [42]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_270_esquema.png" width="760" alt="Diagram: high SBP leads to treatment, not the other way round; a difficult case leads to using the assistant and to a worse course.">
+=== [43]
+indicacion = smf.ols("pas_mmHg ~ edad + imc + hta_tratada", data=cohorte).fit()
+b = indicacion.params["hta_tratada[T.Sí]"]
+li, ls = indicacion.conf_int().loc["hta_tratada[T.Sí]"]
+print(f"Coefficient of antihypertensive treatment: {b:+.1f} mmHg (95 % CI: {li:.1f} to {ls:.1f})")
+=== [44]
+The model says that treated patients have an SBP **about 17 mmHg higher**. Do antihypertensives raise blood pressure? No: those with high blood pressure are the ones who get treated. The treatment is a **consequence** of high SBP, not its cause. This is **confounding by indication**, the most common bias when evaluating treatments with observational data. That is why a drug's efficacy is demonstrated with randomised trials.
+
+The same happens when evaluating AI tools with data from the clinical record. If doctors use the assistant more in difficult cases, the cases with the assistant do worse. And that happens even if the assistant does no harm.
+=== [45]
+### <font color='steelblue'>Going further: predicting with the model</font>
+=== [46]
+pacientes = pd.DataFrame({"edad": [45, 70], "imc": [24, 33], "sexo": ["Mujer", "Hombre"], "diabetes": ["No", "Sí"]})
+pred = multiple.get_prediction(pacientes).summary_frame(alpha=0.05)
+for i, fila in pacientes.iterrows():
+    print(f"{fila['sexo']}, aged {fila['edad']}, BMI {fila['imc']}, diabetes {fila['diabetes']}: "
+          f"expected SBP {pred.loc[i, 'mean']:.0f} mmHg (95 % prediction interval: "
+          f"{pred.loc[i, 'obs_ci_lower']:.0f} to {pred.loc[i, 'obs_ci_upper']:.0f})")
+=== [47]
+Predictive models are covered in Topic 290. Their limit can already be seen here: even if the model estimates the mean well, an individual patient can be very far from it.
+=== [49]
+**Interpreting an adjusted coefficient as causal.**
+
+**Adjusting for an intermediate variable** on the causal path. For example, adjusting the effect of obesity on events for SBP. This removes part of the effect you want to measure.
+
+**Extrapolating outside the range of the data.** The intercept (age 0) makes no sense.
+
+**Confusing the CI of the mean with the prediction interval.**
+
+**Including too many variables for the sample size.** As a guide, at least 10 to 20 observations per predictor.
+
+**Selecting variables by their p-value.** Choose them on clinical grounds, before seeing the data.
+=== [50]
+### <font color='steelblue'>Going further: comparing and choosing models</font>
+=== [51]
+A **nested** model is the same model with fewer variables. There are three ways to compare it with the full model:
+
+| Criterion | What it measures | How it is read |
+|---|---|---|
+| **Partial F-test** | whether the removed variables add anything | *p* < 0.05: the full model is better |
+| **Adjusted R²** | variability explained, penalising each variable | higher is better |
+| **AIC** | fit penalised for complexity | lower is better |
+
+Both models must be fitted **with the same patients**. That is why missing values in all the variables must be removed first.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 440. Multiple linear regression models](https://colab.research.google.com/drive/1grLb-PnvbVToKJwhFBmElP4TwH4D4Na5), section 4.
+=== [52]
+from statsmodels.stats.anova import anova_lm
+
+variables = ["pas_mmHg", "edad", "imc", "sexo", "diabetes"]
+mismos = cohorte.dropna(subset=variables)
+completo = smf.ols("pas_mmHg ~ edad + imc + sexo + diabetes", data=mismos).fit()
+anidado = smf.ols("pas_mmHg ~ edad + imc + sexo", data=mismos).fit()
+
+print(anova_lm(anidado, completo).round(3))
+for nombre, m in [("Nested (no diabetes)", anidado), ("Full", completo)]:
+    print(f"{nombre:24} adjusted R² = {m.rsquared_adj:.3f}   AIC = {m.aic:.1f}")
+=== [53]
+If the F-test is not significant and the AIC barely changes, the simpler model is enough. But the final choice is also clinical. A known confounder is kept in the model, even if it is not significant (Topic 280).
+=== [55]
+Open **[unit 270 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** interpret the coefficients of four published models and decide which are adjusted.
+2. **Clinical mission (with hints):** estimate the association between BMI and HDL, crude and adjusted for sex, and decide whether there is confounding.
+3. **Challenge mission (with assistant):** ask the assistant for a model of «the effect of antihypertensive treatment» with the cohort data. Detect the confounding by indication and write up why the result is not valid.
+
+When you finish, export the **unit report**.
+=== [58]
+#@title Interactive question
+preguntas = [{'question': 'In the model SBP = 92 + 0.56 · age, what does 0.56 mean?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Mean SBP rises 0.56 mmHg for each year of age',
+               'correct': True,
+               'feedback': 'Correct: it is the slope.'},
+              {'answer': 'The correlation between SBP and age is 0.56',
+               'correct': False,
+               'feedback': 'The slope is not the correlation.'},
+              {'answer': '56 % of SBP is due to age',
+               'correct': False,
+               'feedback': 'That interpretation would correspond to R², and it would not be causal either.'},
+              {'answer': 'The SBP of a newborn',
+               'correct': False,
+               'feedback': 'That would be the intercept, which has no clinical meaning here.'}]},
+ {'question': 'In a multiple model, the coefficient for BMI is 0.85 mmHg per kg/m². How is it '
+              'interpreted?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'For each additional kg/m², mean SBP is 0.85 mmHg higher with the other '
+                         'variables in the model held equal',
+               'correct': True,
+               'feedback': 'Correct: it is an adjusted effect.'},
+              {'answer': 'Losing 1 kg/m² reduces SBP by 0.85 mmHg in any patient',
+               'correct': False,
+               'feedback': 'It is an observational average association, not an individual causal '
+                           'effect.'},
+              {'answer': 'BMI explains 85 % of SBP',
+               'correct': False,
+               'feedback': 'The coefficient is not a proportion explained.'},
+              {'answer': 'It is the unadjusted effect of BMI',
+               'correct': False,
+               'feedback': 'In a multiple model the coefficient is adjusted.'}]},
+ {'question': 'When age is added to the model, the coefficient of SBP on creatinine goes from '
+              '0.11 to 0.03. What does this indicate?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That age was confounding much of the association between SBP and '
+                         'creatinine',
+               'correct': True,
+               'feedback': 'Correct: the coefficient changes a lot on adjustment.'},
+              {'answer': 'That age is a measurement error',
+               'correct': False,
+               'feedback': 'Age is a confounder.'},
+              {'answer': 'That SBP protects the kidney',
+               'correct': False,
+               'feedback': 'The coefficient is still positive, though smaller.'},
+              {'answer': 'That the model is badly fitted',
+               'correct': False,
+               'feedback': 'It is the expected result if there is confounding.'}]},
+ {'question': 'Patients receiving statins have more cardiovascular events than those who '
+              'do not, even after adjusting for age. What is the most likely explanation?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Confounding by indication: statins are prescribed to the patients at '
+                         'highest risk',
+               'correct': True,
+               'feedback': 'Correct: the treatment is a marker of baseline risk.'},
+              {'answer': 'Statins cause cardiovascular events',
+               'correct': False,
+               'feedback': 'Randomised trials show the opposite.'},
+              {'answer': 'The model has too few patients',
+               'correct': False,
+               'feedback': 'The problem is one of design, not size.'},
+              {'answer': 'The residuals are not normal',
+               'correct': False,
+               'feedback': 'That does not explain the direction of the effect.'}]},
+ {'question': 'Which interval do you use to say between what values the SBP of a particular patient '
+              'will lie, according to the model?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The prediction interval',
+               'correct': True,
+               'feedback': 'Correct: it includes individual variability as well as the '
+                           'uncertainty of the mean.'},
+              {'answer': 'The 95 % CI of the mean',
+               'correct': False,
+               'feedback': 'That interval is for the mean SBP of patients with those '
+                           'characteristics.'},
+              {'answer': 'The 95 % CI of the slope',
+               'correct': False,
+               'feedback': 'That interval is for the coefficient.'},
+              {'answer': 'The R²', 'correct': False, 'feedback': 'R² is not an interval.'}]}]
+display_quiz(preguntas)
+=== [60]
+- The slope is the mean change in *Y* per unit of *X*; R², the proportion of variability explained.
+- In multiple regression, each coefficient is adjusted for the other variables in the model.
+- Confounding is detected when the coefficient changes a lot on adjustment.
+- Adjustment does not remove residual confounding or confounding by indication.
+- Check the residuals and always report the *n* of the model.
+=== [62]
+| Term | Definition |
+| --- | --- |
+| Simple linear regression | Model that relates a quantitative variable to a predictor by means of a straight line |
+| Slope (β₁) | Mean change in the response per unit of the predictor |
+| Least squares | Method that estimates the coefficients by minimising the sum of squared residuals |
+| Residual | Difference between the observed value and the value fitted by the model |
+| R² | Proportion of the variability of the response explained by the model |
+| Multiple linear regression | Model with several predictors, whose coefficients are adjusted for each other |
+| Indicator variable | 0/1 variable that represents a category of a qualitative variable |
+| Confounding | Distortion of an association by a third variable associated with the exposure and the outcome |
+| Residual confounding | Confounding that persists after adjustment, due to unmeasured or poorly measured variables |
+| Confounding by indication | Confounding due to treatment being indicated according to the patient's prognosis |
+| Prediction interval | Interval for the value of a new individual |
+=== [64]
+- Schneider A, Hommel G, Blettner M. Linear regression analysis: part 14 of a series on evaluation of scientific publications. *Dtsch Arztebl Int*. 2010;107(44):776-782. doi:[10.3238/arztebl.2010.0776](https://doi.org/10.3238/arztebl.2010.0776)
+- Kyriacou DN, Lewis RJ. Confounding by indication in clinical research. *JAMA*. 2016;316(17):1818-1819. doi:[10.1001/jama.2016.16435](https://doi.org/10.1001/jama.2016.16435)
+- Hernán MA, Robins JM. *Causal Inference: What If*. Boca Raton: Chapman & Hall/CRC; 2020. Freely available at: [miguelhernan.org/whatifbook](https://miguelhernan.org/whatifbook).
+- SIMUSTAT Unidigital UMH. [Tema 440. Modelos de regresión lineal múltiple](https://colab.research.google.com/drive/1grLb-PnvbVToKJwhFBmElP4TwH4D4Na5). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
