@@ -1,0 +1,410 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 190. Monte Carlo simulation and sampling distributions</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 4. Probability**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 190](https://fborrasumh.github.io/bioestadistica/#tema-190)
+
+**Assessment:** the Module 4 exam is done **by hand**. Solve each exercise first with paper and calculator, and use the code only to check.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Explain what the Monte Carlo method is and what it is used for.
+2. Distinguish the distribution of a variable in the population from the **sampling distribution** of a statistic.
+3. Calculate and interpret the **standard error** of a mean and of a proportion.
+4. State the **central limit theorem** and check it by simulation with skewed data.
+5. Explain how sample size affects the precision of an estimate.
+6. Measure the variability of a language model's answers and recognise overdispersion.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: simulated samples | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Each resident gets a different mean</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The mean varies from one sample to another: this is the <b>sampling distribution</b>.</li><li>Its standard deviation is the <b>standard error</b>: it measures how far off a typical sample is.</li></ul></div>
+=== [10]
+#@title Figure: Each resident gets a different mean
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(190)
+poblacion = rng.lognormal(1.8, 0.5, 20000)        # hospital stays (skewed)
+medias = [rng.choice(poblacion, 30).mean() for _ in range(200)]
+fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
+ejes[0].hist(poblacion, bins=60, color="lightsteelblue", ec="steelblue")
+ejes[0].set_title("Population: stays of all patients", fontweight="bold")
+ejes[0].set_xlabel("Days")
+ejes[1].hist(medias, bins=25, color="darkorange", ec="white")
+ejes[1].set_title("Means of 200 residents (30 records each)", fontweight="bold")
+ejes[1].set_xlabel("Mean stay (days)")
+for e in ejes:
+    e.axvline(poblacion.mean(), color="firebrick", lw=2.5, ls="--")
+plt.tight_layout()
+plt.show()
+=== [12]
+Two residents study the **length of hospital stay** of patients with pneumonia in their hospital. Each reviews 30 records from the last year at random. The first obtains a mean stay of 6.2 days; the second, 7.9 days.
+
+Has either of them made a mistake? Not necessarily. **Each sample is different**, and so is its mean. If a third resident reviewed another 30 records, they would get a third value.
+
+This variability between samples is not a defect: it is inevitable, and it can be **quantified**. The confidence intervals and hypothesis tests of Module 5 rest on one idea: how much a mean varies from one sample to another. Today we will see it by simulating thousands of samples on the computer: the **Monte Carlo** method.
+=== [14]
+### <font color='steelblue'>2.1 The Monte Carlo method</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Monte Carlo: the Galton board simulated</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Simulating a random process many times lets us estimate probabilities without formulas.</li><li>The simulation agrees with theory: it is a way of checking a calculation.</li></ul></div>
+=== [16]
+#@title Figure: Monte Carlo: the Galton board simulated
+import numpy as np
+import matplotlib.pyplot as plt
+from math import comb
+
+rng = np.random.default_rng(1964)
+filas, bolas = 12, 3000
+casilla = rng.binomial(filas, 0.5, size=bolas)       # each peg: left or right with p = 0.5
+plt.figure(figsize=(10, 4.5))
+plt.hist(casilla, bins=np.arange(-0.5, filas + 1.5), color="steelblue", ec="white", label="Simulation")
+plt.plot(range(filas + 1), [bolas * comb(filas, k) / 2 ** filas for k in range(filas + 1)], "o-", color="firebrick", lw=2, label="Theory (binomial)")
+plt.xlabel("Final slot")
+plt.ylabel("Balls")
+plt.title("3,000 balls falling through 12 rows of pegs", fontweight="bold")
+plt.legend()
+plt.show()
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_e2_1.png" width="760" alt="Monte Carlo cycle: model, simulate a sample, calculate the statistic, store it and repeat thousands of times.">
+=== [19]
+It consists of estimating a quantity by **repeating a simulated random experiment many times** and summarising the results. We have already used it to check probability calculations (Topics 140 to 170). Today we will use it for something that would be impossible in reality: drawing thousands of samples from the same population.
+
+It is named after the Monte Carlo casino. It was developed in the 1940s by Stanislaw Ulam and John von Neumann.
+=== [20]
+### <font color='steelblue'>2.2 Population, sample and sampling distribution</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_e2_2.png" width="760" alt="Three histograms: the population, a sample of 30 and the sampling distribution of the mean, with its standard error.">
+=== [22]
+| Distribution | What it describes | Its spread |
+| --- | --- | --- |
+| Of the variable in the **population** | How **patients** vary | Standard deviation σ |
+| Of the variable in **one sample** | How the patients in that sample vary | Sample standard deviation *s* |
+| **Sampling** distribution of the mean | How the **mean** varies from one sample to another | **Standard error** |
+
+The **sampling distribution** of a statistic is the distribution of the values that statistic would take in all possible samples of the same size.
+=== [23]
+### <font color='steelblue'>2.3 The standard error</font>
+=== [24]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_esquema.png" width="760" alt="Two histograms: the SBP of patients (SD 15 mmHg) and the means of samples of 25 (SE 3 mmHg).">
+=== [25]
+| Statistic | Standard error |
+| --- | --- |
+| Mean | $SE(\bar{x}) = \dfrac{\sigma}{\sqrt{n}} \approx \dfrac{s}{\sqrt{n}}$ |
+| Proportion | $SE(\hat{p}) = \sqrt{\dfrac{p(1-p)}{n}}$ |
+
+The standard error decreases with the square root of *n*: to halve it you have to **quadruple** the sample.
+
+**Do not confuse** the standard deviation (spread of the patients) with the standard error (precision of the mean). As the sample grows, the standard deviation of the patients does not change; the standard error does.
+=== [26]
+### <font color='steelblue'>2.4 The central limit theorem</font>
+=== [27]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Central limit theorem</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_tcl.png" width="780" alt="Central limit theorem"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Even if the variable is skewed, the mean of large samples is distributed almost like a normal.</li><li>That is why the confidence intervals and tests of Module 5 work with many clinical variables.</li></ul></div>
+=== [29]
+Take samples of sufficiently large size *n* from **any** population with mean μ and standard deviation σ. The distribution of the sample mean approaches a normal distribution:
+
+$$\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$
+
+even if the original variable is **not** normal. With moderately skewed distributions *n* ≥ 30 is usually enough; with very skewed distributions more is needed. This theorem explains why the normal distribution appears in almost all statistical inference.
+=== [30]
+## <font color='steelblue'>3. Demonstration: simulated samples (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 A synthetic population of patients</font>
+=== [32]
+We create a population of 100,000 admissions for pneumonia with a **skewed** length of stay: most leave within a few days and a few stay a long time.
+=== [33]
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=190)
+poblacion = rng.lognormal(mean=np.log(5.5), sigma=0.55, size=100_000).round(1) + 1
+
+mu, sigma = poblacion.mean(), poblacion.std()
+print(f"Population mean μ = {mu:.2f} days · standard deviation σ = {sigma:.2f} days")
+
+plt.figure(figsize=(7, 4))
+plt.hist(poblacion, bins=80, color="lightsteelblue", edgecolor="white")
+plt.axvline(mu, color="firebrick", label=f"μ = {mu:.1f} days")
+plt.xlim(0, 30)
+plt.xlabel("Stay (days)")
+plt.ylabel("Number of patients")
+plt.title("Population: stay of 100,000 admissions for pneumonia")
+plt.legend()
+plt.show()
+=== [34]
+### <font color='steelblue'>3.2 One sample, two samples, ten samples</font>
+=== [35]
+for i in range(1, 11):
+    muestra = rng.choice(poblacion, size=30, replace=False)
+    print(f"Sample {i:>2}: mean {muestra.mean():.2f} days")
+=== [36]
+Each resident would get a different value, all around μ. How much do they vary? We see it with 10,000 samples.
+=== [37]
+### <font color='steelblue'>3.3 The sampling distribution of the mean</font>
+=== [38]
+def medias_muestrales(n, repeticiones=10_000):
+    """Means of many random samples of size n from the population."""
+    return np.array([rng.choice(poblacion, size=n).mean() for _ in range(repeticiones)])
+
+
+fig, ejes = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True)
+for eje, n in zip(ejes, [5, 30, 120]):
+    medias = medias_muestrales(n)
+    ee_teorico = sigma / np.sqrt(n)
+    eje.hist(medias, bins=60, density=True, color="lightsteelblue", edgecolor="white")
+    x = np.linspace(medias.min(), medias.max(), 200)
+    eje.plot(x, np.exp(-((x - mu) ** 2) / (2 * ee_teorico ** 2)) / (ee_teorico * np.sqrt(2 * np.pi)),
+             color="firebrick", label="CLT normal")
+    eje.set_title(f"n = {n}\nSimulated SE {medias.std():.2f} · theoretical {ee_teorico:.2f}")
+    eje.set_xlabel("Sample mean (days)")
+ejes[0].legend()
+plt.tight_layout()
+plt.show()
+=== [39]
+Three fundamental observations:
+
+1. The means cluster **around μ**: the sample mean is unbiased.
+2. As *n* increases, the distribution **narrows**: the simulated standard error matches σ/√*n*.
+3. The population is very skewed. Even so, with *n* = 30 or more, the distribution of the mean is already **almost normal**: this is the central limit theorem. With *n* = 5 the skewness is still visible.
+=== [40]
+### <font color='steelblue'>3.4 95 % of the means</font>
+=== [41]
+If the means approximately follow a normal distribution, 95 % of them will be within 1.96 standard errors of μ. We check it:
+=== [42]
+n = 30
+medias = medias_muestrales(n)
+ee = sigma / np.sqrt(n)
+dentro = np.abs(medias - mu) < 1.96 * ee
+print(f"Means within 1.96 SE of μ: {dentro.mean():.1%}")
+=== [43]
+This is the idea behind the **confidence interval** of Topic 200. If each resident builds the interval mean ± 1.96 SE with their sample, about 95 % of those intervals contain the true value μ.
+=== [44]
+### <font color='steelblue'>3.5 Sample size and precision</font>
+=== [45]
+tamanos = np.array([10, 20, 40, 80, 160, 320, 640])
+ee_simulado = [medias_muestrales(n, 3000).std() for n in tamanos]
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, ee_simulado, marker="o", label="Simulated")
+plt.plot(tamanos, sigma / np.sqrt(tamanos), linestyle="--", label="σ / √n")
+plt.xscale("log")
+plt.xticks(tamanos, tamanos)
+plt.xlabel("Sample size (log scale)")
+plt.ylabel("Standard error of the mean (days)")
+plt.title("Quadrupling the sample halves the standard error")
+plt.legend()
+plt.show()
+=== [46]
+### <font color='steelblue'>3.6 The sampling distribution of a proportion</font>
+=== [47]
+The same happens with proportions. If the true prevalence of diabetes in a population is 18 %, how much does the estimated prevalence vary in samples of 100 patients?
+
+**By hand:** $SE = \sqrt{0.18 \times 0.82 / 100} \approx 0.038$. 95 % of samples will give a prevalence between 0.18 ± 1.96 × 0.038. That is, between about 10.5 % and 25.5 %.
+=== [48]
+p = 0.18
+prevalencias = rng.binomial(n=100, p=p, size=10_000) / 100
+print(f"Simulated SE: {prevalencias.std():.3f} · theoretical: {np.sqrt(p * (1 - p) / 100):.3f}")
+print(f"2.5th and 97.5th percentiles of the estimated prevalence: {np.percentile(prevalencias, [2.5, 97.5])}")
+=== [49]
+### <font color='steelblue'>3.7 The variability of a language model</font>
+=== [50]
+In Topic 170 we modelled the number of correct answers of an AI model with a binomial. That model assumes that **all questions have the same probability of a correct answer**. In practice, some questions are easy for the model and others very hard. We simulate 50 questions of varying difficulty and repeat the «exam» many times.
+=== [51]
+n_preguntas, repeticiones = 50, 5000
+
+# Probability of a correct answer for each question: mean 0.8, but very uneven
+p_pregunta = rng.beta(a=2, b=0.5, size=n_preguntas)
+print(f"Mean probability of a correct answer: {p_pregunta.mean():.2f}")
+
+# Each repetition of the exam answers the same 50 questions
+aciertos_reales = (rng.random((repeticiones, n_preguntas)) < p_pregunta).sum(axis=1)
+# What a binomial with the same mean would predict
+aciertos_binomial = rng.binomial(n_preguntas, p_pregunta.mean(), size=repeticiones)
+
+print(f"Variance with uneven difficulty: {aciertos_reales.var():.2f}")
+print(f"Variance of the binomial:        {aciertos_binomial.var():.2f}")
+=== [52]
+Something counter-intuitive happens here: **repeating the same exam**, the variability is *smaller* than the binomial's. Easy questions are almost always answered correctly and hard ones almost never. Now suppose instead that each repetition is an exam on a **different area**: some areas are easy for the model and others hard. Then the mean probability of a correct answer changes from one exam to another. The variability is *larger* than the binomial's: this is **overdispersion**.
+=== [53]
+p_area = rng.beta(a=8, b=2, size=repeticiones)          # mean success rate of each area: 0.8 on average
+examenes_por_area = rng.binomial(n_preguntas, p_area)
+p_media = p_area.mean()
+print(f"Variance with exams on different areas: {examenes_por_area.var():.2f}")
+print(f"Variance of the binomial with p = {p_media:.2f}:  {n_preguntas * p_media * (1 - p_media):.2f}")
+=== [54]
+**Practical conclusion:** before applying a probability model to the results of an AI model, answer two questions. **What** is being repeated: the same question, the same exam or different exams? Is the probability of a correct answer really constant?
+=== [55]
+### <font color='steelblue'>Going further: the same question, many times, to the real model</font>
+=== [56]
+With a key configured, this cell repeats the same question 10 times at high temperature and counts the different answers. Without a key, it does nothing.
+=== [59]
+from collections import Counter
+
+pregunta = ("A patient with fever, productive cough and crackles at the right base. "
+            "What is the most likely diagnosis? Answer in two words at most.")
+
+if cliente is not None:
+    respuestas = [preguntar(pregunta, temperatura=1.5).strip().lower().rstrip(".") for _ in range(10)]
+    print(Counter(respuestas))
+else:
+    print("Set up your key to run the experiment with the real model.")
+=== [61]
+**Confusing standard deviation and standard error** when reading a paper. A mean «± 0.4» may be a very small standard deviation or a standard error with a large spread.
+
+**Thinking that the sample must be a large fraction of the population.** Precision depends mainly on the absolute size of the sample, not on the percentage of the population.
+
+**Applying the central limit theorem to very small samples** of very skewed variables.
+
+**Believing that the CLT makes the data normal.** What approaches the normal distribution is the **mean** of many samples, not the distribution of the patients.
+
+**Forgetting that simulation has its own error:** with few repetitions, the result of a Monte Carlo also varies.
+=== [62]
+### <font color='steelblue'>Going further: Monte Carlo simulation and the inverse transform method</font>
+=== [63]
+A **Monte Carlo simulation** estimates a probability by repeating a random experiment many times on the computer. It is the technique this topic uses to study the sample mean.
+
+To simulate any distribution, a uniform generator between 0 and 1 is enough. The **inverse transform method** applies the inverse of the distribution function to each uniform number *u*. For an exponential with mean μ: $t = -\mu \ln(1-u)$.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 320. Monte Carlo simulation and sampling distributions](https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd), sections 1 and 2.
+=== [64]
+import math
+
+rng = np.random.default_rng(320)
+u = rng.uniform(size=100_000)
+t = -6 * np.log(1 - u)                  # exponential with mean 6 min (Topic 180)
+
+print(f"Simulated mean: {t.mean():.2f} min (theoretical: 6)")
+print(f"Simulated P(T > 15): {(t > 15).mean():.4f} | exact: {math.exp(-15 / 6):.4f}")
+
+plt.hist(t, bins=80, density=True, color="steelblue", alpha=0.7, label="Simulation")
+x = np.linspace(0, 40, 200)
+plt.plot(x, np.exp(-x / 6) / 6, color="orange", lw=2, label="Theoretical density")
+plt.xlim(0, 40)
+plt.xlabel("Minutes")
+plt.legend()
+plt.show()
+=== [65]
+With 100,000 repetitions, the simulation differs from the exact calculation by less than one thousandth. When there is no formula, simulation gives the answer; with more repetitions, the estimate is more precise.
+=== [67]
+Open **[unit 190 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** calculate by hand the standard error of means and proportions with different sample sizes.
+2. **Clinical mission (with hints):** simulate the sampling distribution of the prevalence of hypertension with samples of 50, 200 and 800 patients.
+3. **Challenge mission (with assistant):** repeat a clinical question 20 times to an AI model and record the answers. Discuss whether a binomial model describes their variability.
+
+When you finish, export the **unit report**.
+=== [70]
+#@title Interactive question
+preguntas = [{'question': 'The SBP of a population has σ = 16 mmHg. What is the standard error of the mean '
+              'in samples of 64 patients?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '2 mmHg', 'correct': True, 'feedback': 'Correct: 16 / √64 = 16 / 8.'},
+              {'answer': '16 mmHg',
+               'correct': False,
+               'feedback': 'That is the standard deviation of the patients.'},
+              {'answer': '0.25 mmHg',
+               'correct': False,
+               'feedback': 'That is 16 / 64: you have to divide by the square root of n.'},
+              {'answer': '4 mmHg',
+               'correct': False,
+               'feedback': 'Check the square root of 64.'}]},
+ {'question': 'To halve the standard error of a mean, by how much must the sample be '
+              'increased?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Multiply it by 4',
+               'correct': True,
+               'feedback': 'Correct: the SE depends on 1/√n, and √4 = 2.'},
+              {'answer': 'Multiply it by 2',
+               'correct': False,
+               'feedback': 'With twice the sample, the SE is only divided by √2 ≈ 1.41.'},
+              {'answer': 'Add 30 patients',
+               'correct': False,
+               'feedback': 'The effect depends on the proportion, not on a fixed amount.'},
+              {'answer': 'It cannot be reduced',
+               'correct': False,
+               'feedback': 'Increasing the sample always reduces it.'}]},
+ {'question': 'What does the central limit theorem state?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That the sample mean approaches a normal distribution with sufficiently '
+                         'large samples, whatever the distribution of the variable',
+               'correct': True,
+               'feedback': 'Correct.'},
+              {'answer': 'That every biological variable follows a normal distribution',
+               'correct': False,
+               'feedback': 'Many variables are not normal.'},
+              {'answer': 'That with large samples the patients\' data become normal',
+               'correct': False,
+               'feedback': 'The data do not change; it is the mean that approaches the normal.'},
+              {'answer': 'That the sample mean always equals the population mean',
+               'correct': False,
+               'feedback': 'The sample mean varies around the population mean.'}]},
+ {'question': 'A true prevalence of 50 % is estimated with samples of 100 people. What is the '
+              'standard error of the proportion?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0.05',
+               'correct': True,
+               'feedback': 'Correct: √(0.5 × 0.5 / 100) = √0.0025.'},
+              {'answer': '0.5',
+               'correct': False,
+               'feedback': 'That is the prevalence, not its standard error.'},
+              {'answer': '0.25',
+               'correct': False,
+               'feedback': 'That is p(1 − p); you still need to divide by n and take the root.'},
+              {'answer': '0.0025',
+               'correct': False,
+               'feedback': 'That is the variance; the square root is missing.'}]},
+ {'question': 'Going from 50 to 500 patients in a study, what happens to the standard deviation '
+              'of the patients\' age?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It stays approximately the same',
+               'correct': True,
+               'feedback': 'Correct: the spread of the patients does not depend on the size of the '
+                           'sample.'},
+              {'answer': 'It falls to a third',
+               'correct': False,
+               'feedback': 'That is roughly what happens to the standard error (√10 ≈ 3.2).'},
+              {'answer': 'It increases',
+               'correct': False,
+               'feedback': 'There is no reason for it to increase.'},
+              {'answer': 'It becomes zero',
+               'correct': False,
+               'feedback': 'The patients still have different ages.'}]}]
+display_quiz(preguntas)
+=== [72]
+- The Monte Carlo method estimates quantities by repeating a simulated experiment many times.
+- The mean of a sample varies from one sample to another; its spread is the standard error, σ/√*n*.
+- The central limit theorem makes the sample mean approximately normal with large samples.
+- About 95 % of sample means lie within 1.96 SE of the population mean: this is the basis of the confidence interval.
+- Before modelling the correct answers of an AI model, check whether the probability of a correct answer is constant.
+=== [74]
+| Term | Definition |
+| --- | --- |
+| Monte Carlo method | Estimation of a quantity by repeating simulated random experiments |
+| Statistic | Value calculated from a sample |
+| Sampling distribution | Distribution of a statistic over all possible samples of the same size |
+| Standard error | Standard deviation of the sampling distribution of a statistic |
+| Central limit theorem | Result by which the sample mean approaches a normal distribution as *n* increases |
+| Unbiased estimator | Estimator whose sampling distribution is centred on the parameter |
+| Overdispersion | Variability greater than that predicted by the assumed probability model |
+=== [76]
+- Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331(7521):903. doi:[10.1136/bmj.331.7521.903](https://doi.org/10.1136/bmj.331.7521.903)
+- Metropolis N, Ulam S. The Monte Carlo method. *J Am Stat Assoc*. 1949;44(247):335-341. doi:[10.1080/01621459.1949.10483310](https://doi.org/10.1080/01621459.1949.10483310)
+- SIMUSTAT Unidigital UMH. [Tema 320. Simulación de Monte Carlo y las distribuciones muestrales](https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

@@ -1,0 +1,376 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_180_Variables_continuas_distribucion_normal_e_intervalos_de_referencia.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 180. Variáveis aleatórias contínuas e distribuição normal: intervalos de referência clínicos</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 4. Probabilidade**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 180](https://fborrasumh.github.io/bioestadistica/#tema-180)
+
+**Avaliação:** o exame do Módulo 4 faz-se **à mão**, com a tabela da normal padrão. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Explicar o que é uma variável aleatória contínua e porque é que a sua probabilidade se calcula como uma área.
+2. Descrever as propriedades da distribuição normal e a regra 68-95-99,7.
+3. **Padronizar** um valor clínico e calcular probabilidades com a tabela da normal.
+4. Calcular percentis de uma distribuição normal.
+5. Construir um **intervalo de referência** de 95 %, com o método paramétrico ou com percentis, consoante a forma dos dados.
+6. Verificar se uns dados se aproximam da normal com um gráfico quantil-quantil.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: a normal na clínica | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Javier, saudável, com dois valores «fora do intervalo»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_intervalo.png" width="780" alt="Javier, saudável, com dois valores «fora do intervalo»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O intervalo de referência contém os 95 % centrais dos <b>saudáveis</b>: 5 % dos saudáveis ficam de fora.</li><li>Fora do intervalo significa «pouco frequente em saudáveis», não «doente».</li></ul></div>
+=== [11]
+O **Javier**, de 35 anos, faz umas análises de medicina do trabalho. Está assintomático e sente-se bem. O relatório do laboratório marca a negrito dois dos 20 parâmetros: a bilirrubina total e o volume corpuscular médio. Ambos estão ligeiramente acima do **intervalo de referência**.
+
+O Javier está preocupado. Está doente?
+
+O primeiro passo é perceber o que é um intervalo de referência. Por convenção, o laboratório define-o como o intervalo onde se encontram os **95 % centrais das pessoas saudáveis**. Ou seja, **uma em cada 20 pessoas saudáveis** terá cada parâmetro fora do intervalo. Com 20 parâmetros independentes, o raro seria o Javier tê-los **todos** dentro.
+
+A distribuição normal explica como se constroem os intervalos de referência. Também explica porque é que um valor «fora do intervalo» não equivale a doença.
+=== [13]
+### <font color='steelblue'>2.1 Variáveis contínuas e função densidade</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_e2_1.png" width="760" alt="Curva de densidade da PAS com a área entre 120 e 140 mmHg sombreada; a probabilidade de um valor exato é 0.">
+=== [15]
+Uma variável contínua (peso, glicemia, tensão arterial) pode tomar qualquer valor num intervalo. O seu comportamento descreve-se com uma **função densidade** *f*(*x*):
+
+- A probabilidade de a variável estar entre *a* e *b* é a **área sob a curva** entre esses valores.
+- A área total sob a curva é 1.
+- A probabilidade de um valor **exato** é 0: P(peso = 70,000… kg) = 0. Só fazem sentido as probabilidades de intervalos.
+=== [16]
+### <font color='steelblue'>2.2 A distribuição normal</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A regra 68 – 95 – 99,7</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_regla.png" width="780" alt="A regra 68 – 95 – 99,7"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A normal fica definida pela sua média μ e pelo seu desvio padrão σ.</li><li>μ ± 1,96 σ contém 95 % dos valores.</li></ul></div>
+=== [19]
+A distribuição **normal** ou de Gauss, $N(\mu, \sigma)$, tem forma de sino:
+
+- É simétrica em relação à média μ; média, mediana e moda coincidem.
+- A sua largura depende do desvio padrão σ.
+- **Regra 68-95-99,7:** entre μ ± σ ficam 68 % dos valores. Entre μ ± 2σ ficam 95 % (exatamente, μ ± 1,96σ). Entre μ ± 3σ ficam 99,7 %.
+
+Muitas variáveis biológicas aproximam-se da normal: estatura, tensão arterial, hemoglobina numa população saudável. Mas muitas outras **não**: creatinina, triglicerídeos, duração do internamento. A normal é, além disso, central na inferência, como veremos no Tema 190.
+=== [20]
+### <font color='steelblue'>2.3 Padronização</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Padronizar: a quantos desvios da média está?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_z.png" width="780" alt="Padronizar: a quantos desvios da média está?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>z = (x − μ) / σ coloca na mesma escala variáveis com unidades diferentes.</li><li>|z| > 1,96 → fora dos 95 % centrais.</li></ul></div>
+=== [23]
+Qualquer normal se converte na **normal padrão** $Z \sim N(0, 1)$ subtraindo a média e dividindo pelo desvio padrão:
+
+$$z = \frac{x - \mu}{\sigma}$$
+
+O valor *z* indica a quantos desvios padrão está *x* da média. As probabilidades de *Z* estão na **tabela da normal padrão**, que se usa no exame.
+
+| *z* | P(Z ≤ *z*) |
+| --- | --- |
+| 0 | 0,500 |
+| 1 | 0,841 |
+| 1,645 | 0,950 |
+| 1,96 | 0,975 |
+| 2 | 0,977 |
+| 2,576 | 0,995 |
+| 3 | 0,999 |
+
+Por simetria, P(Z ≤ −*z*) = 1 − P(Z ≤ *z*).
+=== [24]
+### <font color='steelblue'>2.4 Intervalos de referência</font>
+=== [25]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">20 parâmetros: o raro é tudo sair normal</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_veinte.png" width="780" alt="20 parâmetros: o raro é tudo sair normal"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Com 20 parâmetros independentes, P(pelo menos um fora) = 1 − 0,95²⁰ ≈ 64 %.</li><li>Por isso um valor isolado e ligeiramente alterado num saudável costuma não ter importância.</li></ul></div>
+=== [27]
+| Método | Quando | Cálculo do intervalo de 95 % |
+| --- | --- | --- |
+| Paramétrico | A variável é aproximadamente normal em saudáveis | $\bar{x} \pm 1{,}96\, s$ |
+| Não paramétrico | A variável é assimétrica, ou não há certeza sobre a sua forma | Percentis 2,5 e 97,5 dos saudáveis |
+| Transformado | A variável é normal depois de aplicar o logaritmo | Calcula-se na escala logarítmica e desfaz-se com a exponencial |
+
+As normas internacionais recomendam pelo menos 120 pessoas saudáveis por grupo para estimar os percentis 2,5 e 97,5 com um método não paramétrico.
+=== [28]
+## <font color='steelblue'>3. Demonstração: a normal na clínica (20 min)</font>
+=== [29]
+### <font color='steelblue'>3.1 Probabilidades da normal à mão</font>
+=== [30]
+A estatura dos homens adultos de uma população segue aproximadamente uma normal com μ = 175 cm e σ = 7 cm.
+
+**Que proporção mede mais de 190 cm?** À mão:
+
+$$z = \frac{190 - 175}{7} = 2{,}14 \qquad P(X > 190) = P(Z > 2{,}14) = 1 - 0{,}984 = 0{,}016$$
+
+**E entre 168 e 182 cm?** É μ ± σ: aproximadamente 68 %.
+=== [31]
+from scipy import stats
+import numpy as np
+
+talla = stats.norm(loc=175, scale=7)
+print(f"P(estatura > 190) = {talla.sf(190):.3f}")
+print(f"P(168 < estatura < 182) = {talla.cdf(182) - talla.cdf(168):.3f}")
+print(f"z de 190 cm: {(190 - 175) / 7:.2f}")
+=== [32]
+| Método de `scipy.stats.norm` | Calcula |
+| --- | --- |
+| `.cdf(x)` | P(X ≤ *x*) |
+| `.sf(x)` | P(X > *x*) |
+| `.ppf(q)` | O valor que deixa abaixo a proporção *q* (percentil) |
+| `.pdf(x)` | A altura da curva de densidade em *x* |
+=== [33]
+### <font color='steelblue'>3.2 A área sob a curva</font>
+=== [34]
+import matplotlib.pyplot as plt
+
+x = np.linspace(145, 205, 400)
+plt.figure(figsize=(8, 4))
+plt.plot(x, talla.pdf(x), color="black")
+for k, alfa in [(3, 0.15), (2, 0.25), (1, 0.4)]:
+    zona = (x >= 175 - k * 7) & (x <= 175 + k * 7)
+    plt.fill_between(x[zona], talla.pdf(x[zona]), alpha=alfa, color="steelblue",
+                     label=f"μ ± {k}σ: {talla.cdf(175 + k*7) - talla.cdf(175 - k*7):.1%}")
+plt.xlabel("Estatura (cm)")
+plt.ylabel("Densidade")
+plt.title("Estatura de homens adultos: N(175, 7)")
+plt.legend()
+plt.show()
+=== [35]
+### <font color='steelblue'>3.3 Percentis: da probabilidade ao valor</font>
+=== [36]
+**A partir de que estatura estão os 5 % mais altos?** À mão: o percentil 95 de *Z* é 1,645, portanto *x* = 175 + 1,645 × 7 ≈ 186,5 cm.
+=== [37]
+print(f"Percentil 95: {talla.ppf(0.95):.1f} cm")
+print(f"Percentis 2,5 e 97,5: {talla.ppf(0.025):.1f} e {talla.ppf(0.975):.1f} cm")
+=== [38]
+As **curvas de crescimento** de Pediatria usam esta ideia. Uma criança no percentil 3 de estatura está cerca de 1,88 desvios padrão abaixo da média para a sua idade e sexo.
+=== [39]
+### <font color='steelblue'>3.4 Os dados são normais? O gráfico quantil-quantil</font>
+=== [40]
+O **gráfico quantil-quantil** (Q-Q) compara os quantis dos dados com os de uma normal. Se os pontos seguirem a reta, os dados aproximam-se da normal. Comparamos a estatura dos homens da coorte com a creatinina.
+=== [41]
+import pandas as pd
+
+DATOS = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/"
+datos = pd.read_csv(DATOS + "cohorte_limpia.csv").merge(pd.read_csv(DATOS + "analiticas.csv"), on="id", how="left")
+talla_hombres = datos.loc[datos["sexo"] == "Hombre", "talla_cm"].dropna()
+creatinina = datos["creatinina_mg_dl"].dropna()
+
+fig, ejes = plt.subplots(1, 2, figsize=(11, 4))
+stats.probplot(talla_hombres, dist="norm", plot=ejes[0])
+ejes[0].set_title("Estatura dos homens: ajusta-se à reta")
+stats.probplot(creatinina, dist="norm", plot=ejes[1])
+ejes[1].set_title("Creatinina: curva-se (assimetria à direita)")
+plt.tight_layout()
+plt.show()
+=== [42]
+### <font color='steelblue'>3.5 Intervalo de referência de uma variável normal</font>
+=== [43]
+media, de = talla_hombres.mean(), talla_hombres.std()
+print(f"Estatura dos homens: média {media:.1f} cm, DP {de:.1f} cm (n = {len(talla_hombres)})")
+print(f"Intervalo de referência paramétrico:    {media - 1.96 * de:.1f} a {media + 1.96 * de:.1f} cm")
+print(f"Intervalo pelos percentis 2,5 e 97,5:   {talla_hombres.quantile(0.025):.1f} a {talla_hombres.quantile(0.975):.1f} cm")
+=== [44]
+Numa variável normal, os dois métodos dão resultados muito parecidos.
+=== [45]
+### <font color='steelblue'>3.6 Intervalo de referência de uma variável assimétrica</font>
+=== [46]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_esquema.png" width="760" alt="Fluxo: amostra de saudáveis; se a variável for normal, média ± 1,96 DP; se não, percentis 2,5 e 97,5.">
+=== [47]
+media, de = creatinina.mean(), creatinina.std()
+p025, p975 = creatinina.quantile([0.025, 0.975])
+log_c = np.log(creatinina)
+li_log, ls_log = np.exp(log_c.mean() - 1.96 * log_c.std()), np.exp(log_c.mean() + 1.96 * log_c.std())
+
+print(f"Paramétrico (incorreto aqui):  {media - 1.96 * de:.2f} a {media + 1.96 * de:.2f} mg/dL")
+print(f"Percentis 2,5 e 97,5:          {p025:.2f} a {p975:.2f} mg/dL")
+print(f"Transformação logarítmica:     {li_log:.2f} a {ls_log:.2f} mg/dL")
+=== [48]
+Se se aplicar o método paramétrico a uma variável assimétrica, o limite inferior sai demasiado baixo, até impossível. Além disso, deixa fora do «normal» uma proporção diferente de 5 %. Verificamos que percentagem da coorte fica fora de cada intervalo:
+=== [49]
+for nombre, (li, ls) in {"Paramétrico": (media - 1.96 * de, media + 1.96 * de),
+                         "Percentis": (p025, p975),
+                         "Logarítmico": (li_log, ls_log)}.items():
+    fuera = ((creatinina < li) | (creatinina > ls)).mean()
+    print(f"{nombre:>12}: {fuera:.1%} fora · abaixo {(creatinina < li).mean():.1%} · acima {(creatinina > ls).mean():.1%}")
+=== [50]
+**Atenção:** a coorte não é formada só por pessoas saudáveis; inclui doentes com doença renal. Por isso, nenhum destes intervalos serve como intervalo de referência de um laboratório. Para o construir é preciso selecionar uma amostra de **indivíduos de referência saudáveis**.
+=== [51]
+### <font color='steelblue'>3.7 O caso do Javier: muitos testes, algum resultado fora do intervalo</font>
+=== [52]
+Supõe 20 parâmetros independentes; cada um deixa de fora 5 % dos saudáveis. Pelo complementar (Tema 140), a probabilidade de uma pessoa saudável ter **pelo menos um** fora do intervalo é:
+
+$$1 - 0{,}95^{20} \approx 0{,}64$$
+=== [53]
+for n_pruebas in [1, 5, 10, 20, 40]:
+    print(f"{n_pruebas:>2} testes: P(pelo menos um fora do intervalo num saudável) = {1 - 0.95 ** n_pruebas:.2f}")
+=== [54]
+**Quase duas em cada três pessoas saudáveis** com umas análises de 20 parâmetros terão algum resultado «anormal». Interpreta um valor ligeiramente fora do intervalo num doente assintomático segundo o seu contexto clínico. Muitas vezes convém repeti-lo antes de pedir mais exames. É o mesmo problema das **comparações múltiplas** que veremos no Tema 260.
+=== [55]
+### <font color='steelblue'>Aprofundamento: outras distribuições contínuas</font>
+=== [56]
+| Distribuição | Uso clínico |
+| --- | --- |
+| Log-normal | Variáveis positivas e assimétricas: creatinina, triglicerídeos, concentrações de fármacos |
+| Exponencial | Tempo até um acontecimento quando a taxa é constante, como o tempo entre chegadas à Urgência |
+| *t* de Student | Inferência sobre médias com amostras pequenas (Tema 250) |
+| Qui-quadrado | Análise de tabelas de contingência (Tema 230) |
+=== [57]
+espera = stats.expon(scale=12)       # tempo médio entre chegadas: 12 minutos
+print(f"P(mais de 30 min sem nenhuma chegada) = {espera.sf(30):.3f}")
+=== [59]
+**Assumir que toda a variável clínica é normal.** Olha sempre para o histograma e para o gráfico Q-Q.
+
+**Calcular um intervalo de referência com média ± 1,96 DP** numa variável assimétrica.
+
+**Interpretar um valor fora do intervalo de referência como doença.** 5 % dos saudáveis estão fora, por definição.
+
+**Confundir o intervalo de referência com o intervalo de confiança** (Tema 200). O de referência diz onde estão 95 % dos indivíduos saudáveis. O de confiança exprime a precisão de uma estimativa.
+
+**Ler a tabela no sentido errado:** P(Z > *z*) = 1 − P(Z ≤ *z*).
+=== [60]
+### <font color='steelblue'>Aprofundamento: a distribuição exponencial</font>
+=== [61]
+A **distribuição exponencial** descreve o tempo até um acontecimento quando a taxa é constante. É o par contínuo da Poisson (Tema 170). Se chegarem λ doentes por unidade de tempo, o tempo entre chegadas é exponencial com média 1/λ.
+
+- Probabilidade de esperar mais de *t*: $P(T > t) = e^{-t/\mu}$, com μ = tempo médio.
+- **Falta de memória:** ter já esperado 10 minutos não altera a probabilidade de esperar mais 5.
+
+**Exemplo:** à Urgência chega em média um doente a cada 6 minutos (10 por hora).
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 300. Variables aleatorias continuas](https://colab.research.google.com/drive/1ZEHacTllQDLH3cAQhLf7x6l0WIk98clg), secção 3.
+=== [62]
+T = stats.expon(scale=6)                # tempo médio = 6 minutos
+print(f"P(T > 15 min) = {T.sf(15):.3f}")
+print(f"P(T ≤ 2 min)  = {T.cdf(2):.3f}")
+print(f"Mediana = {T.median():.1f} min (menor do que a média: a distribuição é assimétrica)")
+print(f"Falta de memória: P(T > 15 | T > 10) = {T.sf(15) / T.sf(10):.3f} = P(T > 5) = {T.sf(5):.3f}")
+
+t = np.linspace(0, 30, 300)
+plt.plot(t, T.pdf(t), color="steelblue")
+plt.fill_between(t[t > 15], T.pdf(t[t > 15]), color="orange", alpha=0.6, label="P(T > 15)")
+plt.xlabel("Minutos até ao doente seguinte")
+plt.ylabel("Densidade")
+plt.legend()
+plt.show()
+=== [63]
+A taxa de chegadas à Urgência não é constante ao longo do dia. Por isso o modelo exponencial vale para períodos curtos com um fluxo estável, não para as 24 horas.
+=== [65]
+Abre a **[unidade 180 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** calcular à mão, com a tabela da normal, probabilidades e percentis da hemoglobina em mulheres saudáveis.
+2. **Missão clínica (com pistas):** construir o intervalo de referência da TSH numa amostra sintética de saudáveis. Decidir que método é o adequado.
+3. **Missão desafio (com assistente):** pedir ao assistente o intervalo de referência dos triglicerídeos. Verificar se teve em conta a assimetria e corrigi-lo se não.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [67]
+Responde à mão, com a tabela da normal, sem assistente e sem executar código.
+=== [68]
+#@title Pergunta interativa
+preguntas = [{'question': 'A PAS de uma população segue uma N(125, 15). Que proporção tem uma PAS superior '
+              'a 155 mmHg?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Cerca de 2,3 %',
+               'correct': True,
+               'feedback': 'Correto: z = (155 − 125) / 15 = 2, e P(Z > 2) ≈ 0,023.'},
+              {'answer': 'Cerca de 5 %',
+               'correct': False,
+               'feedback': 'Isso corresponderia a z = 1,645.'},
+              {'answer': 'Cerca de 16 %',
+               'correct': False,
+               'feedback': 'Isso corresponderia a z = 1.'},
+              {'answer': 'Cerca de 0,1 %',
+               'correct': False,
+               'feedback': 'Isso corresponderia a z ≈ 3.'}]},
+ {'question': 'Numa variável contínua, quanto vale P(glicemia = 100,000… mg/dL exatamente)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0',
+               'correct': True,
+               'feedback': 'Correto: numa variável contínua só os intervalos têm '
+                           'probabilidade.'},
+              {'answer': 'A altura da curva em 100',
+               'correct': False,
+               'feedback': 'A altura da densidade não é uma probabilidade.'},
+              {'answer': '1/100', 'correct': False, 'feedback': 'Não se calcula assim.'},
+              {'answer': 'Depende do desvio padrão',
+               'correct': False,
+               'feedback': 'Em qualquer variável contínua a probabilidade de um valor exato é '
+                           '0.'}]},
+ {'question': 'Que intervalo de referência é adequado para uma variável claramente assimétrica?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Os percentis 2,5 e 97,5 de uma amostra de saudáveis',
+               'correct': True,
+               'feedback': 'Correto: não depende da forma da distribuição.'},
+              {'answer': 'Média ± 1,96 desvios padrão',
+               'correct': False,
+               'feedback': 'Só é adequado se a variável for aproximadamente normal.'},
+              {'answer': 'Média ± 1 desvio padrão',
+               'correct': False,
+               'feedback': 'Incluiria só os 68 % centrais, mesmo numa normal.'},
+              {'answer': 'Mínimo e máximo dos saudáveis',
+               'correct': False,
+               'feedback': 'Dependeria dos dois valores extremos da amostra.'}]},
+ {'question': 'Uma pessoa saudável faz 10 testes independentes, cada um com um intervalo de '
+              'referência de 95 %. Que probabilidade tem de todos saírem dentro do '
+              'intervalo?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0,95¹⁰ ≈ 0,60',
+               'correct': True,
+               'feedback': 'Correto: todos dentro é a interseção de 10 acontecimentos '
+                           'independentes.'},
+              {'answer': '0,95',
+               'correct': False,
+               'feedback': 'Essa é a probabilidade para um só teste.'},
+              {'answer': '0,50', 'correct': False, 'feedback': 'Revê o cálculo: 0,95¹⁰ ≈ 0,60.'},
+              {'answer': '1 − 10 × 0,05 = 0,50',
+               'correct': False,
+               'feedback': 'Não se podem subtrair assim probabilidades de acontecimentos compatíveis.'}]},
+ {'question': 'Uma criança tem uma estatura com z = −2 para a sua idade e sexo. Em que percentil '
+              'aproximado está?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'No percentil 2',
+               'correct': True,
+               'feedback': 'Correto: P(Z ≤ −2) ≈ 0,023.'},
+              {'answer': 'No percentil 20',
+               'correct': False,
+               'feedback': 'z = −2 está muito mais abaixo.'},
+              {'answer': 'No percentil −2',
+               'correct': False,
+               'feedback': 'Os percentis vão de 0 a 100.'},
+              {'answer': 'No percentil 98',
+               'correct': False,
+               'feedback': 'Esse corresponderia a z = +2.'}]}]
+display_quiz(preguntas)
+=== [70]
+- Numa variável contínua, a probabilidade é a área sob a curva de densidade.
+- A normal é simétrica; 95 % dos valores estão entre μ ± 1,96σ.
+- Padronizar ($z = (x - μ) / σ$) permite usar uma única tabela para qualquer normal.
+- Por definição, o intervalo de referência deixa de fora 5 % dos saudáveis. Calcula-se com média ± 1,96 DP só se a variável for normal.
+- Com muitos testes, quase toda a gente tem algum resultado «fora do intervalo».
+=== [72]
+| Termo | Definição |
+| --- | --- |
+| Variável contínua | Variável que pode tomar qualquer valor num intervalo |
+| Função densidade | Curva cuja área entre dois valores é a probabilidade desse intervalo |
+| Distribuição normal | Distribuição contínua e simétrica com forma de sino |
+| Normal padrão | Normal com média 0 e desvio padrão 1 |
+| Padronizar | Transformar um valor em *z*: número de desvios padrão em relação à média |
+| Percentil | Valor que deixa abaixo uma dada percentagem da distribuição |
+| Intervalo de referência | Intervalo que contém os 95 % centrais dos valores de indivíduos saudáveis |
+| Gráfico quantil-quantil | Gráfico que compara os quantis de uns dados com os de uma distribuição teórica |
+| Distribuição log-normal | Distribuição de uma variável cujo logaritmo segue uma normal |
+=== [74]
+- Altman DG, Bland JM. The normal distribution. *BMJ*. 1995;310(6975):298. doi:[10.1136/bmj.310.6975.298](https://doi.org/10.1136/bmj.310.6975.298)
+- Clinical and Laboratory Standards Institute. *Defining, establishing, and verifying reference intervals in the clinical laboratory*. Norma EP28-A3c. CLSI; 2010. Disponível em: [clsi.org](https://clsi.org/shop/standards/ep28/).
+- [Documentação de scipy.stats.norm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+- SIMUSTAT Unidigital UMH. [Tema 300. Variables aleatorias continuas](https://colab.research.google.com/drive/1ZEHacTllQDLH3cAQhLf7x6l0WIk98clg). Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

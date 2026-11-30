@@ -1,0 +1,350 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_150_Probabilidad_condicionada_y_teorema_de_Bayes.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 150. Probabilidade condicionada, independência e teorema de Bayes no raciocínio clínico</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 4. Probabilidade**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 150](https://fborrasumh.github.io/bioestadistica/#tema-150)
+
+**Avaliação:** o exame do Módulo 4 faz-se **à mão**. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Calcular e interpretar uma probabilidade condicionada a partir de uma tabela de contingência.
+2. Verificar se dois acontecimentos são independentes.
+3. Aplicar a regra da multiplicação e o teorema da probabilidade total.
+4. Aplicar o teorema de Bayes para passar da probabilidade **pré-teste** à **pós-teste**.
+5. Resolver problemas de Bayes com **frequências naturais** e diagramas de árvore.
+6. Usar as *odds* e as razões de verosimilhança para atualizar um diagnóstico.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: Bayes na consulta | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A Lucía tem uma mamografia positiva: que probabilidade há de cancro?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_arbol.png" width="780" alt="A Lucía tem uma mamografia positiva: que probabilidade há de cancro?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>De 1000 mulheres, 10 têm cancro e 9 dão positivo; das 990 saudáveis, 89 dão positivo.</li><li>Entre as 98 com mamografia positiva, só 9 têm cancro: <b>cerca de 9 %</b>, não 90 %.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Antes de calcular: o que responderia a maioria das pessoas?</p></div>
+=== [11]
+A **Lucía**, de 50 anos e sem sintomas, faz uma mamografia de rastreio. O resultado é **positivo**. Pergunta: «Que probabilidade há de ter cancro da mama?».
+
+Dados do programa de rastreio (números arredondados, para uso didático):
+
+- A prevalência de cancro da mama em mulheres da sua idade que fazem rastreio é de **1 %**.
+- Se uma mulher tiver cancro, a mamografia é positiva em **90 %** dos casos.
+- Se não o tiver, a mamografia é positiva (falso positivo) em **9 %** dos casos.
+
+Quando se coloca esta pergunta a médicos no ativo, muitos respondem que a probabilidade é de cerca de 90 %. A resposta correta é de **cerca de 9 %**: em cada 100 mulheres com mamografia positiva, umas 91 não têm cancro.
+
+Este erro tem um nome, a **falácia da taxa de base**, e consequências reais: ansiedade, biópsias desnecessárias e decisões mal informadas. O teorema de Bayes é a ferramenta para não o cometer.
+=== [13]
+### <font color='steelblue'>2.1 Probabilidade condicionada</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Condicionar é mudar o universo</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_condicionada.png" width="780" alt="Condicionar é mudar o universo"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>P(A | B) só olha para dentro de B: P(A | B) = P(A e B) / P(B).</li><li>P(positivo | cancro) = 0,90 não é o mesmo que P(cancro | positivo) ≈ 0,09.</li></ul></div>
+=== [16]
+A probabilidade de A **sabendo que** ocorreu B:
+
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+
+Saber que ocorreu B **reduz o espaço amostral** aos casos de B. Por exemplo, P(evento | diabetes) é a proporção de diabéticos que têm um evento cardiovascular.
+
+**Cuidado com a ordem:** P(positivo | cancro) = 0,90 não é o mesmo que P(cancro | positivo) ≈ 0,09. Confundi-las é a essência da falácia do caso.
+=== [17]
+### <font color='steelblue'>2.2 Independência</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_e2_2.png" width="760" alt="Dois quadrados de áreas: com independência, A ocupa a mesma proporção em B e em não B; com dependência, não.">
+=== [19]
+A e B são **independentes** se saber que ocorreu um não muda a probabilidade do outro:
+
+$$P(A \mid B) = P(A) \quad\Longleftrightarrow\quad P(A \cap B) = P(A) \cdot P(B)$$
+=== [20]
+### <font color='steelblue'>2.3 Multiplicação, probabilidade total e Bayes</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_e2_3.png" width="760" alt="Árvore de probabilidades da mamografia: prevalência 1 %, sensibilidade 0,90 e falsos positivos 0,09; P(doente | +) = 9,2 %.">
+=== [22]
+**Regra da multiplicação:** $P(A \cap B) = P(A \mid B)\, P(B)$
+
+**Probabilidade total.** Se os acontecimentos $E$ e $\bar{E}$ (doente e não doente) repartem todo o espaço amostral:
+
+$$P(+) = P(+ \mid E)\,P(E) + P(+ \mid \bar{E})\,P(\bar{E})$$
+
+**Teorema de Bayes:**
+
+$$P(E \mid +) = \frac{P(+ \mid E)\,P(E)}{P(+ \mid E)\,P(E) + P(+ \mid \bar{E})\,P(\bar{E})}$$
+
+| Termo | Nome clínico |
+| --- | --- |
+| $P(E)$ | Probabilidade **pré-teste** (prevalência ou suspeita clínica) |
+| $P(+ \mid E)$ | **Sensibilidade** do teste |
+| $P(+ \mid \bar{E})$ | Taxa de falsos positivos (1 − especificidade) |
+| $P(E \mid +)$ | Probabilidade **pós-teste**, ou valor preditivo positivo |
+=== [23]
+### <font color='steelblue'>2.4 Frequências naturais</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">1000 mulheres que fazem rastreio</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_iconos.png" width="780" alt="1000 mulheres que fazem rastreio"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>As frequências naturais tornam visível o que o teorema de Bayes calcula.</li><li>Com uma prevalência baixa, a maioria dos positivos são falsos positivos.</li></ul></div>
+=== [26]
+O teorema de Bayes entende-se muito melhor com **frequências naturais**, como propõe Gerd Gigerenzer. Em vez de probabilidades, imagina 1000 pessoas concretas.
+
+```
+                         1000 mulheres
+                  ┌─────────────┴─────────────┐
+             10 com cancro               990 sem cancro
+           ┌──────┴──────┐             ┌──────┴──────┐
+        9 positivas  1 negativa    89 positivas  901 negativas
+
+   Positivas no total: 9 + 89 = 98   →   P(cancro | +) = 9 / 98 ≈ 9 %
+```
+=== [27]
+### <font color='steelblue'>2.5 Odds e razões de verosimilhança</font>
+=== [28]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Probabilidade prévia → posterior com a razão de verosimilhança</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Odds posterior = odds prévia × razão de verosimilhança (LR).</li><li>Uma LR de 10 muda muito a decisão com uma prévia intermédia e pouco com uma prévia muito baixa.</li></ul></div>
+=== [29]
+#@title Figura: Probabilidade prévia → posterior com a razão de verosimilhança
+import numpy as np
+import matplotlib.pyplot as plt
+
+previa = np.linspace(0.001, 0.999, 400)
+plt.figure(figsize=(10, 5))
+for cp, color in [(10, "firebrick"), (3, "darkorange"), (1, "gray"), (0.3, "seagreen"), (0.1, "steelblue")]:
+    odds_post = previa / (1 - previa) * cp
+    plt.plot(previa, odds_post / (1 + odds_post), lw=2.5, color=color, label=f"LR = {cp}")
+plt.axvline(0.01, color="black", ls=":", lw=1.5)
+plt.text(0.02, 0.92, "Lucía: probabilidade prévia 1 %", fontsize=12)
+plt.xlabel("Probabilidade prévia")
+plt.ylabel("Probabilidade posterior")
+plt.title("O mesmo resultado vale mais ou menos segundo a probabilidade prévia", fontweight="bold")
+plt.legend()
+plt.show()
+=== [31]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_e2_5.png" width="760" alt="Curvas de probabilidade pós-teste em função da pré-teste para LR de 10, 2, 1, 0,5 e 0,1.">
+=== [32]
+As ***odds*** exprimem a probabilidade como razão entre acontecer e não acontecer:
+
+$$\text{odds} = \frac{p}{1 - p} \qquad p = \frac{\text{odds}}{1 + \text{odds}}$$
+
+A **razão de verosimilhança positiva** (LR+, *likelihood ratio*) resume o poder de um resultado positivo:
+
+$$LR^{+} = \frac{\text{sensibilidade}}{1 - \text{especificidade}}$$
+
+O teorema de Bayes fica numa multiplicação:
+
+$$\text{odds pós-teste} = \text{odds pré-teste} \times LR$$
+
+Uma LR+ maior que 10 costuma modificar muito a probabilidade; uma próxima de 1, quase nada.
+=== [33]
+## <font color='steelblue'>3. Demonstração: Bayes na consulta (20 min)</font>
+=== [34]
+### <font color='steelblue'>3.1 Probabilidade condicionada na coorte</font>
+=== [35]
+=
+=== [36]
+evento = cohorte["evento_cv_5a"] == 1
+diabetes = cohorte["diabetes"] == "Sí"
+
+p_evento = evento.mean()
+p_evento_si_diabetes = (evento & diabetes).sum() / diabetes.sum()
+p_evento_si_no_diabetes = (evento & ~diabetes).sum() / (~diabetes).sum()
+
+print(f"P(evento)                = {p_evento:.3f}")
+print(f"P(evento | diabetes)     = {p_evento_si_diabetes:.3f}")
+print(f"P(evento | sem diabetes) = {p_evento_si_no_diabetes:.3f}")
+=== [37]
+Saber que o doente é diabético **muda** a probabilidade de evento: na coorte, a diabetes e o evento cardiovascular não são independentes.
+=== [38]
+### <font color='steelblue'>3.2 Probabilidade total</font>
+=== [39]
+**À mão:** a probabilidade global de evento é a média das probabilidades condicionadas, ponderada pelo peso de cada grupo.
+=== [40]
+p_diabetes = diabetes.mean()
+p_total = p_evento_si_diabetes * p_diabetes + p_evento_si_no_diabetes * (1 - p_diabetes)
+print(f"Pela probabilidade total: {p_total:.3f}  ·  Diretamente: {p_evento:.3f}")
+=== [41]
+### <font color='steelblue'>3.3 O caso da Lucía com o teorema de Bayes</font>
+=== [42]
+def bayes(preprueba, sensibilidad, falsos_positivos):
+    """Probabilidade pós-teste depois de um resultado positivo."""
+    verdaderos = sensibilidad * preprueba
+    falsos = falsos_positivos * (1 - preprueba)
+    return verdaderos / (verdaderos + falsos)
+
+
+p = bayes(preprueba=0.01, sensibilidad=0.90, falsos_positivos=0.09)
+print(f"P(cancro | mamografia positiva) = {p:.3f}")
+=== [43]
+**À mão:** (0,90 × 0,01) / (0,90 × 0,01 + 0,09 × 0,99) = 0,009 / (0,009 + 0,0891) = 0,009 / 0,0981 ≈ 0,092.
+=== [44]
+### <font color='steelblue'>3.4 Verificação com frequências naturais e simulação</font>
+=== [45]
+rng = np.random.default_rng(seed=150)
+n = 1_000_000
+
+cancer = rng.random(n) < 0.01
+positiva = np.where(cancer, rng.random(n) < 0.90, rng.random(n) < 0.09)
+
+print(f"Mulheres com mamografia positiva: {positiva.sum():,}")
+print(f"Delas, com cancro: {(positiva & cancer).sum():,}")
+print(f"P(cancro | +) simulada: {(positiva & cancer).sum() / positiva.sum():.3f}")
+=== [46]
+### <font color='steelblue'>3.5 O mesmo teste noutro contexto</font>
+=== [47]
+A probabilidade pós-teste depende **tanto do teste como da probabilidade pré-teste**. A mesma mamografia numa mulher com um nódulo palpável (probabilidade pré-teste alta) significa algo muito diferente:
+=== [48]
+import matplotlib.pyplot as plt
+
+preprueba = np.linspace(0.001, 0.99, 300)
+posprueba = bayes(preprueba, 0.90, 0.09)
+
+plt.figure(figsize=(6.5, 4.5))
+plt.plot(preprueba, posprueba)
+plt.plot([0, 1], [0, 1], linestyle=":", color="gray", label="Sem teste (pós-teste = pré-teste)")
+for p0, texto in [(0.01, "Rastreio (1 %)"), (0.30, "Nódulo palpável (30 %)")]:
+    plt.scatter(p0, bayes(p0, 0.90, 0.09), color="firebrick", zorder=3)
+    plt.annotate(f"{texto}: {bayes(p0, 0.90, 0.09):.0%}", (p0, bayes(p0, 0.90, 0.09)),
+                 textcoords="offset points", xytext=(10, -12))
+plt.xlabel("Probabilidade pré-teste")
+plt.ylabel("Probabilidade pós-teste após um positivo")
+plt.title("Um teste positivo segundo o contexto clínico")
+plt.legend(loc="lower right")
+plt.show()
+=== [49]
+### <font color='steelblue'>3.6 Odds e razão de verosimilhança</font>
+=== [50]
+**À mão**, com a sensibilidade de 90 % e uma especificidade de 91 %:
+
+- LR+ = 0,90 / 0,09 = 10
+- Odds pré-teste (1 %) = 0,01 / 0,99 ≈ 0,0101
+- Odds pós-teste = 0,0101 × 10 = 0,101
+- Probabilidade pós-teste = 0,101 / 1,101 ≈ 0,092
+=== [51]
+def a_odds(p):
+    return p / (1 - p)
+
+def a_probabilidad(odds):
+    return odds / (1 + odds)
+
+lr_positivo = 0.90 / 0.09
+odds_post = a_odds(0.01) * lr_positivo
+print(f"LR+ = {lr_positivo:.0f} · odds pós-teste = {odds_post:.3f} · probabilidade = {a_probabilidad(odds_post):.3f}")
+=== [52]
+### <font color='steelblue'>3.7 Dois testes seguidos</font>
+=== [53]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_150_esquema.png" width="760" alt="Cadeia: pré-teste 1 %, após a mamografia positiva 9 %, após a ecografia positiva 45 %.">
+=== [54]
+Imagina que a Lucía faz um segundo teste independente e também é positivo. Então a probabilidade pós-teste do primeiro é a pré-teste do segundo. Suponhamos uma ecografia com LR+ = 8:
+=== [55]
+odds_tras_ecografia = odds_post * 8
+print(f"Após mamografia e ecografia positivas: {a_probabilidad(odds_tras_ecografia):.2f}")
+=== [56]
+Encadear testes assim só é válido se forem **condicionalmente independentes**, ou seja, se não falharem pelas mesmas razões. Dois testes de imagem que se enganam com os mesmos tecidos densos não o são totalmente.
+=== [57]
+### <font color='steelblue'>Aprofundamento: a falácia do procurador</font>
+=== [58]
+Confundir P(A | B) com P(B | A) não é um erro exclusivo da medicina. Em alguns julgamentos confundiram-se duas probabilidades. Uma é «a probabilidade desta coincidência de ADN se o acusado for inocente». A outra é «a probabilidade de o acusado ser inocente dada a coincidência». Em clínica, é confundir:
+
+- «90 % dos doentes com enfarte têm dor torácica», P(dor | enfarte), com
+- «90 % dos doentes com dor torácica têm um enfarte», P(enfarte | dor), que é muito menor.
+=== [60]
+**Ignorar a prevalência** ao interpretar um resultado positivo (falácia da taxa de base).
+
+**Confundir P(A | B) com P(B | A).**
+
+**Aplicar a sensibilidade e a especificidade de um estudo hospitalar a um rastreio populacional** sem ajustar a probabilidade pré-teste.
+
+**Encadear testes que não são independentes** como se o fossem.
+
+**Confundir *odds* e probabilidade:** umas *odds* de 1 equivalem a uma probabilidade de 0,5, não de 1.
+=== [62]
+Abre a **[unidade 150 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** resolver à mão três problemas de Bayes com frequências naturais e árvore.
+2. **Missão clínica (com pistas):** calcular a probabilidade pós-teste de trombose venosa profunda com um D-dímeros positivo. Fazê-lo em doentes com probabilidade clínica baixa e alta.
+3. **Missão desafio (com assistente):** pedir ao assistente que resolva o caso da Lucía. Verificar se comete a falácia da taxa de base e confirmar o seu resultado por simulação.
+
+No fim, exporta o **relatório da unidade**.
+=== [65]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Numa coorte de 200 fumadores, 30 têm DPOC. O que é 30/200?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'P(DPOC | fumador)', 'correct': True,
+               'feedback': 'Correto: a proporção de DPOC entre os fumadores.'},
+              {'answer': 'P(fumador | DPOC)', 'correct': False,
+               'feedback': 'Para isso seria preciso saber quantos doentes com DPOC há no total.'},
+              {'answer': 'P(DPOC e fumador)', 'correct': False,
+               'feedback': 'Para isso seria preciso o total da coorte, incluindo os não fumadores.'},
+              {'answer': 'P(DPOC)', 'correct': False,
+               'feedback': 'É a prevalência só entre fumadores, não em toda a população.'}]},
+ {'question': 'Uma doença tem uma prevalência de 2 %. Um teste tem sensibilidade de 100 % e 10 % de falsos positivos. Em 1000 pessoas, quantos positivos têm a doença?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '20 de 118', 'correct': True,
+               'feedback': 'Correto: 20 doentes positivos e 98 falsos positivos (10 % de 980).'},
+              {'answer': '20 de 20', 'correct': False,
+               'feedback': 'Faltam os 98 falsos positivos entre os 980 saudáveis.'},
+              {'answer': '100 de 118', 'correct': False,
+               'feedback': 'Só há 20 doentes entre 1000 pessoas.'},
+              {'answer': '18 de 100', 'correct': False,
+               'feedback': 'Revê a árvore: 2 % de 1000 são 20 doentes.'}]},
+ {'question': 'Um teste tem uma LR+ de 1. O que acontece à probabilidade depois de um resultado positivo?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Não muda', 'correct': True,
+               'feedback': 'Correto: multiplicar as odds por 1 deixa-as iguais; o teste não traz informação.'},
+              {'answer': 'Duplica', 'correct': False,
+               'feedback': 'Isso não acontece com nenhuma LR em geral, e muito menos com LR = 1.'},
+              {'answer': 'Passa a ser de 100 %', 'correct': False,
+               'feedback': 'Só um teste perfeito daria certeza.'},
+              {'answer': 'Passa a ser de 50 %', 'correct': False,
+               'feedback': 'A probabilidade pós-teste depende da pré-teste.'}]},
+ {'question': 'Que probabilidade corresponde a umas odds de 1?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0,5', 'correct': True, 'feedback': 'Correto: p = 1 / (1 + 1).'},
+              {'answer': '1', 'correct': False,
+               'feedback': 'Odds de 1 significam «tantos casos a favor como contra».'},
+              {'answer': '0,1', 'correct': False,
+               'feedback': 'Revê a fórmula p = odds / (1 + odds).'},
+              {'answer': '0', 'correct': False,
+               'feedback': 'Umas odds de 0 corresponderiam a probabilidade 0.'}]},
+ {'question': 'Com o mesmo teste positivo, em que doente aumenta mais a probabilidade absoluta de doença?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Em quem tem uma probabilidade pré-teste intermédia', 'correct': True,
+               'feedback': 'Correto: as mudanças absolutas são maiores na faixa intermédia; nos extremos o teste traz pouco.'},
+              {'answer': 'Em quem tem uma probabilidade pré-teste muito baixa', 'correct': False,
+               'feedback': 'Mesmo depois de um positivo, a probabilidade pós-teste costuma continuar baixa.'},
+              {'answer': 'Em quem tem uma probabilidade pré-teste muito alta', 'correct': False,
+               'feedback': 'Já era muito provável: fica pouca margem para aumentar.'},
+              {'answer': 'Em todos por igual', 'correct': False,
+               'feedback': 'As odds multiplicam-se por igual, mas a mudança em probabilidade depende do ponto de partida.'}]}]
+display_quiz(preguntas)
+=== [67]
+- $P(A \mid B) = P(A \cap B) / P(B)$, e não é o mesmo que $P(B \mid A)$.
+- O teorema de Bayes combina a probabilidade pré-teste com a informação do teste.
+- Um resultado positivo numa população de baixa prevalência é, muitas vezes, um falso positivo.
+- As frequências naturais (1000 pessoas) tornam evidente o raciocínio bayesiano.
+- Com *odds*: odds pós-teste = odds pré-teste × LR.
+=== [69]
+| Termo | Definição |
+| --- | --- |
+| Probabilidade condicionada | Probabilidade de um acontecimento sabendo que ocorreu outro |
+| Probabilidade pré-teste | Probabilidade de doença antes de conhecer o resultado do teste |
+| Probabilidade pós-teste | Probabilidade de doença depois de conhecer o resultado |
+| Teorema da probabilidade total | Decomposição de uma probabilidade na soma ponderada de probabilidades condicionadas |
+| Teorema de Bayes | Fórmula que inverte uma probabilidade condicionada |
+| Frequências naturais | Representação de probabilidades como números de pessoas de um grupo |
+| *Odds* | Razão entre a probabilidade de um acontecimento ocorrer e a de não ocorrer |
+| Razão de verosimilhança (LR) | Quanto um resultado multiplica as odds de doença |
+| Falácia da taxa de base | Erro de ignorar a prevalência ao interpretar um teste |
+=== [71]
+- Gigerenzer G, *et al.* Helping doctors and patients make sense of health statistics. *Psychol Sci Public Interest*. 2007;8(2):53-96. doi:[10.1111/j.1539-6053.2008.00033.x](https://doi.org/10.1111/j.1539-6053.2008.00033.x)
+- Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. *BMJ*. 2004;329(7458):168-169. doi:[10.1136/bmj.329.7458.168](https://doi.org/10.1136/bmj.329.7458.168)
+- Fagan TJ. Nomogram for Bayes's theorem. *N Engl J Med*. 1975;293(5):257. doi:[10.1056/NEJM197507312930513](https://doi.org/10.1056/NEJM197507312930513)

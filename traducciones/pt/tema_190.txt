@@ -1,0 +1,410 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_190_Simulacion_de_Monte_Carlo_y_distribuciones_muestrales.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 190. Simulação de Monte Carlo e distribuições amostrais</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 4. Probabilidade**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 190](https://fborrasumh.github.io/bioestadistica/#tema-190)
+
+**Avaliação:** o exame do Módulo 4 faz-se **à mão**. Resolve primeiro cada exercício com papel e calculadora, e usa o código só para verificar.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Explicar em que consiste o método de Monte Carlo e para que serve.
+2. Distinguir a distribuição de uma variável na população da **distribuição amostral** de uma estatística.
+3. Calcular e interpretar o **erro padrão** de uma média e de uma proporção.
+4. Enunciar o **teorema do limite central** e verificá-lo por simulação com dados assimétricos.
+5. Explicar como o tamanho da amostra influencia a precisão de uma estimativa.
+6. Medir a variabilidade das respostas de um modelo de linguagem e reconhecer a sobredispersão.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: amostras simuladas | 20 |
+| 4. Prática na app de Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Cada interno obtém uma média diferente</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A média varia de uma amostra para outra: é a <b>distribuição amostral</b>.</li><li>O seu desvio padrão é o <b>erro padrão</b>: mede quanto se engana uma amostra típica.</li></ul></div>
+=== [10]
+#@title Figura: Cada interno obtém uma média diferente
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(190)
+poblacion = rng.lognormal(1.8, 0.5, 20000)        # internamentos do hospital (assimétrica)
+medias = [rng.choice(poblacion, 30).mean() for _ in range(200)]
+fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
+ejes[0].hist(poblacion, bins=60, color="lightsteelblue", ec="steelblue")
+ejes[0].set_title("População: internamentos de todos os doentes", fontweight="bold")
+ejes[0].set_xlabel("Dias")
+ejes[1].hist(medias, bins=25, color="darkorange", ec="white")
+ejes[1].set_title("Médias de 200 internos (30 processos cada um)", fontweight="bold")
+ejes[1].set_xlabel("Duração média (dias)")
+for e in ejes:
+    e.axvline(poblacion.mean(), color="firebrick", lw=2.5, ls="--")
+plt.tight_layout()
+plt.show()
+=== [12]
+Dois internos estudam a **duração do internamento** dos doentes com pneumonia do seu hospital. Cada um revê ao acaso 30 processos do último ano. O primeiro obtém uma duração média de 6,2 dias; o segundo, de 7,9 dias.
+
+Algum deles se enganou? Não necessariamente. **Cada amostra é diferente**, e portanto também o é a sua média. Se um terceiro interno revisse outros 30 processos, obteria um terceiro valor.
+
+Esta variabilidade entre amostras não é um defeito: é inevitável, e pode ser **quantificada**. Os intervalos de confiança e os testes de hipóteses do Módulo 5 baseiam-se numa ideia: quanto varia uma média de uma amostra para outra. Hoje vamos vê-lo simulando milhares de amostras no computador: o método de **Monte Carlo**.
+=== [14]
+### <font color='steelblue'>2.1 O método de Monte Carlo</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Monte Carlo: o tabuleiro de Galton simulado</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Simular muitas vezes um processo aleatório permite estimar probabilidades sem fórmulas.</li><li>A simulação coincide com a teoria: é uma forma de verificar um cálculo.</li></ul></div>
+=== [16]
+#@title Figura: Monte Carlo: o tabuleiro de Galton simulado
+import numpy as np
+import matplotlib.pyplot as plt
+from math import comb
+
+rng = np.random.default_rng(1964)
+filas, bolas = 12, 3000
+casilla = rng.binomial(filas, 0.5, size=bolas)       # cada prego: esquerda ou direita com p = 0,5
+plt.figure(figsize=(10, 4.5))
+plt.hist(casilla, bins=np.arange(-0.5, filas + 1.5), color="steelblue", ec="white", label="Simulação")
+plt.plot(range(filas + 1), [bolas * comb(filas, k) / 2 ** filas for k in range(filas + 1)], "o-", color="firebrick", lw=2, label="Teoria (binomial)")
+plt.xlabel("Casa final")
+plt.ylabel("Bolas")
+plt.title("3000 bolas que caem por 12 filas de pregos", fontweight="bold")
+plt.legend()
+plt.show()
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_e2_1.png" width="760" alt="Ciclo de Monte Carlo: modelo, simular uma amostra, calcular a estatística, guardá-la e repetir milhares de vezes.">
+=== [19]
+Consiste em estimar uma quantidade **repetindo muitas vezes uma experiência aleatória simulada** e resumindo os resultados. Já o usámos para verificar cálculos de probabilidade (Temas 140 a 170). Hoje vamos usá-lo para algo que seria impossível na realidade: extrair milhares de amostras da mesma população.
+
+Chama-se assim por causa do casino de Monte Carlo. Foi desenvolvido nos anos quarenta por Stanislaw Ulam e John von Neumann.
+=== [20]
+### <font color='steelblue'>2.2 População, amostra e distribuição amostral</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_e2_2.png" width="760" alt="Três histogramas: a população, uma amostra de 30 e a distribuição amostral da média, com o seu erro padrão.">
+=== [22]
+| Distribuição | O que descreve | A sua dispersão |
+| --- | --- | --- |
+| Da variável na **população** | Como variam os **doentes** | Desvio padrão σ |
+| Da variável numa **amostra** | Como variam os doentes dessa amostra | Desvio padrão amostral *s* |
+| **Amostral** da média | Como varia a **média** de uma amostra para outra | **Erro padrão** |
+
+A **distribuição amostral** de uma estatística é a distribuição dos valores que essa estatística tomaria em todas as amostras possíveis do mesmo tamanho.
+=== [23]
+### <font color='steelblue'>2.3 O erro padrão</font>
+=== [24]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_esquema.png" width="760" alt="Dois histogramas: a PAS dos doentes (DP 15 mmHg) e as médias de amostras de 25 (EP 3 mmHg).">
+=== [25]
+| Estatística | Erro padrão |
+| --- | --- |
+| Média | $EP(\bar{x}) = \dfrac{\sigma}{\sqrt{n}} \approx \dfrac{s}{\sqrt{n}}$ |
+| Proporção | $EP(\hat{p}) = \sqrt{\dfrac{p(1-p)}{n}}$ |
+
+O erro padrão diminui com a raiz quadrada de *n*: para o reduzir para metade é preciso **quadruplicar** a amostra.
+
+**Não confundas** o desvio padrão (dispersão dos doentes) com o erro padrão (precisão da média). Ao aumentar a amostra, o desvio padrão dos doentes não muda; o erro padrão, sim.
+=== [26]
+### <font color='steelblue'>2.4 O teorema do limite central</font>
+=== [27]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Teorema do limite central</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_190_tcl.png" width="780" alt="Teorema do limite central"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Mesmo que a variável seja assimétrica, a média de amostras grandes distribui-se quase como uma normal.</li><li>Por isso os intervalos de confiança e os testes do Módulo 5 funcionam com muitas variáveis clínicas.</li></ul></div>
+=== [29]
+Toma amostras de tamanho *n* suficientemente grande de **qualquer** população com média μ e desvio padrão σ. A distribuição da média amostral aproxima-se de uma normal:
+
+$$\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$
+
+mesmo que a variável original **não** seja normal. Com distribuições moderadamente assimétricas costuma bastar *n* ≥ 30; com distribuições muito assimétricas é preciso mais. Este teorema explica porque é que a normal aparece em quase toda a inferência estatística.
+=== [30]
+## <font color='steelblue'>3. Demonstração: amostras simuladas (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 Uma população sintética de doentes</font>
+=== [32]
+Criamos uma população de 100 000 internamentos por pneumonia com uma duração **assimétrica**: a maioria sai em poucos dias e alguns ficam muito tempo.
+=== [33]
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=190)
+poblacion = rng.lognormal(mean=np.log(5.5), sigma=0.55, size=100_000).round(1) + 1
+
+mu, sigma = poblacion.mean(), poblacion.std()
+print(f"Média populacional μ = {mu:.2f} dias · desvio padrão σ = {sigma:.2f} dias")
+
+plt.figure(figsize=(7, 4))
+plt.hist(poblacion, bins=80, color="lightsteelblue", edgecolor="white")
+plt.axvline(mu, color="firebrick", label=f"μ = {mu:.1f} dias")
+plt.xlim(0, 30)
+plt.xlabel("Internamento (dias)")
+plt.ylabel("Número de doentes")
+plt.title("População: duração de 100 000 internamentos por pneumonia")
+plt.legend()
+plt.show()
+=== [34]
+### <font color='steelblue'>3.2 Uma amostra, duas amostras, dez amostras</font>
+=== [35]
+for i in range(1, 11):
+    muestra = rng.choice(poblacion, size=30, replace=False)
+    print(f"Amostra {i:>2}: média {muestra.mean():.2f} dias")
+=== [36]
+Cada interno obteria um valor diferente, todos à volta de μ. Quanto variam? Vemo-lo com 10 000 amostras.
+=== [37]
+### <font color='steelblue'>3.3 A distribuição amostral da média</font>
+=== [38]
+def medias_muestrales(n, repeticiones=10_000):
+    """Médias de muitas amostras aleatórias de tamanho n da população."""
+    return np.array([rng.choice(poblacion, size=n).mean() for _ in range(repeticiones)])
+
+
+fig, ejes = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True)
+for eje, n in zip(ejes, [5, 30, 120]):
+    medias = medias_muestrales(n)
+    ee_teorico = sigma / np.sqrt(n)
+    eje.hist(medias, bins=60, density=True, color="lightsteelblue", edgecolor="white")
+    x = np.linspace(medias.min(), medias.max(), 200)
+    eje.plot(x, np.exp(-((x - mu) ** 2) / (2 * ee_teorico ** 2)) / (ee_teorico * np.sqrt(2 * np.pi)),
+             color="firebrick", label="Normal do TLC")
+    eje.set_title(f"n = {n}\nEP simulado {medias.std():.2f} · teórico {ee_teorico:.2f}")
+    eje.set_xlabel("Média da amostra (dias)")
+ejes[0].legend()
+plt.tight_layout()
+plt.show()
+=== [39]
+Três observações fundamentais:
+
+1. As médias concentram-se **à volta de μ**: a média amostral não tem viés.
+2. Ao aumentar *n*, a distribuição **estreita-se**: o erro padrão simulado coincide com σ/√*n*.
+3. A população é muito assimétrica. Mesmo assim, com *n* = 30 ou mais, a distribuição da média já é **quase normal**: é o teorema do limite central. Com *n* = 5 ainda se nota a assimetria.
+=== [40]
+### <font color='steelblue'>3.4 Os 95 % das médias</font>
+=== [41]
+Se as médias seguirem aproximadamente uma normal, 95 % delas estarão a menos de 1,96 erros padrão de μ. Verificamos:
+=== [42]
+n = 30
+medias = medias_muestrales(n)
+ee = sigma / np.sqrt(n)
+dentro = np.abs(medias - mu) < 1.96 * ee
+print(f"Médias a menos de 1,96 EP de μ: {dentro.mean():.1%}")
+=== [43]
+Esta é a ideia do **intervalo de confiança** do Tema 200. Se cada interno construir o intervalo média ± 1,96 EP com a sua amostra, cerca de 95 % desses intervalos contêm o verdadeiro valor μ.
+=== [44]
+### <font color='steelblue'>3.5 Tamanho amostral e precisão</font>
+=== [45]
+tamanos = np.array([10, 20, 40, 80, 160, 320, 640])
+ee_simulado = [medias_muestrales(n, 3000).std() for n in tamanos]
+
+plt.figure(figsize=(7, 4))
+plt.plot(tamanos, ee_simulado, marker="o", label="Simulado")
+plt.plot(tamanos, sigma / np.sqrt(tamanos), linestyle="--", label="σ / √n")
+plt.xscale("log")
+plt.xticks(tamanos, tamanos)
+plt.xlabel("Tamanho da amostra (escala logarítmica)")
+plt.ylabel("Erro padrão da média (dias)")
+plt.title("Quadruplicar a amostra reduz o erro padrão para metade")
+plt.legend()
+plt.show()
+=== [46]
+### <font color='steelblue'>3.6 A distribuição amostral de uma proporção</font>
+=== [47]
+O mesmo acontece com as proporções. Se a prevalência real de diabetes numa população for de 18 %, quanto varia a prevalência estimada em amostras de 100 doentes?
+
+**À mão:** $EP = \sqrt{0{,}18 \times 0{,}82 / 100} \approx 0{,}038$. 95 % das amostras darão uma prevalência entre 0,18 ± 1,96 × 0,038. Ou seja, entre cerca de 10,5 % e 25,5 %.
+=== [48]
+p = 0.18
+prevalencias = rng.binomial(n=100, p=p, size=10_000) / 100
+print(f"EP simulado: {prevalencias.std():.3f} · teórico: {np.sqrt(p * (1 - p) / 100):.3f}")
+print(f"Percentis 2,5 e 97,5 da prevalência estimada: {np.percentile(prevalencias, [2.5, 97.5])}")
+=== [49]
+### <font color='steelblue'>3.7 A variabilidade de um modelo de linguagem</font>
+=== [50]
+No Tema 170 modelámos o número de acertos de um modelo de IA com uma binomial. Esse modelo assume que **todas as perguntas têm a mesma probabilidade de acerto**. Na prática, umas perguntas são fáceis para o modelo e outras muito difíceis. Simulamos 50 perguntas com dificuldade variável e repetimos o «exame» muitas vezes.
+=== [51]
+n_preguntas, repeticiones = 50, 5000
+
+# Probabilidade de acerto de cada pergunta: média 0,8, mas muito desigual
+p_pregunta = rng.beta(a=2, b=0.5, size=n_preguntas)
+print(f"Probabilidade média de acerto: {p_pregunta.mean():.2f}")
+
+# Cada repetição do exame responde às mesmas 50 perguntas
+aciertos_reales = (rng.random((repeticiones, n_preguntas)) < p_pregunta).sum(axis=1)
+# O que preveria uma binomial com a mesma média
+aciertos_binomial = rng.binomial(n_preguntas, p_pregunta.mean(), size=repeticiones)
+
+print(f"Variância com dificuldade desigual: {aciertos_reales.var():.2f}")
+print(f"Variância da binomial:              {aciertos_binomial.var():.2f}")
+=== [52]
+Aqui acontece algo contraintuitivo: **repetindo o mesmo exame**, a variabilidade é *menor* do que a da binomial. As perguntas fáceis acertam-se quase sempre e as difíceis quase nunca. Supõe, em vez disso, que cada repetição é um exame de uma **área diferente**: umas áreas são fáceis para o modelo e outras difíceis. Então a probabilidade média de acerto muda de um exame para outro. A variabilidade é *maior* do que a da binomial: é a **sobredispersão**.
+=== [53]
+p_area = rng.beta(a=8, b=2, size=repeticiones)          # acerto médio de cada área: 0,8 em média
+examenes_por_area = rng.binomial(n_preguntas, p_area)
+p_media = p_area.mean()
+print(f"Variância com exames de áreas diferentes: {examenes_por_area.var():.2f}")
+print(f"Variância da binomial com p = {p_media:.2f}:     {n_preguntas * p_media * (1 - p_media):.2f}")
+=== [54]
+**Conclusão prática:** antes de aplicar um modelo de probabilidade aos resultados de um modelo de IA, responde a duas perguntas. **O que** se repete: a mesma pergunta, o mesmo exame ou exames diferentes? A probabilidade de acerto é realmente constante?
+=== [55]
+### <font color='steelblue'>Aprofundamento: a mesma pergunta, muitas vezes, ao modelo real</font>
+=== [56]
+Com uma chave configurada, esta célula repete 10 vezes a mesma pergunta com temperatura alta e conta as respostas diferentes. Sem chave, não faz nada.
+=== [59]
+from collections import Counter
+
+pregunta = ("Um doente com febre, tosse produtiva e fervores na base direita. "
+            "Qual é o diagnóstico mais provável? Responde com duas palavras no máximo.")
+
+if cliente is not None:
+    respuestas = [preguntar(pregunta, temperatura=1.5).strip().lower().rstrip(".") for _ in range(10)]
+    print(Counter(respuestas))
+else:
+    print("Configura a tua chave para fazer a experiência com o modelo real.")
+=== [61]
+**Confundir desvio padrão e erro padrão** ao ler um artigo. Uma média «± 0,4» pode ser um desvio padrão muito pequeno ou um erro padrão com uma dispersão grande.
+
+**Pensar que a amostra deve ser uma fração grande da população.** A precisão depende sobretudo do tamanho absoluto da amostra, não da percentagem da população.
+
+**Aplicar o teorema do limite central a amostras muito pequenas** de variáveis muito assimétricas.
+
+**Acreditar que o TLC torna os dados normais.** O que se aproxima da normal é a **média** de muitas amostras, não a distribuição dos doentes.
+
+**Esquecer que a simulação tem o seu próprio erro:** com poucas repetições, o resultado de um Monte Carlo também varia.
+=== [62]
+### <font color='steelblue'>Aprofundamento: simulação de Monte Carlo e método da transformação inversa</font>
+=== [63]
+Uma **simulação de Monte Carlo** estima uma probabilidade repetindo uma experiência aleatória muitas vezes no computador. É a técnica que este tema usa para estudar a média amostral.
+
+Para simular uma distribuição qualquer basta um gerador uniforme entre 0 e 1. O **método da transformação inversa** aplica a cada número uniforme *u* a inversa da função de distribuição. Para uma exponencial de média μ: $t = -\mu \ln(1-u)$.
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 320. Simulación de Monte Carlo y las distribuciones muestrales](https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd), secções 1 e 2.
+=== [64]
+import math
+
+rng = np.random.default_rng(320)
+u = rng.uniform(size=100_000)
+t = -6 * np.log(1 - u)                  # exponencial de média 6 min (Tema 180)
+
+print(f"Média simulada: {t.mean():.2f} min (teórica: 6)")
+print(f"P(T > 15) simulada: {(t > 15).mean():.4f} | exata: {math.exp(-15 / 6):.4f}")
+
+plt.hist(t, bins=80, density=True, color="steelblue", alpha=0.7, label="Simulação")
+x = np.linspace(0, 40, 200)
+plt.plot(x, np.exp(-x / 6) / 6, color="orange", lw=2, label="Densidade teórica")
+plt.xlim(0, 40)
+plt.xlabel("Minutos")
+plt.legend()
+plt.show()
+=== [65]
+Com 100 000 repetições, a simulação difere do cálculo exato em menos de uma milésima. Quando não há fórmula, a simulação dá a resposta; com mais repetições, a estimativa é mais precisa.
+=== [67]
+Abre a **[unidade 190 da app de Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** calcular à mão o erro padrão de médias e proporções com diferentes tamanhos amostrais.
+2. **Missão clínica (com pistas):** simular a distribuição amostral da prevalência de hipertensão com amostras de 50, 200 e 800 doentes.
+3. **Missão desafio (com assistente):** repetir 20 vezes uma pergunta clínica a um modelo de IA e registar as respostas. Discutir se um modelo binomial descreve a sua variabilidade.
+
+Quando terminares, exporta o **relatório da unidade**.
+=== [70]
+#@title Pergunta interativa
+preguntas = [{'question': 'A PAS de uma população tem σ = 16 mmHg. Qual é o erro padrão da média '
+              'em amostras de 64 doentes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '2 mmHg', 'correct': True, 'feedback': 'Correto: 16 / √64 = 16 / 8.'},
+              {'answer': '16 mmHg',
+               'correct': False,
+               'feedback': 'Esse é o desvio padrão dos doentes.'},
+              {'answer': '0,25 mmHg',
+               'correct': False,
+               'feedback': 'Isso é 16 / 64: é preciso dividir pela raiz de n.'},
+              {'answer': '4 mmHg',
+               'correct': False,
+               'feedback': 'Revê a raiz quadrada de 64.'}]},
+ {'question': 'Para reduzir para metade o erro padrão de uma média, quanto é preciso aumentar a '
+              'amostra?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Multiplicá-la por 4',
+               'correct': True,
+               'feedback': 'Correto: o EP depende de 1/√n, e √4 = 2.'},
+              {'answer': 'Multiplicá-la por 2',
+               'correct': False,
+               'feedback': 'Com o dobro da amostra, o EP só se divide por √2 ≈ 1,41.'},
+              {'answer': 'Somar-lhe 30 doentes',
+               'correct': False,
+               'feedback': 'O efeito depende da proporção, não de uma quantidade fixa.'},
+              {'answer': 'Não se pode reduzir',
+               'correct': False,
+               'feedback': 'Aumentar a amostra reduz sempre o EP.'}]},
+ {'question': 'O que afirma o teorema do limite central?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que a média amostral se aproxima de uma normal com amostras '
+                         'suficientemente grandes, seja qual for a distribuição da variável',
+               'correct': True,
+               'feedback': 'Correto.'},
+              {'answer': 'Que toda a variável biológica segue uma distribuição normal',
+               'correct': False,
+               'feedback': 'Muitas variáveis não são normais.'},
+              {'answer': 'Que com amostras grandes os dados dos doentes se tornam normais',
+               'correct': False,
+               'feedback': 'Os dados não mudam; é a média que se aproxima da normal.'},
+              {'answer': 'Que a média amostral é sempre igual à populacional',
+               'correct': False,
+               'feedback': 'A média amostral varia à volta da populacional.'}]},
+ {'question': 'Uma prevalência real de 50 % estima-se com amostras de 100 pessoas. Qual é o '
+              'erro padrão da proporção?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0,05',
+               'correct': True,
+               'feedback': 'Correto: √(0,5 × 0,5 / 100) = √0,0025.'},
+              {'answer': '0,5',
+               'correct': False,
+               'feedback': 'Essa é a prevalência, não o seu erro padrão.'},
+              {'answer': '0,25',
+               'correct': False,
+               'feedback': 'Isso é p(1 − p); falta dividir por n e tirar a raiz.'},
+              {'answer': '0,0025',
+               'correct': False,
+               'feedback': 'Essa é a variância; falta a raiz quadrada.'}]},
+ {'question': 'Ao passar de 50 para 500 doentes num estudo, o que acontece ao desvio padrão '
+              'da idade dos doentes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Mantém-se aproximadamente igual',
+               'correct': True,
+               'feedback': 'Correto: a dispersão dos doentes não depende do tamanho da '
+                           'amostra.'},
+              {'answer': 'Diminui para um terço',
+               'correct': False,
+               'feedback': 'Isso acontece, aproximadamente, ao erro padrão (√10 ≈ 3,2).'},
+              {'answer': 'Aumenta',
+               'correct': False,
+               'feedback': 'Não há motivo para aumentar.'},
+              {'answer': 'Torna-se zero',
+               'correct': False,
+               'feedback': 'Os doentes continuam a ter idades diferentes.'}]}]
+display_quiz(preguntas)
+=== [72]
+- O método de Monte Carlo estima quantidades repetindo muitas vezes uma experiência simulada.
+- A média de uma amostra varia de uma amostra para outra; a sua dispersão é o erro padrão, σ/√*n*.
+- O teorema do limite central faz com que a média amostral seja aproximadamente normal com amostras grandes.
+- Cerca de 95 % das médias amostrais estão a menos de 1,96 EP da média populacional: é a base do intervalo de confiança.
+- Antes de modelar os acertos de um modelo de IA, é preciso verificar se a probabilidade de acerto é constante.
+=== [74]
+| Termo | Definição |
+| --- | --- |
+| Método de Monte Carlo | Estimativa de uma quantidade através da repetição de experiências aleatórias simuladas |
+| Estatística | Valor calculado a partir de uma amostra |
+| Distribuição amostral | Distribuição de uma estatística em todas as amostras possíveis de um mesmo tamanho |
+| Erro padrão | Desvio padrão da distribuição amostral de uma estatística |
+| Teorema do limite central | Resultado segundo o qual a média amostral se aproxima de uma normal ao aumentar *n* |
+| Estimador centrado | Estimador cuja distribuição amostral está centrada no parâmetro |
+| Sobredispersão | Variabilidade maior do que a prevista pelo modelo de probabilidade assumido |
+=== [76]
+- Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331(7521):903. doi:[10.1136/bmj.331.7521.903](https://doi.org/10.1136/bmj.331.7521.903)
+- Metropolis N, Ulam S. The Monte Carlo method. *J Am Stat Assoc*. 1949;44(247):335-341. doi:[10.1080/01621459.1949.10483310](https://doi.org/10.1080/01621459.1949.10483310)
+- SIMUSTAT Unidigital UMH. [Tema 320. Simulación de Monte Carlo y las distribuciones muestrales](https://colab.research.google.com/drive/1IMUU6YaylInQ_SiS6qfUGGpVSYLCcYDd). Caderno Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

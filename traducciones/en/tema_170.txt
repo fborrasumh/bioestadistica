@@ -1,0 +1,347 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_170_Variables_aleatorias_discretas_binomial_y_Poisson.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 170. Discrete random variables: the binomial and Poisson distributions</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 4. Probability**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 170](https://fborrasumh.github.io/bioestadistica/#tema-170)
+
+**Assessment:** the Module 4 exam is done **by hand**. Solve each exercise first with paper and calculator, and use the code only to check.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Define discrete random variable, probability function and distribution function.
+2. Calculate the expectation and variance of a discrete variable.
+3. Recognise when a clinical count follows a **binomial** distribution and calculate its probabilities.
+4. Recognise when it follows a **Poisson** distribution and calculate its probabilities.
+5. Use the Poisson distribution to assess whether a number of cases is unusually high.
+6. Calculate these probabilities by hand and check them with `scipy.stats`.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: binomial and Poisson | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Eight infections in March: outbreak or chance?</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>If nothing had changed, 8 or more cases would happen in about 1 in every 80 months.</li><li>It is rare under the chance model: it justifies investigating, it does not prove an outbreak.</li></ul></div>
+=== [10]
+#@title Figure: Eight infections in March: outbreak or chance?
+from scipy import stats
+import matplotlib.pyplot as plt
+
+x = range(0, 13)
+p = stats.poisson.pmf(x, 3)
+plt.figure(figsize=(10, 4.5))
+plt.bar(x, p, color=["firebrick" if k >= 8 else "steelblue" for k in x])
+plt.xlabel("Surgical wound infections in a month")
+plt.ylabel("Probability")
+plt.title(f"If the mean is still 3: P(8 or more) = {stats.poisson.sf(7, 3):.3f}", fontweight="bold")
+plt.xticks(x)
+plt.show()
+=== [12]
+A hospital's Preventive Medicine department records a mean of **3 surgical wound infections per month** in General Surgery. In March, **8** are recorded.
+
+The nurse in charge asks whether the **outbreak** protocol should be triggered. Eight cases are more than three. But the number of infections varies from month to month purely by chance: some months there will be 1 and others 5. The right question is: **if nothing had changed, how often would we see 8 or more cases in a month?**
+
+To answer it we need a **probability model for counts**. Counts are discrete random variables: cases, admissions, responses to a treatment, adverse effects. Two distributions describe most of them in medicine: the **binomial** and the **Poisson**.
+=== [14]
+### <font color='steelblue'>2.1 Discrete random variable</font>
+=== [15]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_170_e2_1.png" width="760" alt="Probability function and distribution function of the number of affected children out of 3, with E(X) = 0.75.">
+=== [16]
+A **random variable** assigns a number to each result of a random experiment. It is **discrete** if it takes isolated values, usually counts: 0, 1, 2…
+
+| Concept | Definition |
+| --- | --- |
+| Probability function | $P(X = k)$ for each value *k* |
+| Distribution function | $F(k) = P(X \le k)$, the cumulative probability |
+| Expectation (mean) | $E(X) = \sum k \cdot P(X = k)$ |
+| Variance | $\text{Var}(X) = \sum (k - E(X))^2 \cdot P(X = k)$ |
+=== [17]
+### <font color='steelblue'>2.2 The binomial distribution</font>
+=== [18]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Binomial: successes in n independent trials</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_170_binomial.png" width="780" alt="Binomial: successes in n independent trials"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>n trials, same probability p, independent: number of successes ~ B(n, p).</li><li>Mean n·p; variance n·p·(1 − p).</li></ul></div>
+=== [20]
+It counts the number of **successes** in *n* trials when:
+
+1. The number of trials *n* is fixed.
+2. Each trial has two possible results (success or failure).
+3. The probability of success *p* is the same in all of them.
+4. The trials are independent.
+
+$$P(X = k) = \binom{n}{k}\, p^k\, (1-p)^{n-k} \qquad E(X) = np \qquad \text{Var}(X) = np(1-p)$$
+
+**Clinical examples:** patients responding to a treatment among 20 treated. Affected children among 3 of a carrier couple. Questions answered correctly by an AI model out of 50.
+=== [21]
+### <font color='steelblue'>2.3 The Poisson distribution</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Poisson: counts of rare events</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_170_poisson.png" width="780" alt="Poisson: counts of rare events"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Number of events in an interval of time or space, with no fixed maximum.</li><li>Mean = variance = λ. If the variance is much larger, there is overdispersion (contagion, clusters).</li></ul></div>
+=== [24]
+It counts the number of **events** that happen in an interval of time or space when:
+
+1. The events happen independently.
+2. They happen at a constant mean rate λ.
+3. Two events do not happen at exactly the same time.
+
+$$P(X = k) = \frac{e^{-\lambda}\, \lambda^k}{k!} \qquad E(X) = \lambda \qquad \text{Var}(X) = \lambda$$
+
+**Clinical examples:** infections per month in a department, ICU admissions per night, annual cases of a rare disease in a province.
+
+If *n* is large and *p* small (for example, *n* ≥ 50 and *np* ≤ 5), the binomial is approximated by a Poisson with λ = *np*.
+=== [25]
+## <font color='steelblue'>3. Demonstration: binomial and Poisson (20 min)</font>
+=== [26]
+### <font color='steelblue'>3.1 A discrete variable by hand: affected children</font>
+=== [27]
+A couple of cystic fibrosis carriers (Topic 140) has 3 children. *X* = number of affected children follows a binomial with *n* = 3 and *p* = 1/4.
+
+**By hand:**
+
+| *k* | $\binom{3}{k}$ | $P(X = k)$ |
+| --- | --- | --- |
+| 0 | 1 | 1 × (3/4)³ = 27/64 ≈ 0.422 |
+| 1 | 3 | 3 × (1/4) × (3/4)² = 27/64 ≈ 0.422 |
+| 2 | 3 | 3 × (1/4)² × (3/4) = 9/64 ≈ 0.141 |
+| 3 | 1 | (1/4)³ = 1/64 ≈ 0.016 |
+
+$E(X) = 3 \times 1/4 = 0.75$ affected children on average.
+=== [28]
+from scipy import stats
+import numpy as np
+
+X = stats.binom(n=3, p=0.25)
+for k in range(4):
+    print(f"P(X = {k}) = {X.pmf(k):.3f}")
+print(f"Mean: {X.mean():.2f} · Variance: {X.var():.4f}")
+=== [29]
+`scipy.stats` defines each distribution as an object with methods:
+
+| Method | Calculates |
+| --- | --- |
+| `.pmf(k)` | $P(X = k)$ |
+| `.cdf(k)` | $P(X \le k)$ |
+| `.sf(k)` | $P(X > k) = 1 - P(X \le k)$ |
+| `.mean()`, `.var()` | Expectation and variance |
+| `.rvs(size, random_state)` | Simulated values |
+=== [30]
+### <font color='steelblue'>3.2 Response to a treatment</font>
+=== [31]
+An antihypertensive controls blood pressure in 60 % of patients. Twenty are treated. What is the probability that **at least 15** are controlled?
+
+$$P(X \ge 15) = 1 - P(X \le 14)$$
+=== [32]
+import matplotlib.pyplot as plt
+
+X = stats.binom(n=20, p=0.6)
+print(f"P(X ≥ 15) = {X.sf(14):.3f}")
+print(f"Expected: {X.mean():.0f} controlled · standard deviation: {X.std():.2f}")
+
+k = np.arange(0, 21)
+colores = ["firebrick" if valor >= 15 else "steelblue" for valor in k]
+plt.figure(figsize=(7, 4))
+plt.bar(k, X.pmf(k), color=colores)
+plt.xlabel("Patients controlled out of 20")
+plt.ylabel("Probability")
+plt.title("Binomial(n = 20, p = 0.6); in red, P(X ≥ 15)")
+plt.show()
+=== [33]
+**Careful with «at least»:** $P(X \ge 15) = 1 - P(X \le 14)$, which is why `.sf(14)` is used and not `.sf(15)`.
+=== [34]
+### <font color='steelblue'>3.3 The AI model faced with 50 questions</font>
+=== [35]
+A language model answers correctly, according to its maker, 80 % of the questions in an exam question bank. We put 50 questions to it and it gets 34 right. If the 80 % were true, would getting 34 or fewer right be rare?
+=== [36]
+aciertos = stats.binom(n=50, p=0.80)
+print(f"Expected correct answers: {aciertos.mean():.0f} of 50")
+print(f"P(X ≤ 34) = {aciertos.cdf(34):.4f}")
+=== [37]
+If the real rate were 80 %, getting 34 or fewer right would happen in only 3 % of series of 50 questions. There are grounds to doubt that rate on **our** questions. This reasoning is the seed of the hypothesis test in Topic 210.
+
+In Topic 190 we will see that, if the difficulty of the questions is very uneven, the binomial may not be the right model.
+=== [38]
+### <font color='steelblue'>3.4 Infections per month: the Poisson distribution</font>
+=== [39]
+**By hand**, with λ = 3 infections per month:
+
+- $P(X = 0) = e^{-3} \approx 0.050$
+- $P(X = 3) = e^{-3} \cdot 3^3 / 3! = 0.050 \times 27/6 \approx 0.224$
+=== [40]
+infecciones = stats.poisson(mu=3)
+print(f"P(X = 0) = {infecciones.pmf(0):.3f}")
+print(f"P(X = 3) = {infecciones.pmf(3):.3f}")
+
+k = np.arange(0, 13)
+plt.figure(figsize=(7, 4))
+plt.bar(k, infecciones.pmf(k), color=["firebrick" if valor >= 8 else "steelblue" for valor in k])
+plt.xlabel("Surgical wound infections in a month")
+plt.ylabel("Probability")
+plt.title("Poisson(λ = 3); in red, 8 or more cases")
+plt.show()
+=== [41]
+### <font color='steelblue'>3.5 Is it an outbreak?</font>
+=== [42]
+p_8_o_mas = infecciones.sf(7)
+print(f"P(X ≥ 8 | λ = 3) = {p_8_o_mas:.4f}")
+print(f"We would expect a month like this about once every {1 / p_8_o_mas:.0f} months")
+=== [43]
+Seeing 8 or more infections in a month, if the rate were still 3, would happen about once every 7 years. It is unlikely enough to **investigate**: review techniques, operating theatres and micro-organisms. Statistics does not confirm the outbreak, but it does indicate that the excess is unlikely to be chance.
+
+We check the result by simulating 10,000 months:
+=== [44]
+meses = infecciones.rvs(size=10_000, random_state=170)
+print(f"Months with 8 or more infections: {(meses >= 8).mean():.4f}")
+print(f"Simulated mean: {meses.mean():.2f} · Simulated variance: {meses.var():.2f}")
+=== [45]
+Notice that the simulated mean and variance are almost equal, as befits a Poisson.
+=== [46]
+### <font color='steelblue'>3.6 The Poisson approximation to the binomial</font>
+=== [47]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_170_esquema.png" width="760" alt="Decision: successes in n fixed trials, binomial; events with rate λ, Poisson; with n ≥ 50 and np ≤ 5, λ = np.">
+=== [48]
+A drug causes a serious adverse reaction in 1 out of every 1,000 patients. A hospital treats 2,000. What is the probability of seeing at least one case?
+=== [49]
+exacta = stats.binom(n=2000, p=0.001).sf(0)
+aproximada = stats.poisson(mu=2000 * 0.001).sf(0)
+print(f"Exact binomial:          {exacta:.4f}")
+print(f"Poisson approximation:   {aproximada:.4f}  (λ = np = 2)")
+print(f"By hand: 1 − e^(−2) = {1 - np.exp(-2):.4f}")
+=== [50]
+### <font color='steelblue'>Going further: the rule of three</font>
+=== [51]
+If **no** adverse effect appears in a study with *n* patients, can we say the risk is zero? No. The **rule of three** says that, with 95 % confidence, the true risk is below 3/*n*. It follows from the binomial: the highest risk *p* compatible with 0 cases satisfies $(1-p)^n = 0.05$.
+=== [52]
+for n in [30, 100, 1000]:
+    p_maximo = 1 - 0.05 ** (1 / n)
+    print(f"n = {n:>4}: exact limit {p_maximo:.4f} · rule of three {3 / n:.4f}")
+=== [53]
+A trial with 300 patients and no case of hepatotoxicity only allows us to state that the risk is probably below 1 %. That is why rare adverse effects are discovered after marketing, through pharmacovigilance.
+=== [55]
+**Using the binomial when the trials are not independent**, for example counting infections among patients in the same room during an outbreak.
+
+**Using the binomial when *p* is not constant**, as with questions of very different difficulty.
+
+**Getting «at least» and «more than» wrong:** $P(X \ge 15) = 1 - P(X \le 14)$.
+
+**Applying the Poisson to counts with a variance much larger than the mean** (overdispersion), common when the rate varies between periods or units.
+
+**Concluding that a risk is zero** because no case has been observed.
+=== [56]
+### <font color='steelblue'>Going further: the geometric distribution</font>
+=== [57]
+The **geometric distribution** counts how many attempts are needed until the **first success**. Each attempt is independent and has the same probability of success *p*.
+
+- Probability of succeeding exactly on attempt *k*: $(1-p)^{k-1}\,p$.
+- Mean number of attempts: $1/p$.
+
+**Example:** a nurse inserts a peripheral line successfully in 60 % of attempts (*p* = 0.6) in a patient with difficult veins.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 290. Discrete random variables](https://colab.research.google.com/drive/15moQecMrAv4YYAcljLCkNV0M9Z3apCVn), section 6.
+=== [58]
+p = 0.6
+X = stats.geom(p)                       # X = attempts until the first success
+for k in range(1, 5):
+    print(f"P(X = {k}) = {X.pmf(k):.3f}")
+print(f"P(X ≤ 3) = {X.cdf(3):.3f}")
+print(f"Mean = {X.mean():.2f} attempts")
+
+k = np.arange(1, 9)
+plt.bar(k, X.pmf(k), color="steelblue")
+plt.xlabel("Attempt on which the line is placed")
+plt.ylabel("Probability")
+plt.title("Geometric distribution, p = 0.6")
+plt.show()
+=== [59]
+The highest probability is always on the first attempt and then it falls. The model assumes that *p* does not change; in practice, after several failures the vein may get worse and *p* falls.
+=== [61]
+Open **[unit 170 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** decide whether each clinical count is binomial, Poisson or neither, and justify it.
+2. **Clinical mission (with hints):** calculate the probability of 4 or more ICU admissions in a night with λ = 1.8. Do it by hand and with `scipy.stats`.
+3. **Challenge mission (with assistant):** simulate the correct answers of an AI model on 40 questions. Compare the simulated distribution with the theoretical binomial.
+
+When you finish, export the **unit report**.
+=== [64]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'A treatment is effective in 70 % of patients. Among 10 patients, how many do you expect to respond?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '7', 'correct': True,
+               'feedback': 'Correct: the expectation of a binomial is np = 10 × 0.7.'},
+              {'answer': '10', 'correct': False,
+               'feedback': 'Not all respond: the probability of response is 0.7.'},
+              {'answer': '2.1', 'correct': False, 'feedback': 'That is the variance, np(1 − p).'},
+              {'answer': '0.7', 'correct': False,
+               'feedback': 'That is the probability that one patient responds.'}]},
+ {'question': 'Which count best follows a Poisson distribution?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Number of emergency calls for ischaemic heart disease in an hour', 'correct': True,
+               'feedback': 'Correct: independent events in a time interval with a mean rate.'},
+              {'answer': 'Number cured out of 30 patients treated', 'correct': False,
+               'feedback': 'It has a fixed number of trials: it is binomial.'},
+              {'answer': 'Weight of a newborn', 'correct': False,
+               'feedback': 'It is a continuous variable.'},
+              {'answer': 'Blood group of a donor', 'correct': False,
+               'feedback': 'It is a categorical variable.'}]},
+ {'question': 'In a Poisson with λ = 2, what is P(X = 0)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'e⁻² ≈ 0.135', 'correct': True,
+               'feedback': 'Correct: e^(−λ) λ⁰ / 0! = e^(−2).'},
+              {'answer': '0', 'correct': False,
+               'feedback': 'No event happening is perfectly possible.'},
+              {'answer': '0.5', 'correct': False, 'feedback': 'Check the formula: e^(−2) ≈ 0.135.'},
+              {'answer': '2', 'correct': False,
+               'feedback': 'A probability cannot be greater than 1.'}]},
+ {'question': 'How is P(X ≥ 6) calculated with scipy.stats for a binomial?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'X.sf(5)', 'correct': True,
+               'feedback': 'Correct: sf(k) = P(X > k), and X > 5 is equivalent to X ≥ 6.'},
+              {'answer': 'X.sf(6)', 'correct': False, 'feedback': 'sf(6) = P(X > 6) = P(X ≥ 7).'},
+              {'answer': 'X.cdf(6)', 'correct': False, 'feedback': 'cdf(6) = P(X ≤ 6).'},
+              {'answer': 'X.pmf(6)', 'correct': False,
+               'feedback': 'pmf(6) = P(X = 6), that value only.'}]},
+ {'question': 'In a trial with 150 patients there is no case of anaphylaxis. What can be stated with 95 % confidence?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That the risk is probably below 2 %', 'correct': True,
+               'feedback': 'Correct: rule of three, 3 / 150 = 0.02.'},
+              {'answer': 'That the risk is zero', 'correct': False,
+               'feedback': 'Not having seen cases does not prove they do not exist.'},
+              {'answer': 'That the risk is below 1 in 150', 'correct': False,
+               'feedback': 'The rule of three gives 3/n, not 1/n.'},
+              {'answer': 'Nothing: with zero cases nothing can be calculated', 'correct': False,
+               'feedback': 'The rule of three gives an upper limit.'}]}]
+display_quiz(preguntas)
+=== [66]
+- A discrete random variable is described by its probability function, its expectation and its variance.
+- **Binomial**: successes in *n* independent trials with the same *p*; mean *np*.
+- **Poisson**: events in an interval with rate λ; mean and variance both equal to λ.
+- A count that is very unlikely under the usual model is a signal to investigate, not definitive proof.
+- Observing no cases does not prove that the risk is zero (rule of three).
+=== [68]
+| Term | Definition |
+| --- | --- |
+| Discrete random variable | Variable that takes isolated values, usually counts |
+| Probability function | Probability of each value of the variable |
+| Distribution function | Cumulative probability up to a value |
+| Expectation | Long-run mean value of a random variable |
+| Binomial distribution | Number of successes in *n* independent trials with constant probability |
+| Poisson distribution | Number of events in an interval with a constant mean rate |
+| Rate (λ) | Mean number of events per unit of time or space |
+| Overdispersion | Situation in which the observed variance is larger than the model predicts |
+| Rule of three | If there are no cases in *n* subjects, the risk is probably below 3/*n* |
+=== [70]
+- Hanley JA, Lippman-Hand A. If nothing goes wrong, is everything all right? Interpreting zero numerators. *JAMA*. 1983;249(13):1743-1745. doi:[10.1001/jama.1983.03330370053031](https://doi.org/10.1001/jama.1983.03330370053031)
+- [scipy.stats documentation](https://docs.scipy.org/doc/scipy/reference/stats.html)
+- SIMUSTAT Unidigital UMH. [Tema 290. Variables aleatorias discretas](https://colab.research.google.com/drive/15moQecMrAv4YYAcljLCkNV0M9Z3apCVn). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

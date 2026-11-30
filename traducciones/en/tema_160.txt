@@ -1,0 +1,365 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_160_Evaluacion_de_pruebas_diagnosticas_y_de_cribado.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 160. Evaluating diagnostic and screening tests: sensitivity, specificity and predictive values</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 4. Probability**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 160](https://fborrasumh.github.io/bioestadistica/#tema-160)
+
+**Assessment:** the Module 4 exam is done **by hand**. Solve each exercise first with paper and calculator, and use the code only to check.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Build the 2 × 2 table of a diagnostic test against a reference standard.
+2. Calculate and interpret sensitivity, specificity, predictive values and likelihood ratios.
+3. Explain why predictive values depend on prevalence while sensitivity and specificity do not.
+4. Choose a cut-off for a quantitative test according to its purpose: screening or confirmation.
+5. Build and interpret an ROC curve and its area under the curve.
+6. Recognise the most common biases in diagnostic test studies.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: evaluating a test | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">NT-proBNP: where do we put the cut-off?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_160_corte.png" width="780" alt="NT-proBNP: where do we put the cut-off?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Ill and healthy people overlap: no cut-off separates them perfectly.</li><li>Lowering the cut-off → more sensitivity and more false positives; raising it → more specificity and more false negatives.</li></ul></div>
+=== [11]
+In a Primary Care clinic, patients with new-onset **dyspnoea** are assessed. The natriuretic peptide **NT-proBNP** helps decide whether the cause could be **heart failure**. It is a quantitative marker: high values point to that cause.
+
+But from what value is it considered «positive»? A low cut-off detects almost all cases of heart failure, at the cost of many false positives who will go for an unnecessary echocardiogram. A high cut-off gives almost no false positives, but leaves undiagnosed patients who do have it.
+
+No test is perfect. Evaluating the test means **quantifying its hits and errors** against a **reference standard**: here, echocardiography and assessment by Cardiology. Then the cut-off that best serves its clinical purpose is chosen.
+=== [13]
+### <font color='steelblue'>2.1 The 2 × 2 table</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The 2 × 2 table and its four indices</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_160_tabla.png" width="780" alt="The 2 × 2 table and its four indices"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Sensitivity and specificity are read by <b>columns</b> (according to the disease).</li><li>Predictive values are read by <b>rows</b> (according to the result) and depend on prevalence.</li></ul></div>
+=== [16]
+| | Ill (reference +) | Healthy (reference −) | |
+| --- | --- | --- | --- |
+| **Test +** | TP (true positives) | FP (false positives) | TP + FP |
+| **Test −** | FN (false negatives) | TN (true negatives) | FN + TN |
+| | TP + FN | FP + TN | Total |
+=== [17]
+### <font color='steelblue'>2.2 The indices</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_160_e2_2.png" width="760" alt="2 × 2 table showing which cells each index uses: sensitivity and specificity by columns, predictive values by rows.">
+=== [19]
+| Index | Formula | Question it answers | Does it depend on prevalence? |
+| --- | --- | --- | --- |
+| **Sensitivity** | TP / (TP + FN) | Of the ill, how many does it detect? | No |
+| **Specificity** | TN / (TN + FP) | Of the healthy, how many does it rule out? | No |
+| **Positive predictive value** (PPV) | TP / (TP + FP) | If positive, what is the probability of disease? | **Yes** |
+| **Negative predictive value** (NPV) | TN / (TN + FN) | If negative, what is the probability of not having it? | **Yes** |
+| LR+ | Se / (1 − Sp) | How much does a positive multiply the *odds* of disease? | No |
+| LR− | (1 − Se) / Sp | How much does a negative multiply the *odds* of disease? | No |
+
+Sensitivity and specificity are properties of the **test**. Predictive values are what matters to the **patient**. They depend on prevalence, as we saw with Bayes' theorem in Topic 150.
+=== [20]
+### <font color='steelblue'>2.3 Two rules to remember</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_160_esquema.png" width="760" alt="SnNOut: high sensitivity and a negative rules out. SpPIn: high specificity and a positive rules in.">
+=== [22]
+- **SpPIn**: a highly **Sp**ecific test, if **P**ositive, rules **in**. Useful for **confirming**.
+- **SnNOut**: a highly **S**e**n**sitive test, if **N**egative, rules **out**. Useful for **screening** and ruling out.
+=== [23]
+### <font color='steelblue'>2.4 Cut-off and ROC curve</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The ROC curve summarises all the cut-offs</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_160_roc.png" width="780" alt="The ROC curve summarises all the cut-offs"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Each point is a cut-off: sensitivity against 1 − specificity.</li><li>The area under the curve (AUC) is the probability that an ill person has a higher value than a healthy one.</li></ul></div>
+=== [26]
+In a quantitative test, lowering the cut-off increases sensitivity and decreases specificity, and vice versa. The **ROC curve** (*receiver operating characteristic*) represents all possible cut-offs: sensitivity (Y axis) against 1 − specificity (X axis).
+
+- The **area under the curve** (AUC) goes from 0.5 (the test discriminates no better than chance) to 1 (it discriminates perfectly). It is interpreted as the probability that a randomly chosen ill person has a higher value than a randomly chosen healthy person.
+- The **Youden index** (Se + Sp − 1) identifies the cut-off that maximises sensitivity and specificity together. It is not always the most clinically appropriate.
+=== [27]
+## <font color='steelblue'>3. Demonstration: evaluating a test (20 min)</font>
+=== [28]
+### <font color='steelblue'>3.1 A 2 × 2 table by hand</font>
+=== [29]
+A study evaluates NT-proBNP with a cut-off of 125 pg/mL in 400 patients with dyspnoea. The reference confirms heart failure in 100.
+
+| | HF | No HF | Total |
+| --- | --- | --- | --- |
+| **NT-proBNP ≥ 125** | 95 | 90 | 185 |
+| **NT-proBNP < 125** | 5 | 210 | 215 |
+| Total | 100 | 300 | 400 |
+
+**By hand:** Se = 95/100 = 0.95 · Sp = 210/300 = 0.70 · PPV = 95/185 ≈ 0.51 · NPV = 210/215 ≈ 0.98 · LR+ = 0.95/0.30 ≈ 3.2 · LR− = 0.05/0.70 ≈ 0.07.
+
+(In the code, `vp`, `fp`, `fn`, `vn` are TP, FP, FN, TN.)
+=== [30]
+def indices_diagnosticos(vp, fp, fn, vn):
+    """Calculates the indices of a diagnostic test from the 2 × 2 table."""
+    se = vp / (vp + fn)
+    sp = vn / (vn + fp)
+    return {
+        "Sensitivity": se,
+        "Specificity": sp,
+        "PPV": vp / (vp + fp),
+        "NPV": vn / (vn + fn),
+        "Accuracy": (vp + vn) / (vp + fp + fn + vn),
+        "LR+": se / (1 - sp) if sp < 1 else float("inf"),
+        "LR−": (1 - se) / sp,
+        "Prevalence": (vp + fn) / (vp + fp + fn + vn),
+    }
+
+
+for indice, valor in indices_diagnosticos(vp=95, fp=90, fn=5, vn=210).items():
+    print(f"{indice:>13}: {valor:.3f}")
+=== [31]
+**Interpretation:** with a sensitivity of 95 % and an NPV of 98 %, a **negative** NT-proBNP rules out heart failure fairly safely (SnNOut). A positive result, on the other hand, is right in only half the cases (PPV of 51 %): an echocardiogram is needed to confirm.
+=== [32]
+### <font color='steelblue'>3.2 The same test with another prevalence</font>
+=== [33]
+Sensitivity and specificity stay the same; the predictive values change. We apply Se = 0.95 and Sp = 0.70 to 1,000 patients with different prevalences:
+=== [34]
+import pandas as pd
+
+filas = []
+for prevalencia in [0.02, 0.10, 0.25, 0.50]:
+    enfermos = 1000 * prevalencia
+    sanos = 1000 - enfermos
+    vp, fn = 0.95 * enfermos, 0.05 * enfermos
+    vn, fp = 0.70 * sanos, 0.30 * sanos
+    filas.append({"prevalence": prevalencia, "PPV": vp / (vp + fp), "NPV": vn / (vn + fn)})
+
+pd.DataFrame(filas).round(3)
+=== [35]
+With a prevalence of 2 %, almost 19 out of 20 positives are false positives. That is why a test validated in a hospital (high prevalence) performs worse in population screening (low prevalence).
+=== [36]
+### <font color='steelblue'>3.3 A quantitative test: the data</font>
+=== [37]
+We simulate the NT-proBNP of 400 patients with dyspnoea. Its values have a very skewed distribution (Topic 120), so they are plotted on a logarithmic scale.
+=== [38]
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=160)
+ic = np.array([1] * 100 + [0] * 300)
+ntprobnp = np.where(ic == 1,
+                    rng.lognormal(np.log(900), 1.0, 400),
+                    rng.lognormal(np.log(150), 1.0, 400)).round()
+
+plt.figure(figsize=(7, 4))
+bins = np.logspace(0.5, 4.5, 40)
+plt.hist(ntprobnp[ic == 0], bins=bins, alpha=0.6, label="Without heart failure")
+plt.hist(ntprobnp[ic == 1], bins=bins, alpha=0.6, label="With heart failure")
+plt.axvline(125, color="black", linestyle="--", label="Cut-off 125 pg/mL")
+plt.xscale("log")
+plt.xlabel("NT-proBNP (pg/mL, logarithmic scale)")
+plt.ylabel("Number of patients")
+plt.legend()
+plt.show()
+=== [39]
+The two distributions **overlap**: any cut-off leaves ill people on the left (false negatives) and healthy people on the right (false positives).
+=== [40]
+### <font color='steelblue'>3.4 The effect of the cut-off</font>
+=== [41]
+filas = []
+for corte in [50, 125, 300, 600, 1000]:
+    positivo = ntprobnp >= corte
+    vp = (positivo & (ic == 1)).sum()
+    fp = (positivo & (ic == 0)).sum()
+    fn = (~positivo & (ic == 1)).sum()
+    vn = (~positivo & (ic == 0)).sum()
+    indices = indices_diagnosticos(vp, fp, fn, vn)
+    filas.append({"cut-off (pg/mL)": corte, "Se": indices["Sensitivity"], "Sp": indices["Specificity"],
+                  "PPV": indices["PPV"], "NPV": indices["NPV"]})
+
+pd.DataFrame(filas).round(2)
+=== [42]
+### <font color='steelblue'>3.5 The ROC curve</font>
+=== [43]
+cortes = np.unique(ntprobnp)[::-1]
+sensibilidad = np.array([((ntprobnp >= k) & (ic == 1)).sum() / (ic == 1).sum() for k in cortes])
+especificidad = np.array([((ntprobnp < k) & (ic == 0)).sum() / (ic == 0).sum() for k in cortes])
+
+fpr = np.concatenate([[0], 1 - especificidad, [1]])
+tpr = np.concatenate([[0], sensibilidad, [1]])
+auc = np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2)   # trapezoidal rule
+
+youden = sensibilidad + especificidad - 1
+mejor = youden.argmax()
+
+plt.figure(figsize=(5.5, 5.5))
+plt.plot(fpr, tpr, label=f"NT-proBNP (AUC = {auc:.2f})")
+plt.plot([0, 1], [0, 1], linestyle=":", color="gray", label="Chance (AUC = 0.5)")
+plt.scatter(1 - especificidad[mejor], sensibilidad[mejor], color="firebrick", zorder=3,
+            label=f"Maximum Youden: {cortes[mejor]:.0f} pg/mL")
+plt.xlabel("1 − specificity (false positives)")
+plt.ylabel("Sensitivity")
+plt.title("ROC curve")
+plt.legend(loc="lower right")
+plt.show()
+
+print(f"Youden cut-off: {cortes[mejor]:.0f} pg/mL · Se = {sensibilidad[mejor]:.2f} · Sp = {especificidad[mejor]:.2f}")
+=== [44]
+We check the area with scikit-learn, the most widely used machine learning library:
+=== [46]
+**Which cut-off to choose?** It depends on the purpose. To **rule out** heart failure in Primary Care, a very high sensitivity is wanted, even if specificity falls: a low cut-off, such as 125 pg/mL. The Youden point is a good statistical balance. But it does not take into account that a false negative is more serious than a false positive. The false negative is undiagnosed heart failure; the false positive, one echocardiogram too many.
+=== [47]
+### <font color='steelblue'>3.6 A case with cohort data: HbA1c</font>
+=== [48]
+The diagnostic criterion for diabetes with HbA1c uses a cut-off of 6.5 %. We evaluate that cut-off in the cardiovascular registry, taking the recorded diagnosis of diabetes as the reference.
+=== [49]
+DATOS = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/"
+datos = pd.read_csv(DATOS + "cohorte_limpia.csv").merge(pd.read_csv(DATOS + "analiticas.csv"), on="id")
+datos = datos.dropna(subset=["hba1c_pct"])
+
+prueba = datos["hba1c_pct"] >= 6.5
+referencia = datos["diabetes"] == "Sí"
+print(pd.crosstab(prueba, referencia, rownames=["HbA1c ≥ 6.5 %"], colnames=["Diabetes"]))
+
+vp, fp = (prueba & referencia).sum(), (prueba & ~referencia).sum()
+fn, vn = (~prueba & referencia).sum(), (~prueba & ~referencia).sum()
+for indice, valor in indices_diagnosticos(vp, fp, fn, vn).items():
+    print(f"{indice:>13}: {valor:.3f}")
+=== [50]
+### <font color='steelblue'>Going further: biases in diagnostic test studies</font>
+=== [51]
+| Bias | What happens | Consequence |
+| --- | --- | --- |
+| Spectrum | Severely ill and very healthy people are studied | Se and Sp are overestimated |
+| Verification | The reference is applied only to those who test positive | Sensitivity is overestimated |
+| Incorporation | The test being evaluated is part of the reference diagnosis | Se and Sp are overestimated |
+| Review | Whoever interprets one test knows the result of the other | Agreement is overestimated |
+
+The **STARD** guideline (*Standards for Reporting Diagnostic Accuracy*) sets out what a diagnostic accuracy study must report so that these biases can be assessed. Note the HbA1c example. It has incorporation bias if the recorded diagnosis of diabetes was based on the HbA1c itself.
+=== [53]
+**Confusing sensitivity with positive predictive value.** «The test detects 95 % of the ill» does not mean that «95 % of positives are ill».
+
+**Carrying predictive values over** from a study to another population with a different prevalence.
+
+**Using overall accuracy** as the only index. With a prevalence of 1 %, a «test» that always says «healthy» is right in 99 % of cases.
+
+**Choosing the cut-off with the Youden index alone**, without thinking about the clinical consequences of each type of error.
+
+**Giving the AUC without the curve:** two tests with the same AUC can behave very differently in the area of clinical interest.
+=== [54]
+### <font color='steelblue'>Going further: two tests in parallel or in series</font>
+=== [55]
+Two tests can be combined in two ways:
+
+| Strategy | The result is positive if… | Sensitivity | Specificity | Use |
+|---|---|---|---|---|
+| **In parallel** | either test is positive | rises | falls | ruling out (Emergency) |
+| **In series** | both tests are positive | falls | rises | confirming |
+
+The formulas in the code assume the tests fail **independently**. If they fail in the same patients, the real gain is smaller.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 280. Probability concepts and their use in evaluating diagnostic tests](https://colab.research.google.com/drive/1Gp4XYiZjO1WChLRRTHugtbQziSoJOR7N), section 4.
+=== [56]
+se1, es1 = 0.85, 0.90     # test 1
+se2, es2 = 0.75, 0.95     # test 2
+
+se_par, es_par = 1 - (1 - se1) * (1 - se2), es1 * es2
+se_ser, es_ser = se1 * se2, 1 - (1 - es1) * (1 - es2)
+
+print(f"Test 1:      Se = {se1:.1%}   Sp = {es1:.1%}")
+print(f"Test 2:      Se = {se2:.1%}   Sp = {es2:.1%}")
+print(f"In parallel: Se = {se_par:.1%}   Sp = {es_par:.1%}")
+print(f"In series:   Se = {se_ser:.1%}   Sp = {es_ser:.1%}")
+=== [57]
+In parallel fewer ill people are missed (higher sensitivity), but there are more false positives. In series the opposite happens. Choose the strategy according to which error is more serious for the patient.
+=== [59]
+Open **[unit 160 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** complete 2 × 2 tables from clinical statements and calculate their indices by hand.
+2. **Clinical mission (with hints):** evaluate high-sensitivity troponin in a synthetic chest pain dataset. Choose a cut-off for ruling out myocardial infarction.
+3. **Challenge mission (with assistant):** ask the assistant for the ROC curve of a marker. Check sensitivity and specificity by hand at two cut-offs. Justify the cut-off chosen.
+
+When you finish, export the **unit report**.
+=== [62]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'In 200 ill patients, the test is positive in 180. Which index have you calculated with 180/200?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Sensitivity', 'correct': True,
+               'feedback': 'Correct: the proportion of ill patients with a positive test.'},
+              {'answer': 'Positive predictive value', 'correct': False,
+               'feedback': 'PPV is calculated over the positives, not over the ill.'},
+              {'answer': 'Specificity', 'correct': False,
+               'feedback': 'Specificity is calculated over the healthy.'},
+              {'answer': 'Accuracy', 'correct': False,
+               'feedback': 'Accuracy uses all the patients.'}]},
+ {'question': 'A test is validated in a hospital with a prevalence of 30 % and applied to screening with a prevalence of 1 %. Which index will get worse?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The positive predictive value', 'correct': True,
+               'feedback': 'Correct: with lower prevalence, a larger share of positives are false positives.'},
+              {'answer': 'Sensitivity', 'correct': False,
+               'feedback': 'Sensitivity does not depend on prevalence.'},
+              {'answer': 'Specificity', 'correct': False,
+               'feedback': 'Specificity does not depend on prevalence.'},
+              {'answer': 'The negative predictive value', 'correct': False,
+               'feedback': 'NPV in fact improves when prevalence falls.'}]},
+ {'question': 'You want a test to rule out a serious disease in the Emergency Department. Which property is the most important?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A very high sensitivity', 'correct': True,
+               'feedback': 'Correct: SnNOut, a negative from a very sensitive test rules out.'},
+              {'answer': 'A very high specificity', 'correct': False,
+               'feedback': 'High specificity is for confirming (SpPIn).'},
+              {'answer': 'A high positive predictive value', 'correct': False,
+               'feedback': 'PPV is useful for confirming, not for ruling out.'},
+              {'answer': 'An AUC of 0.5', 'correct': False,
+               'feedback': 'An AUC of 0.5 means that the test does not discriminate.'}]},
+ {'question': 'What does an ROC curve with an area under the curve of 0.5 indicate?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That the test discriminates no better than chance', 'correct': True,
+               'feedback': 'Correct: the curve coincides with the diagonal.'},
+              {'answer': 'That the test is right in half of the ill', 'correct': False,
+               'feedback': 'The AUC is not the sensitivity.'},
+              {'answer': 'That the test is perfect', 'correct': False,
+               'feedback': 'A perfect test has AUC = 1.'},
+              {'answer': 'That the best cut-off is the median', 'correct': False,
+               'feedback': 'The AUC does not indicate the cut-off.'}]},
+ {'question': 'A test has Se = 0.90 and Sp = 0.80. What is its LR+?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '4.5', 'correct': True,
+               'feedback': 'Correct: 0.90 / (1 − 0.80) = 0.90 / 0.20.'},
+              {'answer': '1.125', 'correct': False,
+               'feedback': 'That is 0.90 / 0.80: you must divide by 1 − Sp.'},
+              {'answer': '0.125', 'correct': False,
+               'feedback': 'That is the LR−: (1 − 0.90) / 0.80.'},
+              {'answer': '0.72', 'correct': False, 'feedback': 'That is multiplying Se by Sp.'}]}]
+display_quiz(preguntas)
+=== [64]
+- The 2 × 2 table compares the test with a reference standard.
+- Sensitivity and specificity describe the test; predictive values depend on prevalence.
+- SpPIn to confirm, SnNOut to rule out.
+- In a quantitative test, the cut-off trades sensitivity for specificity; the ROC curve shows all the options.
+- The cut-off is chosen according to the clinical purpose and the cost of each type of error.
+=== [66]
+| Term | Definition |
+| --- | --- |
+| Reference standard | Method considered the best available for establishing the diagnosis |
+| Sensitivity | Proportion of ill people with a positive test |
+| Specificity | Proportion of healthy people with a negative test |
+| Positive predictive value | Proportion of positives who are ill |
+| Negative predictive value | Proportion of negatives who are healthy |
+| Cut-off | Value from which a quantitative test is considered positive |
+| ROC curve | Plot of sensitivity against 1 − specificity for all cut-offs |
+| AUC | Area under the ROC curve; overall discrimination ability |
+| Youden index | Se + Sp − 1 |
+| STARD | Guideline for reporting diagnostic accuracy studies |
+=== [68]
+- Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. *BMJ*. 1994;308(6943):1552. doi:[10.1136/bmj.308.6943.1552](https://doi.org/10.1136/bmj.308.6943.1552)
+- Altman DG, Bland JM. Diagnostic tests 2: predictive values. *BMJ*. 1994;309(6947):102. doi:[10.1136/bmj.309.6947.102](https://doi.org/10.1136/bmj.309.6947.102)
+- Altman DG, Bland JM. Diagnostic tests 3: receiver operating characteristic plots. *BMJ*. 1994;309(6948):188. doi:[10.1136/bmj.309.6948.188](https://doi.org/10.1136/bmj.309.6948.188)
+- Bossuyt PM, *et al.* STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. *BMJ*. 2015;351:h5527. doi:[10.1136/bmj.h5527](https://doi.org/10.1136/bmj.h5527)
+- SIMUSTAT Unidigital UMH. [Tema 280. Conceptos de probabilidad y su uso en la evaluación de pruebas diagnósticas](https://colab.research.google.com/drive/1Gp4XYiZjO1WChLRRTHugtbQziSoJOR7N). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
+=== [45]
+from sklearn.metrics import roc_auc_score
+print(f"AUC with scikit-learn: {roc_auc_score(ic, ntprobnp):.3f}")

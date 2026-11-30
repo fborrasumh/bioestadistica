@@ -1,0 +1,376 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_180_Variables_continuas_distribucion_normal_e_intervalos_de_referencia.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 180. Continuous random variables and the normal distribution: clinical reference intervals</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 4. Probability**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 180](https://fborrasumh.github.io/bioestadistica/#tema-180)
+
+**Assessment:** the Module 4 exam is done **by hand**, with the standard normal table. Solve each exercise first with paper and calculator, and use the code only to check.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Explain what a continuous random variable is and why its probability is calculated as an area.
+2. Describe the properties of the normal distribution and the 68-95-99.7 rule.
+3. **Standardise** a clinical value and calculate probabilities with the normal table.
+4. Calculate percentiles of a normal distribution.
+5. Build a 95 % **reference interval**, with the parametric method or with percentiles, depending on the shape of the data.
+6. Check whether data approximate a normal distribution with a quantile-quantile plot.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: the normal distribution in the clinic | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Javier, healthy, with two values «out of range»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_intervalo.png" width="780" alt="Javier, healthy, with two values «out of range»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The reference interval contains the central 95 % of <b>healthy</b> people: 5 % of healthy people fall outside.</li><li>Outside the interval means «uncommon in healthy people», not «ill».</li></ul></div>
+=== [11]
+**Javier**, aged 35, has a workplace blood test. He has no symptoms and feels well. The laboratory report shows two of the 20 parameters in bold: total bilirubin and mean corpuscular volume. Both are slightly above the **reference interval**.
+
+Javier is worried. Is he ill?
+
+The first step is to understand what a reference interval is. By convention, the laboratory defines it as the range containing the **central 95 % of healthy people**. In other words, **one in every 20 healthy people** will have each parameter outside the interval. With 20 independent parameters, the unusual thing would be for Javier to have them **all** inside.
+
+The normal distribution explains how reference intervals are built. It also explains why an «out of range» value is not the same as disease.
+=== [13]
+### <font color='steelblue'>2.1 Continuous variables and the density function</font>
+=== [14]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_e2_1.png" width="760" alt="Density curve of SBP with the area between 120 and 140 mmHg shaded; the probability of an exact value is 0.">
+=== [15]
+A continuous variable (weight, blood glucose, blood pressure) can take any value in an interval. Its behaviour is described by a **density function** *f*(*x*):
+
+- The probability that the variable lies between *a* and *b* is the **area under the curve** between those values.
+- The total area under the curve is 1.
+- The probability of an **exact** value is 0: P(weight = 70.000… kg) = 0. Only probabilities of intervals make sense.
+=== [16]
+### <font color='steelblue'>2.2 The normal distribution</font>
+=== [17]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The 68 – 95 – 99.7 rule</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_regla.png" width="780" alt="The 68 – 95 – 99.7 rule"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The normal distribution is defined by its mean μ and its standard deviation σ.</li><li>μ ± 1.96 σ contains 95 % of the values.</li></ul></div>
+=== [19]
+The **normal** or Gaussian distribution, $N(\mu, \sigma)$, is bell-shaped:
+
+- It is symmetric about the mean μ; mean, median and mode coincide.
+- Its width depends on the standard deviation σ.
+- **68-95-99.7 rule:** 68 % of the values lie within μ ± σ. 95 % lie within μ ± 2σ (exactly, μ ± 1.96σ). 99.7 % lie within μ ± 3σ.
+
+Many biological variables approximate the normal distribution: height, blood pressure, haemoglobin in a healthy population. But many others do **not**: creatinine, triglycerides, length of hospital stay. The normal distribution is also central to inference, as we will see in Topic 190.
+=== [20]
+### <font color='steelblue'>2.3 Standardisation</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Standardising: how many deviations from the mean?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_z.png" width="780" alt="Standardising: how many deviations from the mean?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>z = (x − μ) / σ puts variables with different units on the same scale.</li><li>|z| > 1.96 → outside the central 95 %.</li></ul></div>
+=== [23]
+Any normal distribution is converted into the **standard normal** $Z \sim N(0, 1)$ by subtracting the mean and dividing by the standard deviation:
+
+$$z = \frac{x - \mu}{\sigma}$$
+
+The value *z* indicates how many standard deviations *x* is from the mean. The probabilities of *Z* are in the **standard normal table**, which is used in the exam.
+
+| *z* | P(Z ≤ *z*) |
+| --- | --- |
+| 0 | 0.500 |
+| 1 | 0.841 |
+| 1.645 | 0.950 |
+| 1.96 | 0.975 |
+| 2 | 0.977 |
+| 2.576 | 0.995 |
+| 3 | 0.999 |
+
+By symmetry, P(Z ≤ −*z*) = 1 − P(Z ≤ *z*).
+=== [24]
+### <font color='steelblue'>2.4 Reference intervals</font>
+=== [25]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">20 parameters: the unusual thing is for everything to be normal</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_veinte.png" width="780" alt="20 parameters: the unusual thing is for everything to be normal"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>With 20 independent parameters, P(at least one outside) = 1 − 0.95²⁰ ≈ 64 %.</li><li>That is why a single, slightly abnormal value in a healthy person is usually unimportant.</li></ul></div>
+=== [27]
+| Method | When | Calculation of the 95 % interval |
+| --- | --- | --- |
+| Parametric | The variable is approximately normal in healthy people | $\bar{x} \pm 1.96\, s$ |
+| Non-parametric | The variable is skewed, or its shape is uncertain | 2.5th and 97.5th percentiles of healthy people |
+| Transformed | The variable is normal after taking logarithms | Calculated on the log scale and back-transformed with the exponential |
+
+International guidelines recommend at least 120 healthy people per group to estimate the 2.5th and 97.5th percentiles with a non-parametric method.
+=== [28]
+## <font color='steelblue'>3. Demonstration: the normal distribution in the clinic (20 min)</font>
+=== [29]
+### <font color='steelblue'>3.1 Normal probabilities by hand</font>
+=== [30]
+The height of adult men in a population approximately follows a normal distribution with μ = 175 cm and σ = 7 cm.
+
+**What proportion is taller than 190 cm?** By hand:
+
+$$z = \frac{190 - 175}{7} = 2.14 \qquad P(X > 190) = P(Z > 2.14) = 1 - 0.984 = 0.016$$
+
+**And between 168 and 182 cm?** That is μ ± σ: approximately 68 %.
+=== [31]
+from scipy import stats
+import numpy as np
+
+talla = stats.norm(loc=175, scale=7)
+print(f"P(height > 190) = {talla.sf(190):.3f}")
+print(f"P(168 < height < 182) = {talla.cdf(182) - talla.cdf(168):.3f}")
+print(f"z of 190 cm: {(190 - 175) / 7:.2f}")
+=== [32]
+| `scipy.stats.norm` method | Calculates |
+| --- | --- |
+| `.cdf(x)` | P(X ≤ *x*) |
+| `.sf(x)` | P(X > *x*) |
+| `.ppf(q)` | The value below which the proportion *q* lies (percentile) |
+| `.pdf(x)` | The height of the density curve at *x* |
+=== [33]
+### <font color='steelblue'>3.2 The area under the curve</font>
+=== [34]
+import matplotlib.pyplot as plt
+
+x = np.linspace(145, 205, 400)
+plt.figure(figsize=(8, 4))
+plt.plot(x, talla.pdf(x), color="black")
+for k, alfa in [(3, 0.15), (2, 0.25), (1, 0.4)]:
+    zona = (x >= 175 - k * 7) & (x <= 175 + k * 7)
+    plt.fill_between(x[zona], talla.pdf(x[zona]), alpha=alfa, color="steelblue",
+                     label=f"μ ± {k}σ: {talla.cdf(175 + k*7) - talla.cdf(175 - k*7):.1%}")
+plt.xlabel("Height (cm)")
+plt.ylabel("Density")
+plt.title("Height of adult men: N(175, 7)")
+plt.legend()
+plt.show()
+=== [35]
+### <font color='steelblue'>3.3 Percentiles: from probability to value</font>
+=== [36]
+**From what height upwards is the tallest 5 %?** By hand: the 95th percentile of *Z* is 1.645, so *x* = 175 + 1.645 × 7 ≈ 186.5 cm.
+=== [37]
+print(f"95th percentile: {talla.ppf(0.95):.1f} cm")
+print(f"2.5th and 97.5th percentiles: {talla.ppf(0.025):.1f} and {talla.ppf(0.975):.1f} cm")
+=== [38]
+Paediatric **growth charts** use this idea. A child on the 3rd percentile for height is about 1.88 standard deviations below the mean for their age and sex.
+=== [39]
+### <font color='steelblue'>3.4 Are the data normal? The quantile-quantile plot</font>
+=== [40]
+The **quantile-quantile plot** (Q-Q) compares the quantiles of the data with those of a normal distribution. If the points follow the line, the data approximate a normal distribution. We compare the height of the men in the cohort with creatinine.
+=== [41]
+import pandas as pd
+
+DATOS = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/"
+datos = pd.read_csv(DATOS + "cohorte_limpia.csv").merge(pd.read_csv(DATOS + "analiticas.csv"), on="id", how="left")
+talla_hombres = datos.loc[datos["sexo"] == "Hombre", "talla_cm"].dropna()
+creatinina = datos["creatinina_mg_dl"].dropna()
+
+fig, ejes = plt.subplots(1, 2, figsize=(11, 4))
+stats.probplot(talla_hombres, dist="norm", plot=ejes[0])
+ejes[0].set_title("Height of men: fits the line")
+stats.probplot(creatinina, dist="norm", plot=ejes[1])
+ejes[1].set_title("Creatinine: curves away (right skew)")
+plt.tight_layout()
+plt.show()
+=== [42]
+### <font color='steelblue'>3.5 Reference interval of a normal variable</font>
+=== [43]
+media, de = talla_hombres.mean(), talla_hombres.std()
+print(f"Height of men: mean {media:.1f} cm, SD {de:.1f} cm (n = {len(talla_hombres)})")
+print(f"Parametric reference interval:           {media - 1.96 * de:.1f} to {media + 1.96 * de:.1f} cm")
+print(f"Interval from 2.5th and 97.5th pctiles:  {talla_hombres.quantile(0.025):.1f} to {talla_hombres.quantile(0.975):.1f} cm")
+=== [44]
+For a normal variable, the two methods give very similar results.
+=== [45]
+### <font color='steelblue'>3.6 Reference interval of a skewed variable</font>
+=== [46]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_180_esquema.png" width="760" alt="Flow: sample of healthy people; if the variable is normal, mean ± 1.96 SD; if not, 2.5th and 97.5th percentiles.">
+=== [47]
+media, de = creatinina.mean(), creatinina.std()
+p025, p975 = creatinina.quantile([0.025, 0.975])
+log_c = np.log(creatinina)
+li_log, ls_log = np.exp(log_c.mean() - 1.96 * log_c.std()), np.exp(log_c.mean() + 1.96 * log_c.std())
+
+print(f"Parametric (wrong here):       {media - 1.96 * de:.2f} to {media + 1.96 * de:.2f} mg/dL")
+print(f"2.5th and 97.5th percentiles:  {p025:.2f} to {p975:.2f} mg/dL")
+print(f"Log transformation:            {li_log:.2f} to {ls_log:.2f} mg/dL")
+=== [48]
+If the parametric method is applied to a skewed variable, the lower limit comes out too low, even impossible. It also leaves outside «normal» a proportion other than 5 %. We check what percentage of the cohort falls outside each interval:
+=== [49]
+for nombre, (li, ls) in {"Parametric": (media - 1.96 * de, media + 1.96 * de),
+                         "Percentiles": (p025, p975),
+                         "Logarithmic": (li_log, ls_log)}.items():
+    fuera = ((creatinina < li) | (creatinina > ls)).mean()
+    print(f"{nombre:>12}: {fuera:.1%} outside · below {(creatinina < li).mean():.1%} · above {(creatinina > ls).mean():.1%}")
+=== [50]
+**Warning:** the cohort is not made up only of healthy people; it includes patients with kidney disease. That is why none of these intervals is valid as a laboratory reference interval. To build one, a sample of **healthy reference individuals** must be selected.
+=== [51]
+### <font color='steelblue'>3.7 Javier's case: many tests, some result out of range</font>
+=== [52]
+Suppose 20 independent parameters; each leaves out 5 % of healthy people. By the complement rule (Topic 140), the probability that a healthy person has **at least one** out of range is:
+
+$$1 - 0.95^{20} \approx 0.64$$
+=== [53]
+for n_pruebas in [1, 5, 10, 20, 40]:
+    print(f"{n_pruebas:>2} tests: P(at least one out of range in a healthy person) = {1 - 0.95 ** n_pruebas:.2f}")
+=== [54]
+**Almost two out of three healthy people** with a 20-parameter blood test will have some «abnormal» result. Interpret a value slightly out of range in an asymptomatic patient according to their clinical context. It is often wise to repeat it before ordering further tests. It is the same problem of **multiple comparisons** that we will see in Topic 260.
+=== [55]
+### <font color='steelblue'>Going further: other continuous distributions</font>
+=== [56]
+| Distribution | Clinical use |
+| --- | --- |
+| Log-normal | Positive, skewed variables: creatinine, triglycerides, drug concentrations |
+| Exponential | Time to an event when the rate is constant, such as the time between arrivals at the Emergency Department |
+| Student's *t* | Inference about means with small samples (Topic 250) |
+| Chi-squared | Analysis of contingency tables (Topic 230) |
+=== [57]
+espera = stats.expon(scale=12)       # mean time between arrivals: 12 minutes
+print(f"P(more than 30 min with no arrival) = {espera.sf(30):.3f}")
+=== [59]
+**Assuming every clinical variable is normal.** Always look at the histogram and the Q-Q plot.
+
+**Calculating a reference interval with mean ± 1.96 SD** for a skewed variable.
+
+**Interpreting a value outside the reference interval as disease.** 5 % of healthy people are outside, by definition.
+
+**Confusing the reference interval with the confidence interval** (Topic 200). The reference interval says where 95 % of healthy individuals lie. The confidence interval expresses the precision of an estimate.
+
+**Reading the table the wrong way round:** P(Z > *z*) = 1 − P(Z ≤ *z*).
+=== [60]
+### <font color='steelblue'>Going further: the exponential distribution</font>
+=== [61]
+The **exponential distribution** describes the time to an event when the rate is constant. It is the continuous partner of the Poisson distribution (Topic 170). If λ patients arrive per unit of time, the time between arrivals is exponential with mean 1/λ.
+
+- Probability of waiting longer than *t*: $P(T > t) = e^{-t/\mu}$, with μ = mean time.
+- **Memorylessness:** having already waited 10 minutes does not change the probability of waiting 5 more.
+
+**Example:** on average one patient arrives at the Emergency Department every 6 minutes (10 per hour).
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 300. Continuous random variables](https://colab.research.google.com/drive/1ZEHacTllQDLH3cAQhLf7x6l0WIk98clg), section 3.
+=== [62]
+T = stats.expon(scale=6)                # mean time = 6 minutes
+print(f"P(T > 15 min) = {T.sf(15):.3f}")
+print(f"P(T ≤ 2 min)  = {T.cdf(2):.3f}")
+print(f"Median = {T.median():.1f} min (smaller than the mean: the distribution is skewed)")
+print(f"Memorylessness: P(T > 15 | T > 10) = {T.sf(15) / T.sf(10):.3f} = P(T > 5) = {T.sf(5):.3f}")
+
+t = np.linspace(0, 30, 300)
+plt.plot(t, T.pdf(t), color="steelblue")
+plt.fill_between(t[t > 15], T.pdf(t[t > 15]), color="orange", alpha=0.6, label="P(T > 15)")
+plt.xlabel("Minutes until the next patient")
+plt.ylabel("Density")
+plt.legend()
+plt.show()
+=== [63]
+The arrival rate at the Emergency Department is not constant throughout the day. That is why the exponential model works for short periods with a stable flow, not for the whole 24 hours.
+=== [65]
+Open **[unit 180 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** calculate by hand, with the normal table, probabilities and percentiles of haemoglobin in healthy women.
+2. **Clinical mission (with hints):** build the TSH reference interval in a synthetic sample of healthy people. Decide which method is appropriate.
+3. **Challenge mission (with assistant):** ask the assistant for the triglyceride reference interval. Check whether it has taken the skewness into account and correct it if not.
+
+When you finish, export the **unit report**.
+=== [67]
+Answer by hand, with the normal table, without the assistant and without running code.
+=== [68]
+#@title Interactive question
+preguntas = [{'question': 'The SBP of a population follows N(125, 15). What proportion has an SBP above '
+              '155 mmHg?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'About 2.3 %',
+               'correct': True,
+               'feedback': 'Correct: z = (155 − 125) / 15 = 2, and P(Z > 2) ≈ 0.023.'},
+              {'answer': 'About 5 %',
+               'correct': False,
+               'feedback': 'That would correspond to z = 1.645.'},
+              {'answer': 'About 16 %',
+               'correct': False,
+               'feedback': 'That would correspond to z = 1.'},
+              {'answer': 'About 0.1 %',
+               'correct': False,
+               'feedback': 'That would correspond to z ≈ 3.'}]},
+ {'question': 'For a continuous variable, what is P(blood glucose = 100.000… mg/dL exactly)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0',
+               'correct': True,
+               'feedback': 'Correct: for a continuous variable only intervals have '
+                           'probability.'},
+              {'answer': 'The height of the curve at 100',
+               'correct': False,
+               'feedback': 'The height of the density is not a probability.'},
+              {'answer': '1/100', 'correct': False, 'feedback': 'That is not how it is calculated.'},
+              {'answer': 'It depends on the standard deviation',
+               'correct': False,
+               'feedback': 'For any continuous variable the probability of an exact value is '
+                           '0.'}]},
+ {'question': 'Which reference interval is appropriate for a clearly skewed variable?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The 2.5th and 97.5th percentiles of a sample of healthy people',
+               'correct': True,
+               'feedback': 'Correct: it does not depend on the shape of the distribution.'},
+              {'answer': 'Mean ± 1.96 standard deviations',
+               'correct': False,
+               'feedback': 'It is only appropriate if the variable is approximately normal.'},
+              {'answer': 'Mean ± 1 standard deviation',
+               'correct': False,
+               'feedback': 'It would include only the central 68 %, even for a normal variable.'},
+              {'answer': 'Minimum and maximum of the healthy people',
+               'correct': False,
+               'feedback': 'It would depend on the two extreme values of the sample.'}]},
+ {'question': 'A healthy person has 10 independent tests, each with a 95 % reference '
+              'interval. What is the probability that all of them fall inside the '
+              'interval?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '0.95¹⁰ ≈ 0.60',
+               'correct': True,
+               'feedback': 'Correct: all inside is the intersection of 10 independent '
+                           'events.'},
+              {'answer': '0.95',
+               'correct': False,
+               'feedback': 'That is the probability for a single test.'},
+              {'answer': '0.50', 'correct': False, 'feedback': 'Check the calculation: 0.95¹⁰ ≈ 0.60.'},
+              {'answer': '1 − 10 × 0.05 = 0.50',
+               'correct': False,
+               'feedback': 'Probabilities of compatible events cannot be subtracted like that.'}]},
+ {'question': 'A child has a height with z = −2 for their age and sex. Approximately which '
+              'percentile are they on?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The 2nd percentile',
+               'correct': True,
+               'feedback': 'Correct: P(Z ≤ −2) ≈ 0.023.'},
+              {'answer': 'The 20th percentile',
+               'correct': False,
+               'feedback': 'z = −2 is much lower.'},
+              {'answer': 'The −2nd percentile',
+               'correct': False,
+               'feedback': 'Percentiles range from 0 to 100.'},
+              {'answer': 'The 98th percentile',
+               'correct': False,
+               'feedback': 'That would correspond to z = +2.'}]}]
+display_quiz(preguntas)
+=== [70]
+- For a continuous variable, probability is the area under the density curve.
+- The normal distribution is symmetric; 95 % of the values lie within μ ± 1.96σ.
+- Standardising ($z = (x - μ) / σ$) allows a single table to be used for any normal distribution.
+- By definition, the reference interval leaves out 5 % of healthy people. It is calculated as mean ± 1.96 SD only if the variable is normal.
+- With many tests, almost everyone has some result «out of range».
+=== [72]
+| Term | Definition |
+| --- | --- |
+| Continuous variable | Variable that can take any value in an interval |
+| Density function | Curve whose area between two values is the probability of that interval |
+| Normal distribution | Continuous, symmetric, bell-shaped distribution |
+| Standard normal | Normal distribution with mean 0 and standard deviation 1 |
+| Standardise | Transform a value into *z*: number of standard deviations from the mean |
+| Percentile | Value below which a given percentage of the distribution lies |
+| Reference interval | Range containing the central 95 % of the values of healthy individuals |
+| Quantile-quantile plot | Plot comparing the quantiles of some data with those of a theoretical distribution |
+| Log-normal distribution | Distribution of a variable whose logarithm follows a normal distribution |
+=== [74]
+- Altman DG, Bland JM. The normal distribution. *BMJ*. 1995;310(6975):298. doi:[10.1136/bmj.310.6975.298](https://doi.org/10.1136/bmj.310.6975.298)
+- Clinical and Laboratory Standards Institute. *Defining, establishing, and verifying reference intervals in the clinical laboratory*. Guideline EP28-A3c. CLSI; 2010. Available at: [clsi.org](https://clsi.org/shop/standards/ep28/).
+- [scipy.stats.norm documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+- SIMUSTAT Unidigital UMH. [Tema 300. Variables aleatorias continuas](https://colab.research.google.com/drive/1ZEHacTllQDLH3cAQhLf7x6l0WIk98clg). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
