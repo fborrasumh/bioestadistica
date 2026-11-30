@@ -1,0 +1,358 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_120_Estadistica_descriptiva_univariante.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 120. Univariate descriptive statistics: measures of central tendency, dispersion and shape</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 3. Initial data processing**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 120](https://fborrasumh.github.io/bioestadistica/#tema-120)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Calculate and interpret the mean, median and mode.
+2. Calculate and interpret the range, variance, standard deviation, interquartile range and coefficient of variation.
+3. Describe the shape of a distribution: symmetry and skewness.
+4. Choose the right summary according to the shape of the distribution: mean and standard deviation, or median and interquartile range.
+5. Represent a quantitative variable with a histogram and a box plot.
+6. Write the description of a variable as in the «Table 1» of a paper.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: describing clinical variables | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Eleven pneumonia stays: mean or median?</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The mean shifts towards the extreme value; the median does not.</li><li>To plan beds, the «typical stay» is better described by the median with its spread.</li></ul></div>
+=== [10]
+#@title Figure: Eleven pneumonia stays: mean or median?
+import matplotlib.pyplot as plt
+import numpy as np
+
+estancias = [3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32]
+plt.figure(figsize=(12, 3.6))
+y = [0.1 * sum(1 for e in estancias[:i] if e == x) for i, x in enumerate(estancias)]
+plt.scatter(estancias, y, s=220, color=["firebrick" if e == 32 else "steelblue" for e in estancias], zorder=3)
+plt.axvline(np.mean(estancias), color="darkorange", lw=3, label=f"Mean = {np.mean(estancias):.1f} days")
+plt.axvline(np.median(estancias), color="seagreen", lw=3, label=f"Median = {np.median(estancias):.0f} days")
+plt.yticks([]); plt.ylim(-0.2, 0.6); plt.xlabel("Length of stay (days)")
+plt.title("A single patient with complications shifts the mean", fontweight="bold")
+plt.legend(loc="upper center")
+plt.show()
+=== [12]
+A hospital wants to know the **length of stay** of patients admitted with pneumonia. It reviews 11 admissions (synthetic) and obtains, in days:
+
+**3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32**
+
+The patient with 32 days had complications and spent time in the ICU. The mean is 7.7 days; the median, 5 days.
+
+The management wants to use the figure to plan beds. If it says «the mean stay is almost 8 days», it overestimates what happens to most patients. If it says «the typical stay is 5 days» and adds its spread, it describes reality better.
+
+Choosing the right **summary** for a variable is not a technical detail: it changes the decisions made with it.
+=== [14]
+### <font color='steelblue'>2.1 Central tendency</font>
+=== [15]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_120_esquema.png" width="760" alt="Decision: if the variable is symmetric with no extreme values, mean ± SD; otherwise, median [Q1–Q3].">
+=== [16]
+| Measure | Definition | Advantage | Drawback |
+| --- | --- | --- | --- |
+| **Mean** $\bar{x}$ | Sum of the values divided by their number | Uses all the information | Very sensitive to extreme values |
+| **Median** | Central value of the ordered data (50th percentile) | Robust to extreme values | Ignores the size of the extremes |
+| **Mode** | Most frequent value | Useful in categorical variables | May not be unique |
+
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+=== [17]
+### <font color='steelblue'>2.2 Dispersion</font>
+=== [18]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The box plot summarises the distribution</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_120_caja.png" width="780" alt="The box plot summarises the distribution"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The box goes from the first to the third quartile: it contains the central 50 % (IQR).</li><li>Points beyond 1.5 IQR are flagged as possible outliers: they must be reviewed, not deleted.</li></ul></div>
+=== [20]
+| Measure | Definition | Goes with |
+| --- | --- | --- |
+| Range | Maximum − minimum | — |
+| **Variance** $s^2$ | Mean of the squared deviations from the mean (dividing by $n-1$) | — |
+| **Standard deviation** $s$ | Square root of the variance; in the units of the variable | Mean |
+| **Interquartile range** (IQR) | Q3 − Q1: width of the central 50 % of the data | Median |
+| Coefficient of variation | $s / \bar{x}$, as a percentage: relative dispersion | Comparing variables with different units |
+
+$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
+
+We divide by $n-1$, not by $n$, for a reason. In a sample, the mean is calculated from the same data. So the deviations from it tend to be somewhat smaller than those from the true population mean.
+=== [21]
+### <font color='steelblue'>2.3 Shape</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Shape decides the summary</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_120_forma.png" width="780" alt="Shape decides the summary"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Symmetric: mean ≈ median → mean and SD.</li><li>Skewed: the mean moves towards the tail → median and IQR.</li></ul></div>
+=== [24]
+| Shape | Relationship between mean and median | Clinical example |
+| --- | --- | --- |
+| Symmetric | Mean ≈ median | Systolic blood pressure, height |
+| Right-skewed (positive) | Mean > median | Length of hospital stay, creatinine, triglycerides |
+| Left-skewed (negative) | Mean < median | Age in a geriatrics unit, Apgar score |
+
+**Rule for a paper's Table 1:**
+
+- Approximately symmetric variable: **mean ± standard deviation**.
+- Skewed variable or one with extreme values: **median [Q1–Q3]**, that is, median and interquartile range.
+=== [25]
+## <font color='steelblue'>3. Demonstration: describing clinical variables (20 min)</font>
+=== [26]
+### <font color='steelblue'>3.1 Calculation by hand and check</font>
+=== [27]
+With the 11 stays from the case, we calculate step by step and check with Python.
+=== [28]
+import numpy as np
+import pandas as pd
+
+estancias = pd.Series([3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32])
+
+n = len(estancias)
+media = estancias.sum() / n
+desviaciones = estancias - media
+varianza = (desviaciones ** 2).sum() / (n - 1)
+desviacion_tipica = varianza ** 0.5
+
+print(f"n = {n}")
+print(f"Mean: {media:.2f} days")
+print(f"Variance: {varianza:.2f} days²")
+print(f"Standard deviation: {desviacion_tipica:.2f} days")
+=== [29]
+print(f"Pandas → mean {estancias.mean():.2f}, standard deviation {estancias.std():.2f}")
+print(f"Median: {estancias.median()} days · Mode: {estancias.mode().tolist()} days")
+=== [30]
+The median is the sixth of the 11 ordered values: 5 days. The mode is also 5: it appears three times.
+=== [31]
+### <font color='steelblue'>3.2 Quartiles, interquartile range and the effect of the extreme value</font>
+=== [32]
+q1, q3 = estancias.quantile([0.25, 0.75])
+print(f"Q1 = {q1} · Q3 = {q3} · IQR = {q3 - q1} days")
+print(f"Range: {estancias.min()} to {estancias.max()} days")
+
+sin_extremo = estancias[estancias < 32]
+print(f"\nWithout the 32-day patient: mean {sin_extremo.mean():.2f} · median {sin_extremo.median()}")
+print(f"With them:                  mean {estancias.mean():.2f} · median {estancias.median()}")
+=== [33]
+A single patient shifts the mean by more than 2 days; the median hardly changes. That is why, in variables with extreme values, the median and the IQR describe the typical better.
+=== [34]
+### <font color='steelblue'>3.3 Describing a variable from the registry</font>
+=== [35]
+DATOS = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/"
+cohorte = pd.read_csv(DATOS + "cohorte_limpia.csv")
+analiticas = pd.read_csv(DATOS + "analiticas.csv")
+datos = cohorte.merge(analiticas, on="id", how="left")
+
+
+def describir(serie, unidad):
+    """Complete descriptive summary of a quantitative variable."""
+    q1, q3 = serie.quantile([0.25, 0.75])
+    return pd.Series({
+        "n": serie.notna().sum(),
+        "mean": serie.mean(),
+        "standard deviation": serie.std(),
+        "median": serie.median(),
+        "Q1": q1,
+        "Q3": q3,
+        "minimum": serie.min(),
+        "maximum": serie.max(),
+        "CV (%)": serie.std() / serie.mean() * 100,
+        "skewness": serie.skew(),
+    }, name=f"{serie.name} ({unidad})").round(2)
+
+
+pd.concat([
+    describir(datos["pas_mmHg"], "mmHg"),
+    describir(datos["creatinina_mg_dl"], "mg/dL"),
+    describir(datos["glucemia_mg_dl"], "mg/dL"),
+], axis=1)
+=== [36]
+The **skewness** coefficient is close to 0 in symmetric distributions. It is positive if there is a tail to the right and negative if the tail is to the left. SBP is almost symmetric (mean ≈ median); creatinine and glucose are right-skewed (mean > median).
+=== [37]
+### <font color='steelblue'>3.4 Histogram with mean and median</font>
+=== [38]
+import matplotlib.pyplot as plt
+
+fig, ejes = plt.subplots(1, 2, figsize=(11, 4))
+for eje, variable, unidad in zip(ejes, ["pas_mmHg", "creatinina_mg_dl"], ["mmHg", "mg/dL"]):
+    serie = datos[variable].dropna()
+    eje.hist(serie, bins=25, color="lightsteelblue", edgecolor="white")
+    eje.axvline(serie.mean(), color="firebrick", label=f"Mean {serie.mean():.2f}")
+    eje.axvline(serie.median(), color="black", linestyle="--", label=f"Median {serie.median():.2f}")
+    eje.set_xlabel(f"{variable} ({unidad})")
+    eje.set_ylabel("Number of patients")
+    eje.legend()
+ejes[0].set_title("Symmetric distribution")
+ejes[1].set_title("Right-skewed distribution")
+plt.tight_layout()
+plt.show()
+=== [39]
+### <font color='steelblue'>3.5 Box plot</font>
+=== [40]
+The **box plot** summarises the distribution in five numbers. The box goes from Q1 to Q3 and the line inside is the median. The whiskers reach the last value within 1.5 × IQR. Isolated points are outliers according to Tukey's criterion (Topic 100).
+=== [41]
+plt.figure(figsize=(6, 4))
+plt.boxplot(datos["creatinina_mg_dl"].dropna(), widths=0.5)
+plt.ylabel("Serum creatinine (mg/dL)")
+plt.xticks([])
+plt.title("Box plot of creatinine")
+plt.show()
+=== [42]
+Comparing groups with box plots is very effective:
+=== [43]
+grupos = [datos.loc[datos["centro"] == centro, "pas_mmHg"].dropna() for centro in ["CS Norte", "CS Sur", "CS Centro"]]
+plt.figure(figsize=(7, 4))
+plt.boxplot(grupos)
+plt.xticks([1, 2, 3], ["CS Norte", "CS Sur", "CS Centro"])
+plt.ylabel("Systolic blood pressure (mmHg)")
+plt.title("SBP by health centre")
+plt.show()
+=== [44]
+### <font color='steelblue'>3.6 The description for Table 1</font>
+=== [45]
+def tabla1(serie, unidad, decimales=1):
+    """Returns mean ± SD if the variable is approximately symmetric, and median [Q1-Q3] otherwise."""
+    s = serie.dropna()
+    if abs(s.skew()) < 0.5:
+        return f"{s.mean():.{decimales}f} ± {s.std():.{decimales}f} {unidad}"
+    q1, q3 = s.quantile([0.25, 0.75])
+    return f"{s.median():.{decimales}f} [{q1:.{decimales}f}–{q3:.{decimales}f}] {unidad}"
+
+
+for variable, unidad, d in [("edad", "years", 1), ("pas_mmHg", "mmHg", 1),
+                            ("imc", "kg/m²", 1), ("creatinina_mg_dl", "mg/dL", 2)]:
+    print(f"{variable:>18}: {tabla1(datos[variable], unidad, d)}")
+=== [46]
+The threshold of 0.5 for the skewness coefficient is a **rule of thumb**, not a universal criterion. The final decision is also taken by looking at the histogram and with clinical judgement.
+=== [47]
+### <font color='steelblue'>Going further: the numpy standard deviation trap</font>
+=== [48]
+Pandas divides by $n - 1$ (**sample** standard deviation), but `numpy.std()` divides by $n$ by default (population). With small samples the difference shows. An AI assistant may use either without warning.
+=== [49]
+print(f"pandas .std():          {estancias.std():.3f}")
+print(f"numpy np.std():         {np.std(estancias):.3f}   ← divides by n")
+print(f"numpy np.std(ddof=1):   {np.std(estancias, ddof=1):.3f}")
+=== [50]
+### <font color='steelblue'>Going further: the mean ± 2 standard deviations rule</font>
+=== [51]
+In an **approximately normal** distribution, about 95 % of the values lie between the mean − 2 SD and the mean + 2 SD. In a skewed distribution this rule fails, and sometimes gives impossible limits:
+=== [52]
+print(f"Stays: mean − 2 SD = {estancias.mean() - 2 * estancias.std():.1f} days  ← a negative stay does not exist")
+=== [53]
+Watch out for «mean ± SD» in a variable that cannot be negative. If the SD is more than half the mean, the distribution is skewed. That summary is not the appropriate one.
+=== [55]
+**Describing a clearly skewed variable with mean ± SD**, such as length of stay or creatinine.
+
+**Confusing the standard deviation with the standard error.** The SD describes the spread of the patients; the standard error, the precision of the mean. We will see it in Topic 200.
+
+**Removing real extreme values so that the mean «looks better».**
+
+**Comparing the dispersion of variables with different units** with the SD instead of the coefficient of variation.
+
+**Giving too many decimals:** a mean blood pressure of 127.4183 mmHg suggests a precision the measurement does not have.
+=== [56]
+### <font color='steelblue'>Going further: kurtosis</font>
+=== [57]
+Skewness says which side the tail is on. **Kurtosis** says how much weight the tails carry: how many extreme values there are compared with a normal distribution.
+
+pandas calculates the **excess kurtosis** (`.kurt()`). It is 0 in a normal distribution. If it is positive, there are more extreme values than in a normal one (heavy tails). If it is negative, there are fewer (light tails).
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 200. Descriptive analysis of variables](https://colab.research.google.com/drive/1dfJOHT5wc2pnlZKbkqWTzqOQ0fLK7kdN), section 5 (measures of shape).
+=== [58]
+for variable in ["pas_mmHg", "glucemia_mg_dl", "hdl_mg_dl"]:
+    x = cohorte[variable].dropna()
+    print(f"{variable:16}  skewness = {x.skew():5.2f}   excess kurtosis = {x.kurt():5.2f}")
+=== [59]
+A high kurtosis warns that there are extreme values. In that case, check whether they are errors (Topic 100). If they are real, the mean and SD summarise the variable poorly: use the median and IQR.
+=== [61]
+Open **[unit 120 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** calculate by hand the mean, median and standard deviation of 7 haemoglobin values.
+2. **Clinical mission (with hints):** describe LDL cholesterol and HbA1c in the cohort and decide the appropriate summary for each.
+3. **Challenge mission (with assistant):** ask the assistant for the description of four variables, check whether it uses $n$ or $n-1$ and correct the inappropriate summaries.
+
+When you finish, export the **unit report**.
+=== [64]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'The stays of 5 patients are 2, 3, 3, 4 and 18 days. What is the median?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '3 days', 'correct': True,
+               'feedback': 'Correct: it is the central value of the ordered data.'},
+              {'answer': '6 days', 'correct': False,
+               'feedback': 'That is the mean, which is pulled by the 18-day value.'},
+              {'answer': '4 days', 'correct': False,
+               'feedback': '4 is the fourth value, not the central one.'},
+              {'answer': '16 days', 'correct': False, 'feedback': 'That is the range.'}]},
+ {'question': 'How should creatinine be described in a cohort with clear right skew?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Median [Q1–Q3]', 'correct': True,
+               'feedback': 'Correct: the median and IQR are robust to the tail of high values.'},
+              {'answer': 'Mean ± standard deviation', 'correct': False,
+               'feedback': 'In skewed variables, the mean and SD describe the typical poorly.'},
+              {'answer': 'Mode', 'correct': False,
+               'feedback': 'The mode alone does not describe the spread.'},
+              {'answer': 'Minimum and maximum', 'correct': False,
+               'feedback': 'The range depends only on the two extreme values.'}]},
+ {'question': 'In a sample, the mean is 7.7 and the median 5. What shape does the distribution probably have?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Right-skewed', 'correct': True,
+               'feedback': 'Correct: a few high values raise the mean above the median.'},
+              {'answer': 'Symmetric', 'correct': False,
+               'feedback': 'In a symmetric distribution the mean and median are similar.'},
+              {'answer': 'Left-skewed', 'correct': False,
+               'feedback': 'In that case the mean would be lower than the median.'},
+              {'answer': 'Nothing can be known', 'correct': False,
+               'feedback': 'The relationship between mean and median is a good indication of the shape.'}]},
+ {'question': 'Why does the sample standard deviation divide by n − 1?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Because deviations from the sample mean tend to be smaller than from the population mean', 'correct': True,
+               'feedback': 'Correct: dividing by n − 1 corrects that underestimation.'},
+              {'answer': 'So that the result is always a whole number', 'correct': False,
+               'feedback': 'It has nothing to do with whole numbers.'},
+              {'answer': 'Because the maximum value is excluded', 'correct': False,
+               'feedback': 'All the values are used.'},
+              {'answer': 'It is a convention with no justification', 'correct': False,
+               'feedback': 'It has a statistical justification: correcting the bias.'}]},
+ {'question': 'You want to compare the variability of weight (kg) and glucose (mg/dL) in the cohort. Which measure do you use?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The coefficient of variation', 'correct': True,
+               'feedback': 'Correct: it is a relative measure, with no units.'},
+              {'answer': 'The standard deviation', 'correct': False,
+               'feedback': 'It is in the units of each variable and they are not comparable.'},
+              {'answer': 'The variance', 'correct': False,
+               'feedback': 'It has squared units: even less comparable.'},
+              {'answer': 'The range', 'correct': False,
+               'feedback': 'It depends on the units and on the extremes.'}]}]
+display_quiz(preguntas)
+=== [66]
+- The mean uses all the data but is pulled by extremes; the median is robust.
+- The standard deviation goes with the mean; the interquartile range, with the median.
+- The shape of the distribution decides the summary: mean ± SD if symmetric, median [Q1–Q3] if skewed.
+- The histogram and the box plot show what the numbers summarise.
+- Always check whether the standard deviation calculation divides by $n$ or $n-1$.
+=== [68]
+| Term | Definition |
+| --- | --- |
+| Mean | Sum of the values divided by their number |
+| Median | Value that leaves half of the data below and half above |
+| Mode | Most frequent value |
+| Percentile | Value below which a given percentage of the data lies |
+| Quartiles | 25th (Q1), 50th (Q2, the median) and 75th (Q3) percentiles |
+| Variance | Mean of the squared deviations from the mean |
+| Standard deviation | Square root of the variance |
+| Coefficient of variation | Standard deviation divided by the mean |
+| Skewness | Degree to which a distribution departs from symmetry |
+| Box plot | Chart that summarises the distribution with the median, quartiles and outliers |
+=== [70]
+- Altman DG, Bland JM. Quartiles, quintiles, centiles, and other quantiles. *BMJ*. 1994;309(6960):996. doi:[10.1136/bmj.309.6960.996](https://doi.org/10.1136/bmj.309.6960.996)
+- Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331(7521):903. doi:[10.1136/bmj.331.7521.903](https://doi.org/10.1136/bmj.331.7521.903)
+- [Pandas: descriptive statistics](https://pandas.pydata.org/docs/user_guide/basics.html#descriptive-statistics)
+- SIMUSTAT Unidigital UMH. [Tema 200. Análisis descriptivo de variables](https://colab.research.google.com/drive/1dfJOHT5wc2pnlZKbkqWTzqOQ0fLK7kdN). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

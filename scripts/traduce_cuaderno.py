@@ -88,8 +88,8 @@ def con_texto(c):
         return True
     if re.search(r"#(?!@param)[^\n!]*[a-zA-Z]{3} [a-zA-Z]{2}", s):
         return True
-    for m in re.finditer(r"([\"'])([^\"'\n]*)\1", s):
-        t = re.sub(r"\{[^}]*\}", "", m[2])
+    for m in list(re.finditer(r'"([^"\n]*)"', s)) + list(re.finditer(r"'([^'\n]*)'", s)):
+        t = re.sub(r"\{[^}]*\}", "", m[1])
         if re.search(r"[A-Za-z]{3,}[:.,]|\s[A-Za-z]{3,}|[A-Za-z]{3,}\s", t):
             return True
     return False

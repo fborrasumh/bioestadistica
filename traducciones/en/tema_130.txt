@@ -1,0 +1,321 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_130_Analisis_bivariante_asociacion_y_correlacion.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 130. Bivariate analysis and graphical representation of clinical data: association and correlation</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 3. Initial data processing**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 130](https://fborrasumh.github.io/bioestadistica/#tema-130)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Choose the right chart and summary according to the type of the two variables being related.
+2. Calculate and interpret Pearson's and Spearman's correlation coefficients.
+3. Recognise the limitations of correlation: non-linear relationships, outliers and confounding variables.
+4. Compare a quantitative variable between groups with box plots and violin plots.
+5. Represent the relationship between two categorical variables with percentage bars.
+6. Build a correlation heat map with Seaborn.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: relating clinical variables | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Chocolate and Nobel prizes; blood pressure and creatinine</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_confusion.png" width="780" alt="Chocolate and Nobel prizes; blood pressure and creatinine"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A real correlation may be due to a third variable that influences both.</li><li>In the registry, age raises both SBP and creatinine.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Question for the class:</b> What other variable could explain two clinical measures rising together?</p></div>
+=== [11]
+A newspaper headline claims: «The countries that eat the most chocolate have the most Nobel prizes». The correlation is real: it was published in a prestigious medical journal in 2012, in a deliberately ironic tone. But nobody would say that eating chocolate wins you a Nobel: both are associated with the countries' wealth.
+
+Something similar happens in the cardiovascular registry. Crossing systolic blood pressure with creatinine shows a positive correlation. Does hypertension damage the kidney? Or do both increase with **age**?
+
+Measuring the relationship between two variables is the first step in studying risk factors. Interpreting it well requires always remembering that **association is not causation**.
+=== [13]
+### <font color='steelblue'>2.1 Which chart and which summary</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Which chart and which summary, by type of variable</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_que_grafico.png" width="780" alt="Which chart and which summary, by type of variable"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The type of the two variables decides the chart and the measure of association.</li></ul></div>
+=== [16]
+| Variables | Chart | Summary | Clinical example |
+| --- | --- | --- | --- |
+| Quantitative and quantitative | Scatter | Pearson or Spearman correlation | Age and blood pressure |
+| Qualitative and quantitative | Boxes or violins by group | Mean or median by group | HDL by sex |
+| Qualitative and qualitative | Percentage bars | Contingency table | Smoking and cardiovascular event |
+=== [17]
+### <font color='steelblue'>2.2 Correlation coefficients</font>
+=== [18]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">What each correlation coefficient looks like</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_r.png" width="780" alt="What each correlation coefficient looks like"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>r measures only the <b>linear</b> relationship, from −1 to 1.</li><li>A perfect U can give r ≈ 0: always look at the chart.</li></ul></div>
+=== [20]
+**Pearson's correlation coefficient** (*r*) measures the strength of the **linear** relationship between two quantitative variables:
+
+$$r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}$$
+
+- It ranges from −1 to +1. The sign gives the direction; the absolute value, the strength.
+- *r* = 0 indicates no **linear** relationship, not no relationship.
+- It is sensitive to outliers.
+
+**Spearman's coefficient** (ρ) applies the same formula to the **ranks** (positions) of the data. It measures **monotonic** relationships (always increasing or always decreasing, even if not in a straight line) and is robust to outliers. It is also used with ordinal variables.
+
+| Absolute value | Rough interpretation |
+| --- | --- |
+| < 0.3 | Weak |
+| 0.3 to 0.7 | Moderate |
+| > 0.7 | Strong |
+
+The square of *r* (*r*²) is the proportion of the variability of one variable that is linearly associated with the other.
+=== [21]
+### <font color='steelblue'>2.3 Association is not causation</font>
+=== [22]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_esquema.png" width="760" alt="Four diagrams: X causes Y, Y causes X, Z causes X and Y (confounding) and chance.">
+=== [23]
+A correlation between X and Y may be due to:
+
+1. X causing Y.
+2. Y causing X (reverse causation).
+3. A third variable Z causing both: **confounding**.
+4. Chance, especially in small samples.
+
+The Bradford Hill criteria (1965) and, above all, the design of the study (Topic 230) help to decide whether an association may be causal.
+=== [24]
+## <font color='steelblue'>3. Demonstration: relating clinical variables (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 Data</font>
+=== [28]
+plt.figure(figsize=(6, 4.5))
+sns.regplot(data=datos, x="edad", y="pas_mmHg", scatter_kws={"alpha": 0.4}, line_kws={"color": "firebrick"})
+plt.xlabel("Age (years)")
+plt.ylabel("Systolic blood pressure (mmHg)")
+plt.title("Age and systolic blood pressure")
+plt.show()
+
+r = datos["edad"].corr(datos["pas_mmHg"])
+rho = datos["edad"].corr(datos["pas_mmHg"], method="spearman")
+print(f"Pearson r = {r:.2f} · r² = {r**2:.2f} · Spearman ρ = {rho:.2f}")
+=== [27]
+### <font color='steelblue'>3.2 Two quantitative variables: age and systolic pressure</font>
+=== [29]
+Positive, moderate correlation: SBP tends to increase with age. With *r*² ≈ 0.23, age is associated with almost a quarter of the variability of SBP. The rest depends on other factors.
+=== [30]
+### <font color='steelblue'>3.3 The three traps of correlation</font>
+=== [31]
+We simulate three situations to see why **you must always look at the chart** before interpreting *r*.
+=== [32]
+rng = np.random.default_rng(130)
+x = rng.uniform(0, 10, 60)
+x_atipico = np.append(rng.uniform(0, 5, 59), 25)
+
+casos = {
+    "Linear relationship": (x, 2 * x + rng.normal(0, 3, 60)),
+    "Curved relationship (U-shaped)": (x, (x - 5) ** 2 + rng.normal(0, 2, 60)),
+    "No relationship + one outlier": (x_atipico, np.append(rng.normal(10, 2, 59), 40)),
+}
+
+fig, ejes = plt.subplots(1, 3, figsize=(13, 3.8))
+for eje, (titulo, (xs, ys)) in zip(ejes, casos.items()):
+    r = np.corrcoef(xs, ys)[0, 1]
+    rho = pd.Series(xs).corr(pd.Series(ys), method="spearman")
+    eje.scatter(xs, ys, alpha=0.6)
+    eje.set_title(f"{titulo}\nPearson {r:.2f} · Spearman {rho:.2f}")
+plt.tight_layout()
+plt.show()
+=== [33]
+- **Curved relationship:** there is a very clear relationship, but *r* ≈ 0 because it is not linear. It happens, for example, between BMI and mortality, which increases at both extremes.
+- **A single outlier** manufactures a high Pearson correlation in unrelated data. Spearman barely changes.
+=== [34]
+### <font color='steelblue'>3.4 Confounding: blood pressure and creatinine</font>
+=== [35]
+print(f"SBP and creatinine: r = {datos['pas_mmHg'].corr(datos['creatinina_mg_dl']):.2f}")
+print(f"Age and SBP:        r = {datos['edad'].corr(datos['pas_mmHg']):.2f}")
+print(f"Age and creatinine: r = {datos['edad'].corr(datos['creatinina_mg_dl']):.2f}")
+=== [36]
+If the association between SBP and creatinine were due to age, it should **weaken when comparing patients of similar age**. We check this within age groups:
+=== [37]
+datos["grupo_edad"] = pd.cut(datos["edad"], bins=[40, 55, 70, 86], right=False, labels=["40-54", "55-69", "70-85"])
+
+for grupo, sub in datos.groupby("grupo_edad", observed=True):
+    r = sub["pas_mmHg"].corr(sub["creatinina_mg_dl"])
+    print(f"{grupo} years: r = {r:.2f} (n = {sub['creatinina_mg_dl'].notna().sum()})")
+=== [38]
+Interpret the result. If the correlations within each age group are weaker than the overall one, part of the association was explained by age. If it persists in some group, there may be **residual confounding** (within a 15-year group, age still varies) or a real relationship. Analysing **stratified** by the possible confounder is the idea that, in Topic 270, we will develop with multiple regression.
+=== [39]
+### <font color='steelblue'>3.5 Qualitative and quantitative: HDL by sex</font>
+=== [40]
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+sns.boxplot(data=datos, x="sexo", y="hdl_mg_dl", ax=ejes[0])
+sns.violinplot(data=datos, x="sexo", y="hdl_mg_dl", ax=ejes[1], inner="quartile")
+ejes[0].set_title("Box plot")
+ejes[1].set_title("Violin plot")
+for eje in ejes:
+    eje.set_xlabel("")
+ejes[0].set_ylabel("HDL cholesterol (mg/dL)")
+plt.tight_layout()
+plt.show()
+
+datos.groupby("sexo")["hdl_mg_dl"].agg(["count", "mean", "std", "median"]).round(1)
+=== [41]
+The **violin plot** adds the full shape of the distribution to the box. Women (`Mujer`) have, on average, higher HDL, as described in the literature. In Topic 250 we will learn to decide whether a difference between groups may be due to chance.
+=== [42]
+### <font color='steelblue'>3.6 Two qualitative variables: diabetes and cardiovascular event</font>
+=== [43]
+porcentajes = pd.crosstab(datos["diabetes"], datos["evento_cv_5a"], normalize="index") * 100
+porcentajes.columns = ["No event", "Event"]
+
+porcentajes.plot(kind="bar", stacked=True, figsize=(6, 4), color=["lightsteelblue", "firebrick"])
+plt.ylabel("Percentage of patients (%)")
+plt.xlabel("Diabetes")
+plt.xticks(rotation=0)
+plt.title("Cardiovascular event at 5 years by diabetes")
+plt.legend(loc="upper right")
+plt.show()
+
+porcentajes.round(1)
+=== [44]
+### <font color='steelblue'>3.7 Correlation heat map</font>
+=== [45]
+variables = ["edad", "imc", "pas_mmHg", "pad_mmHg", "colesterol_mg_dl", "hdl_mg_dl",
+             "glucemia_mg_dl", "hba1c_pct", "creatinina_mg_dl"]
+matriz = datos[variables].corr(method="spearman")
+
+plt.figure(figsize=(8, 6.5))
+sns.heatmap(matriz, annot=True, fmt=".2f", cmap="RdBu_r", vmin=-1, vmax=1, square=True)
+plt.title("Spearman correlations between clinical variables")
+plt.show()
+=== [46]
+The strongest correlations have a clinical explanation. Glucose and HbA1c measure the same phenomenon. SBP and DBP are part of the same measurement. A heat map is for **exploring**, not for concluding: with 36 pairs of variables, some correlation will appear purely by chance.
+=== [47]
+### <font color='steelblue'>Going further: scatter plot matrix</font>
+=== [50]
+**Concluding causation from a correlation**, without considering confounding or reverse causation.
+
+**Interpreting *r* = 0 as no relationship:** it only indicates no linear relationship.
+
+**Calculating Pearson's correlation without looking at the chart**, when an outlier or a curve distorts it.
+
+**Using Pearson with ordinal variables** such as a pain scale: Spearman is more appropriate.
+
+**Looking for correlations among dozens of variables** and presenting only the «interesting» ones: it is a way of fishing for chance results.
+
+**Representing two categorical variables with absolute numbers** when the groups have very different sizes: percentages are compared.
+=== [51]
+### <font color='steelblue'>Going further: Kendall and association between qualitative variables</font>
+=== [52]
+**Kendall's tau** is another rank correlation. It counts the pairs of patients that are **concordant** (both values rise together) and **discordant**. It works well with small samples and many ties.
+
+For two **qualitative** variables there is no correlation; there is **association**. It is measured from the chi-square (Topic 230):
+
+| Measure | Table | Values |
+|---|---|---|
+| φ (phi) coefficient | 2 × 2 | from 0 to 1 |
+| Cramér's V | any size | from 0 to 1 (0 = no association) |
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 210. Relationships between variables](https://colab.research.google.com/drive/1a9AGIVjIXXhIXdhwpWX0PiHnJdH212a4), sections 1 (Kendall) and 2 (φ, Cramér's V).
+=== [53]
+from scipy import stats
+
+print("Age and SBP:")
+for metodo in ["pearson", "spearman", "kendall"]:
+    print(f"  {metodo:9} r = {datos['edad'].corr(datos['pas_mmHg'], method=metodo):.2f}")
+
+def v_cramer(x, y):
+    tabla = pd.crosstab(x, y)
+    chi2 = stats.chi2_contingency(tabla, correction=False)[0]
+    return np.sqrt(chi2 / (tabla.values.sum() * (min(tabla.shape) - 1)))
+
+print("\nφ smoking × cardiovascular event:", round(v_cramer(datos["fumador"], datos["evento_cv_5a"]), 3))
+print("Cramér's V centre × diabetes:    ", round(v_cramer(datos["centro"], datos["diabetes"]), 3))
+=== [54]
+Kendall gives lower values than Spearman with the same data; that is normal, because it measures something else (pairs). Always compare coefficients of the same type. In a 2 × 2 table, φ and Cramér's V coincide.
+=== [56]
+Open **[unit 130 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** match scatter plots with their correlation coefficient.
+2. **Clinical mission (with hints):** study the relationship between BMI and blood pressure, separately in men and women.
+3. **Challenge mission (with assistant):** ask the assistant for an exploratory analysis of the cohort, identify which unjustified causal conclusions it proposes and rewrite them correctly.
+
+When you finish, export the **unit report**.
+=== [59]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'A U-shaped curve is observed between BMI and mortality. What value of Pearson\'s r is to be expected?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Close to 0', 'correct': True,
+               'feedback': 'Correct: the relationship exists, but it is not linear.'},
+              {'answer': 'Close to 1', 'correct': False,
+               'feedback': 'Pearson measures linear relationships; a U is not one.'},
+              {'answer': 'Close to −1', 'correct': False,
+               'feedback': 'The relationship is not linear and decreasing.'},
+              {'answer': 'It cannot be calculated', 'correct': False,
+               'feedback': 'It can be calculated, but it does not describe the relationship well.'}]},
+ {'question': 'Which chart is the most suitable for comparing glucose between diabetics and non-diabetics?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Box plots by group', 'correct': True,
+               'feedback': 'Correct: a quantitative variable compared across categories.'},
+              {'answer': 'Scatter plot', 'correct': False,
+               'feedback': 'It is used with two quantitative variables.'},
+              {'answer': 'Stacked percentage bars', 'correct': False,
+               'feedback': 'They are used with two categorical variables.'},
+              {'answer': 'Heat map', 'correct': False,
+               'feedback': 'It summarises correlations between several quantitative variables.'}]},
+ {'question': 'In a cohort, r = 0.45 between coffee consumption and myocardial infarction. Coffee drinkers smoke more. What is the most prudent conclusion?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That the association may be due, partly or entirely, to smoking', 'correct': True,
+               'feedback': 'Correct: smoking is a possible confounding variable.'},
+              {'answer': 'That coffee causes heart attacks', 'correct': False,
+               'feedback': 'A correlation does not prove causation.'},
+              {'answer': 'That there is no relationship at all', 'correct': False,
+               'feedback': 'There is an association; what is debated is its cause.'},
+              {'answer': 'That the correlation is strong and causal', 'correct': False,
+               'feedback': '0.45 is moderate, and it does not prove causation.'}]},
+ {'question': 'In which situation is Spearman\'s coefficient preferable to Pearson\'s?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'With ordinal variables or with outliers', 'correct': True,
+               'feedback': 'Correct: it works with ranks and is robust.'},
+              {'answer': 'Whenever there are more than 100 patients', 'correct': False,
+               'feedback': 'Sample size does not decide the choice.'},
+              {'answer': 'When the relationship is perfectly linear', 'correct': False,
+               'feedback': 'In that case Pearson is appropriate.'},
+              {'answer': 'With two nominal variables', 'correct': False,
+               'feedback': 'For two nominal variables a contingency table is used.'}]},
+ {'question': 'If r = 0.6 between age and SBP, what proportion of the variability of SBP is linearly associated with age?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '36 %', 'correct': True, 'feedback': 'Correct: r² = 0.6² = 0.36.'},
+              {'answer': '60 %', 'correct': False,
+               'feedback': 'r is not a proportion of variability; r² is.'},
+              {'answer': '6 %', 'correct': False, 'feedback': 'Check the calculation: 0.6² = 0.36.'},
+              {'answer': '40 %', 'correct': False, 'feedback': '40 % would be 1 − 0.6.'}]}]
+display_quiz(preguntas)
+=== [61]
+- The type of the two variables decides the chart and the summary.
+- Pearson measures the linear relationship; Spearman, the monotonic one, and it is robust to outliers.
+- Always look at the chart before interpreting a coefficient.
+- Association is not causation: think about confounding, reverse causation and chance.
+- Stratifying by a possible confounder is the first step in controlling it.
+=== [63]
+| Term | Definition |
+| --- | --- |
+| Bivariate analysis | Study of the relationship between two variables |
+| Pearson correlation | Measure of the linear relationship between two quantitative variables |
+| Spearman correlation | Correlation calculated on the ranks; measures monotonic relationships |
+| Monotonic relationship | Relationship in which one variable always increases, or always decreases, as the other increases |
+| Coefficient of determination (*r*²) | Proportion of the variability linearly associated with the other variable |
+| Confounding variable | Variable related to both variables studied, which distorts their association |
+| Stratify | Analyse separately within categories of a third variable |
+| Violin plot | Chart that combines the box plot with the shape of the distribution |
+| Heat map | Representation of a matrix with colours according to the value |
+=== [65]
+- Messerli FH. Chocolate consumption, cognitive function, and Nobel laureates. *N Engl J Med*. 2012;367(16):1562-1564. doi:[10.1056/NEJMon1211064](https://doi.org/10.1056/NEJMon1211064)
+- Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58(5):295-300. doi:[10.1177/003591576505800503](https://doi.org/10.1177/003591576505800503)
+- [Seaborn example gallery](https://seaborn.pydata.org/examples/index.html)
+- SIMUSTAT Unidigital UMH. [Tema 210. Relación entre variables](https://colab.research.google.com/drive/1a9AGIVjIXXhIXdhwpWX0PiHnJdH212a4). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
+=== [26]
+=

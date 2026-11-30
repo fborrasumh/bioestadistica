@@ -1,0 +1,391 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_090_Programacion_asistida_por_IA_y_mejora_recursiva.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 90. AI-assisted programming: a recursive improvement cycle of generation, verification and correction</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 3. Initial data processing**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 90](https://fborrasumh.github.io/bioestadistica/#tema-90)
+
+**Requirement:** Topics 50 (functions and test cases) and 80 (API). Without a key, the notebook works with simulated answers.
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Describe the **recursive improvement** cycle: generate, run, verify and correct.
+2. Write a **specification** and its **test cases** before asking an AI model for code.
+3. Program a loop that asks the model for code, tests it and returns the failures to it. The loop stops when the tests pass or the attempts run out.
+4. Record each iteration of the cycle so that it can be analysed later.
+5. Explain why passing the tests does not guarantee that the code is correct (Goodhart's law).
+6. Apply the necessary safety measures before running AI-generated code.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: a recursive improvement cycle | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">«It works» is not the same as «it is correct»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_curb.png" width="780" alt="«It works» is not the same as «it is correct»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>The assistant's code runs without errors… and is wrong exactly at the boundaries.</li><li>Only someone with test cases written from the clinical definition finds out.</li></ul></div>
+=== [11]
+The Emergency Department wants the health record to calculate the **CURB-65** severity score for community-acquired pneumonia automatically. The score adds one point for each criterion:
+
+| Criterion | Point if… |
+| --- | --- |
+| **C**onfusion | New-onset disorientation |
+| **U**rea | Urea > 7 mmol/L |
+| **R**espiratory rate | ≥ 30 breaths/min |
+| **B**lood pressure | SBP < 90 mmHg **or** DBP ≤ 60 mmHg |
+| Age **65** | ≥ 65 years |
+
+A resident asks the AI assistant for the function. The code runs without errors. But for a 65-year-old patient with a DBP of 60 mmHg, the function gives 0 points instead of 2. The assistant wrote `edad > 65` and `pad < 60`.
+
+In Topic 50 we learnt to uncover these errors with test cases. Today we take the next step: **returning the failures to the model** so that it corrects its own code, and repeating this until everything works. This is the **recursive improvement cycle**, the way programming with AI is done today.
+=== [13]
+### <font color='steelblue'>2.1 The recursive improvement cycle</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">The recursive improvement cycle</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_ciclo.png" width="780" alt="The recursive improvement cycle"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Specify and write the tests <b>before</b> asking for the code.</li><li>Generate, run, verify and correct, until a stopping criterion is met.</li><li>The human decides the specification and when the result is acceptable.</li></ul></div>
+=== [16]
+```
+  ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+  │ 1. GENERATE  │ ──▶ │ 2. RUN       │ ──▶ │ 3. VERIFY    │
+  │ the model    │     │ the code     │     │ with tests   │
+  │ writes       │     │              │     │              │
+  └──────────────┘     └──────────────┘     └──────┬───────┘
+         ▲                                         │
+         │        failures? → 4. CORRECT           │
+         └──────── failures are returned ◀─────────┘
+                   to the model
+
+  It stops when all tests pass or the attempts run out.
+```
+
+What makes the cycle work is not the model, but the **quality of the verification criterion**. An excellent model with poor tests produces code that looks correct and is not.
+=== [17]
+### <font color='steelblue'>2.2 Specification and tests first</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_e2_2.png" width="760" alt="Four steps in order: specification, test cases, ask for the code and run the tests; writing the tests after the code is a mistake.">
+=== [19]
+The correct order, which in software engineering is called **test-driven development**:
+
+1. Write the **specification**: what the function takes, what it returns and by which rules.
+2. Write the **test cases** from reliable sources, before seeing any code.
+3. Only then ask for the code.
+
+If the tests are written after seeing the code, there is a tendency to write tests that code already passes.
+=== [20]
+### <font color='steelblue'>2.3 Stopping criteria</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_esquema.png" width="760" alt="Cycle flow: generate, test; if everything passes, end; if the attempts run out or the code repeats, review by hand; otherwise, return the failures.">
+=== [22]
+| Criterion | What it is for |
+| --- | --- |
+| All tests passed | Goal of the cycle |
+| Maximum number of attempts | Prevents infinite loops and spending the quota |
+| The model repeats the same code | Sign that it cannot correct it with the information given |
+=== [23]
+### <font color='steelblue'>2.4 Goodhart's law</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Goodhart's law: when the test becomes the target</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_goodhart.png" width="780" alt="Goodhart's law: when the test becomes the target"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>If you always correct by looking at the same tests, the code ends up fitted to them.</li><li>Real performance is measured with <b>held-out tests</b> that were not used for correcting.</li></ul></div>
+=== [26]
+*«When a measure becomes a target, it ceases to be a good measure.»* Suppose the only goal of the cycle is to pass the tests. Then the code will pass them. But it may fail in the cases the tests do not cover. That is why:
+
+- The tests must cover the **boundary values** of each criterion.
+- It is advisable to keep some **held-out** tests that the model does not see, to check at the end. We will come back to this idea in Module 5.
+=== [27]
+### <font color='steelblue'>2.5 Safety</font>
+=== [28]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_e2_5.png" width="760" alt="Four checks before running AI-generated code: read it, isolated environment, minimum permissions and no patient data.">
+=== [29]
+Running AI-generated code is running a stranger's code:
+
+- **Read the code before running it**, even if only skimming.
+- Run it in an isolated environment, such as Colab, never on a computer with sensitive data.
+- Do not ask for code that accesses files, the internet or Drive if the task does not need it.
+- Never include patient data in the specification or in the tests.
+=== [30]
+## <font color='steelblue'>3. Demonstration: a recursive improvement cycle (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 Connection to the model</font>
+=== [34]
+### <font color='steelblue'>3.2 The specification</font>
+=== [35]
+ESPECIFICACION = """
+Write a Python function called curb65 with these parameters:
+- confusion (bool): new-onset disorientation
+- urea_mmol_l (float): serum urea in mmol/L
+- fr_rpm (int): respiratory rate in breaths per minute
+- pas_mmHg (int): systolic blood pressure
+- pad_mmHg (int): diastolic blood pressure
+- edad (int): age in years
+
+Return an integer from 0 to 5, adding one point for each criterion:
+- confusion present
+- urea > 7 mmol/L
+- respiratory rate >= 30
+- systolic pressure < 90 or diastolic pressure <= 60
+- age >= 65
+
+Return only the code of the function, inside a ```python``` block, with no usage examples.
+"""
+=== [36]
+### <font color='steelblue'>3.3 The test cases, written before the code</font>
+=== [37]
+Each case gives the input data and the expected result, worked out by hand. There are cases for **each criterion** and for **each boundary value**: 7 against 7.1 mmol/L, 29 against 30 breaths/min, 90 mmHg SBP, 60 mmHg DBP and 64 against 65 years.
+=== [38]
+base = dict(confusion=False, urea_mmol_l=5.0, fr_rpm=18, pas_mmHg=130, pad_mmHg=80, edad=50)
+
+PRUEBAS = [
+    (base, 0),
+    ({**base, "confusion": True}, 1),
+    ({**base, "urea_mmol_l": 7.0}, 0),
+    ({**base, "urea_mmol_l": 7.1}, 1),
+    ({**base, "fr_rpm": 29}, 0),
+    ({**base, "fr_rpm": 30}, 1),
+    ({**base, "pas_mmHg": 90}, 0),
+    ({**base, "pas_mmHg": 89}, 1),
+    ({**base, "pad_mmHg": 61}, 0),
+    ({**base, "pad_mmHg": 60}, 1),
+    ({**base, "edad": 64}, 0),
+    ({**base, "edad": 65}, 1),
+    ({**base, "edad": 65, "pad_mmHg": 60}, 2),
+    (dict(confusion=True, urea_mmol_l=9.0, fr_rpm=32, pas_mmHg=85, pad_mmHg=50, edad=80), 5),
+]
+print(len(PRUEBAS), "test cases")
+=== [39]
+The syntax `{**base, "edad": 65}` creates a copy of the dictionary `base` changing only the age.
+=== [40]
+### <font color='steelblue'>3.4 Running and verifying the generated code</font>
+=== [41]
+def verificar(codigo):
+    """Runs the code in an isolated namespace and returns the list of failures."""
+    espacio = {}
+    try:
+        exec(codigo, espacio)
+        funcion = espacio["curb65"]
+    except Exception as error:
+        return [f"The code cannot be run: {type(error).__name__}: {error}"]
+
+    fallos = []
+    for entrada, esperado in PRUEBAS:
+        try:
+            obtenido = funcion(**entrada)
+        except Exception as error:
+            fallos.append(f"With {entrada} a {type(error).__name__} is raised")
+            continue
+        if obtenido != esperado:
+            fallos.append(f"With {entrada} {esperado} was expected and {obtenido} was obtained")
+    return fallos
+=== [42]
+### <font color='steelblue'>3.5 Generating code: with the model or simulated</font>
+=== [43]
+If there is a connection, the code is requested from the model, adding the previous code and its failures when there are any. Without a connection, three simulated versions are used that reproduce common assistant errors.
+=== [44]
+import re
+
+VERSIONES_SIMULADAS = [
+    """def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = confusion + (urea_mmol_l > 7) + (fr_rpm >= 30)
+    puntos += (pas_mmHg < 90 or pad_mmHg < 60) + (edad > 65)
+    return puntos""",
+    """def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = confusion + (urea_mmol_l > 7) + (fr_rpm >= 30)
+    puntos += (pas_mmHg < 90 or pad_mmHg < 60) + (edad >= 65)
+    return puntos""",
+    """def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = int(confusion) + (urea_mmol_l > 7) + (fr_rpm >= 30)
+    puntos += (pas_mmHg < 90 or pad_mmHg <= 60) + (edad >= 65)
+    return int(puntos)""",
+]
+
+
+def generar(codigo_anterior, fallos, intento):
+    """Returns the function code: from the model or from the simulated versions."""
+    if cliente is None:
+        return VERSIONES_SIMULADAS[min(intento - 1, len(VERSIONES_SIMULADAS) - 1)]
+    prompt = ESPECIFICACION
+    if codigo_anterior:
+        prompt += (
+            "\nYour previous version was:\n```python\n" + codigo_anterior + "\n```\n"
+            "It fails these test cases:\n- " + "\n- ".join(fallos)
+            + "\nCorrect the function."
+        )
+    texto = preguntar(prompt, temperatura=0.2)
+    bloque = re.search(r"```(?:python)?\n(.*?)```", texto, re.DOTALL)
+    return bloque.group(1).strip() if bloque else texto.strip()
+=== [45]
+### <font color='steelblue'>3.6 The complete cycle</font>
+=== [46]
+MAX_INTENTOS = 5
+registro = []
+codigo, fallos = None, []
+
+for intento in range(1, MAX_INTENTOS + 1):
+    codigo = generar(codigo, fallos, intento)
+    fallos = verificar(codigo)
+    registro.append({"intento": intento, "pruebas_falladas": len(fallos),
+                     "pruebas_superadas": len(PRUEBAS) - len(fallos)})
+    print(f"Attempt {intento}: {len(PRUEBAS) - len(fallos)} of {len(PRUEBAS)} tests passed")
+    for fallo in fallos[:3]:
+        print("   ·", fallo)
+    if not fallos:
+        print("\nAll tests passed. Final code:\n")
+        print(codigo)
+        break
+else:
+    print("\nThe attempts ran out without passing all the tests: review by hand.")
+=== [47]
+The `for … else` construction runs the `else` block only if the loop ends **without** going through `break`, that is, if the attempts run out.
+=== [48]
+### <font color='steelblue'>3.7 The cycle log</font>
+=== [49]
+Recording each iteration lets us analyse the cycle: how many attempts were needed and how the failures evolved. In Module 5 we will compare, in this way and with statistical methods, different ways of asking the model for code.
+=== [50]
+import pandas as pd
+import matplotlib.pyplot as plt
+
+tabla = pd.DataFrame(registro)
+print(tabla.to_string(index=False))
+
+plt.figure(figsize=(6, 3.5))
+plt.plot(tabla["intento"], tabla["pruebas_superadas"], marker="o")
+plt.axhline(len(PRUEBAS), linestyle="--", color="gray", label="Total tests")
+plt.xlabel("Attempt")
+plt.ylabel("Tests passed")
+plt.xticks(tabla["intento"])
+plt.ylim(0, len(PRUEBAS) + 1)
+plt.title("Progress of the recursive improvement cycle")
+plt.legend()
+plt.show()
+=== [51]
+### <font color='steelblue'>3.8 Goodhart in action: insufficient tests</font>
+=== [52]
+What would have happened with poor tests, without boundary values? The first simulated version, with two errors, would have passed them all:
+=== [53]
+PRUEBAS_COMPLETAS = PRUEBAS
+PRUEBAS = [
+    (base, 0),
+    ({**base, "confusion": True}, 1),
+    (dict(confusion=True, urea_mmol_l=9.0, fr_rpm=32, pas_mmHg=85, pad_mmHg=50, edad=80), 5),
+]
+print("Failures with poor tests:", len(verificar(VERSIONES_SIMULADAS[0])))
+
+PRUEBAS = PRUEBAS_COMPLETAS
+print("Failures with complete tests:", len(verificar(VERSIONES_SIMULADAS[0])))
+=== [54]
+**With poor tests, the cycle would have ended at the first attempt with wrong code.** A 65-year-old patient with a DBP of 60 mmHg would have scored 0 points instead of 2. The quality of the cycle is the quality of its tests.
+=== [55]
+### <font color='steelblue'>Going further: held-out tests</font>
+=== [56]
+To protect yourself against Goodhart, split the tests into two groups. The first is returned to the model during the cycle. The second are **held-out tests**, used only at the end. If the code passes the first but fails the held-out ones, the cycle has learnt to pass the exam. It has not learnt to solve the problem.
+=== [57]
+PRUEBAS_RESERVADAS = [
+    (dict(confusion=False, urea_mmol_l=7.5, fr_rpm=30, pas_mmHg=88, pad_mmHg=58, edad=70), 4),
+    (dict(confusion=True, urea_mmol_l=6.9, fr_rpm=22, pas_mmHg=95, pad_mmHg=62, edad=40), 1),
+]
+
+espacio = {}
+exec(codigo, espacio)
+for entrada, esperado in PRUEBAS_RESERVADAS:
+    obtenido = espacio["curb65"](**entrada)
+    print("correct" if obtenido == esperado else "FAILURE", "·", entrada, "→", obtenido)
+=== [59]
+**Writing the tests after seeing the code:** you end up writing tests that code already passes.
+
+**Not setting a limit on attempts:** the cycle can use up the whole API quota.
+
+**Running the generated code without reading it.**
+
+**Returning only «it is wrong» to the model:** without saying which cases fail and why, the model has no information to correct with.
+
+**Considering a function correct because it passes the tests:** it is only correct in what the tests check.
+=== [61]
+Open **[unit 90 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** identify which boundary values are missing from a set of test cases.
+2. **Clinical mission (with hints):** write the specification and the tests of the Wells score for deep vein thrombosis.
+3. **Challenge mission (with assistant):** run the recursive improvement cycle for that score. Record the iterations and check the result with held-out tests.
+
+When you finish, export the **unit report**.
+=== [64]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'What is the correct order for programming with an AI assistant?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Specification, test cases, code generation and verification', 'correct': True,
+               'feedback': 'Correct: the tests are written before seeing the code.'},
+              {'answer': 'Code generation, test cases and verification', 'correct': False,
+               'feedback': 'If the tests are written afterwards, they adapt to the code that already exists.'},
+              {'answer': 'Code generation and direct use if it gives no errors', 'correct': False,
+               'feedback': 'Running without errors does not mean being correct.'},
+              {'answer': 'Test cases, direct use and specification', 'correct': False,
+               'feedback': 'The specification comes first: it defines what is wanted.'}]},
+ {'question': 'A CURB-65 function uses edad > 65. Which test case uncovers the error?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A patient aged exactly 65', 'correct': True,
+               'feedback': 'Correct: the boundary value is what distinguishes > from >=.'},
+              {'answer': 'A patient aged 80', 'correct': False,
+               'feedback': 'At 80, > 65 and >= 65 give the same result.'},
+              {'answer': 'A patient aged 40', 'correct': False,
+               'feedback': 'At 40, neither version adds the point.'},
+              {'answer': 'No case can uncover it', 'correct': False,
+               'feedback': 'The boundary case uncovers it.'}]},
+ {'question': 'What information should be returned to the model when its code fails?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'The specific failing cases, with the expected and obtained results', 'correct': True,
+               'feedback': 'Correct: that is the information that allows correction.'},
+              {'answer': 'Only «it is wrong, try again»', 'correct': False,
+               'feedback': 'Without knowing what fails, the model has nothing to go on.'},
+              {'answer': 'The held-out tests', 'correct': False,
+               'feedback': 'Held-out tests are not shown to the model: they are for the final check.'},
+              {'answer': 'The data of a real patient for whom it failed', 'correct': False,
+               'feedback': 'Patient data are never sent.'}]},
+ {'question': 'A recursive improvement cycle passes all its tests at the first attempt. What can you conclude?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'That the code is correct in what the tests check, and nothing more', 'correct': True,
+               'feedback': 'Correct: the guarantee depends on the quality of the tests.'},
+              {'answer': 'That the code is correct in every case', 'correct': False,
+               'feedback': 'The poor tests in section 3.8 let two errors through.'},
+              {'answer': 'That the model did not need tests', 'correct': False,
+               'feedback': 'Without tests there would be no way of knowing.'},
+              {'answer': 'That the temperature must be increased', 'correct': False,
+               'feedback': 'Temperature has nothing to do with the validity of the tests.'}]},
+ {'question': 'Why is a maximum number of attempts set?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'So that the cycle ends even if the model cannot correct the code', 'correct': True,
+               'feedback': 'Correct: it prevents infinite loops and spending the quota.'},
+              {'answer': 'Because the model gets worse after the third attempt', 'correct': False,
+               'feedback': 'There is no fixed rule; it depends on the problem.'},
+              {'answer': 'Because Python does not allow more than five iterations', 'correct': False,
+               'feedback': 'Python imposes no such limit.'},
+              {'answer': 'To make the code faster', 'correct': False,
+               'feedback': 'The limit does not affect the speed of the final code.'}]}]
+display_quiz(preguntas)
+=== [66]
+- The recursive improvement cycle generates code, runs it and verifies it with tests. It returns the failures to the model until the tests pass or the attempts run out.
+- The specification and the tests are written **before** the code, paying attention to boundary values.
+- Passing the tests only guarantees what the tests check (Goodhart's law); held-out tests help to detect this.
+- AI-generated code is read before running it, in an isolated environment and with no patient data.
+=== [68]
+| Term | Definition |
+| --- | --- |
+| Recursive improvement | Cycle in which a model corrects its own output based on an external verification |
+| Specification | Precise description of what a function must do |
+| Test-driven development | Way of programming in which the tests are written before the code |
+| Stopping criterion | Condition that stops an iterative cycle |
+| Goodhart's law | When a measure becomes a target, it ceases to be a good measure |
+| Held-out tests | Cases not used during the cycle, kept for the final check |
+| `exec()` | Python function that runs code contained in a text string |
+=== [70]
+- Lim WS, *et al.* Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. *Thorax*. 2003;58(5):377-382. doi:[10.1136/thorax.58.5.377](https://doi.org/10.1136/thorax.58.5.377)
+- [Python tutorial: errors and exceptions](https://docs.python.org/3/tutorial/errors.html)

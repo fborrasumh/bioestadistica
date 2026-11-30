@@ -1,0 +1,391 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_090_Programacion_asistida_por_IA_y_mejora_recursiva.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 90. Programação assistida por inteligência artificial: ciclo de melhoria recursiva de geração, verificação e correção</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 3. Processamento inicial de dados**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 90](https://fborrasumh.github.io/bioestadistica/#tema-90)
+
+**Requisito:** Temas 50 (funções e casos de teste) e 80 (API). Sem chave, o caderno funciona com respostas simuladas.
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Descrever o ciclo de **melhoria recursiva**: gerar, executar, verificar e corrigir.
+2. Escrever uma **especificação** e os seus **casos de teste** antes de pedir código a um modelo de IA.
+3. Programar um ciclo que pede código ao modelo, o testa e lhe devolve as falhas. O ciclo para quando os testes são superados ou se esgotam as tentativas.
+4. Registar cada iteração do ciclo para a poder analisar depois.
+5. Explicar porque superar os testes não garante que o código seja correto (lei de Goodhart).
+6. Aplicar as medidas de segurança necessárias antes de executar código gerado por IA.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: um ciclo de melhoria recursiva | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">«Funciona» não é o mesmo que «está correto»</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_curb.png" width="780" alt="«Funciona» não é o mesmo que «está correto»"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O código do assistente executa-se sem erros… e engana-se precisamente nas fronteiras.</li><li>Só o descobre quem tem casos de teste escritos a partir da definição clínica.</li></ul></div>
+=== [11]
+O serviço de Urgência quer que o processo clínico calcule automaticamente a escala **CURB-65** de gravidade da pneumonia adquirida na comunidade. A escala soma um ponto por cada critério:
+
+| Critério | Ponto se… |
+| --- | --- |
+| **C**onfusão | Desorientação de novo |
+| **U**reia | Ureia > 7 mmol/L |
+| Frequência **R**espiratória | ≥ 30 cpm |
+| Pressão arterial (**B**lood pressure) | PAS < 90 mmHg **ou** PAD ≤ 60 mmHg |
+| Idade **65** | ≥ 65 anos |
+
+Um interno pede a função ao assistente de IA. O código executa-se sem erros. Mas com uma doente de 65 anos e PAD de 60 mmHg, a função dá 0 pontos em vez de 2. O assistente escreveu `edad > 65` e `pad < 60`.
+
+No Tema 50 aprendemos a descobrir estes erros com casos de teste. Hoje damos o passo seguinte: **devolver as falhas ao modelo** para que corrija o seu próprio código, e repeti-lo até tudo funcionar. É o **ciclo de melhoria recursiva**, a forma como hoje se programa com IA.
+=== [13]
+### <font color='steelblue'>2.1 O ciclo de melhoria recursiva</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">O ciclo de melhoria recursiva</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_ciclo.png" width="780" alt="O ciclo de melhoria recursiva"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Especificar e escrever os testes <b>antes</b> de pedir o código.</li><li>Gerar, executar, verificar e corrigir, até cumprir um critério de paragem.</li><li>O humano decide a especificação e quando o resultado é aceitável.</li></ul></div>
+=== [16]
+```
+  ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+  │ 1. GERAR     │ ──▶ │ 2. EXECUTAR  │ ──▶ │ 3. VERIFICAR │
+  │ o modelo     │     │ o código     │     │ com testes   │
+  │ escreve      │     │              │     │              │
+  └──────────────┘     └──────────────┘     └──────┬───────┘
+         ▲                                         │
+         │        falhas? → 4. CORRIGIR            │
+         └──────── devolvem-se as falhas ◀─────────┘
+                   ao modelo
+
+  Para quando todos os testes são superados ou se esgotam as tentativas.
+```
+
+O que faz o ciclo funcionar não é o modelo, mas a **qualidade do critério de verificação**. Um modelo excelente com testes pobres produz código que parece correto e não o é.
+=== [17]
+### <font color='steelblue'>2.2 Primeiro a especificação e os testes</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_e2_2.png" width="760" alt="Quatro passos por ordem: especificação, casos de teste, pedir o código e executar os testes; escrever os testes depois do código é um erro.">
+=== [19]
+A ordem correta, que em engenharia de software se chama **desenvolvimento guiado por testes**:
+
+1. Escrever a **especificação**: o que a função recebe, o que devolve e com que regras.
+2. Escrever os **casos de teste** a partir de fontes fiáveis, antes de ver qualquer código.
+3. Só então pedir o código.
+
+Se os testes forem escritos depois de ver o código, tende-se a escrever testes que esse código já supera.
+=== [20]
+### <font color='steelblue'>2.3 Critérios de paragem</font>
+=== [21]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_esquema.png" width="760" alt="Fluxo do ciclo: gerar, testar; se tudo passar, fim; se se esgotarem as tentativas ou o código se repetir, rever à mão; caso contrário, devolver as falhas.">
+=== [22]
+| Critério | Para que serve |
+| --- | --- |
+| Todos os testes superados | Objetivo do ciclo |
+| Número máximo de tentativas | Evita ciclos infinitos e gasto de quota |
+| O modelo repete o mesmo código | Sinal de que não sabe corrigi-lo com a informação dada |
+=== [23]
+### <font color='steelblue'>2.4 A lei de Goodhart</font>
+=== [24]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Lei de Goodhart: quando o teste se torna o objetivo</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_goodhart.png" width="780" alt="Lei de Goodhart: quando o teste se torna o objetivo"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Se se corrigir olhando sempre para os mesmos testes, o código acaba ajustado a eles.</li><li>O desempenho real mede-se com <b>testes reservados</b>, que não foram usados para corrigir.</li></ul></div>
+=== [26]
+*«Quando uma medida se torna um objetivo, deixa de ser uma boa medida.»* Imagina que o único objetivo do ciclo é superar os testes. Então o código superá-los-á. Mas pode falhar nos casos que os testes não cobrem. Por isso:
+
+- Os testes devem cobrir os **valores fronteira** de cada critério.
+- Convém guardar alguns testes **reservados** que o modelo não vê, para verificar no fim. Voltaremos a esta ideia no Módulo 5.
+=== [27]
+### <font color='steelblue'>2.5 Segurança</font>
+=== [28]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_090_e2_5.png" width="760" alt="Quatro verificações antes de executar código gerado por IA: lê-lo, ambiente isolado, permissões mínimas e sem dados de doentes.">
+=== [29]
+Executar código gerado por IA é executar código de um desconhecido:
+
+- **Ler o código antes de o executar**, nem que seja por alto.
+- Executá-lo num ambiente isolado, como o Colab, nunca num computador com dados sensíveis.
+- Não pedir código que aceda a ficheiros, à internet ou ao Drive se a tarefa não precisar.
+- Nunca incluir dados de doentes na especificação nem nos testes.
+=== [30]
+## <font color='steelblue'>3. Demonstração: um ciclo de melhoria recursiva (20 min)</font>
+=== [31]
+### <font color='steelblue'>3.1 Ligação ao modelo</font>
+=== [34]
+### <font color='steelblue'>3.2 A especificação</font>
+=== [35]
+ESPECIFICACION = """
+Escreve em Python uma função chamada curb65 com estes parâmetros:
+- confusion (bool): desorientação de novo
+- urea_mmol_l (float): ureia sérica em mmol/L
+- fr_rpm (int): frequência respiratória em ciclos por minuto
+- pas_mmHg (int): pressão arterial sistólica
+- pad_mmHg (int): pressão arterial diastólica
+- edad (int): idade em anos
+
+Devolve um inteiro de 0 a 5 somando um ponto por cada critério:
+- confusão presente
+- ureia > 7 mmol/L
+- frequência respiratória >= 30
+- pressão sistólica < 90 ou pressão diastólica <= 60
+- idade >= 65
+
+Devolve só o código da função, dentro de um bloco ```python```, sem exemplos de uso.
+"""
+=== [36]
+### <font color='steelblue'>3.3 Os casos de teste, escritos antes do código</font>
+=== [37]
+Cada caso indica os dados de entrada e o resultado esperado, calculado à mão. Há casos para **cada critério** e para **cada valor fronteira**: 7 face a 7,1 mmol/L, 29 face a 30 cpm, 90 mmHg de PAS, 60 mmHg de PAD e 64 face a 65 anos.
+=== [38]
+base = dict(confusion=False, urea_mmol_l=5.0, fr_rpm=18, pas_mmHg=130, pad_mmHg=80, edad=50)
+
+PRUEBAS = [
+    (base, 0),
+    ({**base, "confusion": True}, 1),
+    ({**base, "urea_mmol_l": 7.0}, 0),
+    ({**base, "urea_mmol_l": 7.1}, 1),
+    ({**base, "fr_rpm": 29}, 0),
+    ({**base, "fr_rpm": 30}, 1),
+    ({**base, "pas_mmHg": 90}, 0),
+    ({**base, "pas_mmHg": 89}, 1),
+    ({**base, "pad_mmHg": 61}, 0),
+    ({**base, "pad_mmHg": 60}, 1),
+    ({**base, "edad": 64}, 0),
+    ({**base, "edad": 65}, 1),
+    ({**base, "edad": 65, "pad_mmHg": 60}, 2),
+    (dict(confusion=True, urea_mmol_l=9.0, fr_rpm=32, pas_mmHg=85, pad_mmHg=50, edad=80), 5),
+]
+print(len(PRUEBAS), "casos de teste")
+=== [39]
+A sintaxe `{**base, "edad": 65}` cria uma cópia do dicionário `base` mudando só a idade.
+=== [40]
+### <font color='steelblue'>3.4 Executar e verificar o código gerado</font>
+=== [41]
+def verificar(codigo):
+    """Executa o código num espaço isolado e devolve a lista de falhas."""
+    espacio = {}
+    try:
+        exec(codigo, espacio)
+        funcion = espacio["curb65"]
+    except Exception as error:
+        return [f"O código não pode ser executado: {type(error).__name__}: {error}"]
+
+    fallos = []
+    for entrada, esperado in PRUEBAS:
+        try:
+            obtenido = funcion(**entrada)
+        except Exception as error:
+            fallos.append(f"Com {entrada} produz-se {type(error).__name__}")
+            continue
+        if obtenido != esperado:
+            fallos.append(f"Com {entrada} esperava-se {esperado} e obteve-se {obtenido}")
+    return fallos
+=== [42]
+### <font color='steelblue'>3.5 Gerar código: com o modelo ou simulado</font>
+=== [43]
+Se houver ligação, pede-se o código ao modelo, acrescentando o código anterior e as suas falhas quando as houver. Sem ligação, usam-se três versões simuladas que reproduzem erros habituais dos assistentes.
+=== [44]
+import re
+
+VERSIONES_SIMULADAS = [
+    """def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = confusion + (urea_mmol_l > 7) + (fr_rpm >= 30)
+    puntos += (pas_mmHg < 90 or pad_mmHg < 60) + (edad > 65)
+    return puntos""",
+    """def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = confusion + (urea_mmol_l > 7) + (fr_rpm >= 30)
+    puntos += (pas_mmHg < 90 or pad_mmHg < 60) + (edad >= 65)
+    return puntos""",
+    """def curb65(confusion, urea_mmol_l, fr_rpm, pas_mmHg, pad_mmHg, edad):
+    puntos = int(confusion) + (urea_mmol_l > 7) + (fr_rpm >= 30)
+    puntos += (pas_mmHg < 90 or pad_mmHg <= 60) + (edad >= 65)
+    return int(puntos)""",
+]
+
+
+def generar(codigo_anterior, fallos, intento):
+    """Devolve o código da função: do modelo ou das versões simuladas."""
+    if cliente is None:
+        return VERSIONES_SIMULADAS[min(intento - 1, len(VERSIONES_SIMULADAS) - 1)]
+    prompt = ESPECIFICACION
+    if codigo_anterior:
+        prompt += (
+            "\nA tua versão anterior era:\n```python\n" + codigo_anterior + "\n```\n"
+            "Falha nestes casos de teste:\n- " + "\n- ".join(fallos)
+            + "\nCorrige a função."
+        )
+    texto = preguntar(prompt, temperatura=0.2)
+    bloque = re.search(r"```(?:python)?\n(.*?)```", texto, re.DOTALL)
+    return bloque.group(1).strip() if bloque else texto.strip()
+=== [45]
+### <font color='steelblue'>3.6 O ciclo completo</font>
+=== [46]
+MAX_INTENTOS = 5
+registro = []
+codigo, fallos = None, []
+
+for intento in range(1, MAX_INTENTOS + 1):
+    codigo = generar(codigo, fallos, intento)
+    fallos = verificar(codigo)
+    registro.append({"intento": intento, "pruebas_falladas": len(fallos),
+                     "pruebas_superadas": len(PRUEBAS) - len(fallos)})
+    print(f"Tentativa {intento}: {len(PRUEBAS) - len(fallos)} de {len(PRUEBAS)} testes superados")
+    for fallo in fallos[:3]:
+        print("   ·", fallo)
+    if not fallos:
+        print("\nTodos os testes superados. Código final:\n")
+        print(codigo)
+        break
+else:
+    print("\nEsgotaram-se as tentativas sem superar todos os testes: rever à mão.")
+=== [47]
+A construção `for … else` executa o bloco `else` só se o ciclo terminar **sem** passar por `break`, ou seja, se se esgotarem as tentativas.
+=== [48]
+### <font color='steelblue'>3.7 O registo do ciclo</font>
+=== [49]
+Registar cada iteração permite analisar o ciclo: quantas tentativas foram precisas e como evoluíram as falhas. No Módulo 5 compararemos assim, com métodos estatísticos, diferentes formas de pedir código ao modelo.
+=== [50]
+import pandas as pd
+import matplotlib.pyplot as plt
+
+tabla = pd.DataFrame(registro)
+print(tabla.to_string(index=False))
+
+plt.figure(figsize=(6, 3.5))
+plt.plot(tabla["intento"], tabla["pruebas_superadas"], marker="o")
+plt.axhline(len(PRUEBAS), linestyle="--", color="gray", label="Total de testes")
+plt.xlabel("Tentativa")
+plt.ylabel("Testes superados")
+plt.xticks(tabla["intento"])
+plt.ylim(0, len(PRUEBAS) + 1)
+plt.title("Evolução do ciclo de melhoria recursiva")
+plt.legend()
+plt.show()
+=== [51]
+### <font color='steelblue'>3.8 Goodhart em ação: testes insuficientes</font>
+=== [52]
+O que teria acontecido com testes pobres, sem valores fronteira? A primeira versão simulada, com dois erros, tê-los-ia superado todos:
+=== [53]
+PRUEBAS_COMPLETAS = PRUEBAS
+PRUEBAS = [
+    (base, 0),
+    ({**base, "confusion": True}, 1),
+    (dict(confusion=True, urea_mmol_l=9.0, fr_rpm=32, pas_mmHg=85, pad_mmHg=50, edad=80), 5),
+]
+print("Falhas com testes pobres:", len(verificar(VERSIONES_SIMULADAS[0])))
+
+PRUEBAS = PRUEBAS_COMPLETAS
+print("Falhas com testes completos:", len(verificar(VERSIONES_SIMULADAS[0])))
+=== [54]
+**Com testes pobres, o ciclo teria terminado na primeira tentativa com um código errado.** Uma doente de 65 anos com PAD de 60 mmHg teria recebido 0 pontos em vez de 2. A qualidade do ciclo é a qualidade dos seus testes.
+=== [55]
+### <font color='steelblue'>Aprofundamento: testes reservados</font>
+=== [56]
+Para te protegeres contra Goodhart, separa os testes em dois grupos. O primeiro devolve-se ao modelo durante o ciclo. O segundo são **testes reservados**, que só se usam no fim. Se o código superar os primeiros mas falhar nos reservados, o ciclo aprendeu a passar no exame. Não aprendeu a resolver o problema.
+=== [57]
+PRUEBAS_RESERVADAS = [
+    (dict(confusion=False, urea_mmol_l=7.5, fr_rpm=30, pas_mmHg=88, pad_mmHg=58, edad=70), 4),
+    (dict(confusion=True, urea_mmol_l=6.9, fr_rpm=22, pas_mmHg=95, pad_mmHg=62, edad=40), 1),
+]
+
+espacio = {}
+exec(codigo, espacio)
+for entrada, esperado in PRUEBAS_RESERVADAS:
+    obtenido = espacio["curb65"](**entrada)
+    print("correto" if obtenido == esperado else "FALHA", "·", entrada, "→", obtenido)
+=== [59]
+**Escrever os testes depois de ver o código:** acabam por se escrever testes que esse código já supera.
+
+**Não pôr limite de tentativas:** o ciclo pode gastar toda a quota da API.
+
+**Executar o código gerado sem o ler.**
+
+**Devolver ao modelo só «está mal»:** sem indicar que casos falham e porquê, o modelo não tem informação para corrigir.
+
+**Dar por correta uma função porque supera os testes:** só é correta naquilo que os testes verificam.
+=== [61]
+Abre a **[unidade 90 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** identificar que valores fronteira faltam num conjunto de casos de teste.
+2. **Missão clínica (com pistas):** escrever a especificação e os testes da escala de Wells para trombose venosa profunda.
+3. **Missão desafio (com assistente):** executar o ciclo de melhoria recursiva para essa escala. Registar as iterações e verificar o resultado com testes reservados.
+
+No fim, exporta o **relatório da unidade**.
+=== [64]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Qual é a ordem correta para programar com um assistente de IA?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Especificação, casos de teste, geração do código e verificação', 'correct': True,
+               'feedback': 'Correto: os testes escrevem-se antes de ver o código.'},
+              {'answer': 'Geração do código, casos de teste e verificação', 'correct': False,
+               'feedback': 'Se os testes forem escritos depois, adaptam-se ao código que já existe.'},
+              {'answer': 'Geração do código e uso direto se não der erros', 'correct': False,
+               'feedback': 'Executar-se sem erros não significa ser correto.'},
+              {'answer': 'Casos de teste, uso direto e especificação', 'correct': False,
+               'feedback': 'A especificação é a primeira: define o que se quer.'}]},
+ {'question': 'Uma função CURB-65 usa edad > 65. Que caso de teste descobre o erro?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Um doente de exatamente 65 anos', 'correct': True,
+               'feedback': 'Correto: o valor fronteira é o que distingue > de >=.'},
+              {'answer': 'Um doente de 80 anos', 'correct': False,
+               'feedback': 'Com 80 anos, > 65 e >= 65 dão o mesmo resultado.'},
+              {'answer': 'Um doente de 40 anos', 'correct': False,
+               'feedback': 'Com 40 anos, nenhuma das duas versões soma o ponto.'},
+              {'answer': 'Nenhum caso o pode descobrir', 'correct': False,
+               'feedback': 'O caso fronteira descobre-o.'}]},
+ {'question': 'Que informação convém devolver ao modelo quando o seu código falha?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Os casos concretos que falham, com o resultado esperado e o obtido', 'correct': True,
+               'feedback': 'Correto: é a informação que permite corrigir.'},
+              {'answer': 'Só «está mal, tenta outra vez»', 'correct': False,
+               'feedback': 'Sem saber o que falha, o modelo não tem em que se basear.'},
+              {'answer': 'Os testes reservados', 'correct': False,
+               'feedback': 'Os reservados não se mostram ao modelo: servem para a verificação final.'},
+              {'answer': 'Os dados de um doente real com o qual falhou', 'correct': False,
+               'feedback': 'Nunca se enviam dados de doentes.'}]},
+ {'question': 'Um ciclo de melhoria recursiva supera todos os seus testes na primeira tentativa. O que podes concluir?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que o código é correto naquilo que os testes verificam, e nada mais', 'correct': True,
+               'feedback': 'Correto: a garantia depende da qualidade dos testes.'},
+              {'answer': 'Que o código é correto em qualquer caso', 'correct': False,
+               'feedback': 'Os testes pobres da secção 3.8 deixavam passar dois erros.'},
+              {'answer': 'Que o modelo não precisava de testes', 'correct': False,
+               'feedback': 'Sem testes não haveria forma de o saber.'},
+              {'answer': 'Que é preciso aumentar a temperatura', 'correct': False,
+               'feedback': 'A temperatura não tem a ver com a validade dos testes.'}]},
+ {'question': 'Porque se fixa um número máximo de tentativas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Para que o ciclo termine mesmo que o modelo não consiga corrigir o código', 'correct': True,
+               'feedback': 'Correto: evita ciclos infinitos e gasto de quota.'},
+              {'answer': 'Porque o modelo piora a partir da terceira tentativa', 'correct': False,
+               'feedback': 'Não há uma regra fixa; depende do problema.'},
+              {'answer': 'Porque o Python não permite mais de cinco iterações', 'correct': False,
+               'feedback': 'O Python não impõe esse limite.'},
+              {'answer': 'Para que o código seja mais rápido', 'correct': False,
+               'feedback': 'O limite não afeta a velocidade do código final.'}]}]
+display_quiz(preguntas)
+=== [66]
+- O ciclo de melhoria recursiva gera código, executa-o e verifica-o com testes. Devolve as falhas ao modelo até os testes serem superados ou se esgotarem as tentativas.
+- A especificação e os testes escrevem-se **antes** do código, com atenção aos valores fronteira.
+- Superar os testes só garante o que os testes verificam (lei de Goodhart); os testes reservados ajudam a detetá-lo.
+- O código gerado por IA lê-se antes de ser executado, num ambiente isolado e sem dados de doentes.
+=== [68]
+| Termo | Definição |
+| --- | --- |
+| Melhoria recursiva | Ciclo em que um modelo corrige a sua própria saída a partir de uma verificação externa |
+| Especificação | Descrição precisa do que uma função deve fazer |
+| Desenvolvimento guiado por testes | Forma de programar em que os testes se escrevem antes do código |
+| Critério de paragem | Condição que para um ciclo iterativo |
+| Lei de Goodhart | Quando uma medida se torna um objetivo, deixa de ser uma boa medida |
+| Testes reservados | Casos que não se usam durante o ciclo e servem para a verificação final |
+| `exec()` | Função do Python que executa código contido numa cadeia de texto |
+=== [70]
+- Lim WS, *et al.* Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. *Thorax*. 2003;58(5):377-382. doi:[10.1136/thorax.58.5.377](https://doi.org/10.1136/thorax.58.5.377)
+- [Tutorial de Python: erros e exceções](https://docs.python.org/pt-br/3/tutorial/errors.html)

@@ -1,0 +1,392 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 100. Estruturas de dados com Pandas: tratamento de valores em falta e atípicos em registos clínicos</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 3. Processamento inicial de dados**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 100](https://fborrasumh.github.io/bioestadistica/#tema-100)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Carregar um registo clínico num **DataFrame** de Pandas e explorar a sua estrutura.
+2. Selecionar colunas, filtrar linhas e criar variáveis novas.
+3. Detetar e corrigir registos duplicados e categorias escritas de formas diferentes.
+4. Quantificar os **valores em falta** e decidir como tratá-los sem enviesar a análise.
+5. Distinguir um **erro de registo** de um **valor atípico** real, com regras de plausibilidade fisiológica e com o critério do intervalo interquartil.
+6. Documentar cada decisão de limpeza num registo auditável.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: limpeza de um registo clínico | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Um peso médio de 78 kg… com um doente de 680 kg</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Uma média calcula-se sempre, mesmo que os dados estejam errados: nenhum erro impede a conta.</li><li>Antes de analisar, limpa-se, e cada decisão fica documentada num registo de limpeza.</li></ul></div>
+=== [10]
+#@title Figura: Um peso médio de 78 kg… com um doente de 680 kg
+import pandas as pd
+import matplotlib.pyplot as plt
+
+datos = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv")
+peso = datos["peso_kg"].dropna()
+fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
+ejes[0].hist(peso, bins=60, color="steelblue")
+ejes[0].set_title("Peso registado (kg)", fontweight="bold")
+ejes[0].annotate("680 kg", xy=(680, 1), xytext=(520, 40), fontsize=13, color="firebrick", arrowprops=dict(arrowstyle="->", color="firebrick"))
+ejes[0].annotate("7,4 kg", xy=(7.4, 1), xytext=(60, 60), fontsize=13, color="firebrick", arrowprops=dict(arrowstyle="->", color="firebrick"))
+ejes[0].set_xlabel("kg"); ejes[0].set_ylabel("Doentes")
+problemas = {"Peso em falta": datos["peso_kg"].isna().sum(), "Sexo com várias grafias": datos["sexo"].nunique() - 2,
+             "Doentes duplicados": datos.duplicated("id").sum(), "PAD > PAS": (datos["pad_mmHg"] > datos["pas_mmHg"]).sum()}
+ejes[1].barh(list(problemas), list(problemas.values()), color="firebrick")
+ejes[1].set_title("Outros problemas do registo", fontweight="bold")
+plt.tight_layout()
+plt.show()
+=== [12]
+Três centros de saúde reuniram um **registo de risco cardiovascular** com 400 doentes seguidos durante cinco anos (dados sintéticos). Antes de o analisar, uma enfermeira de investigação calcula o peso médio e obtém 78,1 kg. Parece razoável.
+
+Mas ao rever os dados aparecem problemas. Um doente pesa **680 kg** e outro **7,4 kg**. Há quatro alturas de «1,6 cm» e uma pressão diastólica maior do que a sistólica. Há uma glicemia de **1120 mg/dL** e o sexo aparece como «Mujer» e como «mujer». Faltam 18 pesos e há dois doentes registados duas vezes.
+
+Nenhum destes problemas impede o cálculo de uma média: o Python calcula-a sem protestar. Por isso são perigosos. A preparação dos dados ocupa a maior parte do tempo de qualquer análise. E é a parte que mais condiciona as suas conclusões.
+
+(Os dados vêm de um registo espanhol, por isso os valores das categorias estão em espanhol: `Mujer`/`Hombre` mulher/homem, `Sí`/`No` sim/não, centros como `CS Centro`.)
+=== [14]
+### <font color='steelblue'>2.1 Pandas e o DataFrame</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Anatomia de um DataFrame</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_100_dataframe.png" width="780" alt="Anatomia de um DataFrame"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Linhas = doentes; colunas = variáveis; cada coluna é uma <b>Series</b> com o seu tipo.</li><li>NaN marca um dado ausente: o pandas exclui-o das médias e conta-o com .isna().</li></ul></div>
+=== [17]
+O **Pandas** é a biblioteca do Python para trabalhar com dados em forma de tabela. A sua estrutura central é o **DataFrame**: uma tabela. Cada **linha** é uma unidade de observação (um doente) e cada **coluna** é uma variável. Cada coluna individual é uma **Series**.
+
+| Instrução | O que faz |
+| --- | --- |
+| `pd.read_csv(caminho)` | Carrega um CSV num DataFrame |
+| `df.head()` | Mostra as primeiras linhas |
+| `df.shape` | Número de linhas e colunas |
+| `df.dtypes` / `df.info()` | Tipo de cada coluna e valores não nulos |
+| `df.describe()` | Resumo numérico de cada coluna |
+| `df["col"]` | Seleciona uma coluna |
+| `df[df["edad"] >= 65]` | Filtra as linhas que cumprem uma condição |
+| `df["col"].value_counts()` | Frequências de cada valor |
+=== [18]
+### <font color='steelblue'>2.2 Valores em falta</font>
+=== [19]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_100_esquema.png" width="760" alt="Árvore: dado ausente segundo o seu mecanismo (completamente ao acaso, ao acaso condicionado, não ao acaso) e a consequência de cada um.">
+=== [20]
+O Pandas representa os dados ausentes como `NaN` (*not a number*). Antes de decidir o que fazer com eles é preciso perguntar **porque faltam**:
+
+| Mecanismo | Significado | Exemplo clínico | Consequência |
+| --- | --- | --- | --- |
+| Completamente ao acaso | A ausência não depende de nada | Perdeu-se um tubo da amostra | Eliminar os casos não enviesa, só reduz a amostra |
+| Ao acaso condicionado | Depende de outras variáveis registadas | Aos mais jovens pede-se menos o colesterol | É preciso ter em conta essas variáveis |
+| Não ao acaso | Depende do próprio valor ausente | Os doentes mais obesos evitam pesar-se | Qualquer tratamento simples enviesa o resultado |
+
+**Preencher com zero nunca é correto** para uma variável clínica. Preencher com a média (imputação simples) mantém o tamanho da amostra, mas reduz artificialmente a variabilidade.
+=== [21]
+### <font color='steelblue'>2.3 Erros de registo e valores atípicos</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Erro de registo ou valor atípico real?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_100_plausible.png" width="780" alt="Erro de registo ou valor atípico real?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Um erro é impossível ou incoerente: corrige-se se se puder justificar ou converte-se em NaN.</li><li>Um atípico real é extremo mas possível: conserva-se. Eliminá-lo enviesa a análise.</li></ul></div>
+=== [24]
+| | Erro de registo | Valor atípico real |
+| --- | --- | --- |
+| O que é | Um valor **impossível** ou incompatível | Um valor **extremo mas possível** |
+| Exemplo | Peso de 680 kg, PAD maior do que PAS | Colesterol total de 340 mg/dL |
+| Como se deteta | Intervalos de plausibilidade fisiológica e regras de coerência | Critérios estatísticos, como o intervalo interquartil |
+| O que fazer | Corrigir se a causa for evidente; se não, marcar como em falta | **Conservar**: é informação clínica |
+
+O **intervalo interquartil** (AIQ) é a distância entre o percentil 25 (Q1) e o 75 (Q3). O critério de Tukey considera atípicos os valores abaixo de Q1 − 1,5 × AIQ ou acima de Q3 + 1,5 × AIQ. Estudá-lo-emos em pormenor no Tema 120.
+
+**Toda a decisão de limpeza é documentada.** Uma análise que não explica que dados alterou não é reprodutível.
+=== [25]
+## <font color='steelblue'>3. Demonstração: limpeza de um registo clínico (20 min)</font>
+=== [26]
+### <font color='steelblue'>3.1 Carregar e explorar</font>
+=== [27]
+import pandas as pd
+import numpy as np
+
+URL = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv"
+cohorte = pd.read_csv(URL)
+
+print("Linhas e colunas:", cohorte.shape)
+cohorte.head()
+=== [29]
+Repara em `info()` que algumas colunas têm menos valores não nulos do que linhas: são os **valores em falta**.
+=== [31]
+`describe()` já mostra os problemas: um peso máximo de 680 kg e uma altura mínima de 1,6 cm. Também uma PAD máxima de 163 mmHg e uma glicemia máxima de 1120 mg/dL.
+=== [32]
+### <font color='steelblue'>3.2 Selecionar, filtrar e criar variáveis</font>
+=== [33]
+# Uma coluna
+print(cohorte["edad"].head(3))
+
+# Várias colunas
+print(cohorte[["id", "edad", "pas_mmHg"]].head(3))
+
+# Filtrar: doentes com 75 anos ou mais do CS Centro
+mayores = cohorte[(cohorte["edad"] >= 75) & (cohorte["centro"] == "CS Centro")]
+print("Doentes com 75 anos ou mais no CS Centro:", len(mayores))
+=== [34]
+Ao combinar condições em Pandas usam-se `&` (e), `|` (ou) e `~` (não), com **cada condição entre parênteses**.
+=== [35]
+### <font color='steelblue'>3.3 Registo de limpeza</font>
+=== [36]
+Antes de mudar o que quer que seja, criamos uma lista onde anotar cada decisão.
+=== [37]
+registro_limpieza = []
+
+def anotar(problema, decision, filas_afectadas):
+    registro_limpieza.append({"problema": problema, "decisão": decision, "linhas": filas_afectadas})
+=== [38]
+### <font color='steelblue'>3.4 Duplicados</font>
+=== [39]
+duplicados = cohorte.duplicated().sum()
+print("Linhas duplicadas:", duplicados)
+
+cohorte = cohorte.drop_duplicates()
+anotar("Linhas duplicadas", "Eliminadas", int(duplicados))
+print("Doentes únicos:", len(cohorte), "·", cohorte["id"].is_unique)
+=== [40]
+### <font color='steelblue'>3.5 Categorias escritas de formas diferentes</font>
+=== [42]
+cambiados = (~cohorte["sexo"].isin(["Mujer", "Hombre"])).sum()
+cohorte["sexo"] = cohorte["sexo"].str.strip().str.lower().map(
+    {"mujer": "Mujer", "m": "Mujer", "hombre": "Hombre", "h": "Hombre"}
+)
+anotar("Sexo com grafias diferentes", "Unificado em Mujer/Hombre", int(cambiados))
+
+cambiados = (cohorte["fumador"].notna() & ~cohorte["fumador"].isin(["Sí", "No"])).sum()
+cohorte["fumador"] = cohorte["fumador"].str.lower().map({"sí": "Sí", "si": "Sí", "no": "No"})
+anotar("Fumador com grafias diferentes", "Unificado em Sí/No", int(cambiados))
+
+print(cohorte["sexo"].value_counts(), cohorte["fumador"].value_counts(dropna=False), sep="\n\n")
+=== [43]
+`.map()` substitui cada valor segundo um dicionário. Um valor que não esteja no dicionário converter-se-ia em `NaN`; por isso convém verificar com `value_counts()` antes e depois.
+=== [44]
+### <font color='steelblue'>3.6 Valores em falta</font>
+=== [46]
+Vejamos como muda o peso médio conforme a decisão que tomarmos. Primeiro corrigiremos os erros de peso (secção 3.7); aqui só mostramos o efeito de **preencher com zero**:
+=== [47]
+peso = cohorte["peso_kg"]
+print(f"Média ignorando os em falta: {peso.mean():.1f} kg (n = {peso.notna().sum()})")
+print(f"Média preenchendo com zero:  {peso.fillna(0).mean():.1f} kg (n = {len(peso)})  ← enviesada")
+=== [48]
+O Pandas **ignora os `NaN`** por defeito ao calcular médias e outras estatísticas. É o correto se os dados faltarem ao acaso; caso contrário, é preciso estudar o padrão de ausências. O que nunca se faz é substituí-los por zero.
+=== [49]
+### <font color='steelblue'>3.7 Erros de registo: regras de plausibilidade</font>
+=== [50]
+Definimos intervalos fisiologicamente plausíveis para um adulto e revemos os valores que ficam de fora.
+=== [51]
+rangos = {
+    "peso_kg": (30, 250),
+    "talla_cm": (120, 220),
+    "pas_mmHg": (70, 260),
+    "pad_mmHg": (30, 150),
+    "glucemia_mg_dl": (40, 600),
+}
+
+for variable, (minimo, maximo) in rangos.items():
+    fuera = cohorte[(cohorte[variable] < minimo) | (cohorte[variable] > maximo)]
+    print(f"{variable}: {len(fuera)} valores fora de [{minimo}, {maximo}]")
+    if len(fuera) > 0:
+        print("   ", fuera[variable].tolist())
+=== [52]
+Cada erro exige uma decisão fundamentada:
+
+- **Alturas entre 1 e 2:** foram registadas em metros. A correção é evidente: multiplicar por 100.
+- **Pesos de 680 e 7,4 kg:** provavelmente uma vírgula deslocada (68,0 e 74), mas não podemos ter a certeza. Marcamo-los como em falta.
+- **Glicemia de 1120 mg/dL:** provavelmente um zero a mais, mas sem certeza. Marcamo-la como em falta.
+=== [53]
+en_metros = cohorte["talla_cm"] < 3
+cohorte.loc[en_metros, "talla_cm"] = cohorte.loc[en_metros, "talla_cm"] * 100
+anotar("Altura registada em metros", "Multiplicada por 100", int(en_metros.sum()))
+
+imposible = (cohorte["peso_kg"] < 30) | (cohorte["peso_kg"] > 250)
+cohorte.loc[imposible, "peso_kg"] = np.nan
+anotar("Peso fisiologicamente impossível", "Marcado como em falta", int(imposible.sum()))
+
+imposible = cohorte["glucemia_mg_dl"] > 600
+cohorte.loc[imposible, "glucemia_mg_dl"] = np.nan
+anotar("Glicemia > 600 mg/dL", "Marcada como em falta", int(imposible.sum()))
+=== [54]
+**Regra de coerência:** a pressão diastólica não pode ser maior do que a sistólica. Se o for, o mais provável é que tenham sido trocadas.
+=== [55]
+invertidas = cohorte["pad_mmHg"] >= cohorte["pas_mmHg"]
+print(cohorte.loc[invertidas, ["id", "pas_mmHg", "pad_mmHg"]])
+
+cohorte.loc[invertidas, ["pas_mmHg", "pad_mmHg"]] = cohorte.loc[invertidas, ["pad_mmHg", "pas_mmHg"]].values
+anotar("PAD maior do que PAS", "Valores trocados", int(invertidas.sum()))
+=== [56]
+`.loc[linhas, colunas]` seleciona e modifica ao mesmo tempo linhas e colunas concretas. É a forma segura de mudar valores num DataFrame.
+=== [57]
+### <font color='steelblue'>3.8 Valores atípicos reais: o critério do AIQ</font>
+=== [58]
+q1, q3 = cohorte["colesterol_mg_dl"].quantile([0.25, 0.75])
+ric = q3 - q1
+limite_inferior, limite_superior = q1 - 1.5 * ric, q3 + 1.5 * ric
+
+atipicos = cohorte[(cohorte["colesterol_mg_dl"] < limite_inferior) | (cohorte["colesterol_mg_dl"] > limite_superior)]
+print(f"Limites de Tukey: {limite_inferior:.0f} a {limite_superior:.0f} mg/dL")
+print("Valores atípicos:", sorted(atipicos["colesterol_mg_dl"].tolist()))
+=== [59]
+Um colesterol total de 84 mg/dL é invulgar, mas **possível**. É um valor atípico estatístico, não um erro, e **conserva-se**: eliminá-los ocultaria precisamente os doentes de maior interesse clínico.
+=== [60]
+### <font color='steelblue'>3.9 Variáveis derivadas e resultado final</font>
+=== [63]
+cohorte.to_csv("cohorte_limpia.csv", index=False)
+print("Guardado cohorte_limpia.csv com", len(cohorte), "doentes")
+=== [64]
+### <font color='steelblue'>Aprofundamento: auditar uma limpeza feita por IA</font>
+=== [65]
+Se pedires ao assistente «limpa este conjunto de dados», provavelmente proporá eliminar linhas. Por exemplo, todas as linhas com valores em falta (`dropna()`) ou os atípicos segundo algum critério. Antes de o aceitar:
+
+1. Pede que **explique cada passo** e a razão clínica ou estatística.
+2. Verifica **quantas linhas** se perdem: `dropna()` sobre toda a tabela pode eliminar um terço dos doentes.
+3. Verifica que não se eliminam **valores atípicos reais**.
+4. Compara cinco valores antes e depois, à mão.
+5. Exige um **registo de limpeza** como o da secção 3.3.
+=== [66]
+original = pd.read_csv(URL)
+print("Doentes originais:", len(original))
+print("Doentes depois de dropna() sobre toda a tabela:", len(original.dropna()))
+=== [67]
+### <font color='steelblue'>Aprofundamento: imputação pela média</font>
+=== [68]
+hdl = cohorte["hdl_mg_dl"]
+hdl_imputado = hdl.fillna(hdl.mean())
+print(f"Desvio-padrão original:  {hdl.std():.2f} mg/dL")
+print(f"Desvio-padrão imputado:  {hdl_imputado.std():.2f} mg/dL  ← subestimado")
+=== [69]
+Preencher com a média não muda a média, mas **reduz a variabilidade**. Então os intervalos de confiança e os testes estatísticos parecem mais precisos do que são. Existem métodos melhores, como a imputação múltipla, que ficam fora deste curso.
+=== [71]
+**Preencher com zero** os valores em falta de uma variável clínica.
+
+**Eliminar todos os valores atípicos** sem distinguir erros de valores extremos reais.
+
+**Usar `and`/`or` em vez de `&`/`|`** ao filtrar com Pandas: produz `ValueError`.
+
+**Esquecer os parênteses** nas condições combinadas: `cohorte["edad"] >= 65 & cohorte["diabetes"] == "Sí"` não faz o que parece.
+
+**Modificar uma cópia em vez do original:** para mudar valores, usar sempre `.loc[linhas, coluna]`.
+
+**Não documentar** as alterações: a análise deixa de ser reprodutível.
+=== [72]
+### <font color='steelblue'>Aprofundamento: datas clínicas com pandas</font>
+=== [73]
+As datas costumam chegar como **texto** ("03/02/2026"). Com texto não se podem subtrair datas nem agrupar por mês. `pd.to_datetime()` converte-as em datas reais.
+
+Indica sempre o formato (`format="%d/%m/%Y"`). Caso contrário, o pandas pode ler 03/02 como 2 de março. Com `errors="coerce"`, uma data impossível passa a ser um valor em falta (`NaT`) e não interrompe a análise.
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 70. Módulos math, random, time e instalação de módulos externos](https://colab.research.google.com/drive/1s8vuaHhH94JDhDjfMf2DbsdpK7d29usU), secção 4. [Tema 170. Gestão de dados com Pandas e tratamento de valores anómalos](https://colab.research.google.com/drive/1f_m55KKTYuHCMu2ZrnnoDyw5lCkCgXhd), secção 4 (séries temporais).
+=== [74]
+ingresos = pd.DataFrame({
+    "id": ["H1", "H2", "H3", "H4"],
+    "ingreso": ["03/02/2026", "15/02/2026", "28/02/2026", "02/03/2026"],
+    "alta": ["10/02/2026", "16/02/2026", "31/02/2026", "09/03/2026"],   # 31/02 não existe
+})
+for col in ["ingreso", "alta"]:
+    ingresos[col] = pd.to_datetime(ingresos[col], format="%d/%m/%Y", errors="coerce")
+
+ingresos["estancia_dias"] = (ingresos["alta"] - ingresos["ingreso"]).dt.days
+ingresos["mes_ingreso"] = ingresos["ingreso"].dt.month
+print(ingresos)
+print("\nDatas não válidas:", ingresos["alta"].isna().sum())
+print("Internamento médio:", ingresos["estancia_dias"].mean().round(1), "dias")
+=== [75]
+A data de alta de H3 não existe; fica como `NaT` e o seu internamento como valor em falta. Como com qualquer valor em falta, **regista-o e revê-o na fonte**: não o preenchas.
+=== [77]
+Abre a **[unidade 100 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** classificar valores como erro de registo, valor atípico real ou dado plausível.
+2. **Missão clínica (com pistas):** limpar um registo sintético de doentes com DPOC e apresentar o seu registo de limpeza.
+3. **Missão desafio (com assistente):** pedir ao assistente que limpe o registo. Auditar a sua proposta com os cinco passos do aprofundamento e corrigir o que não for aceitável.
+
+No fim, exporta o **relatório da unidade**.
+=== [80]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Num registo, um doente pesa 680 kg. O que é mais adequado?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Marcá-lo como em falta e anotá-lo no registo de limpeza', 'correct': True,
+               'feedback': 'Correto: é impossível e não sabemos com certeza o valor real.'},
+              {'answer': 'Conservá-lo, porque é um valor atípico', 'correct': False,
+               'feedback': 'Não é um valor extremo possível: é um erro de registo.'},
+              {'answer': 'Substituí-lo por 68 kg', 'correct': False,
+               'feedback': 'É provável, mas não certo; corrigir sem certeza introduz um dado inventado.'},
+              {'answer': 'Eliminar o doente do estudo', 'correct': False,
+               'feedback': 'Perder-se-iam todos os seus outros dados, que são válidos.'}]},
+ {'question': 'Um doente tem um colesterol total de 340 mg/dL, acima do limite de Tukey. O que fazes?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Conservá-lo: é um valor extremo mas clinicamente possível', 'correct': True,
+               'feedback': 'Correto: é um valor atípico real com interesse clínico.'},
+              {'answer': 'Eliminá-lo porque é um valor atípico', 'correct': False,
+               'feedback': 'Eliminá-lo ocultaria os doentes de maior risco.'},
+              {'answer': 'Substituí-lo pela mediana', 'correct': False,
+               'feedback': 'Perder-se-ia informação real.'},
+              {'answer': 'Marcá-lo como em falta', 'correct': False,
+               'feedback': 'Não é um erro de registo.'}]},
+ {'question': 'Que expressão seleciona os doentes com 65 anos ou mais que são fumadores?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'cohorte[(cohorte["edad"] >= 65) & (cohorte["fumador"] == "Sí")]', 'correct': True,
+               'feedback': 'Correto: & e cada condição entre parênteses.'},
+              {'answer': 'cohorte[cohorte["edad"] >= 65 and cohorte["fumador"] == "Sí"]', 'correct': False,
+               'feedback': 'Em Pandas usa-se & em vez de and.'},
+              {'answer': 'cohorte[(cohorte["edad"] >= 65) | (cohorte["fumador"] == "Sí")]', 'correct': False,
+               'feedback': '| seleciona quem cumpre pelo menos uma condição.'},
+              {'answer': 'cohorte["edad" >= 65 & "fumador" == "Sí"]', 'correct': False,
+               'feedback': 'É preciso comparar as colunas, não os seus nomes.'}]},
+ {'question': 'Faltam 18 pesos em 400. Que efeito tem preenchê-los com 0 antes de calcular o peso médio?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Subestima o peso médio', 'correct': True,
+               'feedback': 'Correto: introduzem-se 18 pesos falsos de 0 kg.'},
+              {'answer': 'Nenhum, porque o Pandas ignora os zeros', 'correct': False,
+               'feedback': 'O Pandas ignora os NaN, não os zeros.'},
+              {'answer': 'Sobrestima o peso médio', 'correct': False,
+               'feedback': 'Os zeros puxam a média para baixo.'},
+              {'answer': 'Aumenta a precisão do resultado', 'correct': False,
+               'feedback': 'Introduz um enviesamento.'}]},
+ {'question': 'Porque não convém eliminar todas as linhas com algum valor em falta (dropna sobre toda a tabela)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Porque se perdem muitos doentes com dados válidos noutras variáveis', 'correct': True,
+               'feedback': 'Correto: no exemplo perde-se quase um quarto da coorte.'},
+              {'answer': 'Porque dropna produz um erro com dados clínicos', 'correct': False,
+               'feedback': 'dropna funciona; o problema é o que elimina.'},
+              {'answer': 'Porque dropna converte os NaN em zeros', 'correct': False,
+               'feedback': 'dropna elimina linhas, não as preenche.'},
+              {'answer': 'Porque o Pandas não permite eliminar linhas', 'correct': False,
+               'feedback': 'Permite, sim.'}]}]
+display_quiz(preguntas)
+=== [82]
+- Um DataFrame é uma tabela: uma linha por doente, uma coluna por variável.
+- `info()`, `describe()` e `value_counts()` são a primeira revisão obrigatória de qualquer conjunto de dados.
+- Os valores em falta quantificam-se e tratam-se segundo o motivo por que faltam; nunca se preenchem com zero.
+- Um erro de registo corrige-se ou marca-se como em falta; um valor atípico real conserva-se.
+- Cada decisão de limpeza anota-se num registo.
+=== [84]
+| Termo | Definição |
+| --- | --- |
+| DataFrame | Tabela de dados do Pandas, com linhas e colunas |
+| Series | Coluna de um DataFrame |
+| `NaN` | Valor em falta no Pandas |
+| Imputação | Substituição de um valor em falta por um valor estimado |
+| Erro de registo | Valor impossível ou incoerente, devido a uma falha ao registar o dado |
+| Valor atípico | Valor extremo, afastado dos restantes, mas possível |
+| Intervalo interquartil | Diferença entre os percentis 75 e 25 |
+| Registo de limpeza | Documento que recolhe cada alteração feita nos dados e o seu motivo |
+=== [86]
+- [Guia de introdução ao Pandas](https://pandas.pydata.org/docs/getting_started/index.html)
+- [Pandas: trabalhar com dados em falta](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+- Sterne JAC, *et al.* Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. *BMJ*. 2009;338:b2393. doi:[10.1136/bmj.b2393](https://doi.org/10.1136/bmj.b2393)
+- SIMUSTAT Unidigital UMH. [Tema 70. Módulos math, random, time e instalación de módulos externos](https://colab.research.google.com/drive/1s8vuaHhH94JDhDjfMf2DbsdpK7d29usU). Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 170. Gestión de datos con Pandas y tratamiento de valores anómalos](https://colab.research.google.com/drive/1f_m55KKTYuHCMu2ZrnnoDyw5lCkCgXhd). Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

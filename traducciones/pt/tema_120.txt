@@ -1,0 +1,358 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_120_Estadistica_descriptiva_univariante.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 120. Estatística descritiva univariada: medidas de tendência central, dispersão e forma</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 3. Processamento inicial de dados**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 120](https://fborrasumh.github.io/bioestadistica/#tema-120)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Calcular e interpretar a média, a mediana e a moda.
+2. Calcular e interpretar a amplitude, a variância, o desvio-padrão, o intervalo interquartil e o coeficiente de variação.
+3. Descrever a forma de uma distribuição: simetria e assimetria.
+4. Escolher o resumo adequado segundo a forma da distribuição: média e desvio-padrão, ou mediana e intervalo interquartil.
+5. Representar uma variável quantitativa com um histograma e um diagrama de caixa.
+6. Redigir a descrição de uma variável como na «Tabela 1» de um artigo.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: descrever variáveis clínicas | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Onze internamentos por pneumonia: média ou mediana?</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A média desloca-se para o valor extremo; a mediana não.</li><li>Para planear camas, o «internamento típico» descreve-o melhor a mediana com a sua dispersão.</li></ul></div>
+=== [10]
+#@title Figura: Onze internamentos por pneumonia: média ou mediana?
+import matplotlib.pyplot as plt
+import numpy as np
+
+estancias = [3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32]
+plt.figure(figsize=(12, 3.6))
+y = [0.1 * sum(1 for e in estancias[:i] if e == x) for i, x in enumerate(estancias)]
+plt.scatter(estancias, y, s=220, color=["firebrick" if e == 32 else "steelblue" for e in estancias], zorder=3)
+plt.axvline(np.mean(estancias), color="darkorange", lw=3, label=f"Média = {np.mean(estancias):.1f} dias")
+plt.axvline(np.median(estancias), color="seagreen", lw=3, label=f"Mediana = {np.median(estancias):.0f} dias")
+plt.yticks([]); plt.ylim(-0.2, 0.6); plt.xlabel("Internamento (dias)")
+plt.title("Um só doente com complicações desloca a média", fontweight="bold")
+plt.legend(loc="upper center")
+plt.show()
+=== [12]
+Um hospital quer conhecer a **duração do internamento** dos doentes internados por pneumonia. Revê 11 internamentos (sintéticos) e obtém, em dias:
+
+**3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32**
+
+O doente de 32 dias teve complicações e passou pela UCI. A média é 7,7 dias; a mediana, 5 dias.
+
+A administração quer usar o número para planear camas. Se disser «o internamento médio é de quase 8 dias», sobrestima o que acontece à maioria dos doentes. Se disser «o internamento típico é de 5 dias» e o acompanhar da sua dispersão, descreve melhor a realidade.
+
+Escolher bem o **resumo** de uma variável não é um pormenor técnico: muda as decisões que se tomam com ele.
+=== [14]
+### <font color='steelblue'>2.1 Tendência central</font>
+=== [15]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_120_esquema.png" width="760" alt="Decisão: se a variável for simétrica e sem valores extremos, média ± DP; caso contrário, mediana [Q1–Q3].">
+=== [16]
+| Medida | Definição | Vantagem | Inconveniente |
+| --- | --- | --- | --- |
+| **Média** $\bar{x}$ | Soma dos valores dividida pelo seu número | Usa toda a informação | Muito sensível aos valores extremos |
+| **Mediana** | Valor central dos dados ordenados (percentil 50) | Robusta face a valores extremos | Ignora a magnitude dos extremos |
+| **Moda** | Valor mais frequente | Útil em variáveis categóricas | Pode não ser única |
+
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+=== [17]
+### <font color='steelblue'>2.2 Dispersão</font>
+=== [18]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">O diagrama de caixa resume a distribuição</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_120_caja.png" width="780" alt="O diagrama de caixa resume a distribuição"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A caixa vai do primeiro ao terceiro quartil: contém os 50 % centrais (AIQ).</li><li>Os pontos para lá de 1,5 AIQ assinalam-se como possíveis atípicos: é preciso revê-los, não apagá-los.</li></ul></div>
+=== [20]
+| Medida | Definição | Acompanha |
+| --- | --- | --- |
+| Amplitude | Máximo − mínimo | — |
+| **Variância** $s^2$ | Média dos desvios ao quadrado em relação à média (dividindo por $n-1$) | — |
+| **Desvio-padrão** $s$ | Raiz quadrada da variância; nas unidades da variável | Média |
+| **Intervalo interquartil** (AIQ) | Q3 − Q1: amplitude dos 50 % centrais dos dados | Mediana |
+| Coeficiente de variação | $s / \bar{x}$, em percentagem: dispersão relativa | Comparar variáveis com unidades diferentes |
+
+$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
+
+Divide-se por $n-1$, e não por $n$, por uma razão. Numa amostra, a média calcula-se com os mesmos dados. Por isso, os desvios em relação a ela tendem a ser um pouco menores do que em relação à média real da população.
+=== [21]
+### <font color='steelblue'>2.3 Forma</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A forma decide o resumo</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_120_forma.png" width="780" alt="A forma decide o resumo"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Simétrica: média ≈ mediana → média e DP.</li><li>Assimétrica: a média vai para a cauda → mediana e AIQ.</li></ul></div>
+=== [24]
+| Forma | Relação entre média e mediana | Exemplo clínico |
+| --- | --- | --- |
+| Simétrica | Média ≈ mediana | Pressão arterial sistólica, altura |
+| Assimétrica à direita (positiva) | Média > mediana | Internamento hospitalar, creatinina, triglicerídeos |
+| Assimétrica à esquerda (negativa) | Média < mediana | Idade numa unidade de geriatria, índice de Apgar |
+
+**Regra para a Tabela 1 de um artigo:**
+
+- Variável aproximadamente simétrica: **média ± desvio-padrão**.
+- Variável assimétrica ou com valores extremos: **mediana [Q1–Q3]**, ou seja, mediana e intervalo interquartil.
+=== [25]
+## <font color='steelblue'>3. Demonstração: descrever variáveis clínicas (20 min)</font>
+=== [26]
+### <font color='steelblue'>3.1 Cálculo à mão e verificação</font>
+=== [27]
+Com os 11 internamentos do caso, calculamos passo a passo e verificamos com Python.
+=== [28]
+import numpy as np
+import pandas as pd
+
+estancias = pd.Series([3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32])
+
+n = len(estancias)
+media = estancias.sum() / n
+desviaciones = estancias - media
+varianza = (desviaciones ** 2).sum() / (n - 1)
+desviacion_tipica = varianza ** 0.5
+
+print(f"n = {n}")
+print(f"Média: {media:.2f} dias")
+print(f"Variância: {varianza:.2f} dias²")
+print(f"Desvio-padrão: {desviacion_tipica:.2f} dias")
+=== [29]
+print(f"Pandas → média {estancias.mean():.2f}, desvio-padrão {estancias.std():.2f}")
+print(f"Mediana: {estancias.median()} dias · Moda: {estancias.mode().tolist()} dias")
+=== [30]
+A mediana é o sexto dos 11 valores ordenados: 5 dias. A moda também é 5: aparece três vezes.
+=== [31]
+### <font color='steelblue'>3.2 Quartis, intervalo interquartil e efeito do valor extremo</font>
+=== [32]
+q1, q3 = estancias.quantile([0.25, 0.75])
+print(f"Q1 = {q1} · Q3 = {q3} · AIQ = {q3 - q1} dias")
+print(f"Amplitude: {estancias.min()} a {estancias.max()} dias")
+
+sin_extremo = estancias[estancias < 32]
+print(f"\nSem o doente de 32 dias: média {sin_extremo.mean():.2f} · mediana {sin_extremo.median()}")
+print(f"Com ele:                 média {estancias.mean():.2f} · mediana {estancias.median()}")
+=== [33]
+Um só doente desloca a média mais de 2 dias; a mediana quase não muda. Por isso, em variáveis com valores extremos, a mediana e o AIQ descrevem melhor o típico.
+=== [34]
+### <font color='steelblue'>3.3 Descrever uma variável do registo</font>
+=== [35]
+DATOS = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/"
+cohorte = pd.read_csv(DATOS + "cohorte_limpia.csv")
+analiticas = pd.read_csv(DATOS + "analiticas.csv")
+datos = cohorte.merge(analiticas, on="id", how="left")
+
+
+def describir(serie, unidad):
+    """Resumo descritivo completo de uma variável quantitativa."""
+    q1, q3 = serie.quantile([0.25, 0.75])
+    return pd.Series({
+        "n": serie.notna().sum(),
+        "média": serie.mean(),
+        "desvio-padrão": serie.std(),
+        "mediana": serie.median(),
+        "Q1": q1,
+        "Q3": q3,
+        "mínimo": serie.min(),
+        "máximo": serie.max(),
+        "CV (%)": serie.std() / serie.mean() * 100,
+        "assimetria": serie.skew(),
+    }, name=f"{serie.name} ({unidad})").round(2)
+
+
+pd.concat([
+    describir(datos["pas_mmHg"], "mmHg"),
+    describir(datos["creatinina_mg_dl"], "mg/dL"),
+    describir(datos["glucemia_mg_dl"], "mg/dL"),
+], axis=1)
+=== [36]
+O coeficiente de **assimetria** é próximo de 0 em distribuições simétricas. É positivo se houver cauda à direita e negativo se a cauda estiver à esquerda. A PAS é quase simétrica (média ≈ mediana); a creatinina e a glicemia são assimétricas à direita (média > mediana).
+=== [37]
+### <font color='steelblue'>3.4 Histograma com média e mediana</font>
+=== [38]
+import matplotlib.pyplot as plt
+
+fig, ejes = plt.subplots(1, 2, figsize=(11, 4))
+for eje, variable, unidad in zip(ejes, ["pas_mmHg", "creatinina_mg_dl"], ["mmHg", "mg/dL"]):
+    serie = datos[variable].dropna()
+    eje.hist(serie, bins=25, color="lightsteelblue", edgecolor="white")
+    eje.axvline(serie.mean(), color="firebrick", label=f"Média {serie.mean():.2f}")
+    eje.axvline(serie.median(), color="black", linestyle="--", label=f"Mediana {serie.median():.2f}")
+    eje.set_xlabel(f"{variable} ({unidad})")
+    eje.set_ylabel("Número de doentes")
+    eje.legend()
+ejes[0].set_title("Distribuição simétrica")
+ejes[1].set_title("Distribuição assimétrica à direita")
+plt.tight_layout()
+plt.show()
+=== [39]
+### <font color='steelblue'>3.5 Diagrama de caixa</font>
+=== [40]
+O **diagrama de caixa** (*boxplot*) resume a distribuição em cinco números. A caixa vai de Q1 a Q3 e a linha interior é a mediana. Os bigodes chegam até ao último valor dentro de 1,5 × AIQ. Os pontos isolados são os valores atípicos segundo o critério de Tukey (Tema 100).
+=== [41]
+plt.figure(figsize=(6, 4))
+plt.boxplot(datos["creatinina_mg_dl"].dropna(), widths=0.5)
+plt.ylabel("Creatinina sérica (mg/dL)")
+plt.xticks([])
+plt.title("Diagrama de caixa da creatinina")
+plt.show()
+=== [42]
+Comparar grupos com diagramas de caixa é muito eficaz:
+=== [43]
+grupos = [datos.loc[datos["centro"] == centro, "pas_mmHg"].dropna() for centro in ["CS Norte", "CS Sur", "CS Centro"]]
+plt.figure(figsize=(7, 4))
+plt.boxplot(grupos)
+plt.xticks([1, 2, 3], ["CS Norte", "CS Sur", "CS Centro"])
+plt.ylabel("Pressão arterial sistólica (mmHg)")
+plt.title("PAS por centro de saúde")
+plt.show()
+=== [44]
+### <font color='steelblue'>3.6 A descrição para a Tabela 1</font>
+=== [45]
+def tabla1(serie, unidad, decimales=1):
+    """Devolve média ± DP se a variável for aproximadamente simétrica, e mediana [Q1-Q3] se não for."""
+    s = serie.dropna()
+    if abs(s.skew()) < 0.5:
+        return f"{s.mean():.{decimales}f} ± {s.std():.{decimales}f} {unidad}"
+    q1, q3 = s.quantile([0.25, 0.75])
+    return f"{s.median():.{decimales}f} [{q1:.{decimales}f}–{q3:.{decimales}f}] {unidad}"
+
+
+for variable, unidad, d in [("edad", "anos", 1), ("pas_mmHg", "mmHg", 1),
+                            ("imc", "kg/m²", 1), ("creatinina_mg_dl", "mg/dL", 2)]:
+    print(f"{variable:>18}: {tabla1(datos[variable], unidad, d)}")
+=== [46]
+O limiar de 0,5 para o coeficiente de assimetria é uma **regra prática**, não um critério universal. A decisão final toma-se também olhando para o histograma e com critério clínico.
+=== [47]
+### <font color='steelblue'>Aprofundamento: a armadilha do numpy e o desvio-padrão</font>
+=== [48]
+O Pandas divide por $n - 1$ (desvio-padrão **amostral**), mas `numpy.std()` divide por defeito por $n$ (populacional). Com amostras pequenas a diferença nota-se. Um assistente de IA pode usar qualquer dos dois sem avisar.
+=== [49]
+print(f"pandas .std():          {estancias.std():.3f}")
+print(f"numpy np.std():         {np.std(estancias):.3f}   ← divide por n")
+print(f"numpy np.std(ddof=1):   {np.std(estancias, ddof=1):.3f}")
+=== [50]
+### <font color='steelblue'>Aprofundamento: a regra da média ± 2 desvios-padrão</font>
+=== [51]
+Numa distribuição **aproximadamente normal**, cerca de 95 % dos valores estão entre a média − 2 DP e a média + 2 DP. Numa distribuição assimétrica esta regra falha, e por vezes dá limites impossíveis:
+=== [52]
+print(f"Internamentos: média − 2 DP = {estancias.mean() - 2 * estancias.std():.1f} dias  ← um internamento negativo não existe")
+=== [53]
+Atenção a «média ± DP» numa variável que não pode ser negativa. Se o DP for maior do que metade da média, a distribuição é assimétrica. Esse resumo não é o adequado.
+=== [55]
+**Descrever com média ± DP uma variável claramente assimétrica**, como o internamento ou a creatinina.
+
+**Confundir o desvio-padrão com o erro-padrão.** O DP descreve a dispersão dos doentes; o erro-padrão, a precisão da média. Vê-lo-emos no Tema 200.
+
+**Eliminar valores extremos reais para que a média «fique melhor».**
+
+**Comparar dispersões de variáveis com unidades diferentes** com o DP em vez do coeficiente de variação.
+
+**Dar demasiadas casas decimais:** uma pressão arterial média de 127,4183 mmHg aparenta uma precisão que a medição não tem.
+=== [56]
+### <font color='steelblue'>Aprofundamento: a curtose</font>
+=== [57]
+A assimetria diz para que lado está a cauda. A **curtose** diz quanto peso têm as caudas: quantos valores extremos há em comparação com uma normal.
+
+O pandas calcula o **excesso de curtose** (`.kurt()`). Vale 0 numa normal. Se for positivo, há mais valores extremos do que numa normal (caudas pesadas). Se for negativo, há menos (caudas leves).
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 200. Análise descritiva de variáveis](https://colab.research.google.com/drive/1dfJOHT5wc2pnlZKbkqWTzqOQ0fLK7kdN), secção 5 (medidas de forma).
+=== [58]
+for variable in ["pas_mmHg", "glucemia_mg_dl", "hdl_mg_dl"]:
+    x = cohorte[variable].dropna()
+    print(f"{variable:16}  assimetria = {x.skew():5.2f}   excesso de curtose = {x.kurt():5.2f}")
+=== [59]
+Uma curtose alta avisa que há valores extremos. Nesse caso, verifica se são erros (Tema 100). Se forem reais, a média e o DP resumem mal a variável: usa a mediana e o AIQ.
+=== [61]
+Abre a **[unidade 120 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** calcular à mão a média, a mediana e o desvio-padrão de 7 valores de hemoglobina.
+2. **Missão clínica (com pistas):** descrever o colesterol LDL e a HbA1c da coorte e decidir o resumo adequado para cada um.
+3. **Missão desafio (com assistente):** pedir ao assistente a descrição de quatro variáveis, verificar se usa $n$ ou $n-1$ e corrigir os resumos inadequados.
+
+No fim, exporta o **relatório da unidade**.
+=== [64]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Os internamentos de 5 doentes são de 2, 3, 3, 4 e 18 dias. Qual é a mediana?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '3 dias', 'correct': True,
+               'feedback': 'Correto: é o valor central dos dados ordenados.'},
+              {'answer': '6 dias', 'correct': False,
+               'feedback': 'Essa é a média, que arrasta o valor de 18 dias.'},
+              {'answer': '4 dias', 'correct': False,
+               'feedback': '4 é o quarto valor, não o central.'},
+              {'answer': '16 dias', 'correct': False, 'feedback': 'Essa é a amplitude.'}]},
+ {'question': 'Como deve ser descrita a creatinina de uma coorte com uma clara assimetria à direita?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Mediana [Q1–Q3]', 'correct': True,
+               'feedback': 'Correto: a mediana e o AIQ são robustos face à cauda de valores altos.'},
+              {'answer': 'Média ± desvio-padrão', 'correct': False,
+               'feedback': 'Em variáveis assimétricas, a média e o DP descrevem mal o típico.'},
+              {'answer': 'Moda', 'correct': False,
+               'feedback': 'A moda sozinha não descreve a dispersão.'},
+              {'answer': 'Mínimo e máximo', 'correct': False,
+               'feedback': 'A amplitude depende só dos dois valores extremos.'}]},
+ {'question': 'Numa amostra, a média é 7,7 e a mediana 5. Que forma tem provavelmente a distribuição?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Assimétrica à direita', 'correct': True,
+               'feedback': 'Correto: alguns valores altos elevam a média acima da mediana.'},
+              {'answer': 'Simétrica', 'correct': False,
+               'feedback': 'Numa distribuição simétrica média e mediana são parecidas.'},
+              {'answer': 'Assimétrica à esquerda', 'correct': False,
+               'feedback': 'Nesse caso a média seria menor do que a mediana.'},
+              {'answer': 'Não se pode saber nada', 'correct': False,
+               'feedback': 'A relação entre média e mediana é um bom indício da forma.'}]},
+ {'question': 'Porque é que o desvio-padrão amostral divide por n − 1?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Porque os desvios em relação à média amostral tendem a ser menores do que em relação à populacional', 'correct': True,
+               'feedback': 'Correto: dividir por n − 1 corrige essa subestimação.'},
+              {'answer': 'Para que o resultado seja sempre um número inteiro', 'correct': False,
+               'feedback': 'Não tem a ver com os inteiros.'},
+              {'answer': 'Porque se exclui o valor máximo', 'correct': False,
+               'feedback': 'Usam-se todos os valores.'},
+              {'answer': 'É uma convenção sem justificação', 'correct': False,
+               'feedback': 'Tem uma justificação estatística: corrigir o enviesamento.'}]},
+ {'question': 'Queres comparar a variabilidade do peso (kg) e da glicemia (mg/dL) na coorte. Que medida usas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'O coeficiente de variação', 'correct': True,
+               'feedback': 'Correto: é uma medida relativa, sem unidades.'},
+              {'answer': 'O desvio-padrão', 'correct': False,
+               'feedback': 'Está nas unidades de cada variável e não são comparáveis.'},
+              {'answer': 'A variância', 'correct': False,
+               'feedback': 'Tem as unidades ao quadrado: ainda menos comparável.'},
+              {'answer': 'A amplitude', 'correct': False,
+               'feedback': 'Depende das unidades e dos extremos.'}]}]
+display_quiz(preguntas)
+=== [66]
+- A média usa todos os dados mas deixa-se arrastar pelos extremos; a mediana é robusta.
+- O desvio-padrão acompanha a média; o intervalo interquartil, a mediana.
+- A forma da distribuição decide o resumo: média ± DP se for simétrica, mediana [Q1–Q3] se for assimétrica.
+- O histograma e o diagrama de caixa mostram o que os números resumem.
+- Verifica sempre se o cálculo do desvio-padrão divide por $n$ ou $n-1$.
+=== [68]
+| Termo | Definição |
+| --- | --- |
+| Média | Soma dos valores dividida pelo seu número |
+| Mediana | Valor que deixa metade dos dados abaixo e metade acima |
+| Moda | Valor mais frequente |
+| Percentil | Valor abaixo do qual fica uma percentagem dada dos dados |
+| Quartis | Percentis 25 (Q1), 50 (Q2, a mediana) e 75 (Q3) |
+| Variância | Média dos desvios ao quadrado em relação à média |
+| Desvio-padrão | Raiz quadrada da variância |
+| Coeficiente de variação | Desvio-padrão dividido pela média |
+| Assimetria | Grau em que uma distribuição se afasta da simetria |
+| Diagrama de caixa | Gráfico que resume a distribuição com a mediana, os quartis e os valores atípicos |
+=== [70]
+- Altman DG, Bland JM. Quartiles, quintiles, centiles, and other quantiles. *BMJ*. 1994;309(6960):996. doi:[10.1136/bmj.309.6960.996](https://doi.org/10.1136/bmj.309.6960.996)
+- Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331(7521):903. doi:[10.1136/bmj.331.7521.903](https://doi.org/10.1136/bmj.331.7521.903)
+- [Pandas: estatística descritiva](https://pandas.pydata.org/docs/user_guide/basics.html#descriptive-statistics)
+- SIMUSTAT Unidigital UMH. [Tema 200. Análisis descriptivo de variables](https://colab.research.google.com/drive/1dfJOHT5wc2pnlZKbkqWTzqOQ0fLK7kdN). Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

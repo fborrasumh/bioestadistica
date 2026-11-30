@@ -1,0 +1,321 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_130_Analisis_bivariante_asociacion_y_correlacion.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 130. Análise bivariada e representação gráfica de dados clínicos: associação e correlação</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 3. Processamento inicial de dados**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 130](https://fborrasumh.github.io/bioestadistica/#tema-130)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Escolher o gráfico e o resumo adequados segundo o tipo das duas variáveis que se relacionam.
+2. Calcular e interpretar os coeficientes de correlação de Pearson e de Spearman.
+3. Reconhecer as limitações da correlação: relações não lineares, valores atípicos e variáveis de confundimento.
+4. Comparar uma variável quantitativa entre grupos com diagramas de caixa e de violino.
+5. Representar a relação entre duas variáveis categóricas com barras de percentagens.
+6. Construir um mapa de calor de correlações com Seaborn.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: relacionar variáveis clínicas | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Chocolate e prémios Nobel; pressão arterial e creatinina</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_confusion.png" width="780" alt="Chocolate e prémios Nobel; pressão arterial e creatinina"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Uma correlação real pode dever-se a uma terceira variável que influencia as duas.</li><li>No registo, a idade eleva ao mesmo tempo a PAS e a creatinina.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Que outra variável poderia explicar que duas medidas clínicas subam juntas?</p></div>
+=== [11]
+Um título de jornal afirma: «Os países que mais chocolate consomem têm mais prémios Nobel». A correlação é real: foi publicada numa revista médica de prestígio em 2012, em tom deliberadamente irónico. Mas ninguém diria que comer chocolate faz ganhar um Nobel: ambos se associam à riqueza dos países.
+
+No registo cardiovascular acontece algo parecido. Ao cruzar a pressão arterial sistólica com a creatinina aparece uma correlação positiva. A hipertensão danifica o rim? Ou ambas aumentam com a **idade**?
+
+Medir a relação entre duas variáveis é o primeiro passo para estudar fatores de risco. Interpretá-la bem exige lembrar sempre que **associação não é causalidade**.
+=== [13]
+### <font color='steelblue'>2.1 Que gráfico e que resumo</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Que gráfico e que resumo segundo as variáveis</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_que_grafico.png" width="780" alt="Que gráfico e que resumo segundo as variáveis"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>O tipo das duas variáveis decide o gráfico e a medida de associação.</li></ul></div>
+=== [16]
+| Variáveis | Gráfico | Resumo | Exemplo clínico |
+| --- | --- | --- | --- |
+| Quantitativa e quantitativa | Dispersão | Correlação de Pearson ou Spearman | Idade e pressão arterial |
+| Qualitativa e quantitativa | Caixas ou violino por grupo | Média ou mediana por grupo | HDL segundo o sexo |
+| Qualitativa e qualitativa | Barras de percentagens | Tabela de contingência | Tabaco e evento cardiovascular |
+=== [17]
+### <font color='steelblue'>2.2 Os coeficientes de correlação</font>
+=== [18]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Como se vê cada coeficiente de correlação</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_r.png" width="780" alt="Como se vê cada coeficiente de correlação"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>r mede só a relação <b>linear</b>, de −1 a 1.</li><li>Um U perfeito pode dar r ≈ 0: olha sempre para o gráfico.</li></ul></div>
+=== [20]
+O **coeficiente de correlação de Pearson** (*r*) mede a intensidade da relação **linear** entre duas variáveis quantitativas:
+
+$$r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}$$
+
+- Vai de −1 a +1. O sinal indica o sentido; o valor absoluto, a intensidade.
+- *r* = 0 indica ausência de relação **linear**, não ausência de relação.
+- É sensível aos valores atípicos.
+
+O **coeficiente de Spearman** (ρ) aplica a mesma fórmula às **ordens** (posições) dos dados. Mede relações **monótonas** (que sempre crescem ou sempre decrescem, mesmo que não em linha reta) e é robusto face a valores atípicos. Usa-se também com variáveis ordinais.
+
+| Valor absoluto | Interpretação orientativa |
+| --- | --- |
+| < 0,3 | Fraca |
+| 0,3 a 0,7 | Moderada |
+| > 0,7 | Forte |
+
+O quadrado de *r* (*r*²) é a proporção da variabilidade de uma variável que se associa linearmente com a outra.
+=== [21]
+### <font color='steelblue'>2.3 Associação não é causalidade</font>
+=== [22]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_130_esquema.png" width="760" alt="Quatro esquemas: X causa Y, Y causa X, Z causa X e Y (confundimento) e acaso.">
+=== [23]
+Uma correlação entre X e Y pode dever-se a:
+
+1. X causar Y.
+2. Y causar X (causalidade inversa).
+3. Uma terceira variável Z causar ambas: **confundimento**.
+4. O acaso, sobretudo em amostras pequenas.
+
+Os critérios de Bradford Hill (1965) e, sobretudo, o desenho do estudo (Tema 230) ajudam a decidir se uma associação pode ser causal.
+=== [24]
+## <font color='steelblue'>3. Demonstração: relacionar variáveis clínicas (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 Dados</font>
+=== [26]
+=
+=== [27]
+### <font color='steelblue'>3.2 Duas variáveis quantitativas: idade e pressão sistólica</font>
+=== [28]
+plt.figure(figsize=(6, 4.5))
+sns.regplot(data=datos, x="edad", y="pas_mmHg", scatter_kws={"alpha": 0.4}, line_kws={"color": "firebrick"})
+plt.xlabel("Idade (anos)")
+plt.ylabel("Pressão arterial sistólica (mmHg)")
+plt.title("Idade e pressão arterial sistólica")
+plt.show()
+
+r = datos["edad"].corr(datos["pas_mmHg"])
+rho = datos["edad"].corr(datos["pas_mmHg"], method="spearman")
+print(f"Pearson r = {r:.2f} · r² = {r**2:.2f} · Spearman ρ = {rho:.2f}")
+=== [29]
+Correlação positiva e moderada: a PAS tende a aumentar com a idade. Com *r*² ≈ 0,23, a idade associa-se a quase um quarto da variabilidade da PAS. O resto depende de outros fatores.
+=== [30]
+### <font color='steelblue'>3.3 As três armadilhas da correlação</font>
+=== [31]
+Simulamos três situações para ver porque **é sempre preciso olhar para o gráfico** antes de interpretar *r*.
+=== [32]
+rng = np.random.default_rng(130)
+x = rng.uniform(0, 10, 60)
+x_atipico = np.append(rng.uniform(0, 5, 59), 25)
+
+casos = {
+    "Relação linear": (x, 2 * x + rng.normal(0, 3, 60)),
+    "Relação curva (em U)": (x, (x - 5) ** 2 + rng.normal(0, 2, 60)),
+    "Sem relação + um valor atípico": (x_atipico, np.append(rng.normal(10, 2, 59), 40)),
+}
+
+fig, ejes = plt.subplots(1, 3, figsize=(13, 3.8))
+for eje, (titulo, (xs, ys)) in zip(ejes, casos.items()):
+    r = np.corrcoef(xs, ys)[0, 1]
+    rho = pd.Series(xs).corr(pd.Series(ys), method="spearman")
+    eje.scatter(xs, ys, alpha=0.6)
+    eje.set_title(f"{titulo}\nPearson {r:.2f} · Spearman {rho:.2f}")
+plt.tight_layout()
+plt.show()
+=== [33]
+- **Relação curva:** há uma relação muito clara, mas *r* ≈ 0 porque não é linear. Acontece, por exemplo, entre o IMC e a mortalidade, que aumenta nos dois extremos.
+- **Um só valor atípico** fabrica uma correlação de Pearson alta em dados sem relação. Spearman quase não se altera.
+=== [34]
+### <font color='steelblue'>3.4 O confundimento: pressão arterial e creatinina</font>
+=== [35]
+print(f"PAS e creatinina:   r = {datos['pas_mmHg'].corr(datos['creatinina_mg_dl']):.2f}")
+print(f"Idade e PAS:        r = {datos['edad'].corr(datos['pas_mmHg']):.2f}")
+print(f"Idade e creatinina: r = {datos['edad'].corr(datos['creatinina_mg_dl']):.2f}")
+=== [36]
+Se a associação entre PAS e creatinina fosse fruto da idade, deveria **enfraquecer ao comparar doentes de idade parecida**. Verificamo-lo dentro de grupos de idade:
+=== [37]
+datos["grupo_edad"] = pd.cut(datos["edad"], bins=[40, 55, 70, 86], right=False, labels=["40-54", "55-69", "70-85"])
+
+for grupo, sub in datos.groupby("grupo_edad", observed=True):
+    r = sub["pas_mmHg"].corr(sub["creatinina_mg_dl"])
+    print(f"{grupo} anos: r = {r:.2f} (n = {sub['creatinina_mg_dl'].notna().sum()})")
+=== [38]
+Interpreta o resultado. Se as correlações dentro de cada grupo de idade forem mais fracas do que a global, parte da associação explicava-se pela idade. Se em algum grupo persistir, pode haver **confundimento residual** (dentro de um grupo de 15 anos a idade ainda varia) ou uma relação real. Analisar **estratificando** pela possível variável de confundimento é a ideia que, no Tema 270, desenvolveremos com a regressão múltipla.
+=== [39]
+### <font color='steelblue'>3.5 Qualitativa e quantitativa: o HDL segundo o sexo</font>
+=== [40]
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+sns.boxplot(data=datos, x="sexo", y="hdl_mg_dl", ax=ejes[0])
+sns.violinplot(data=datos, x="sexo", y="hdl_mg_dl", ax=ejes[1], inner="quartile")
+ejes[0].set_title("Diagrama de caixa")
+ejes[1].set_title("Diagrama de violino")
+for eje in ejes:
+    eje.set_xlabel("")
+ejes[0].set_ylabel("Colesterol HDL (mg/dL)")
+plt.tight_layout()
+plt.show()
+
+datos.groupby("sexo")["hdl_mg_dl"].agg(["count", "mean", "std", "median"]).round(1)
+=== [41]
+O **diagrama de violino** acrescenta à caixa a forma completa da distribuição. As mulheres (`Mujer`) têm, em média, um HDL mais alto, como se descreve na literatura. No Tema 250 aprenderemos a decidir se uma diferença entre grupos pode dever-se ao acaso.
+=== [42]
+### <font color='steelblue'>3.6 Duas variáveis qualitativas: diabetes e evento cardiovascular</font>
+=== [43]
+porcentajes = pd.crosstab(datos["diabetes"], datos["evento_cv_5a"], normalize="index") * 100
+porcentajes.columns = ["Sem evento", "Com evento"]
+
+porcentajes.plot(kind="bar", stacked=True, figsize=(6, 4), color=["lightsteelblue", "firebrick"])
+plt.ylabel("Percentagem de doentes (%)")
+plt.xlabel("Diabetes")
+plt.xticks(rotation=0)
+plt.title("Evento cardiovascular a 5 anos segundo a diabetes")
+plt.legend(loc="upper right")
+plt.show()
+
+porcentajes.round(1)
+=== [44]
+### <font color='steelblue'>3.7 Mapa de calor de correlações</font>
+=== [45]
+variables = ["edad", "imc", "pas_mmHg", "pad_mmHg", "colesterol_mg_dl", "hdl_mg_dl",
+             "glucemia_mg_dl", "hba1c_pct", "creatinina_mg_dl"]
+matriz = datos[variables].corr(method="spearman")
+
+plt.figure(figsize=(8, 6.5))
+sns.heatmap(matriz, annot=True, fmt=".2f", cmap="RdBu_r", vmin=-1, vmax=1, square=True)
+plt.title("Correlações de Spearman entre variáveis clínicas")
+plt.show()
+=== [46]
+As correlações mais fortes têm explicação clínica. A glicemia e a HbA1c medem o mesmo fenómeno. A PAS e a PAD fazem parte da mesma medição. Um mapa de calor serve para **explorar**, não para concluir: com 36 pares de variáveis, alguma correlação aparecerá por puro acaso.
+=== [47]
+### <font color='steelblue'>Aprofundamento: matriz de gráficos de dispersão</font>
+=== [50]
+**Concluir causalidade a partir de uma correlação**, sem considerar o confundimento nem a causalidade inversa.
+
+**Interpretar *r* = 0 como ausência de relação:** só indica ausência de relação linear.
+
+**Calcular a correlação de Pearson sem olhar para o gráfico**, quando um valor atípico ou uma curva a distorcem.
+
+**Usar Pearson com variáveis ordinais** como uma escala de dor: é mais adequado Spearman.
+
+**Procurar correlações entre dezenas de variáveis** e apresentar só as «interessantes»: é uma forma de pescar resultados casuais.
+
+**Representar duas categóricas com números absolutos** quando os grupos têm tamanhos muito diferentes: comparam-se percentagens.
+=== [51]
+### <font color='steelblue'>Aprofundamento: Kendall e associação entre variáveis qualitativas</font>
+=== [52]
+O **tau de Kendall** é outra correlação por ordens. Conta os pares de doentes **concordantes** (os dois valores sobem ao mesmo tempo) e **discordantes**. Funciona bem com amostras pequenas e com muitos empates.
+
+Para duas variáveis **qualitativas** não há correlação; há **associação**. Mede-se a partir do qui-quadrado (Tema 230):
+
+| Medida | Tabela | Valores |
+|---|---|---|
+| Coeficiente φ (phi) | 2 × 2 | de 0 a 1 |
+| V de Cramér | qualquer tamanho | de 0 a 1 (0 = sem associação) |
+
+**Nos materiais SIMUSTAT (em espanhol):** [Tema 210. Relação entre variáveis](https://colab.research.google.com/drive/1a9AGIVjIXXhIXdhwpWX0PiHnJdH212a4), secções 1 (Kendall) e 2 (φ, V de Cramér).
+=== [53]
+from scipy import stats
+
+print("Idade e PAS:")
+for metodo in ["pearson", "spearman", "kendall"]:
+    print(f"  {metodo:9} r = {datos['edad'].corr(datos['pas_mmHg'], method=metodo):.2f}")
+
+def v_cramer(x, y):
+    tabla = pd.crosstab(x, y)
+    chi2 = stats.chi2_contingency(tabla, correction=False)[0]
+    return np.sqrt(chi2 / (tabla.values.sum() * (min(tabla.shape) - 1)))
+
+print("\nφ tabaco × evento cardiovascular:", round(v_cramer(datos["fumador"], datos["evento_cv_5a"]), 3))
+print("V de Cramér centro × diabetes:   ", round(v_cramer(datos["centro"], datos["diabetes"]), 3))
+=== [54]
+Kendall dá valores mais baixos do que Spearman com os mesmos dados; é normal, porque mede outra coisa (pares). Compara sempre coeficientes do mesmo tipo. Numa tabela 2 × 2, φ e o V de Cramér coincidem.
+=== [56]
+Abre a **[unidade 130 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** emparelhar gráficos de dispersão com o seu coeficiente de correlação.
+2. **Missão clínica (com pistas):** estudar a relação entre o IMC e a pressão arterial, separadamente em homens e mulheres.
+3. **Missão desafio (com assistente):** pedir ao assistente uma análise exploratória da coorte, identificar que conclusões causais injustificadas propõe e reescrevê-las corretamente.
+
+No fim, exporta o **relatório da unidade**.
+=== [59]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Entre o IMC e a mortalidade observa-se uma curva em U. Que valor de r de Pearson é esperável?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Próximo de 0', 'correct': True,
+               'feedback': 'Correto: a relação existe, mas não é linear.'},
+              {'answer': 'Próximo de 1', 'correct': False,
+               'feedback': 'Pearson mede relação linear; um U não o é.'},
+              {'answer': 'Próximo de −1', 'correct': False,
+               'feedback': 'A relação não é linear decrescente.'},
+              {'answer': 'Não se pode calcular', 'correct': False,
+               'feedback': 'Pode calcular-se, mas não descreve bem a relação.'}]},
+ {'question': 'Que gráfico é o mais adequado para comparar a glicemia entre diabéticos e não diabéticos?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Diagramas de caixa por grupo', 'correct': True,
+               'feedback': 'Correto: uma variável quantitativa comparada entre categorias.'},
+              {'answer': 'Gráfico de dispersão', 'correct': False,
+               'feedback': 'Usa-se com duas variáveis quantitativas.'},
+              {'answer': 'Barras empilhadas de percentagens', 'correct': False,
+               'feedback': 'Usam-se com duas variáveis categóricas.'},
+              {'answer': 'Mapa de calor', 'correct': False,
+               'feedback': 'Resume correlações entre várias quantitativas.'}]},
+ {'question': 'Numa coorte, r = 0,45 entre o consumo de café e o enfarte. Os bebedores de café fumam mais. O que é mais prudente concluir?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Que a associação pode dever-se, em parte ou totalmente, ao tabaco', 'correct': True,
+               'feedback': 'Correto: o tabaco é uma possível variável de confundimento.'},
+              {'answer': 'Que o café causa enfartes', 'correct': False,
+               'feedback': 'Uma correlação não demonstra causalidade.'},
+              {'answer': 'Que não há nenhuma relação', 'correct': False,
+               'feedback': 'Há uma associação; o que se discute é a sua causa.'},
+              {'answer': 'Que a correlação é forte e causal', 'correct': False,
+               'feedback': '0,45 é moderada, e não prova causalidade.'}]},
+ {'question': 'Em que situação é preferível o coeficiente de Spearman ao de Pearson?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Com variáveis ordinais ou com valores atípicos', 'correct': True,
+               'feedback': 'Correto: trabalha com ordens e é robusto.'},
+              {'answer': 'Sempre que houver mais de 100 doentes', 'correct': False,
+               'feedback': 'O tamanho da amostra não decide a escolha.'},
+              {'answer': 'Quando a relação é perfeitamente linear', 'correct': False,
+               'feedback': 'Nesse caso Pearson é adequado.'},
+              {'answer': 'Com duas variáveis nominais', 'correct': False,
+               'feedback': 'Para duas nominais usa-se uma tabela de contingência.'}]},
+ {'question': 'Se r = 0,6 entre a idade e a PAS, que proporção da variabilidade da PAS se associa linearmente com a idade?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '36 %', 'correct': True, 'feedback': 'Correto: r² = 0,6² = 0,36.'},
+              {'answer': '60 %', 'correct': False,
+               'feedback': 'r não é uma proporção de variabilidade; r² é.'},
+              {'answer': '6 %', 'correct': False, 'feedback': 'Revê o cálculo: 0,6² = 0,36.'},
+              {'answer': '40 %', 'correct': False, 'feedback': '40 % seria 1 − 0,6.'}]}]
+display_quiz(preguntas)
+=== [61]
+- O tipo das duas variáveis decide o gráfico e o resumo.
+- Pearson mede a relação linear; Spearman, a monótona, e é robusto face a atípicos.
+- Olha sempre para o gráfico antes de interpretar um coeficiente.
+- Associação não é causalidade: pensa no confundimento, na causalidade inversa e no acaso.
+- Estratificar por uma possível variável de confundimento é o primeiro passo para a controlar.
+=== [63]
+| Termo | Definição |
+| --- | --- |
+| Análise bivariada | Estudo da relação entre duas variáveis |
+| Correlação de Pearson | Medida da relação linear entre duas variáveis quantitativas |
+| Correlação de Spearman | Correlação calculada sobre as ordens; mede relações monótonas |
+| Relação monótona | Relação em que uma variável sempre cresce, ou sempre decresce, quando a outra aumenta |
+| Coeficiente de determinação (*r*²) | Proporção da variabilidade associada linearmente com a outra variável |
+| Variável de confundimento | Variável relacionada com as duas variáveis estudadas, que distorce a sua associação |
+| Estratificar | Analisar separadamente dentro de categorias de uma terceira variável |
+| Diagrama de violino | Gráfico que combina o diagrama de caixa com a forma da distribuição |
+| Mapa de calor | Representação de uma matriz com cores segundo o valor |
+=== [65]
+- Messerli FH. Chocolate consumption, cognitive function, and Nobel laureates. *N Engl J Med*. 2012;367(16):1562-1564. doi:[10.1056/NEJMon1211064](https://doi.org/10.1056/NEJMon1211064)
+- Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58(5):295-300. doi:[10.1177/003591576505800503](https://doi.org/10.1177/003591576505800503)
+- [Galeria de exemplos do Seaborn](https://seaborn.pydata.org/examples/index.html)
+- SIMUSTAT Unidigital UMH. [Tema 210. Relación entre variables](https://colab.research.google.com/drive/1a9AGIVjIXXhIXdhwpWX0PiHnJdH212a4). Caderno do Google Colab (em espanhol). Elche: Universidad Miguel Hernández; 2023.

@@ -1,0 +1,392 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
+
+# <font color='steelblue'>Topic 100. Data structures with Pandas: handling missing values and outliers in clinical records</font>
+
+**Biostatistics (1964) · Degree in Medicine · 2nd year · Academic year 2027-2028**
+
+**Module 3. Initial data processing**
+
+**Author:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duration:** 50 minutes of class, plus study of the «going further» sections
+
+**Challenges in the app:** [the three missions of Topic 100](https://fborrasumh.github.io/bioestadistica/#tema-100)
+
+**Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All patients and data in this notebook are synthetic.
+
+*Before you start, save your own copy: **File → Save a copy in Drive**.*
+=== [5]
+By the end of this session you will be able to:
+
+1. Load a clinical registry into a Pandas **DataFrame** and explore its structure.
+2. Select columns, filter rows and create new variables.
+3. Detect and correct duplicate records and categories written in different ways.
+4. Quantify **missing values** and decide how to handle them without biasing the analysis.
+5. Distinguish a **recording error** from a real **outlier**, with physiological plausibility rules and the interquartile range criterion.
+6. Document each cleaning decision in an auditable log.
+=== [7]
+| Block | Minutes |
+| --- | --- |
+| 1. Opening clinical case | 5 |
+| 2. Key concepts | 10 |
+| 3. Demonstration: cleaning a clinical registry | 20 |
+| 4. Practice in the Biostatistics app | 10 |
+| 5. Self-assessment | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A mean weight of 78 kg… with a patient of 680 kg</p><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A mean can always be calculated, even when the data are wrong: no error stops the arithmetic.</li><li>Before analysing, the data are cleaned, and every decision is documented in a cleaning log.</li></ul></div>
+=== [10]
+#@title Figure: A mean weight of 78 kg… with a patient of 680 kg
+import pandas as pd
+import matplotlib.pyplot as plt
+
+datos = pd.read_csv("https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv")
+peso = datos["peso_kg"].dropna()
+fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
+ejes[0].hist(peso, bins=60, color="steelblue")
+ejes[0].set_title("Recorded weight (kg)", fontweight="bold")
+ejes[0].annotate("680 kg", xy=(680, 1), xytext=(520, 40), fontsize=13, color="firebrick", arrowprops=dict(arrowstyle="->", color="firebrick"))
+ejes[0].annotate("7.4 kg", xy=(7.4, 1), xytext=(60, 60), fontsize=13, color="firebrick", arrowprops=dict(arrowstyle="->", color="firebrick"))
+ejes[0].set_xlabel("kg"); ejes[0].set_ylabel("Patients")
+problemas = {"Missing weight": datos["peso_kg"].isna().sum(), "Sex with several spellings": datos["sexo"].nunique() - 2,
+             "Duplicate patients": datos.duplicated("id").sum(), "DBP > SBP": (datos["pad_mmHg"] > datos["pas_mmHg"]).sum()}
+ejes[1].barh(list(problemas), list(problemas.values()), color="firebrick")
+ejes[1].set_title("Other problems in the registry", fontweight="bold")
+plt.tight_layout()
+plt.show()
+=== [12]
+Three health centres have put together a **cardiovascular risk registry** with 400 patients followed up for five years (synthetic data). Before analysing it, a research nurse calculates the mean weight and gets 78.1 kg. It looks reasonable.
+
+But on reviewing the data, problems appear. One patient weighs **680 kg** and another **7.4 kg**. There are four heights of «1.6 cm» and a diastolic pressure higher than the systolic. There is a glucose of **1,120 mg/dL**, and sex appears both as «Mujer» and as «mujer». Eighteen weights are missing and two patients are recorded twice.
+
+None of these problems stops a mean from being calculated: Python calculates it without complaint. That is why they are dangerous. Preparing the data takes up most of the time in any analysis, and it is the part that most shapes its conclusions.
+
+(The dataset comes from a Spanish registry, so its category values are in Spanish: `Mujer`/`Hombre` woman/man, `Sí`/`No` yes/no, centres such as `CS Centro`.)
+=== [14]
+### <font color='steelblue'>2.1 Pandas and the DataFrame</font>
+=== [15]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Anatomy of a DataFrame</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_100_dataframe.png" width="780" alt="Anatomy of a DataFrame"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Rows = patients; columns = variables; each column is a <b>Series</b> with its type.</li><li>NaN marks a missing value: pandas leaves it out of means and counts it with .isna().</li></ul></div>
+=== [17]
+**Pandas** is the Python library for working with data in table form. Its central structure is the **DataFrame**: a table. Each **row** is a unit of observation (a patient) and each **column** is a variable. Each individual column is a **Series**.
+
+| Instruction | What it does |
+| --- | --- |
+| `pd.read_csv(path)` | Loads a CSV into a DataFrame |
+| `df.head()` | Shows the first rows |
+| `df.shape` | Number of rows and columns |
+| `df.dtypes` / `df.info()` | Type of each column and non-null values |
+| `df.describe()` | Numerical summary of each column |
+| `df["col"]` | Selects a column |
+| `df[df["edad"] >= 65]` | Filters rows that meet a condition |
+| `df["col"].value_counts()` | Frequencies of each value |
+=== [18]
+### <font color='steelblue'>2.2 Missing values</font>
+=== [19]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_100_esquema.png" width="760" alt="Tree: missing value according to its mechanism (completely at random, at random, not at random) and the consequence of each.">
+=== [20]
+Pandas represents missing values as `NaN` (*not a number*). Before deciding what to do with them, ask **why they are missing**:
+
+| Mechanism | Meaning | Clinical example | Consequence |
+| --- | --- | --- | --- |
+| Missing completely at random | The absence depends on nothing | A sample tube was lost | Deleting the cases does not bias, it only reduces the sample |
+| Missing at random | It depends on other recorded variables | Younger patients are asked for cholesterol less often | Those variables must be taken into account |
+| Missing not at random | It depends on the missing value itself | The most obese patients avoid being weighed | Any simple treatment biases the result |
+
+**Filling with zero is never correct** for a clinical variable. Filling with the mean (simple imputation) keeps the sample size but artificially reduces variability.
+=== [21]
+### <font color='steelblue'>2.3 Recording errors and outliers</font>
+=== [22]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Recording error or real outlier?</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_100_plausible.png" width="780" alt="Recording error or real outlier?"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>An error is impossible or inconsistent: it is corrected if this can be justified, or turned into NaN.</li><li>A real outlier is extreme but possible: it is kept. Removing it biases the analysis.</li></ul></div>
+=== [24]
+| | Recording error | Real outlier |
+| --- | --- | --- |
+| What it is | An **impossible** or inconsistent value | An **extreme but possible** value |
+| Example | Weight of 680 kg, DBP higher than SBP | Total cholesterol of 340 mg/dL |
+| How it is detected | Physiological plausibility ranges and consistency rules | Statistical criteria, such as the interquartile range |
+| What to do | Correct if the cause is obvious; otherwise mark as missing | **Keep it**: it is clinical information |
+
+The **interquartile range** (IQR) is the distance between the 25th percentile (Q1) and the 75th (Q3). Tukey's criterion considers outliers the values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. We will study it in detail in Topic 120.
+
+**Every cleaning decision is documented.** An analysis that does not explain which data it changed is not reproducible.
+=== [25]
+## <font color='steelblue'>3. Demonstration: cleaning a clinical registry (20 min)</font>
+=== [26]
+### <font color='steelblue'>3.1 Loading and exploring</font>
+=== [27]
+import pandas as pd
+import numpy as np
+
+URL = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv"
+cohorte = pd.read_csv(URL)
+
+print("Rows and columns:", cohorte.shape)
+cohorte.head()
+=== [29]
+Notice in `info()` that some columns have fewer non-null values than rows: those are the **missing values**.
+=== [31]
+`describe()` already shows the problems: a maximum weight of 680 kg and a minimum height of 1.6 cm. Also a maximum DBP of 163 mmHg and a maximum glucose of 1,120 mg/dL.
+=== [32]
+### <font color='steelblue'>3.2 Selecting, filtering and creating variables</font>
+=== [33]
+# One column
+print(cohorte["edad"].head(3))
+
+# Several columns
+print(cohorte[["id", "edad", "pas_mmHg"]].head(3))
+
+# Filter: patients aged 75 or over from CS Centro
+mayores = cohorte[(cohorte["edad"] >= 75) & (cohorte["centro"] == "CS Centro")]
+print("Patients aged 75 or over at CS Centro:", len(mayores))
+=== [34]
+When combining conditions in Pandas, use `&` (and), `|` (or) and `~` (not), with **each condition in parentheses**.
+=== [35]
+### <font color='steelblue'>3.3 Cleaning log</font>
+=== [36]
+Before changing anything, we create a list in which to record each decision.
+=== [37]
+registro_limpieza = []
+
+def anotar(problema, decision, filas_afectadas):
+    registro_limpieza.append({"problem": problema, "decision": decision, "rows": filas_afectadas})
+=== [38]
+### <font color='steelblue'>3.4 Duplicates</font>
+=== [39]
+duplicados = cohorte.duplicated().sum()
+print("Duplicate rows:", duplicados)
+
+cohorte = cohorte.drop_duplicates()
+anotar("Duplicate rows", "Removed", int(duplicados))
+print("Unique patients:", len(cohorte), "·", cohorte["id"].is_unique)
+=== [40]
+### <font color='steelblue'>3.5 Categories written in different ways</font>
+=== [42]
+cambiados = (~cohorte["sexo"].isin(["Mujer", "Hombre"])).sum()
+cohorte["sexo"] = cohorte["sexo"].str.strip().str.lower().map(
+    {"mujer": "Mujer", "m": "Mujer", "hombre": "Hombre", "h": "Hombre"}
+)
+anotar("Sex with different spellings", "Unified to Mujer/Hombre", int(cambiados))
+
+cambiados = (cohorte["fumador"].notna() & ~cohorte["fumador"].isin(["Sí", "No"])).sum()
+cohorte["fumador"] = cohorte["fumador"].str.lower().map({"sí": "Sí", "si": "Sí", "no": "No"})
+anotar("Smoker with different spellings", "Unified to Sí/No", int(cambiados))
+
+print(cohorte["sexo"].value_counts(), cohorte["fumador"].value_counts(dropna=False), sep="\n\n")
+=== [43]
+`.map()` replaces each value according to a dictionary. A value not in the dictionary would become `NaN`; that is why it is worth checking with `value_counts()` before and after.
+=== [44]
+### <font color='steelblue'>3.6 Missing values</font>
+=== [46]
+Let us see how the mean weight changes depending on the decision we take. We will correct the weight errors first (section 3.7); here we only show the effect of **filling with zero**:
+=== [47]
+peso = cohorte["peso_kg"]
+print(f"Mean ignoring the missing values: {peso.mean():.1f} kg (n = {peso.notna().sum()})")
+print(f"Mean filling with zero:           {peso.fillna(0).mean():.1f} kg (n = {len(peso)})  ← biased")
+=== [48]
+Pandas **ignores `NaN`** by default when calculating means and other statistics. That is correct if the data are missing at random; otherwise, the pattern of missingness must be studied. What is never done is replacing them with zero.
+=== [49]
+### <font color='steelblue'>3.7 Recording errors: plausibility rules</font>
+=== [50]
+We define physiologically plausible ranges for an adult and review the values outside them.
+=== [51]
+rangos = {
+    "peso_kg": (30, 250),
+    "talla_cm": (120, 220),
+    "pas_mmHg": (70, 260),
+    "pad_mmHg": (30, 150),
+    "glucemia_mg_dl": (40, 600),
+}
+
+for variable, (minimo, maximo) in rangos.items():
+    fuera = cohorte[(cohorte[variable] < minimo) | (cohorte[variable] > maximo)]
+    print(f"{variable}: {len(fuera)} values outside [{minimo}, {maximo}]")
+    if len(fuera) > 0:
+        print("   ", fuera[variable].tolist())
+=== [52]
+Each error requires a reasoned decision:
+
+- **Heights between 1 and 2:** they were recorded in metres. The correction is obvious: multiply by 100.
+- **Weights of 680 and 7.4 kg:** probably a misplaced decimal point (68.0 and 74), but we cannot be sure. We mark them as missing.
+- **Glucose of 1,120 mg/dL:** probably an extra zero, but without certainty. We mark it as missing.
+=== [53]
+en_metros = cohorte["talla_cm"] < 3
+cohorte.loc[en_metros, "talla_cm"] = cohorte.loc[en_metros, "talla_cm"] * 100
+anotar("Height recorded in metres", "Multiplied by 100", int(en_metros.sum()))
+
+imposible = (cohorte["peso_kg"] < 30) | (cohorte["peso_kg"] > 250)
+cohorte.loc[imposible, "peso_kg"] = np.nan
+anotar("Physiologically impossible weight", "Marked as missing", int(imposible.sum()))
+
+imposible = cohorte["glucemia_mg_dl"] > 600
+cohorte.loc[imposible, "glucemia_mg_dl"] = np.nan
+anotar("Glucose > 600 mg/dL", "Marked as missing", int(imposible.sum()))
+=== [54]
+**Consistency rule:** diastolic pressure cannot be higher than systolic. If it is, the most likely explanation is that they were swapped.
+=== [55]
+invertidas = cohorte["pad_mmHg"] >= cohorte["pas_mmHg"]
+print(cohorte.loc[invertidas, ["id", "pas_mmHg", "pad_mmHg"]])
+
+cohorte.loc[invertidas, ["pas_mmHg", "pad_mmHg"]] = cohorte.loc[invertidas, ["pad_mmHg", "pas_mmHg"]].values
+anotar("DBP higher than SBP", "Values swapped", int(invertidas.sum()))
+=== [56]
+`.loc[rows, columns]` selects and modifies specific rows and columns at the same time. It is the safe way to change values in a DataFrame.
+=== [57]
+### <font color='steelblue'>3.8 Real outliers: the IQR criterion</font>
+=== [58]
+q1, q3 = cohorte["colesterol_mg_dl"].quantile([0.25, 0.75])
+ric = q3 - q1
+limite_inferior, limite_superior = q1 - 1.5 * ric, q3 + 1.5 * ric
+
+atipicos = cohorte[(cohorte["colesterol_mg_dl"] < limite_inferior) | (cohorte["colesterol_mg_dl"] > limite_superior)]
+print(f"Tukey limits: {limite_inferior:.0f} to {limite_superior:.0f} mg/dL")
+print("Outliers:", sorted(atipicos["colesterol_mg_dl"].tolist()))
+=== [59]
+A total cholesterol of 84 mg/dL is unusual, but **possible**. It is a statistical outlier, not an error, and it is **kept**: removing such values would hide precisely the patients of greatest clinical interest.
+=== [60]
+### <font color='steelblue'>3.9 Derived variables and final result</font>
+=== [63]
+cohorte.to_csv("cohorte_limpia.csv", index=False)
+print("Saved cohorte_limpia.csv with", len(cohorte), "patients")
+=== [64]
+### <font color='steelblue'>Going further: auditing a cleaning done by AI</font>
+=== [65]
+If you ask the assistant to «clean this dataset», it will probably propose removing rows. For example, all rows with missing values (`dropna()`) or the outliers according to some criterion. Before accepting it:
+
+1. Ask it to **explain each step** and its clinical or statistical reason.
+2. Check **how many rows** are lost: `dropna()` on the whole table can remove a third of the patients.
+3. Check that no **real outliers** are removed.
+4. Compare five values before and after, by hand.
+5. Demand a **cleaning log** like the one in section 3.3.
+=== [66]
+original = pd.read_csv(URL)
+print("Original patients:", len(original))
+print("Patients after dropna() on the whole table:", len(original.dropna()))
+=== [67]
+### <font color='steelblue'>Going further: mean imputation</font>
+=== [68]
+hdl = cohorte["hdl_mg_dl"]
+hdl_imputado = hdl.fillna(hdl.mean())
+print(f"Original standard deviation:  {hdl.std():.2f} mg/dL")
+print(f"Imputed standard deviation:   {hdl_imputado.std():.2f} mg/dL  ← underestimated")
+=== [69]
+Filling with the mean does not change the mean, but it **reduces variability**. Confidence intervals and statistical tests then look more precise than they are. There are better methods, such as multiple imputation, which are beyond this course.
+=== [71]
+**Filling with zero** the missing values of a clinical variable.
+
+**Removing all outliers** without distinguishing errors from real extreme values.
+
+**Using `and`/`or` instead of `&`/`|`** when filtering with Pandas: it raises `ValueError`.
+
+**Forgetting the parentheses** in combined conditions: `cohorte["edad"] >= 65 & cohorte["diabetes"] == "Sí"` does not do what it seems.
+
+**Modifying a copy instead of the original:** to change values, always use `.loc[rows, column]`.
+
+**Not documenting** the changes: the analysis stops being reproducible.
+=== [72]
+### <font color='steelblue'>Going further: clinical dates with pandas</font>
+=== [73]
+Dates usually arrive as **text** ("03/02/2026"). With text you cannot subtract dates or group by month. `pd.to_datetime()` turns them into real dates.
+
+Always state the format (`format="%d/%m/%Y"`). Otherwise pandas may read 03/02 as 2 March. With `errors="coerce"`, an impossible date becomes a missing value (`NaT`) and does not stop the analysis.
+
+**In the SIMUSTAT materials (in Spanish):** [Topic 70. The math, random and time modules and installing external modules](https://colab.research.google.com/drive/1s8vuaHhH94JDhDjfMf2DbsdpK7d29usU), section 4. [Topic 170. Data management with Pandas and handling anomalous values](https://colab.research.google.com/drive/1f_m55KKTYuHCMu2ZrnnoDyw5lCkCgXhd), section 4 (time series).
+=== [74]
+ingresos = pd.DataFrame({
+    "id": ["H1", "H2", "H3", "H4"],
+    "ingreso": ["03/02/2026", "15/02/2026", "28/02/2026", "02/03/2026"],
+    "alta": ["10/02/2026", "16/02/2026", "31/02/2026", "09/03/2026"],   # 31/02 does not exist
+})
+for col in ["ingreso", "alta"]:
+    ingresos[col] = pd.to_datetime(ingresos[col], format="%d/%m/%Y", errors="coerce")
+
+ingresos["estancia_dias"] = (ingresos["alta"] - ingresos["ingreso"]).dt.days
+ingresos["mes_ingreso"] = ingresos["ingreso"].dt.month
+print(ingresos)
+print("\nInvalid dates:", ingresos["alta"].isna().sum())
+print("Mean length of stay:", ingresos["estancia_dias"].mean().round(1), "days")
+=== [75]
+H3's discharge date does not exist; it is left as `NaT` and its length of stay as a missing value. As with any missing value, **record it and check it at the source**: do not fill it in.
+=== [77]
+Open **[unit 100 of the Biostatistics app](https://fborrasumh.github.io/bioestadistica/)** and complete its missions:
+
+1. **Basic mission (no assistant):** classify values as recording error, real outlier or plausible value.
+2. **Clinical mission (with hints):** clean a synthetic registry of patients with COPD and present its cleaning log.
+3. **Challenge mission (with assistant):** ask the assistant to clean the registry. Audit its proposal with the five steps of the «going further» section and correct whatever is not acceptable.
+
+When you finish, export the **unit report**.
+=== [80]
+#@title Interactive quiz
+preguntas = [
+ {'question': 'In a registry, a patient weighs 680 kg. What is the most appropriate action?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Mark it as missing and record it in the cleaning log', 'correct': True,
+               'feedback': 'Correct: it is impossible and we do not know the real value for certain.'},
+              {'answer': 'Keep it, because it is an outlier', 'correct': False,
+               'feedback': 'It is not a possible extreme value: it is a recording error.'},
+              {'answer': 'Replace it with 68 kg', 'correct': False,
+               'feedback': 'It is likely, but not certain; correcting without certainty introduces an invented value.'},
+              {'answer': 'Remove the patient from the study', 'correct': False,
+               'feedback': 'All their other data, which are valid, would be lost.'}]},
+ {'question': 'A patient has a total cholesterol of 340 mg/dL, above the Tukey limit. What do you do?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Keep it: it is an extreme but clinically possible value', 'correct': True,
+               'feedback': 'Correct: it is a real outlier of clinical interest.'},
+              {'answer': 'Remove it because it is an outlier', 'correct': False,
+               'feedback': 'Removing it would hide the highest-risk patients.'},
+              {'answer': 'Replace it with the median', 'correct': False,
+               'feedback': 'Real information would be lost.'},
+              {'answer': 'Mark it as missing', 'correct': False,
+               'feedback': 'It is not a recording error.'}]},
+ {'question': 'Which expression selects patients aged 65 or over who smoke?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'cohorte[(cohorte["edad"] >= 65) & (cohorte["fumador"] == "Sí")]', 'correct': True,
+               'feedback': 'Correct: & and each condition in parentheses.'},
+              {'answer': 'cohorte[cohorte["edad"] >= 65 and cohorte["fumador"] == "Sí"]', 'correct': False,
+               'feedback': 'In Pandas, & is used instead of and.'},
+              {'answer': 'cohorte[(cohorte["edad"] >= 65) | (cohorte["fumador"] == "Sí")]', 'correct': False,
+               'feedback': '| selects those who meet at least one condition.'},
+              {'answer': 'cohorte["edad" >= 65 & "fumador" == "Sí"]', 'correct': False,
+               'feedback': 'The columns must be compared, not their names.'}]},
+ {'question': '18 of 400 weights are missing. What is the effect of filling them with 0 before calculating the mean weight?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'It underestimates the mean weight', 'correct': True,
+               'feedback': 'Correct: 18 false weights of 0 kg are introduced.'},
+              {'answer': 'None, because Pandas ignores zeros', 'correct': False,
+               'feedback': 'Pandas ignores NaN, not zeros.'},
+              {'answer': 'It overestimates the mean weight', 'correct': False,
+               'feedback': 'The zeros drag the mean down.'},
+              {'answer': 'It increases the precision of the result', 'correct': False,
+               'feedback': 'It introduces bias.'}]},
+ {'question': 'Why is it not advisable to remove all rows with any missing value (dropna on the whole table)?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Because many patients with valid data in other variables are lost', 'correct': True,
+               'feedback': 'Correct: in the example almost a quarter of the cohort is lost.'},
+              {'answer': 'Because dropna raises an error with clinical data', 'correct': False,
+               'feedback': 'dropna works; the problem is what it removes.'},
+              {'answer': 'Because dropna turns NaN into zeros', 'correct': False,
+               'feedback': 'dropna removes rows, it does not fill them.'},
+              {'answer': 'Because Pandas does not allow rows to be removed', 'correct': False,
+               'feedback': 'It does allow it.'}]}]
+display_quiz(preguntas)
+=== [82]
+- A DataFrame is a table: one row per patient, one column per variable.
+- `info()`, `describe()` and `value_counts()` are the first mandatory review of any dataset.
+- Missing values are quantified and handled according to why they are missing; they are never filled with zero.
+- A recording error is corrected or marked as missing; a real outlier is kept.
+- Every cleaning decision is recorded in a log.
+=== [84]
+| Term | Definition |
+| --- | --- |
+| DataFrame | Pandas data table, with rows and columns |
+| Series | Column of a DataFrame |
+| `NaN` | Missing value in Pandas |
+| Imputation | Replacing a missing value with an estimated value |
+| Recording error | Impossible or inconsistent value, due to a failure when recording the data |
+| Outlier | Extreme value, far from the rest, but possible |
+| Interquartile range | Difference between the 75th and 25th percentiles |
+| Cleaning log | Document recording each change made to the data and its reason |
+=== [86]
+- [Pandas getting started guide](https://pandas.pydata.org/docs/getting_started/index.html)
+- [Pandas: working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+- Sterne JAC, *et al.* Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. *BMJ*. 2009;338:b2393. doi:[10.1136/bmj.b2393](https://doi.org/10.1136/bmj.b2393)
+- SIMUSTAT Unidigital UMH. [Tema 70. Módulos math, random, time e instalación de módulos externos](https://colab.research.google.com/drive/1s8vuaHhH94JDhDjfMf2DbsdpK7d29usU). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.
+- SIMUSTAT Unidigital UMH. [Tema 170. Gestión de datos con Pandas y tratamiento de valores anómalos](https://colab.research.google.com/drive/1f_m55KKTYuHCMu2ZrnnoDyw5lCkCgXhd). Google Colab notebook (in Spanish). Elche: Universidad Miguel Hernández; 2023.

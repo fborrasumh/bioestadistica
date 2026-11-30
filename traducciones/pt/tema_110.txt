@@ -1,0 +1,276 @@
+=== [0]
+<a href="https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/Tema_110_Integracion_de_datos_clinicos_y_tablas_de_frecuencias.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"/></a>
+
+# <font color='steelblue'>Tema 110. Integração de fontes de dados clínicos e elaboração de tabelas de frequências</font>
+
+**Bioestatística (1964) · Licenciatura em Medicina · 2.º ano · Ano letivo 2027-2028**
+
+**Módulo 3. Processamento inicial de dados**
+
+**Autor:** Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+**Duração:** 50 minutos de aula, mais o estudo das secções de aprofundamento
+
+**Desafios na app:** [as três missões do Tema 110](https://fborrasumh.github.io/bioestadistica/#tema-110)
+
+**Licença:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Todos os doentes e dados deste caderno são sintéticos.
+
+*Antes de trabalhar, guarda a tua cópia: **Ficheiro → Guardar uma cópia no Drive**.*
+=== [5]
+No fim desta sessão serás capaz de:
+
+1. Unir tabelas de fontes diferentes por um identificador comum e verificar o resultado da união.
+2. Escolher o tipo de união adequado (interna, pela esquerda ou completa) segundo a pergunta clínica.
+3. Resumir dados por grupos com `groupby`.
+4. Construir tabelas de frequências absolutas, relativas e acumuladas.
+5. Agrupar uma variável quantitativa em categorias clínicas.
+6. Construir e interpretar tabelas de contingência com percentagens por linhas ou por colunas.
+=== [7]
+| Bloco | Minutos |
+| --- | --- |
+| 1. Caso clínico de partida | 5 |
+| 2. Conceitos-chave | 10 |
+| 3. Demonstração: unir e contar | 20 |
+| 4. Prática na app Bioestatística | 10 |
+| 5. Autoavaliação | 5 |
+=== [9]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">A informação está repartida por três tabelas</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_110_fuentes.png" width="780" alt="A informação está repartida por três tabelas"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>A coorte, as análises e os centros relacionam-se por uma <b>chave</b>: id ou centro.</li><li>Antes de unir é preciso verificar as chaves: há doentes sem análises? análises sem doente?</li></ul></div>
+=== [11]
+O registo cardiovascular do Tema 100 está limpo. Agora a coordenadora quer saber que proporção de doentes com diabetes tem **mau controlo glicémico** (HbA1c ≥ 8 %) em cada centro. Também quer saber se os centros rurais diferem dos urbanos.
+
+O problema é que a informação está repartida por três sítios:
+
+- A **coorte**, com os dados clínicos de cada doente.
+- As **análises** (`analiticas`), que o laboratório envia, com a HbA1c, a creatinina e o LDL. Nem todos os doentes têm análises, e o laboratório enviou dois resultados de doentes que não estão na coorte.
+- A tabela de **centros** (`centros`), com o tipo de centro (urbano ou rural) e a sua população.
+
+É preciso **integrar** as três fontes sem perder nem duplicar doentes, e depois **contar**. As tabelas de frequências são o primeiro resultado de qualquer estudo clínico: a «Tabela 1» dos artigos.
+=== [13]
+### <font color='steelblue'>2.1 Unir tabelas</font>
+=== [14]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Três formas de unir duas tabelas</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_110_joins.png" width="780" alt="Três formas de unir duas tabelas"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li><b>inner</b>: só os que estão nas duas. <b>left</b>: todos os da esquerda. <b>outer</b>: todos.</li><li>A união escolhida muda o número de doentes, e com ele os denominadores.</li></ul><p style="font-size:21px;margin:14px 0 0 0;color:#8A4B08"><b>Pergunta para a turma:</b> Se quiserem a percentagem de diabéticos com HbA1c ≥ 8 %, que união usariam?</p></div>
+=== [16]
+Duas tabelas unem-se por uma **chave**: uma coluna que identifica cada doente em ambas, como o código `id`. Com `pd.merge()` escolhe-se que linhas conservar:
+
+| Tipo (`how=`) | Conserva | Quando usá-lo |
+| --- | --- | --- |
+| `"inner"` | Só os doentes presentes nas **duas** tabelas | Análise que precisa de dados de ambas as fontes |
+| `"left"` | **Todos** os da tabela esquerda; os que faltam na direita ficam com `NaN` | Conservar a coorte completa |
+| `"outer"` | Todos os de **qualquer** das duas | Rever discrepâncias entre fontes |
+
+**Depois de cada união, verifica o número de linhas.** Se a chave estiver repetida numa das tabelas, a união multiplica linhas sem avisar.
+=== [17]
+### <font color='steelblue'>2.2 Frequências</font>
+=== [18]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_110_e2_2.png" width="760" alt="Barras de frequência absoluta e relativa das categorias de IMC da coorte, com a frequência acumulada numa linha.">
+=== [19]
+| Frequência | Definição | Exemplo com 400 doentes |
+| --- | --- | --- |
+| Absoluta (*n*) | Número de casos em cada categoria | 74 diabéticos |
+| Relativa (*f*) | Proporção: *n* / total | 74 / 400 = 0,185 |
+| Percentual | Relativa × 100 | 18,5 % |
+| Acumulada | Soma das anteriores em variáveis **ordinais** | Doentes com IMC até «excesso de peso» |
+
+As frequências acumuladas só fazem sentido se as categorias tiverem uma ordem.
+=== [20]
+### <font color='steelblue'>2.3 Tabelas de contingência</font>
+=== [21]
+<div style="border-left:8px solid #4682B4;background:#F3F7FB;padding:18px 26px;border-radius:8px"><p style="font-size:30px;font-weight:700;color:#1F3B57;margin:0 0 12px 0">Tabela de contingência: duas variáveis qualitativas</p><img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_110_contingencia.png" width="780" alt="Tabela de contingência: duas variáveis qualitativas"><ul style="font-size:21px;line-height:1.55;margin:14px 0 0 0"><li>Cruza duas variáveis e conta os doentes de cada combinação.</li><li>As percentagens por linha respondem a «que proporção de cada centro…?».</li></ul></div>
+=== [23]
+Uma **tabela de contingência** cruza duas variáveis categóricas. As percentagens podem calcular-se sobre o total de cada **linha** ou de cada **coluna**, e respondem a perguntas diferentes:
+
+- Percentagem **por linhas** (linha = tabaco): «Dos fumadores, que percentagem teve um evento?»
+- Percentagem **por colunas** (coluna = evento): «Dos que tiveram um evento, que percentagem fumava?»
+
+Confundi-las é um dos erros mais frequentes ao ler artigos.
+=== [24]
+## <font color='steelblue'>3. Demonstração: unir e contar (20 min)</font>
+=== [25]
+### <font color='steelblue'>3.1 Carregar as três fontes</font>
+=== [26]
+import pandas as pd
+
+DATOS = "https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/"
+cohorte = pd.read_csv(DATOS + "cohorte_limpia.csv")
+analiticas = pd.read_csv(DATOS + "analiticas.csv")
+centros = pd.read_csv(DATOS + "centros.csv")
+
+print("Coorte:", cohorte.shape, "· Análises:", analiticas.shape, "· Centros:", centros.shape)
+analiticas.head()
+=== [27]
+### <font color='steelblue'>3.2 Verificar as chaves antes de unir</font>
+=== [28]
+<img src="https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/figuras/tema_110_esquema.png" width="760" alt="Diagrama de Venn dos id: sem análises, nas duas tabelas e fora da coorte.">
+=== [29]
+print("id único na coorte?", cohorte["id"].is_unique)
+print("id único nas análises?", analiticas["id"].is_unique)
+
+sin_analitica = set(cohorte["id"]) - set(analiticas["id"])
+fuera_de_cohorte = set(analiticas["id"]) - set(cohorte["id"])
+print("Doentes da coorte sem análises:", len(sin_analitica))
+print("Análises de doentes que não estão na coorte:", sorted(fuera_de_cohorte))
+=== [30]
+Os conjuntos do Python (Tema 20) permitem subtrair listas de identificadores para encontrar as discrepâncias.
+=== [31]
+### <font color='steelblue'>3.3 Três tipos de união</font>
+=== [32]
+for tipo in ["inner", "left", "outer"]:
+    unida = pd.merge(cohorte, analiticas, on="id", how=tipo)
+    print(f"{tipo:>5}: {len(unida)} linhas")
+=== [33]
+- `inner` conserva só os 360 doentes que estão em ambas as tabelas.
+- `left` conserva os 400 da coorte; os 40 sem análises terão `NaN` na HbA1c.
+- `outer` acrescenta ainda as 2 análises órfãs: útil para avisar o laboratório, não para a análise.
+
+Para o estudo queremos a coorte completa, por isso usamos `left`. O parâmetro `indicator=True` acrescenta uma coluna que diz de onde vem cada linha. `validate="one_to_one"` para a união se a chave estiver repetida.
+=== [34]
+datos = pd.merge(cohorte, analiticas, on="id", how="left", indicator=True, validate="one_to_one")
+print(datos["_merge"].value_counts())
+datos = datos.drop(columns="_merge")
+
+datos = pd.merge(datos, centros, on="centro", how="left", validate="many_to_one")
+print("Linhas finais:", len(datos))
+datos[["id", "centro", "tipo", "diabetes", "hba1c_pct"]].head()
+=== [35]
+### <font color='steelblue'>3.4 Resumir por grupos</font>
+=== [37]
+### <font color='steelblue'>3.5 Tabela de frequências de uma variável</font>
+=== [39]
+### <font color='steelblue'>3.6 De quantitativa a categórica: a HbA1c</font>
+=== [40]
+`pd.cut()` agrupa uma variável quantitativa em intervalos. Com `right=False`, cada intervalo inclui o seu limite inferior e exclui o superior: [7, 8) significa «7 ou mais e menos de 8».
+=== [41]
+diabeticos = datos[datos["diabetes"] == "Sí"].copy()
+
+diabeticos["control"] = pd.cut(
+    diabeticos["hba1c_pct"],
+    bins=[0, 7, 8, 20],
+    labels=["< 7 %", "7 a 7,9 %", "≥ 8 %"],
+    right=False,
+)
+
+tabla = diabeticos["control"].value_counts().sort_index().to_frame("n")
+tabla["%"] = (tabla["n"] / tabla["n"].sum() * 100).round(1)
+tabla["% acumulada"] = tabla["%"].cumsum().round(1)
+tabla
+=== [42]
+As percentagens calculam-se sobre os diabéticos **com HbA1c disponível**. É preciso indicar sempre o denominador:
+=== [43]
+print("Diabéticos:", len(diabeticos), "· com HbA1c:", diabeticos["hba1c_pct"].notna().sum())
+=== [44]
+### <font color='steelblue'>3.7 Tabela de contingência</font>
+=== [46]
+Percentagens **por linhas**: dos fumadores e dos não fumadores, que percentagem teve um evento cardiovascular em cinco anos.
+=== [48]
+Percentagens **por colunas**: dos que tiveram um evento e dos que não, que percentagem fumava.
+=== [50]
+As duas tabelas estão corretas, mas respondem a perguntas diferentes. Para estudar se o tabaco se associa a mais eventos, a pergunta natural é a primeira. Compara o **risco** de evento entre fumadores e não fumadores. No Tema 230 quantificá-la-emos com o risco relativo.
+=== [51]
+### <font color='steelblue'>3.8 A pergunta do caso</font>
+=== [52]
+diabeticos["mal_control"] = diabeticos["hba1c_pct"] >= 8
+
+resumen = diabeticos.dropna(subset=["hba1c_pct"]).groupby("tipo")["mal_control"].agg(["sum", "count", "mean"])
+resumen.columns = ["mau controlo (n)", "diabéticos com HbA1c (n)", "proporção"]
+resumen["proporção"] = (resumen["proporção"] * 100).round(1).astype(str) + " %"
+resumen
+=== [53]
+### <font color='steelblue'>Aprofundamento: juntar linhas de vários centros</font>
+=== [54]
+Se cada centro enviasse o seu próprio ficheiro com as mesmas colunas, empilhar-se-iam com `pd.concat()`:
+=== [55]
+=
+=== [56]
+### <font color='steelblue'>Aprofundamento: formato largo e formato longo</font>
+=== [57]
+As medições repetidas podem guardar-se em **formato largo** (uma coluna por visita) ou em **formato longo** (uma linha por doente e visita). Muitas análises e gráficos precisam do formato longo; `melt()` e `pivot()` convertem entre ambos.
+=== [60]
+**Não verificar o número de linhas depois de uma união.** Uma chave repetida multiplica as linhas; uma chave mal escrita perde-as.
+
+**Usar `inner` sem dar por isso:** é o valor por defeito de `merge()`. Elimina sem aviso os doentes sem dados na segunda tabela.
+
+**Chaves com formatos diferentes:** `"CV-0001"` e `"cv-0001"`, ou o número 1 e o texto `"0001"`, não coincidem.
+
+**Não indicar o denominador** de uma percentagem.
+
+**Confundir percentagens por linhas e por colunas.**
+
+**Calcular frequências acumuladas em variáveis nominais**, que não têm ordem.
+=== [62]
+Abre a **[unidade 110 da app Bioestatística](https://fborrasumh.github.io/bioestadistica/)** e completa as suas missões:
+
+1. **Missão básica (sem assistente):** prever o número de linhas que dará cada tipo de união entre duas tabelas pequenas.
+2. **Missão clínica (com pistas):** unir a coorte com as análises e construir a tabela de frequências da taxa de filtração glomerular por categorias.
+3. **Missão desafio (com assistente):** construir com o assistente a «Tabela 1» da coorte por sexo. Verificar três dos seus números à mão.
+
+No fim, exporta o **relatório da unidade**.
+=== [65]
+#@title Pergunta interativa
+preguntas = [
+ {'question': 'Uma coorte tem 400 doentes e a tabela de análises tem 360 deles mais 2 que não estão na coorte. Quantas linhas dá merge(cohorte, analiticas, on="id", how="left")?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '400', 'correct': True,
+               'feedback': 'Correto: conservam-se todos os da coorte; os 40 sem análises ficam com NaN.'},
+              {'answer': '360', 'correct': False, 'feedback': 'Isso daria how="inner".'},
+              {'answer': '402', 'correct': False, 'feedback': 'Isso daria how="outer".'},
+              {'answer': '362', 'correct': False,
+               'feedback': 'Essas são as linhas da tabela de análises.'}]},
+ {'question': 'Depois de unir duas tabelas, o resultado tem mais linhas do que ambas. Qual é a causa mais provável?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A chave está repetida numa das tabelas', 'correct': True,
+               'feedback': 'Correto: cada repetição multiplica linhas. validate="one_to_one" deteta-o.'},
+              {'answer': 'Usou-se how="left"', 'correct': False,
+               'feedback': 'left nunca dá mais linhas do que a tabela esquerda se a chave for única.'},
+              {'answer': 'Há valores em falta', 'correct': False,
+               'feedback': 'Os NaN não multiplicam linhas.'},
+              {'answer': 'A união falhou', 'correct': False,
+               'feedback': 'A união funcionou, mas com uma chave não única.'}]},
+ {'question': 'Numa tabela de contingência de tabaco (linhas) por evento (colunas), que percentagem responde a «dos fumadores, quantos tiveram um evento»?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'A percentagem por linhas', 'correct': True,
+               'feedback': 'Correto: o denominador é o total de cada linha, ou seja, de fumadores.'},
+              {'answer': 'A percentagem por colunas', 'correct': False,
+               'feedback': 'Essa responde a «dos que tiveram um evento, quantos fumavam».'},
+              {'answer': 'A percentagem sobre o total da tabela', 'correct': False,
+               'feedback': 'Essa dá a proporção de fumadores com evento entre todos os doentes.'},
+              {'answer': 'Nenhuma: é preciso um teste estatístico', 'correct': False,
+               'feedback': 'A proporção lê-se diretamente da tabela.'}]},
+ {'question': 'Em que variável faz sentido calcular frequências acumuladas?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': 'Categoria de controlo glicémico (< 7 %, 7 a 7,9 %, ≥ 8 %)', 'correct': True,
+               'feedback': 'Correto: é ordinal, as suas categorias têm ordem.'},
+              {'answer': 'Centro de saúde', 'correct': False,
+               'feedback': 'É nominal: não tem ordem.'},
+              {'answer': 'Grupo sanguíneo', 'correct': False,
+               'feedback': 'É nominal: não tem ordem.'},
+              {'answer': 'Sexo', 'correct': False, 'feedback': 'É nominal e dicotómica.'}]},
+ {'question': 'pd.cut(hba1c, bins=[0, 7, 8, 20], right=False). Em que intervalo fica uma HbA1c de 7,0 %?',
+  'type': 'multiple_choice',
+  'answers': [{'answer': '[7, 8)', 'correct': True,
+               'feedback': 'Correto: com right=False, cada intervalo inclui o seu limite inferior.'},
+              {'answer': '[0, 7)', 'correct': False,
+               'feedback': '7 não pertence a [0, 7), que exclui o 7.'},
+              {'answer': '[8, 20)', 'correct': False, 'feedback': '7 é menor que 8.'},
+              {'answer': 'Em nenhum', 'correct': False,
+               'feedback': 'Os intervalos cobrem de 0 a 20.'}]}]
+display_quiz(preguntas)
+=== [67]
+- As tabelas unem-se por uma chave; verifica-se a sua unicidade antes e o número de linhas depois.
+- O tipo de união depende da pergunta: `left` para conservar toda a coorte.
+- `groupby` resume por grupos; `value_counts` e `crosstab` constroem tabelas de frequências e de contingência.
+- Toda a percentagem precisa do seu denominador; por linhas e por colunas respondem a perguntas diferentes.
+=== [69]
+| Termo | Definição |
+| --- | --- |
+| Chave | Coluna que identifica de forma única cada unidade numa tabela |
+| União (*merge*) | Combinação de duas tabelas por uma chave comum |
+| Frequência absoluta | Número de casos numa categoria |
+| Frequência relativa | Proporção de casos numa categoria |
+| Frequência acumulada | Soma das frequências até uma categoria, em variáveis ordinais |
+| Tabela de contingência | Tabela que cruza duas variáveis categóricas |
+| Denominador | Total sobre o qual se calcula uma proporção |
+| HbA1c | Hemoglobina glicada; reflete o controlo glicémico dos últimos meses |
+=== [71]
+- [Pandas: unir, combinar e concatenar](https://pandas.pydata.org/docs/user_guide/merging.html)
+- [Pandas: agrupar dados com groupby](https://pandas.pydata.org/docs/user_guide/groupby.html)
+- American Diabetes Association. Standards of Care in Diabetes. *Diabetes Care* (edição anual): objetivos de HbA1c. Edição de 2026 disponível em: [Diabetes Care, suplemento 1](https://diabetesjournals.org/care/issue/49/Supplement_1).
