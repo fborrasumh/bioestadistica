@@ -224,7 +224,7 @@ def cuerpo_apartado(celdas, con_codigo):
             if "display_quiz" in s:
                 quiz += preguntas_quiz(s)
                 continue
-            if s.startswith("#@title Figura") and not con_codigo:
+            if s.startswith(("#@title Figura", "#@title Figure")) and not con_codigo:
                 continue
             destino = notas if en_notas else cuerpo
             destino.append(f'<pre class="code"><code class="language-python">{html.escape(codigo_visible(s))}</code></pre>')

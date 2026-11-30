@@ -118,40 +118,10 @@ th{background:#EAF1F8}
 <section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
 <video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_190.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_190.vtt" default></video>
 <p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Each resident gets a different mean</p><ul class='puntos'><li>The mean varies from one sample to another: this is the <b>sampling distribution</b>.</li><li>Its standard deviation is the <b>standard error</b>: it measures how far off a typical sample is.</li></ul><pre class="code"><code class="language-python">import numpy as np
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(190)
-poblacion = rng.lognormal(1.8, 0.5, 20000)        # hospital stays (skewed)
-medias = [rng.choice(poblacion, 30).mean() for _ in range(200)]
-fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
-ejes[0].hist(poblacion, bins=60, color=&quot;lightsteelblue&quot;, ec=&quot;steelblue&quot;)
-ejes[0].set_title(&quot;Population: stays of all patients&quot;, fontweight=&quot;bold&quot;)
-ejes[0].set_xlabel(&quot;Days&quot;)
-ejes[1].hist(medias, bins=25, color=&quot;darkorange&quot;, ec=&quot;white&quot;)
-ejes[1].set_title(&quot;Means of 200 residents (30 records each)&quot;, fontweight=&quot;bold&quot;)
-ejes[1].set_xlabel(&quot;Mean stay (days)&quot;)
-for e in ejes:
-    e.axvline(poblacion.mean(), color=&quot;firebrick&quot;, lw=2.5, ls=&quot;--&quot;)
-plt.tight_layout()
-plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Two residents study the <strong>length of hospital stay</strong> of patients with pneumonia in their hospital. Each reviews 30 records from the last year at random. The first obtains a mean stay of 6.2 days; the second, 7.9 days.</p>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Each resident gets a different mean</p><ul class='puntos'><li>The mean varies from one sample to another: this is the <b>sampling distribution</b>.</li><li>Its standard deviation is the <b>standard error</b>: it measures how far off a typical sample is.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Two residents study the <strong>length of hospital stay</strong> of patients with pneumonia in their hospital. Each reviews 30 records from the last year at random. The first obtains a mean stay of 6.2 days; the second, 7.9 days.</p>
 <p>Has either of them made a mistake? Not necessarily. <strong>Each sample is different</strong>, and so is its mean. If a third resident reviewed another 30 records, they would get a third value.</p>
 <p>This variability between samples is not a defect: it is inevitable, and it can be <strong>quantified</strong>. The confidence intervals and hypothesis tests of Module 5 rest on one idea: how much a mean varies from one sample to another. Today we will see it by simulating thousands of samples on the computer: the <strong>Monte Carlo</strong> method.</p></aside></section>
-<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The Monte Carlo method</h3><p class="lema">Monte Carlo: the Galton board simulated</p><ul class='puntos'><li>Simulating a random process many times lets us estimate probabilities without formulas.</li><li>The simulation agrees with theory: it is a way of checking a calculation.</li></ul><pre class="code"><code class="language-python">import numpy as np
-import matplotlib.pyplot as plt
-from math import comb
-
-rng = np.random.default_rng(1964)
-filas, bolas = 12, 3000
-casilla = rng.binomial(filas, 0.5, size=bolas)       # each peg: left or right with p = 0.5
-plt.figure(figsize=(10, 4.5))
-plt.hist(casilla, bins=np.arange(-0.5, filas + 1.5), color=&quot;steelblue&quot;, ec=&quot;white&quot;, label=&quot;Simulation&quot;)
-plt.plot(range(filas + 1), [bolas * comb(filas, k) / 2 ** filas for k in range(filas + 1)], &quot;o-&quot;, color=&quot;firebrick&quot;, lw=2, label=&quot;Theory (binomial)&quot;)
-plt.xlabel(&quot;Final slot&quot;)
-plt.ylabel(&quot;Balls&quot;)
-plt.title(&quot;3,000 balls falling through 12 rows of pegs&quot;, fontweight=&quot;bold&quot;)
-plt.legend()
-plt.show()</code></pre><figure><img src="../../figuras/en/tema_190_e2_1.png" alt="Monte Carlo cycle: model, simulate a sample, calculate the statistic, store it and repeat thousands of times." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>It consists of estimating a quantity by <strong>repeating a simulated random experiment many times</strong> and summarising the results. We have already used it to check probability calculations (Topics 140 to 170). Today we will use it for something that would be impossible in reality: drawing thousands of samples from the same population.</p>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The Monte Carlo method</h3><p class="lema">Monte Carlo: the Galton board simulated</p><ul class='puntos'><li>Simulating a random process many times lets us estimate probabilities without formulas.</li><li>The simulation agrees with theory: it is a way of checking a calculation.</li></ul><figure><img src="../../figuras/en/tema_190_e2_1.png" alt="Monte Carlo cycle: model, simulate a sample, calculate the statistic, store it and repeat thousands of times." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>It consists of estimating a quantity by <strong>repeating a simulated random experiment many times</strong> and summarising the results. We have already used it to check probability calculations (Topics 140 to 170). Today we will use it for something that would be impossible in reality: drawing thousands of samples from the same population.</p>
 <p>It is named after the Monte Carlo casino. It was developed in the 1940s by Stanislaw Ulam and John von Neumann.</p></aside></section>
 <section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Population, sample and sampling distribution</h3><figure><img src="../../figuras/en/tema_190_e2_2.png" alt="Three histograms: the population, a sample of 30 and the sampling distribution of the mean, with its standard error." loading="lazy"></figure><table>
 <thead>

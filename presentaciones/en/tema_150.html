@@ -173,21 +173,7 @@ th{background:#EAF1F8}
 
    Positives in total: 9 + 89 = 98   →   P(cancer | +) = 9 / 98 ≈ 9 %
 </code></pre></aside></section>
-<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.5 Odds and likelihood ratios</h3><p class="lema">Prior → posterior probability with the likelihood ratio</p><ul class='puntos'><li>Posterior odds = prior odds × likelihood ratio (LR).</li><li>An LR of 10 changes the decision a lot with an intermediate prior and little with a very low prior.</li></ul><pre class="code"><code class="language-python">import numpy as np
-import matplotlib.pyplot as plt
-
-previa = np.linspace(0.001, 0.999, 400)
-plt.figure(figsize=(10, 5))
-for cp, color in [(10, &quot;firebrick&quot;), (3, &quot;darkorange&quot;), (1, &quot;gray&quot;), (0.3, &quot;seagreen&quot;), (0.1, &quot;steelblue&quot;)]:
-    odds_post = previa / (1 - previa) * cp
-    plt.plot(previa, odds_post / (1 + odds_post), lw=2.5, color=color, label=f&quot;LR = {cp}&quot;)
-plt.axvline(0.01, color=&quot;black&quot;, ls=&quot;:&quot;, lw=1.5)
-plt.text(0.02, 0.92, &quot;Lucía: prior probability 1 %&quot;, fontsize=12)
-plt.xlabel(&quot;Prior probability&quot;)
-plt.ylabel(&quot;Posterior probability&quot;)
-plt.title(&quot;The same result is worth more or less depending on the prior probability&quot;, fontweight=&quot;bold&quot;)
-plt.legend()
-plt.show()</code></pre><figure><img src="../../figuras/en/tema_150_e2_5.png" alt="Curves of post-test against pre-test probability for LRs of 10, 2, 1, 0.5 and 0.1." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong><em>Odds</em></strong> express probability as the ratio between something happening and not happening:</p>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.5 Odds and likelihood ratios</h3><p class="lema">Prior → posterior probability with the likelihood ratio</p><ul class='puntos'><li>Posterior odds = prior odds × likelihood ratio (LR).</li><li>An LR of 10 changes the decision a lot with an intermediate prior and little with a very low prior.</li></ul><figure><img src="../../figuras/en/tema_150_e2_5.png" alt="Curves of post-test against pre-test probability for LRs of 10, 2, 1, 0.5 and 0.1." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong><em>Odds</em></strong> express probability as the ratio between something happening and not happening:</p>
 <p>$$\text{odds} = \frac{p}{1 - p} \qquad p = \frac{\text{odds}}{1 + \text{odds}}$$</p>
 <p>The <strong>positive likelihood ratio</strong> (LR+) summarises the power of a positive result:</p>
 <p>$$LR^{+} = \frac{\text{sensitivity}}{1 - \text{specificity}}$$</p>

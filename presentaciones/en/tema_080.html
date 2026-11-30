@@ -128,21 +128,7 @@ th{background:#EAF1F8}
 <li>A token is <strong>chosen</strong> according to those probabilities, added to the text, and the process repeats.</li>
 </ol>
 <p>So, after «The patient reports chest pain of a…», the token «crushing» will have a high probability and «blue» a very low one. The model does not consult a database or check facts: <strong>it generates what is probable</strong>.</p></aside></section>
-<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Temperature</h3><p class="lema">Temperature spreads the probability</p><ul class='puntos'><li>Low temperature: almost always the most probable word (stable answers).</li><li>High temperature: more variety and more risk of incoherence.</li><li>No temperature guarantees that the answer is true.</li></ul><pre class="code"><code class="language-python">import numpy as np
-import matplotlib.pyplot as plt
-
-palabras = [&quot;hypertonic\nsaline&quot;, &quot;fluid\nrestriction&quot;, &quot;tolvaptan&quot;, &quot;diuretics&quot;, &quot;wait&quot;]
-logits = np.array([3.0, 2.2, 1.2, 0.6, -0.5])
-fig, ejes = plt.subplots(1, 3, figsize=(13, 4), sharey=True)
-for eje, T in zip(ejes, [0.2, 1.0, 2.0]):
-    p = np.exp(logits / T) / np.exp(logits / T).sum()
-    eje.bar(range(5), p, color=[&quot;firebrick&quot;] + [&quot;steelblue&quot;] * 4)
-    eje.set_xticks(range(5), palabras, fontsize=9)
-    eje.set_title(f&quot;Temperature = {T}&quot;, fontweight=&quot;bold&quot;)
-ejes[0].set_ylabel(&quot;Probability of the next word&quot;)
-plt.suptitle(&quot;«The treatment of severe symptomatic hyponatraemia is…»&quot;, fontsize=13)
-plt.tight_layout()
-plt.show()</code></pre><figure><img src="../../figuras/en/tema_080_e2_2.png" alt="Three bar charts with the probability of five tokens at temperature 0.2, 1 and 2: with higher temperature, unlikely tokens gain weight." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong>Temperature</strong> controls how the next token is chosen:</p>
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.2 Temperature</h3><p class="lema">Temperature spreads the probability</p><ul class='puntos'><li>Low temperature: almost always the most probable word (stable answers).</li><li>High temperature: more variety and more risk of incoherence.</li><li>No temperature guarantees that the answer is true.</li></ul><figure><img src="../../figuras/en/tema_080_e2_2.png" alt="Three bar charts with the probability of five tokens at temperature 0.2, 1 and 2: with higher temperature, unlikely tokens gain weight." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p><strong>Temperature</strong> controls how the next token is chosen:</p>
 <table>
 <thead>
 <tr>

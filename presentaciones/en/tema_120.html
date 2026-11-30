@@ -118,19 +118,7 @@ th{background:#EAF1F8}
 <section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
 <video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_120.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_120.vtt" default></video>
 <p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eleven pneumonia stays: mean or median?</p><ul class='puntos'><li>The mean shifts towards the extreme value; the median does not.</li><li>To plan beds, the «typical stay» is better described by the median with its spread.</li></ul><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
-import numpy as np
-
-estancias = [3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32]
-plt.figure(figsize=(12, 3.6))
-y = [0.1 * sum(1 for e in estancias[:i] if e == x) for i, x in enumerate(estancias)]
-plt.scatter(estancias, y, s=220, color=[&quot;firebrick&quot; if e == 32 else &quot;steelblue&quot; for e in estancias], zorder=3)
-plt.axvline(np.mean(estancias), color=&quot;darkorange&quot;, lw=3, label=f&quot;Mean = {np.mean(estancias):.1f} days&quot;)
-plt.axvline(np.median(estancias), color=&quot;seagreen&quot;, lw=3, label=f&quot;Median = {np.median(estancias):.0f} days&quot;)
-plt.yticks([]); plt.ylim(-0.2, 0.6); plt.xlabel(&quot;Length of stay (days)&quot;)
-plt.title(&quot;A single patient with complications shifts the mean&quot;, fontweight=&quot;bold&quot;)
-plt.legend(loc=&quot;upper center&quot;)
-plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A hospital wants to know the <strong>length of stay</strong> of patients admitted with pneumonia. It reviews 11 admissions (synthetic) and obtains, in days:</p>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eleven pneumonia stays: mean or median?</p><ul class='puntos'><li>The mean shifts towards the extreme value; the median does not.</li><li>To plan beds, the «typical stay» is better described by the median with its spread.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A hospital wants to know the <strong>length of stay</strong> of patients admitted with pneumonia. It reviews 11 admissions (synthetic) and obtains, in days:</p>
 <p><strong>3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 32</strong></p>
 <p>The patient with 32 days had complications and spent time in the ICU. The mean is 7.7 days; the median, 5 days.</p>
 <p>The management wants to use the figure to plan beds. If it says «the mean stay is almost 8 days», it overestimates what happens to most patients. If it says «the typical stay is 5 days» and adds its spread, it describes reality better.</p>

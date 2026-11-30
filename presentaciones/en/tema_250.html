@@ -117,20 +117,7 @@ th{background:#EAF1F8}
 <section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
 <video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_250.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_250.vtt" default></video>
 <p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">HDL in men and women of the cohort</p><ul class='puntos'><li>Two different groups of patients: Welch's t-test.</li><li>Report the difference in means with its CI, the p-value and the effect size.</li></ul><pre class="code"><code class="language-python">import pandas as pd
-import matplotlib.pyplot as plt
-
-datos = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_limpia.csv&quot;).dropna(subset=[&quot;hdl_mg_dl&quot;])
-grupos = [datos.loc[datos[&quot;sexo&quot;] == s, &quot;hdl_mg_dl&quot;] for s in [&quot;Hombre&quot;, &quot;Mujer&quot;]]
-plt.figure(figsize=(9, 4.5))
-plt.boxplot(grupos, widths=0.5, patch_artist=True, boxprops=dict(facecolor=&quot;lightsteelblue&quot;), medianprops=dict(color=&quot;firebrick&quot;, lw=2))
-for i, g in enumerate(grupos, start=1):
-    plt.scatter([i] * len(g) + (pd.Series(range(len(g))) % 7 - 3) * 0.03, g, s=8, alpha=0.4, color=&quot;steelblue&quot;)
-    plt.text(i + 0.3, g.mean(), f&quot;mean {g.mean():.1f}&quot;, fontsize=12, va=&quot;center&quot;)
-plt.xticks([1, 2], [&quot;Men&quot;, &quot;Women&quot;])
-plt.ylabel(&quot;HDL (mg/dL)&quot;)
-plt.title(&quot;A real difference or sampling chance? How large?&quot;, fontweight=&quot;bold&quot;)
-plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>In the cardiovascular cohort, mean HDL cholesterol is about 49 mg/dL in men and about 58 mg/dL in women. Before proposing different cut-off points by sex in the centre's protocol, the team wants to know two things. Is this difference real in the population? <strong>How large</strong> is it?</p>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">HDL in men and women of the cohort</p><ul class='puntos'><li>Two different groups of patients: Welch's t-test.</li><li>Report the difference in means with its CI, the p-value and the effect size.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>In the cardiovascular cohort, mean HDL cholesterol is about 49 mg/dL in men and about 58 mg/dL in women. Before proposing different cut-off points by sex in the centre's protocol, the team wants to know two things. Is this difference real in the population? <strong>How large</strong> is it?</p>
 <p>In addition, a nurse has measured the blood pressure of 30 hypertensive patients <strong>before and after</strong> an 8-week salt reduction programme. She wants to know whether SBP has fallen.</p>
 <p>Both questions compare <strong>means</strong>, but the second uses the <strong>same</strong> patients twice. Each requires a different version of Student's <em>t</em>-test.</p></aside></section>
 <section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The three t-tests</h3><p class="lema">Three t-tests for three designs</p><figure><img src="../../figuras/en/tema_250_tres.png" alt="Three t-tests for three designs" loading="lazy"></figure><ul class='puntos'><li>One mean against a reference value · two independent groups · the same patients twice.</li><li>The design, not the data, decides the test.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><table>

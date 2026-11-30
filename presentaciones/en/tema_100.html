@@ -118,23 +118,7 @@ th{background:#EAF1F8}
 <section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
 <video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_100.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_100.vtt" default></video>
 <p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">A mean weight of 78 kg… with a patient of 680 kg</p><ul class='puntos'><li>A mean can always be calculated, even when the data are wrong: no error stops the arithmetic.</li><li>Before analysing, the data are cleaned, and every decision is documented in a cleaning log.</li></ul><pre class="code"><code class="language-python">import pandas as pd
-import matplotlib.pyplot as plt
-
-datos = pd.read_csv(&quot;https://raw.githubusercontent.com/fborrasumh/bioestadistica/main/datos/cohorte_cardiovascular.csv&quot;)
-peso = datos[&quot;peso_kg&quot;].dropna()
-fig, ejes = plt.subplots(1, 2, figsize=(13, 4.2))
-ejes[0].hist(peso, bins=60, color=&quot;steelblue&quot;)
-ejes[0].set_title(&quot;Recorded weight (kg)&quot;, fontweight=&quot;bold&quot;)
-ejes[0].annotate(&quot;680 kg&quot;, xy=(680, 1), xytext=(520, 40), fontsize=13, color=&quot;firebrick&quot;, arrowprops=dict(arrowstyle=&quot;-&gt;&quot;, color=&quot;firebrick&quot;))
-ejes[0].annotate(&quot;7.4 kg&quot;, xy=(7.4, 1), xytext=(60, 60), fontsize=13, color=&quot;firebrick&quot;, arrowprops=dict(arrowstyle=&quot;-&gt;&quot;, color=&quot;firebrick&quot;))
-ejes[0].set_xlabel(&quot;kg&quot;); ejes[0].set_ylabel(&quot;Patients&quot;)
-problemas = {&quot;Missing weight&quot;: datos[&quot;peso_kg&quot;].isna().sum(), &quot;Sex with several spellings&quot;: datos[&quot;sexo&quot;].nunique() - 2,
-             &quot;Duplicate patients&quot;: datos.duplicated(&quot;id&quot;).sum(), &quot;DBP &gt; SBP&quot;: (datos[&quot;pad_mmHg&quot;] &gt; datos[&quot;pas_mmHg&quot;]).sum()}
-ejes[1].barh(list(problemas), list(problemas.values()), color=&quot;firebrick&quot;)
-ejes[1].set_title(&quot;Other problems in the registry&quot;, fontweight=&quot;bold&quot;)
-plt.tight_layout()
-plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Three health centres have put together a <strong>cardiovascular risk registry</strong> with 400 patients followed up for five years (synthetic data). Before analysing it, a research nurse calculates the mean weight and gets 78.1 kg. It looks reasonable.</p>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">A mean weight of 78 kg… with a patient of 680 kg</p><ul class='puntos'><li>A mean can always be calculated, even when the data are wrong: no error stops the arithmetic.</li><li>Before analysing, the data are cleaned, and every decision is documented in a cleaning log.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>Three health centres have put together a <strong>cardiovascular risk registry</strong> with 400 patients followed up for five years (synthetic data). Before analysing it, a research nurse calculates the mean weight and gets 78.1 kg. It looks reasonable.</p>
 <p>But on reviewing the data, problems appear. One patient weighs <strong>680 kg</strong> and another <strong>7.4 kg</strong>. There are four heights of «1.6 cm» and a diastolic pressure higher than the systolic. There is a glucose of <strong>1,120 mg/dL</strong>, and sex appears both as «Mujer» and as «mujer». Eighteen weights are missing and two patients are recorded twice.</p>
 <p>None of these problems stops a mean from being calculated: Python calculates it without complaint. That is why they are dangerous. Preparing the data takes up most of the time in any analysis, and it is the part that most shapes its conclusions.</p>
 <p>(The dataset comes from a Spanish registry, so its category values are in Spanish: <code>Mujer</code>/<code>Hombre</code> woman/man, <code>Sí</code>/<code>No</code> yes/no, centres such as <code>CS Centro</code>.)</p></aside></section>

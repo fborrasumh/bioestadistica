@@ -118,18 +118,7 @@ th{background:#EAF1F8}
 <section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
 <video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_170.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_170.vtt" default></video>
 <p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eight infections in March: outbreak or chance?</p><ul class='puntos'><li>If nothing had changed, 8 or more cases would happen in about 1 in every 80 months.</li><li>It is rare under the chance model: it justifies investigating, it does not prove an outbreak.</li></ul><pre class="code"><code class="language-python">from scipy import stats
-import matplotlib.pyplot as plt
-
-x = range(0, 13)
-p = stats.poisson.pmf(x, 3)
-plt.figure(figsize=(10, 4.5))
-plt.bar(x, p, color=[&quot;firebrick&quot; if k &gt;= 8 else &quot;steelblue&quot; for k in x])
-plt.xlabel(&quot;Surgical wound infections in a month&quot;)
-plt.ylabel(&quot;Probability&quot;)
-plt.title(f&quot;If the mean is still 3: P(8 or more) = {stats.poisson.sf(7, 3):.3f}&quot;, fontweight=&quot;bold&quot;)
-plt.xticks(x)
-plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A hospital's Preventive Medicine department records a mean of <strong>3 surgical wound infections per month</strong> in General Surgery. In March, <strong>8</strong> are recorded.</p>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eight infections in March: outbreak or chance?</p><ul class='puntos'><li>If nothing had changed, 8 or more cases would happen in about 1 in every 80 months.</li><li>It is rare under the chance model: it justifies investigating, it does not prove an outbreak.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>A hospital's Preventive Medicine department records a mean of <strong>3 surgical wound infections per month</strong> in General Surgery. In March, <strong>8</strong> are recorded.</p>
 <p>The nurse in charge asks whether the <strong>outbreak</strong> protocol should be triggered. Eight cases are more than three. But the number of infections varies from month to month purely by chance: some months there will be 1 and others 5. The right question is: <strong>if nothing had changed, how often would we see 8 or more cases in a month?</strong></p>
 <p>To answer it we need a <strong>probability model for counts</strong>. Counts are discrete random variables: cases, admissions, responses to a treatment, adverse effects. Two distributions describe most of them in medicine: the <strong>binomial</strong> and the <strong>Poisson</strong>.</p></aside></section>
 <section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 Discrete random variable</h3><figure><img src="../../figuras/en/tema_170_e2_1.png" alt="Probability function and distribution function of the number of affected children out of 3, with E(X) = 0.75." loading="lazy"></figure><p>A <strong>random variable</strong> assigns a number to each result of a random experiment. It is <strong>discrete</strong> if it takes isolated values, usually counts: 0, 1, 2…</p>

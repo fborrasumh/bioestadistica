@@ -118,21 +118,7 @@ th{background:#EAF1F8}
 <section class="slide " data-modo="ambos" data-bloque="Video" aria-roledescription="slide"><div class="in"><h2>Topic video (3 minutes, in Spanish)</h2>
 <video controls preload="none" playsinline style="width:100%;max-height:60vh;border-radius:12px;background:#000" src="../../videos/mp4/tema_040.mp4"><track kind="subtitles" srclang="es" label="Español" src="../../videos/mp4/tema_040.vtt" default></video>
 <p class="help">For the flipped classroom: students watch it before the session. The video is in Spanish, with Spanish subtitles (CC button). AI-generated voice.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eight patients, 40 glucose readings: who has had hypoglycaemia?</p><ul class='puntos'><li>Checking each value by hand is slow and error-prone, and tomorrow it will have to be done again.</li><li>The instruction is always the same: <b>for each</b> patient and <b>for each</b> glucose reading, check whether it is < 70.</li></ul><pre class="code"><code class="language-python">import numpy as np
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(40)
-plt.figure(figsize=(10, 4.5))
-for p in range(8):
-    g = rng.normal(140, 45, rng.integers(4, 7)).clip(45, 300)
-    plt.scatter([p + 1] * len(g), g, s=90, c=[&quot;firebrick&quot; if x &lt; 70 else &quot;steelblue&quot; for x in g], zorder=3)
-plt.axhline(70, color=&quot;firebrick&quot;, linestyle=&quot;--&quot;, label=&quot;Hypoglycaemia: &lt; 70 mg/dL&quot;)
-plt.xticks(range(1, 9), [f&quot;P{p}&quot; for p in range(1, 9)])
-plt.xlabel(&quot;Patient&quot;)
-plt.ylabel(&quot;Capillary glucose (mg/dL)&quot;)
-plt.title(&quot;Glucose readings in the last 24 hours&quot;, fontweight=&quot;bold&quot;)
-plt.legend()
-plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>The nurse in charge of an Endocrinology ward asks for a report at the end of the shift. There are 8 patients with diabetes on the ward. How many have had any <strong>hypoglycaemia</strong> (glucose &lt; 70 mg/dL) in the last 24 hours? What has each one's mean glucose been?</p>
+<section class="slide " data-modo="magistral" data-bloque="1. Opening clinical case" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>1. Opening clinical case</h2><p class="lema">Eight patients, 40 glucose readings: who has had hypoglycaemia?</p><ul class='puntos'><li>Checking each value by hand is slow and error-prone, and tomorrow it will have to be done again.</li><li>The instruction is always the same: <b>for each</b> patient and <b>for each</b> glucose reading, check whether it is < 70.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><p>The nurse in charge of an Endocrinology ward asks for a report at the end of the shift. There are 8 patients with diabetes on the ward. How many have had any <strong>hypoglycaemia</strong> (glucose &lt; 70 mg/dL) in the last 24 hours? What has each one's mean glucose been?</p>
 <p>Each patient has between 4 and 6 capillary glucose readings. Checking them one by one is slow and error-prone, and tomorrow it will have to be done again. What is needed is an instruction that says: <strong>for each patient</strong>, and <strong>for each glucose reading</strong> of that patient, check whether it is below 70.</p>
 <p>A <strong>loop</strong> repeats the same operation on every element of a series. It is the basis of any data analysis.</p></aside></section>
 <section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.1 The for loop</h3><p class="lema">The for loop goes through the series element by element</p><figure><img src="../../figuras/en/tema_040_for.png" alt="The for loop goes through the series element by element" loading="lazy"></figure><ul class='puntos'><li>On each pass, the variable takes the next value of the list.</li><li>The body of the loop (indented) is repeated as many times as there are elements.</li></ul></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><pre><code class="language-python">for element in series:
@@ -175,23 +161,7 @@ plt.show()</code></pre></div><aside class="notas" hidden><h4>Lecturer's notes ·
 </tbody>
 </table>
 <p><code>total = total + valor</code> can be shortened to <code>total += valor</code>.</p></div></section>
-<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 The while loop</h3><p class="lema">while: repeat as long as a condition holds</p><ul class='puntos'><li>It is used when you do not know in advance how many passes are needed.</li><li>Careful: if the condition never stops being true, the loop does not end.</li></ul><pre class="code"><code class="language-python">import matplotlib.pyplot as plt
-
-concentracion, umbral, horas, t = 16.0, 1.0, [0], [16.0]
-while concentracion &gt;= umbral:          # repeats while drug remains above the threshold
-    concentracion = concentracion / 2   # one half-life
-    horas.append(horas[-1] + 6)
-    t.append(concentracion)
-plt.figure(figsize=(10, 4.5))
-plt.plot(horas, t, &quot;o-&quot;, color=&quot;steelblue&quot;, linewidth=2.5, markersize=9)
-plt.axhline(umbral, color=&quot;firebrick&quot;, linestyle=&quot;--&quot;, label=&quot;Threshold: the loop stops&quot;)
-for h, c in zip(horas, t):
-    plt.annotate(f&quot;{c:g}&quot;, (h, c), textcoords=&quot;offset points&quot;, xytext=(0, 10), ha=&quot;center&quot;)
-plt.xlabel(&quot;Hours (half-life of 6 h)&quot;)
-plt.ylabel(&quot;Concentration (mg/L)&quot;)
-plt.title(f&quot;The loop made {len(horas) - 1} passes&quot;, fontweight=&quot;bold&quot;)
-plt.legend()
-plt.show()</code></pre><figure><img src="../../figuras/en/tema_040_e2_3.png" alt="Flow chart of a while loop that halves the concentration while it is at least 10 mg/L: 100, 50, 25, 12.5 and 6.25; 4 half-lives." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><pre><code class="language-python">while condition:
+<section class="slide " data-modo="magistral" data-bloque="2. Key concepts" aria-roledescription="slide"><span class=tag-magistral>🎓 Lecture</span><div class="in"><h2>2. Key concepts</h2><h3>2.3 The while loop</h3><p class="lema">while: repeat as long as a condition holds</p><ul class='puntos'><li>It is used when you do not know in advance how many passes are needed.</li><li>Careful: if the condition never stops being true, the loop does not end.</li></ul><figure><img src="../../figuras/en/tema_040_e2_3.png" alt="Flow chart of a while loop that halves the concentration while it is at least 10 mg/L: 100, 50, 25, 12.5 and 6.25; 4 half-lives." loading="lazy"></figure></div><aside class="notas" hidden><h4>Lecturer's notes · study notes</h4><pre><code class="language-python">while condition:
     actions
 </code></pre>
 <p>It repeats the actions <strong>while</strong> the condition is true. It is used when you do not know in advance how many repetitions are needed: for example, how many half-lives it takes for a drug to fall below a level. Something inside the loop must change so that the condition eventually becomes false; otherwise the loop never ends.</p></aside></section>
