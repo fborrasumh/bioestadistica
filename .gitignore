@@ -2,3 +2,5 @@ __pycache__/
 *.png
 !figuras/*.png
 !videos/diapos/*.png
+!figuras/en/*.png
+!figuras/pt/*.png
