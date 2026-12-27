@@ -1,0 +1,244 @@
+# 140
+Q Dos portadores sanos: ¿qué probabilidad hay de que al menos uno de sus tres hijos enferme? | Two healthy carriers: how likely is it that at least one of their three children is affected? | Dois portadores saudáveis: qual é a probabilidade de pelo menos um dos três filhos adoecer?
+N exp 1,1 c Experimento aleatorio | Random experiment | Experiência aleatória = @1
+N esp 2,1 c Espacio muestral (Ω) | Sample space (Ω) | Espaço amostral (Ω) = @2
+N suc 3,1 c Suceso | Event | Acontecimento = @3
+N com 4,1 r Complementario | Complement | Complementar = Lo que ocurre cuando no ocurre A. Es el atajo para calcular «al menos uno». | What happens when A does not happen. It is the shortcut for "at least one". | O que acontece quando A não acontece. É o atalho para calcular «pelo menos um».
+N sim 1,2 m Simulación | Simulation | Simulação = Repetir el experimento miles de veces en el ordenador para comprobar un cálculo a mano. | Repeating the experiment thousands of times on the computer to check a hand calculation. | Repetir a experiência milhares de vezes no computador para verificar um cálculo à mão.
+N lgn 2,2 c Ley de los grandes números | Law of large numbers | Lei dos grandes números = @6
+N pro 3,2 r Probabilidad P(A) | Probability P(A) | Probabilidade P(A) = Clásica, frecuentista o subjetiva: siempre entre 0 y 1. | Classical, frequentist or subjective: always between 0 and 1. | Clássica, frequencista ou subjetiva: sempre entre 0 e 1.
+N uni 4,2 r Unión (A o B) | Union (A or B) | União (A ou B) = Al menos uno de los dos. Se resta la intersección para no contarla dos veces. | At least one of the two. The intersection is subtracted so as not to count it twice. | Pelo menos um dos dois. Subtrai-se a interseção para não a contar duas vezes.
+N com2 1,3 m Combinaciones | Combinations | Combinações = @9
+N rec 2,3 m Técnicas de recuento | Counting techniques | Técnicas de contagem = Combinaciones si el orden no importa; variaciones si importa; permutaciones si se usan todos. | Combinations if order does not matter; variations if it does; permutations if all are used. | Combinações se a ordem não importa; arranjos se importa; permutações se se usam todos.
+N ind 3,3 c Sucesos independientes | Independent events | Acontecimentos independentes = @5
+N int 4,3 r Intersección (A y B) | Intersection (A and B) | Interseção (A e B) = Los dos a la vez. Solo si son independientes se multiplican sus probabilidades. | Both at once. Only if they are independent are their probabilities multiplied. | Os dois ao mesmo tempo. Só se forem independentes se multiplicam as probabilidades.
+F com P(no A) = 1 − P(A) | P(not A) = 1 − P(A) | P(não A) = 1 − P(A)
+F pro {casos favorables//casos posibles} | {favourable cases//possible cases} | {casos favoráveis//casos possíveis}
+F uni P(A∪B) = P(A) + P(B) − P(A∩B)
+F int P(A∩B) = P(A) · P(B)
+F com2 {n!//k! (n − k)!}
+E exp esp tiene un | has a | tem um
+E suc esp es parte del | is part of the | é parte do
+E suc com tiene su | has its | tem o seu
+E suc pro tiene una | has a | tem uma
+E sim lgn ilustra la | illustrates the | ilustra a
+E lgn pro acerca la frecuencia a la | brings frequency close to | aproxima a frequência da
+E rec pro cuentan casos para la | count cases for the | contam casos para a
+E com2 rec es una de las | is one of the | é uma das
+E ind int permiten multiplicar en la | let you multiply in the | permitem multiplicar na
+E pro uni se suma en la | is added in the | soma-se na
+E int uni se resta en la | is subtracted in the | subtrai-se na
+D proceso «Al menos un hijo enfermo de tres» | "At least one affected child out of three" | «Pelo menos um filho doente em três»
+I P(un hijo sano) = 3/4 | P(one unaffected child) = 3/4 | P(um filho não doente) = 3/4
+I P(ninguno enfermo) = (3/4)³ = 27/64 | P(none affected) = (3/4)³ = 27/64 | P(nenhum doente) = (3/4)³ = 27/64
+I 1 − 27/64 = 37/64 | 1 − 27/64 = 37/64 | 1 − 27/64 = 37/64
+I Aproximadamente 0,58 | Approximately 0.58 | Aproximadamente 0,58
+R 150 Qué cambia cuando ya sabemos algo | What changes when we already know something | O que muda quando já sabemos algo
+R 170 Contar hijos enfermos con la binomial | Counting affected children with the binomial | Contar filhos doentes com a binomial
+R 110 Las frecuencias relativas estiman probabilidades | Relative frequencies estimate probabilities | As frequências relativas estimam probabilidades
+
+# 150
+Q Mamografía positiva: ¿qué probabilidad tiene Lucía de tener cáncer? | Positive mammogram: how likely is Lucía to have cancer? | Mamografia positiva: qual é a probabilidade de a Lucía ter cancro?
+N ind 1,1 c Independencia | Independence | Independência = Saber que ocurrió un suceso no cambia la probabilidad del otro. | Knowing that one event happened does not change the probability of the other. | Saber que ocorreu um acontecimento não altera a probabilidade do outro.
+N con 2,1 r Probabilidad condicionada | Conditional probability | Probabilidade condicionada = @1
+N tot 3,1 m Probabilidad total | Total probability | Probabilidade total = @4
+N fre 4,1 m Frecuencias naturales | Natural frequencies | Frequências naturais = @6
+N pre 1,2 r Probabilidad preprueba | Pre-test probability | Probabilidade pré-teste = @2
+N bay 2,2 m Teorema de Bayes | Bayes' theorem | Teorema de Bayes = @5
+N pos 3,2 r Probabilidad posprueba | Post-test probability | Probabilidade pós-teste = @3
+N dec 4,2 k Decisión clínica | Clinical decision | Decisão clínica = Con un 9 % tras el cribado, un positivo pide confirmar, no diagnosticar. | At 9% after screening, a positive calls for confirmation, not diagnosis. | Com 9 % após o rastreio, um positivo pede confirmação, não diagnóstico.
+N odd 1,3 r Odds | Odds | Odds = @7
+N lr 2,3 r Cociente de probabilidad (LR) | Likelihood ratio (LR) | Razão de verosimilhança (LR) = @8
+N fal 3,3 e Falacia de la tasa base | Base-rate fallacy | Falácia da taxa de base = @9
+N inv 4,3 e Confundir P(A|B) y P(B|A) | Confusing P(A|B) and P(B|A) | Confundir P(A|B) e P(B|A) = P(positivo|cáncer) = 0,90 no es P(cáncer|positivo) ≈ 0,09. | P(positive|cancer) = 0.90 is not P(cancer|positive) ≈ 0.09. | P(positivo|cancro) = 0,90 não é P(cancro|positivo) ≈ 0,09.
+F con P(A|B) = {P(A∩B)//P(B)}
+F bay P(E|+) = {P(+|E) · P(E)//P(+)}
+F odd {p//1 − p}
+F lr LR+ = {Se//1 − Sp}
+E ind con hace innecesaria la | makes unnecessary the | torna desnecessária a
+E con bay se invierte con el | is inverted with | inverte-se com o
+E con tot se pondera en la | is weighted in the | pondera-se na
+E pre bay entra en el | goes into | entra no
+E bay pos calcula la | calculates the | calcula a
+E tot fre se ve mejor con | is clearer with | vê-se melhor com
+E fre pos muestran la | show the | mostram a
+E pos dec orienta la | guides the | orienta a
+E pre odd se expresa en | is expressed as | exprime-se em
+E odd lr se multiplican por el | are multiplied by the | multiplicam-se pela
+E lr bay resume la prueba en el | sums up the test in | resume o teste no
+E fal pos exagera la | exaggerates the | exagera a
+E inv fal es la raíz de la | is the root of the | é a raiz da
+D jerarquia 1.000 mujeres en el cribado | 1,000 women in the screening programme | 1000 mulheres no rastreio
+I a - 1.000 mujeres | 1,000 women | 1000 mulheres
+I b a 10 con cáncer | 10 with cancer | 10 com cancro
+I c a 990 sin cáncer | 990 without cancer | 990 sem cancro
+I d b 9 positivas | 9 positive | 9 positivas
+I e b 1 negativa | 1 negative | 1 negativa
+I f c 89 positivas: falsos positivos | 89 positive: false positives | 89 positivas: falsos positivos
+I g c 901 negativas | 901 negative | 901 negativas
+R 140 Las reglas básicas de la probabilidad | The basic rules of probability | As regras básicas da probabilidade
+R 160 De dónde salen la sensibilidad y la especificidad | Where sensitivity and specificity come from | De onde vêm a sensibilidade e a especificidade
+R 290 Comunicar el riesgo con frecuencias naturales | Communicating risk with natural frequencies | Comunicar o risco com frequências naturais
+
+# 160
+Q NT-proBNP: ¿dónde ponemos el punto de corte? | NT-proBNP: where do we set the cut-off? | NT-proBNP: onde pomos o ponto de corte?
+N ref 1,1 c Patrón de referencia | Reference standard | Padrão de referência = @1
+N tab 2,1 m Tabla 2 × 2 | 2 × 2 table | Tabela 2 × 2 = Cruza el resultado de la prueba con la enfermedad: VP, FP, FN y VN. | Crosses the test result with the disease: TP, FP, FN and TN. | Cruza o resultado do teste com a doença: VP, FP, FN e VN.
+N vp 3,1 r Valores predictivos | Predictive values | Valores preditivos = VPP: proporción de positivos que están enfermos. VPN: proporción de negativos sanos. | PPV: proportion of positives who are ill. NPV: proportion of negatives who are healthy. | VPP: proporção de positivos que estão doentes. VPN: proporção de negativos saudáveis.
+N pre 4,1 c Prevalencia | Prevalence | Prevalência = Proporción de enfermos en la población en la que se usa la prueba. | Proportion of people with the disease in the population where the test is used. | Proporção de doentes na população em que se usa o teste.
+N se 1,2 r Sensibilidad | Sensitivity | Sensibilidade = @2
+N sp 2,2 r Especificidad | Specificity | Especificidade = @3
+N cor 3,2 c Punto de corte | Cut-off | Ponto de corte = @6
+N ses 4,2 e Sesgos del estudio | Study biases | Vieses do estudo = De espectro, verificación, incorporación o revisión. La guía STARD ayuda a detectarlos. | Spectrum, verification, incorporation or review. The STARD guideline helps to detect them. | De espetro, verificação, incorporação ou revisão. A guia STARD ajuda a detetá-los.
+N des 1,3 k Descartar (SnNOut) | Rule out (SnNOut) | Excluir (SnNOut) = Prueba muy sensible y resultado negativo: descarta. Útil en cribado. | Very sensitive test and a negative result: rules out. Useful for screening. | Teste muito sensível e resultado negativo: exclui. Útil no rastreio.
+N conf 2,3 k Confirmar (SpPIn) | Rule in (SpPIn) | Confirmar (SpPIn) = Prueba muy específica y resultado positivo: confirma. | Very specific test and a positive result: rules in. | Teste muito específico e resultado positivo: confirma.
+N roc 3,3 m Curva ROC | ROC curve | Curva ROC = @7
+N auc 4,3 r AUC | AUC | AUC = @8
+F se {VP//VP + FN} | {TP//TP + FN} | {VP//VP + FN}
+F sp {VN//VN + FP} | {TN//TN + FP} | {VN//VN + FP}
+F vp VPP = {VP//VP + FP} ; VPN = {VN//VN + FN} | PPV = {TP//TP + FP} ; NPV = {TN//TN + FN} | VPP = {VP//VP + FP} ; VPN = {VN//VN + FN}
+E ref tab separa enfermos en la | separates the ill in the | separa os doentes na
+E tab se por columnas, da la | by columns, gives | por colunas, dá a
+E tab sp por columnas, da la | by columns, gives | por colunas, dá a
+E tab vp por filas, da los | by rows, gives | por linhas, dá os
+E pre vp hace cambiar los | changes the | faz mudar os
+E cor sp al subir, aumenta la | when raised, increases | ao subir, aumenta a
+E se des si es alta, sirve para | if high, helps to | se for alta, serve para
+E sp conf si es alta, sirve para | if high, helps to | se for alta, serve para
+E roc cor muestra cada posible | shows every possible | mostra cada possível
+E roc auc se resume en el | is summarised by the | resume-se na
+E ses auc suelen inflar el | often inflate the | costumam inflacionar a
+D comparacion El punto de corte intercambia errores | The cut-off trades one error for another | O ponto de corte troca um erro por outro
+C Corte bajo: descartar | Low cut-off: rule out | Corte baixo: excluir
+I Más sensibilidad | More sensitivity | Mais sensibilidade
+I Más falsos positivos | More false positives | Mais falsos positivos
+I Coste: ecocardiografías de más | Cost: extra echocardiograms | Custo: ecocardiografias a mais
+C Corte alto: confirmar | High cut-off: rule in | Corte alto: confirmar
+I Más especificidad | More specificity | Mais especificidade
+I Más falsos negativos | More false negatives | Mais falsos negativos
+I Coste: enfermos sin diagnosticar | Cost: undiagnosed patients | Custo: doentes por diagnosticar
+R 150 Por qué el valor predictivo depende de la prevalencia | Why the predictive value depends on prevalence | Porque o valor preditivo depende da prevalência
+R 240 Concordancia no es validez | Agreement is not validity | Concordância não é validade
+R 290 El AUC mide la discriminación de un modelo | The AUC measures a model's discrimination | A AUC mede a discriminação de um modelo
+
+# 170
+Q Lo habitual son 3 infecciones al mes y hoy hay 8: ¿es un brote? | The usual is 3 infections a month and now there are 8: is it an outbreak? | O habitual são 3 infeções por mês e agora há 8: é um surto?
+N va 1,1 c Variable aleatoria discreta | Discrete random variable | Variável aleatória discreta = @1
+N fp 2,1 m Función de probabilidad | Probability function | Função de probabilidade = @2
+N fd 3,1 m Función de distribución | Distribution function | Função de distribuição = @3
+N alm 4,1 e «Al menos» y «más de» | "At least" and "more than" | «Pelo menos» e «mais de» = P(X ≥ 15) = 1 − P(X ≤ 14), no 1 − P(X ≤ 15). | P(X ≥ 15) = 1 − P(X ≤ 14), not 1 − P(X ≤ 15). | P(X ≥ 15) = 1 − P(X ≤ 14), não 1 − P(X ≤ 15).
+N ens 1,2 c n ensayos con la misma p | n trials with the same p | n ensaios com a mesma p = Independientes, con dos resultados posibles y probabilidad constante. | Independent, with two possible outcomes and constant probability. | Independentes, com dois resultados possíveis e probabilidade constante.
+N bin 2,2 m Binomial B(n, p) | Binomial B(n, p) | Binomial B(n, p) = @5
+N poi 3,2 m Poisson (λ) | Poisson (λ) | Poisson (λ) = @6
+N tas 4,2 c Tasa (λ) | Rate (λ) | Taxa (λ) = @7
+N tre 1,3 r Regla del tres | Rule of three | Regra de três = @9
+N esp 2,3 r Esperanza | Expectation | Valor esperado = @4
+N sen 3,3 k ¿Recuento inusual? | Unusual count? | Contagem invulgar? = Si es muy improbable bajo el modelo habitual, es una señal para investigar, no una prueba. | If very unlikely under the usual model, it is a signal to investigate, not proof. | Se for muito improvável no modelo habitual, é um sinal para investigar, não uma prova.
+N sob 4,3 e Sobredispersión | Overdispersion | Sobredispersão = @8
+F bin P(X = k) = {n!//k! (n − k)!} p^[k] (1 − p)^[n−k]
+F poi P(X = k) = {e^[−λ] λ^[k]//k!}
+F esp B: n·p ; Poisson: λ
+F tre p < {3//n}
+E va fp se describe con la | is described by the | descreve-se com a
+E fp fd acumulada, da la | accumulated, gives | acumulada, dá a
+E fd alm resuelve | solves | resolve
+E ens bin cumplen la | meet the | cumprem a
+E fp bin en ensayos, es la | in trials, it is the | em ensaios, é a
+E fp poi en intervalos, es la | in intervals, it is the | em intervalos, é a
+E bin poi n grande y p pequeña | large n and small p | n grande e p pequena
+E tas poi define la | defines the | define a
+E bin tre si hay 0 casos, da la | with 0 cases, gives | com 0 casos, dá a
+E bin esp tiene su | has its | tem o seu
+E poi sen permite juzgar un | lets you judge an | permite avaliar uma
+E sob poi invalida la | invalidates the | invalida a
+D comparacion ¿Binomial o Poisson? | Binomial or Poisson? | Binomial ou Poisson?
+C Binomial | Binomial | Binomial
+I Éxitos en n ensayos: hay un máximo | Successes in n trials: there is a maximum | Êxitos em n ensaios: há um máximo
+I Media n·p; varianza n·p·(1 − p) | Mean n·p; variance n·p·(1 − p) | Média n·p; variância n·p·(1 − p)
+I Pacientes que responden entre 20 tratados | Patients who respond out of 20 treated | Doentes que respondem entre 20 tratados
+C Poisson | Poisson | Poisson
+I Sucesos en un intervalo: sin máximo fijo | Events in an interval: no fixed maximum | Ocorrências num intervalo: sem máximo fixo
+I Media = varianza = λ | Mean = variance = λ | Média = variância = λ
+I Infecciones al mes en un servicio | Infections per month in a department | Infeções por mês num serviço
+R 140 Combinaciones para contar los éxitos | Combinations to count the successes | Combinações para contar os êxitos
+R 210 «¿Sería raro por azar?» es ya un contraste | "Would it be rare by chance?" is already a test | «Seria raro por acaso?» já é um teste
+R 220 La binomial contrasta una proporción | The binomial tests a proportion | A binomial testa uma proporção
+
+# 180
+Q Javier está sano y tiene dos valores fuera de rango: ¿está enfermo? | Javier feels well and has two values out of range: is he ill? | O Javier está saudável e tem dois valores fora do intervalo: está doente?
+N vc 1,1 c Variable continua | Continuous variable | Variável contínua = @1
+N den 2,1 c Función de densidad | Density function | Função densidade = @2
+N nor 3,1 m Distribución normal | Normal distribution | Distribuição normal = @3
+N reg 4,1 r Regla 68-95-99,7 | 68-95-99.7 rule | Regra 68-95-99,7 = Porcentaje de valores a 1, 2 y 3 desviaciones típicas de la media. | Percentage of values within 1, 2 and 3 standard deviations of the mean. | Percentagem de valores a 1, 2 e 3 desvios-padrão da média.
+N qq 1,2 m Gráfico Q-Q | Q-Q plot | Gráfico Q-Q = @8
+N asi 2,2 e Variable asimétrica | Skewed variable | Variável assimétrica = Creatinina, triglicéridos o estancia: la normal no sirve para describirlas. | Creatinine, triglycerides or length of stay: the normal does not describe them. | Creatinina, triglicéridos ou internamento: a normal não serve para as descrever.
+N tip 3,2 m Tipificar (z) | Standardise (z) | Padronizar (z) = @5
+N tab 4,2 m Normal tipificada | Standard normal | Normal padrão = @4
+N per 1,3 r Percentil | Percentile | Percentil = @6
+N int 2,3 r Intervalo de referencia | Reference interval | Intervalo de referência = @7
+N san 3,3 e Sanos fuera de rango | Healthy but out of range | Saudáveis fora do intervalo = Por definición, el 5 %. Con 20 parámetros, el 64 % de los sanos tiene alguno alterado. | By definition, 5%. With 20 parameters, 64% of healthy people have at least one out of range. | Por definição, 5 %. Com 20 parâmetros, 64 % dos saudáveis têm algum alterado.
+N ctx 4,3 k Contexto clínico | Clinical context | Contexto clínico = Un valor ligeramente alterado y aislado se interpreta con el paciente y a menudo se repite. | A slightly abnormal, isolated value is interpreted with the patient and often repeated. | Um valor ligeiramente alterado e isolado interpreta-se com o doente e muitas vezes repete-se.
+F tip z = {x − μ//σ}
+F int x̄ ± 1,96 · s | x̄ ± 1.96 · s | x̄ ± 1,96 · s
+F san 1 − 0,95^[20] ≈ 0,64 | 1 − 0.95^[20] ≈ 0.64 | 1 − 0,95^[20] ≈ 0,64
+E vc den se describe con una | is described by a | descreve-se com uma
+E nor den es un tipo de | is a type of | é um tipo de
+E nor reg cumple la | follows the | cumpre a
+E nor tip se simplifica al | is simplified by | simplifica-se ao
+E tip tab lleva a la | leads to the | leva à
+E qq asi descubre una | reveals a | descobre uma
+E tip int con z = ±1,96, da el | with z = ±1.96, gives the | com z = ±1,96, dá o
+E asi per obliga a usar cada | calls for the | obriga a usar cada
+E per int 2,5 y 97,5 forman el | 2.5 and 97.5 form the | 2,5 e 97,5 formam o
+E int san deja siempre | always leaves some | deixa sempre
+E san ctx se valoran según el | are judged by the | avaliam-se pelo
+D comparacion Dos intervalos que no son lo mismo | Two intervals that are not the same | Dois intervalos que não são o mesmo
+C Intervalo de referencia | Reference interval | Intervalo de referência
+I ¿Dónde está el 95 % de los sanos? | Where are 95% of healthy people? | Onde estão 95 % dos saudáveis?
+I Usa la desviación típica | Uses the standard deviation | Usa o desvio-padrão
+I Describe a individuos | Describes individuals | Descreve indivíduos
+C Intervalo de confianza | Confidence interval | Intervalo de confiança
+I ¿Con qué precisión se estima la media? | How precisely is the mean estimated? | Com que precisão se estima a média?
+I Usa el error estándar | Uses the standard error | Usa o erro padrão
+I Describe una estimación | Describes an estimate | Descreve uma estimativa
+R 120 Reconocer la forma de la distribución | Recognising the shape of the distribution | Reconhecer a forma da distribuição
+R 190 Por qué la normal aparece en toda la inferencia | Why the normal appears in all inference | Porque a normal aparece em toda a inferência
+R 260 Muchas pruebas, algún resultado por azar | Many tests, some result by chance | Muitos testes, algum resultado por acaso
+
+# 190
+Q Dos residentes, dos muestras, dos medias: ¿se ha equivocado alguno? | Two residents, two samples, two means: is either of them wrong? | Dois internos, duas amostras, duas médias: algum se enganou?
+N pob 1,1 c Población (μ, σ) | Population (μ, σ) | População (μ, σ) = Todos los pacientes. σ mide cuánto varían entre sí. | All the patients. σ measures how much they vary from one another. | Todos os doentes. σ mede quanto variam entre si.
+N mue 2,1 c Muchas muestras | Many samples | Muitas amostras = Cada una da una media distinta: no es un error, es el muestreo. | Each one gives a different mean: this is not a mistake, it is sampling. | Cada uma dá uma média diferente: não é um erro, é a amostragem.
+N dm 3,1 c Distribución muestral | Sampling distribution | Distribuição amostral = @3
+N ins 4,1 c Estimador insesgado | Unbiased estimator | Estimador centrado = @6
+N mc 1,2 m Método de Monte Carlo | Monte Carlo method | Método de Monte Carlo = @1
+N n 2,2 c Tamaño muestral n | Sample size n | Tamanho da amostra n = Para reducir el error estándar a la mitad hay que cuadruplicar la muestra. | To halve the standard error, the sample must be four times larger. | Para reduzir o erro padrão a metade é preciso quadruplicar a amostra.
+N ee 3,2 r Error estándar | Standard error | Erro padrão = @4
+N tcl 4,2 m Teorema central del límite | Central limit theorem | Teorema do limite central = @5
+N ia 1,3 k Aciertos de una IA | An AI's correct answers | Acertos de uma IA = Si la dificultad de las preguntas cambia, la probabilidad de acierto no es constante. | If question difficulty varies, the probability of a correct answer is not constant. | Se a dificuldade das perguntas muda, a probabilidade de acerto não é constante.
+N sob 2,3 e Sobredispersión | Overdispersion | Sobredispersão = @7
+N dt 3,3 e Confundirlo con la DE | Confusing it with the SD | Confundi-lo com o DP = La DE describe a los pacientes y no baja con n. El error estándar describe la media. | The SD describes the patients and does not fall with n. The standard error describes the mean. | O DP descreve os doentes e não desce com n. O erro padrão descreve a média.
+N ic 4,3 r μ ± 1,96 EE | μ ± 1.96 SE | μ ± 1,96 EP = Ahí cae alrededor del 95 % de las medias: es la base del intervalo de confianza. | About 95% of the means fall there: it is the basis of the confidence interval. | Aí caem cerca de 95 % das médias: é a base do intervalo de confiança.
+F ee EE = {σ//√n} ; EE(p̂) = r{{p(1 − p)//n}} | SE = {σ//√n} ; SE(p̂) = r{{p(1 − p)//n}} | EP = {σ//√n} ; EP(p̂) = r{{p(1 − p)//n}}
+F tcl x̄ ≈ N(μ, σ/√n)
+E pob mue de ella salen | provides | dela saem
+E mc mue simula | simulates | simula
+E mue dm sus medias forman la | their means form the | as suas médias formam a
+E ins dm centra en μ la | centres on μ the | centra em μ a
+E dm ee su dispersión es el | its spread is the | a sua dispersão é o
+E n ee al crecer, reduce el | as it grows, reduces | ao crescer, reduz o
+E tcl dm hace casi normal la | makes nearly normal the | torna quase normal a
+E ee dt error típico: | typical mistake: | erro típico:
+E ee ic fija la anchura de | sets the width of | fixa a largura de
+E tcl ic justifica | justifies | justifica
+E mc ia permite simular los | can simulate | permite simular os
+E ia sob pueden mostrar | may show | podem mostrar
+D proceso De una población a la distribución de sus medias | From a population to the distribution of its means | De uma população à distribuição das suas médias
+I Población asimétrica | Skewed population | População assimétrica
+I Tomar una muestra de n pacientes | Take a sample of n patients | Tirar uma amostra de n doentes
+I Anotar su media | Record its mean | Anotar a sua média
+I Repetir miles de veces | Repeat thousands of times | Repetir milhares de vezes
+I Medias casi normales alrededor de μ | Nearly normal means around μ | Médias quase normais à volta de μ
+R 120 La desviación típica describe a los pacientes | The standard deviation describes the patients | O desvio-padrão descreve os doentes
+R 180 La normal a la que se acercan las medias | The normal that the means approach | A normal de que as médias se aproximam
+R 200 Convertir el error estándar en un intervalo | Turning the standard error into an interval | Converter o erro padrão num intervalo

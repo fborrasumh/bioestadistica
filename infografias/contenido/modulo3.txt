@@ -1,0 +1,194 @@
+# 090
+Q ¿Cómo se consigue que la IA corrija su propio código de CURB-65? | How do we get the AI to correct its own CURB-65 code? | Como se consegue que a IA corrija o seu próprio código do CURB-65?
+N fue 1,1 k Definición clínica | Clinical definition | Definição clínica = La fuente fiable de la que salen las reglas y los límites, como los criterios de CURB-65. | The reliable source of the rules and limits, such as the CURB-65 criteria. | A fonte fiável de onde saem as regras e os limites, como os critérios do CURB-65.
+N esp 2,1 c Especificación | Specification | Especificação = @2
+N gen 3,1 m Generar | Generate | Gerar = El modelo escribe el código a partir de la especificación y de los fallos anteriores. | The model writes the code from the specification and the previous failures. | O modelo escreve o código a partir da especificação e das falhas anteriores.
+N eje 4,1 m Ejecutar | Run | Executar = Se hace en un entorno aislado y después de leer el código. | Done in an isolated environment, after reading the code. | Faz-se num ambiente isolado e depois de ler o código.
+N tdd 1,2 m Desarrollo guiado por pruebas | Test-driven development | Desenvolvimento guiado por testes = @3
+N pru 2,2 c Casos de prueba | Test cases | Casos de teste = Entradas con resultado calculado a mano, sobre todo en los valores frontera. | Inputs with a result worked out by hand, especially at the boundary values. | Entradas com resultado calculado à mão, sobretudo nos valores fronteira.
+N cor 3,2 m Corregir | Correct | Corrigir = Se devuelve al modelo qué casos fallan y por qué. | The model is told which cases fail and why. | Devolve-se ao modelo que casos falham e porquê.
+N veri 4,2 m Verificar | Check | Verificar = Comparar el resultado del código con el esperado en cada prueba. | Compare the result of the code with the expected one in each test. | Comparar o resultado do código com o esperado em cada teste.
+N res 1,3 k Pruebas reservadas | Held-out tests | Testes reservados = @6
+N goo 2,3 e Ley de Goodhart | Goodhart's law | Lei de Goodhart = @5
+N seg 3,3 e Riesgos de seguridad | Security risks | Riscos de segurança = Ejecutar código de la IA es ejecutar código de un desconocido: sin datos de pacientes. | Running AI code is running a stranger's code: no patient data. | Executar código da IA é executar código de um desconhecido: sem dados de doentes.
+N par 4,3 c Criterio de parada | Stopping criterion | Critério de paragem = @4
+E fue esp fundamenta la | is the basis of the | fundamenta a
+E esp gen guía al modelo al | guides the model to | guia o modelo ao
+E gen eje produce código para | produces code to | produz código para
+E eje veri da resultados para | gives results to | dá resultados para
+E veri cor si hay fallos | if there are failures | se houver falhas
+E cor gen vuelve a | goes back to | volta a
+E veri par termina con el | ends with the | termina com o
+E tdd pru escribe antes los | writes first the | escreve antes os
+E esp pru se concreta en | is made concrete in | concretiza-se em
+E pru goo si son pobres, sufren la | if poor, fall under | se fracos, sofrem a
+E res goo protegen de la | protect against | protegem da
+E seg cor obligan a leer antes de | mean reading before you | obrigam a ler antes de
+D ciclo Ciclo de mejora recursiva | Recursive improvement cycle | Ciclo de melhoria recursiva
+I Generar el código | Generate the code | Gerar o código
+I Ejecutarlo | Run it | Executá-lo
+I Verificar con pruebas | Check with tests | Verificar com testes
+I Devolver los fallos | Return the failures | Devolver as falhas
+R 050 De dónde salen los casos de prueba | Where test cases come from | De onde vêm os casos de teste
+R 290 Los datos de validación también se reservan | Validation data are also held out | Os dados de validação também se reservam
+R 300 Comprobar si la mejora es real | Checking whether the improvement is real | Verificar se a melhoria é real
+
+# 100
+Q ¿Qué hago con un paciente que pesa 680 kg en el registro? | What do I do with a patient who weighs 680 kg in the registry? | O que faço com um doente que pesa 680 kg no registo?
+N reg 1,1 k Registro clínico | Clinical registry | Registo clínico = 400 pacientes con duplicados, errores y huecos que no impiden calcular una media. | 400 patients with duplicates, errors and gaps that do not stop you calculating a mean. | 400 doentes com duplicados, erros e lacunas que não impedem calcular uma média.
+N df 2,1 m DataFrame | DataFrame | DataFrame = @1
+N exp 3,1 m Exploración | Exploration | Exploração = info(), describe() y value_counts(): la primera revisión obligatoria. | info(), describe() and value_counts(): the first compulsory review. | info(), describe() e value_counts(): a primeira revisão obrigatória.
+N ati 4,1 k Atípico real | Genuine outlier | Atípico real = Extremo pero posible, como un colesterol de 340 mg/dL: se conserva. | Extreme but possible, such as a cholesterol of 340 mg/dL: it is kept. | Extremo mas possível, como um colesterol de 340 mg/dL: conserva-se.
+N imp 1,2 e Imputación simple | Simple imputation | Imputação simples = Rellenar con la media mantiene el tamaño, pero reduce la variabilidad. | Filling with the mean keeps the sample size but reduces the variability. | Preencher com a média mantém o tamanho, mas reduz a variabilidade.
+N nan 2,2 e Valor perdido (NaN) | Missing value (NaN) | Valor em falta (NaN) = Dato ausente. Antes de tratarlo hay que preguntarse por qué falta. Nunca es un cero. | Absent value. Before treating it, ask why it is missing. It is never a zero. | Dado ausente. Antes de o tratar é preciso perguntar porque falta. Nunca é um zero.
+N err 3,2 e Error de registro | Recording error | Erro de registo = @5
+N ric 4,2 r Criterio del RIC | IQR criterion | Critério do AIQ = Señala como atípico lo que está a más de 1,5 × RIC de los cuartiles. | Flags as an outlier anything more than 1.5 × IQR from the quartiles. | Assinala como atípico o que está a mais de 1,5 × AIQ dos quartis.
+N mec 1,3 c Por qué falta | Why it is missing | Porque falta = Al azar, según otras variables o según el propio valor ausente. | At random, depending on other variables, or depending on the missing value itself. | Ao acaso, segundo outras variáveis ou segundo o próprio valor ausente.
+N log 2,3 m Registro de limpieza | Cleaning log | Registo de limpeza = @8
+N pla 3,3 m Reglas de plausibilidad | Plausibility rules | Regras de plausibilidade = Rangos fisiológicos posibles y coherencia: la PAD no puede superar a la PAS. | Possible physiological ranges and consistency: DBP cannot exceed SBP. | Intervalos fisiológicos possíveis e coerência: a PAD não pode superar a PAS.
+F ric Q1 − 1,5 × RIC ; Q3 + 1,5 × RIC | Q1 − 1.5 × IQR ; Q3 + 1.5 × IQR | Q1 − 1,5 × AIQ ; Q3 + 1,5 × AIQ
+E reg df se carga en un | is loaded into a | carrega-se num
+E df exp se revisa con la | is reviewed by | revê-se com a
+E exp ati descubre algún | uncovers a | descobre algum
+E exp err descubre cada | uncovers each | descobre cada
+E df nan marca cada | marks each | marca cada
+E mec nan explica el | explains the | explica o
+E imp nan sustituye el | replaces the | substitui o
+E pla err detectan el | detect the | detetam o
+E err nan si hay duda, pasa a | if in doubt, becomes | em caso de dúvida, passa a
+E ric ati señala el | flags the | assinala o
+E nan log se anota en el | is noted in the | anota-se no
+E pla log se documentan en el | are documented in the | documentam-se no
+D comparacion ¿Error o atípico real? | Error or genuine outlier? | Erro ou atípico real?
+C Error de registro | Recording error | Erro de registo
+I Imposible o incoherente: 680 kg | Impossible or inconsistent: 680 kg | Impossível ou incoerente: 680 kg
+I Se detecta por plausibilidad | Detected by plausibility | Deteta-se por plausibilidade
+I Corregir si es evidente; si no, NaN | Correct if obvious; otherwise NaN | Corrigir se for evidente; senão, NaN
+C Valor atípico real | Genuine outlier | Valor atípico real
+I Extremo pero posible: 340 mg/dL | Extreme but possible: 340 mg/dL | Extremo mas possível: 340 mg/dL
+I Se detecta con el RIC | Detected with the IQR | Deteta-se com o AIQ
+I Conservar: es información clínica | Keep: it is clinical information | Conservar: é informação clínica
+R 070 Leer bien el fichero antes de limpiarlo | Reading the file properly before cleaning it | Ler bem o ficheiro antes de o limpar
+R 110 Unir el registro limpio con otras fuentes | Joining the clean registry with other sources | Unir o registo limpo a outras fontes
+R 120 El rango intercuartílico, con detalle | The interquartile range in detail | O intervalo interquartil, em pormenor
+
+# 110
+Q ¿Qué proporción de diabéticos tiene mal control en cada centro? | What proportion of people with diabetes have poor control at each centre? | Que proporção de diabéticos tem mau controlo em cada centro?
+N fue 1,1 k Fuentes separadas | Separate sources | Fontes separadas = Cohorte, analíticas del laboratorio y tabla de centros. | Cohort, laboratory results and table of centres. | Coorte, análises do laboratório e tabela de centros.
+N cla 2,1 c Clave | Key | Chave = @1
+N uni 3,1 m Unión (merge) | Merge | União (merge) = @2
+N per 4,1 e Filas de más o de menos | Extra or lost rows | Linhas a mais ou a menos = Una clave repetida multiplica filas; una mal escrita las pierde. Comprueba el número. | A repeated key multiplies rows; a misspelt one loses them. Check the number. | Uma chave repetida multiplica linhas; uma mal escrita perde-as. Verifica o número.
+N cat 1,2 m Agrupar en categorías | Group into categories | Agrupar em categorias = pd.cut() convierte una cuantitativa, como la HbA1c, en intervalos clínicos. | pd.cut() turns a quantitative variable, such as HbA1c, into clinical intervals. | pd.cut() converte uma quantitativa, como a HbA1c, em intervalos clínicos.
+N abs 2,2 r Frecuencia absoluta | Absolute frequency | Frequência absoluta = @3
+N tab 3,2 m Tabla de contingencia | Contingency table | Tabela de contingência = @6
+N gru 4,2 m groupby | groupby | groupby = Resume una variable por grupos, por ejemplo la HbA1c media por centro. | Summarises a variable by groups, for example mean HbA1c by centre. | Resume uma variável por grupos, por exemplo a HbA1c média por centro.
+N acu 1,3 r Frecuencia acumulada | Cumulative frequency | Frequência acumulada = @5
+N rel 2,3 r Frecuencia relativa | Relative frequency | Frequência relativa = @4
+N den 3,3 c Denominador | Denominator | Denominador = @7
+N fil 4,3 e Filas o columnas | Rows or columns | Linhas ou colunas = El porcentaje por filas y el porcentaje por columnas responden a preguntas distintas. | Row percentages and column percentages answer different questions. | A percentagem por linhas e a percentagem por colunas respondem a perguntas diferentes.
+F rel {n//total}
+E fue cla comparten una | share a | partilham uma
+E cla uni permite la | makes possible the | permite a
+E uni per puede dar | can give | pode dar
+E uni tab prepara la | prepares the | prepara a
+E uni gru alimenta | feeds | alimenta
+E cat abs crea grupos con | creates groups with | cria grupos com
+E abs tab llena cada celda de la | fills each cell of the | preenche cada célula da
+E abs rel dividida, da la | when divided, gives the | dividida, dá a
+E rel acu sumada, da la | when added up, gives | somada, dá a
+E den rel divide la | divides the | divide a
+E tab den necesita un | needs a | precisa de um
+E tab fil se lee por | is read by | lê-se por
+D comparacion Tres formas de unir la cohorte y el laboratorio | Three ways to join the cohort and the laboratory | Três formas de unir a coorte e o laboratório
+C inner | inner | inner
+I Solo quien está en las dos tablas | Only those in both tables | Só quem está nas duas tabelas
+I 360 pacientes | 360 patients | 360 doentes
+C left | left | left
+I Toda la cohorte; NaN si no hay analítica | The whole cohort; NaN if there is no result | Toda a coorte; NaN se não houver análise
+I 400 pacientes | 400 patients | 400 doentes
+C outer | outer | outer
+I Todo lo que está en cualquiera de las dos | Everything in either table | Tudo o que está em qualquer das duas
+I 402: revela 2 analíticas huérfanas | 402: reveals 2 orphan results | 402: revela 2 análises órfãs
+R 100 Limpiar antes de unir | Cleaning before joining | Limpar antes de unir
+R 230 De la tabla de contingencia al riesgo relativo | From the contingency table to relative risk | Da tabela de contingência ao risco relativo
+R 150 Leer un porcentaje por filas es condicionar | Reading a row percentage is conditioning | Ler uma percentagem por linhas é condicionar
+
+# 120
+Q ¿Cuánto dura una estancia «típica» si un paciente estuvo 32 días? | How long is a "typical" stay if one patient stayed 32 days? | Quanto dura um internamento «típico» se um doente esteve 32 dias?
+N med 1,1 r Media | Mean | Média = @1
+N sim 2,1 c Distribución simétrica | Symmetric distribution | Distribuição simétrica = Media y mediana casi coinciden, como en la presión sistólica o la talla. | Mean and median almost coincide, as in systolic pressure or height. | Média e mediana quase coincidem, como na pressão sistólica ou na altura.
+N his 3,1 m Histograma | Histogram | Histograma = Muestra la forma de la distribución antes de elegir el resumen. | Shows the shape of the distribution before you choose the summary. | Mostra a forma da distribuição antes de escolher o resumo.
+N asi 4,1 c Asimetría | Skewness | Assimetria = @9
+N de 1,2 r Desviación típica | Standard deviation | Desvio-padrão = @7
+N ext 2,2 e Valor extremo | Extreme value | Valor extremo = Un solo paciente de 32 días sube la media de 5,3 a 7,7 días; la mediana sigue en 5. | A single 32-day patient raises the mean from 5.3 to 7.7 days; the median stays at 5. | Um só doente de 32 dias sobe a média de 5,3 para 7,7 dias; a mediana continua em 5.
+N caj 3,2 m Diagrama de caja | Box plot | Diagrama de caixa = @10
+N mna 4,2 r Mediana | Median | Mediana = @2
+N vari 1,3 r Varianza | Variance | Variância = @6
+N cv 2,3 r Coeficiente de variación | Coefficient of variation | Coeficiente de variação = @8
+N cua 3,3 r Cuartiles | Quartiles | Quartis = @5
+N ric 4,3 r Rango intercuartílico | Interquartile range | Intervalo interquartil = Q3 − Q1: amplitud del 50 % central de los datos. | Q3 − Q1: width of the central 50% of the data. | Q3 − Q1: amplitude dos 50 % centrais dos dados.
+F med x̄ = {Σx//n}
+F de s = r{{Σ(x − x̄)²//n − 1}}
+F cv {s//x̄} × 100
+F ric Q3 − Q1
+E sim med se resume con la | is summarised by the | resume-se com a
+E his sim muestra si hay | shows if there is a | mostra se há
+E his asi revela la | reveals | revela a
+E asi mna aconseja la | favours the | aconselha a
+E ext med arrastra la | drags the | arrasta a
+E caj ext señala el | flags the | assinala o
+E caj mna marca la | marks the | marca a
+E med de se acompaña de la | is paired with the | acompanha-se do
+E vari de su raíz es la | its square root is the | a sua raiz é o
+E de cv entre la media, da el | over the mean, gives | sobre a média, dá o
+E cua caj dibujan el | draw the | desenham o
+E cua ric su distancia es el | their distance is the | a sua distância é o
+E ric mna acompaña a la | is paired with the | acompanha a
+D proceso Cómo describir una variable en la Tabla 1 | How to describe a variable in Table 1 | Como descrever uma variável na Tabela 1
+I Mira el histograma | Look at the histogram | Olha para o histograma
+I ¿Es casi simétrica? | Is it nearly symmetric? | É quase simétrica?
+I Sí: media ± desviación típica | Yes: mean ± standard deviation | Sim: média ± desvio-padrão
+I No: mediana [Q1–Q3] | No: median [Q1–Q3] | Não: mediana [Q1–Q3]
+R 100 Distinguir un atípico de un error | Telling an outlier from an error | Distinguir um atípico de um erro
+R 180 Cuando la forma es la normal | When the shape is normal | Quando a forma é a normal
+R 190 Desviación típica no es error estándar | Standard deviation is not standard error | Desvio-padrão não é erro padrão
+
+# 130
+Q ¿La tensión alta daña el riñón, o las dos suben con la edad? | Does high blood pressure damage the kidney, or do both rise with age? | A tensão alta danifica o rim, ou ambas sobem com a idade?
+N tip 1,1 c Tipo de las dos variables | Type of the two variables | Tipo das duas variáveis = Cuantitativas o cualitativas: decide el gráfico y el resumen. | Quantitative or qualitative: it decides the chart and the summary. | Quantitativas ou qualitativas: decide o gráfico e o resumo.
+N dis 2,1 m Gráfico de dispersión | Scatter plot | Gráfico de dispersão = Un punto por paciente. Muestra curvas y atípicos que el coeficiente esconde. | One point per patient. Shows curves and outliers that the coefficient hides. | Um ponto por doente. Mostra curvas e atípicos que o coeficiente esconde.
+N pea 3,1 r Pearson (r) | Pearson (r) | Pearson (r) = @2
+N r2 4,1 r r² | r² | r² = @5
+N caj 1,2 m Cajas y violín | Box and violin plots | Caixas e violino = Comparan una cuantitativa entre grupos, como el HDL según el sexo. | They compare a quantitative variable between groups, such as HDL by sex. | Comparam uma quantitativa entre grupos, como o HDL segundo o sexo.
+N ati 2,2 e Curva o atípico | Curve or outlier | Curva ou atípico = Una U perfecta puede dar r ≈ 0; un solo atípico puede fabricar un r alto. | A perfect U can give r ≈ 0; a single outlier can create a high r. | Um U perfeito pode dar r ≈ 0; um só atípico pode fabricar um r alto.
+N spe 3,2 r Spearman (ρ) | Spearman (ρ) | Spearman (ρ) = @3
+N mon 4,2 c Relación monótona | Monotonic relationship | Relação monótona = @4
+N est 1,3 m Estratificar | Stratify | Estratificar = @7
+N con 2,3 e Variable de confusión | Confounding variable | Variável de confundimento = @6
+N aso 3,3 c Asociación | Association | Associação = Dos variables cambian juntas. Puede deberse a una causa, a una confusión o al azar. | Two variables change together. It may be due to a cause, to confounding or to chance. | Duas variáveis mudam juntas. Pode dever-se a uma causa, a confundimento ou ao acaso.
+N cau 4,3 k Causalidad | Causation | Causalidade = No se deduce de una correlación: depende sobre todo del diseño del estudio. | It cannot be deduced from a correlation: it depends above all on the study design. | Não se deduz de uma correlação: depende sobretudo do desenho do estudo.
+F pea −1 ≤ r ≤ +1
+E tip dis si son cuantitativas | if quantitative | se forem quantitativas
+E tip caj si una es cualitativa | if one is qualitative | se uma for qualitativa
+E dis pea se mira antes que | is viewed before | vê-se antes de
+E dis ati descubre una | uncovers a | descobre uma
+E ati pea distorsiona | distorts | distorce
+E pea spe sobre rangos es | on ranks it is | sobre postos é
+E pea r2 al cuadrado es | squared is | ao quadrado é
+E spe mon mide la | measures the | mede a
+E spe aso cuantifica la | quantifies the | quantifica a
+E con aso puede crear la | can create the | pode criar a
+E est con controla la | controls the | controla a
+E aso cau no demuestra | does not prove | não demonstra
+D comparacion ¿Pearson o Spearman? | Pearson or Spearman? | Pearson ou Spearman?
+C Pearson (r) | Pearson (r) | Pearson (r)
+I Relación lineal | Linear relationship | Relação linear
+I Usa los valores | Uses the values | Usa os valores
+I Sensible a los atípicos | Sensitive to outliers | Sensível aos atípicos
+C Spearman (ρ) | Spearman (ρ) | Spearman (ρ)
+I Relación monótona, también ordinales | Monotonic relationship, also ordinal data | Relação monótona, também ordinais
+I Usa los rangos | Uses the ranks | Usa os postos
+I Robusto frente a atípicos | Robust to outliers | Robusto face a atípicos
+R 120 Primero, cada variable por separado | First, each variable on its own | Primeiro, cada variável em separado
+R 270 Controlar la confusión con regresión múltiple | Controlling confounding with multiple regression | Controlar o confundimento com regressão múltipla
+R 230 Cuando las dos variables son cualitativas | When both variables are qualitative | Quando as duas variáveis são qualitativas

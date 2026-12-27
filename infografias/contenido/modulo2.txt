@@ -1,0 +1,144 @@
+# 050
+Q ¿Cómo sé que la función que calcula el riesgo de Rosa es correcta? | How do I know that the function that calculates Rosa's risk is correct? | Como sei que a função que calcula o risco da Rosa está correta?
+N par 1,1 c Parámetros | Parameters | Parâmetros = @2
+N fun 2,1 m Función (def) | Function (def) | Função (def) = @1
+N ret 3,1 r Valor de retorno | Return value | Valor de retorno = @3
+N esc 4,1 k Escalas e índices clínicos | Clinical scores and indices | Escalas e índices clínicos = IMC, CHA₂DS₂-VASc o aclaramiento de creatinina: se escriben una vez y se reutilizan. | BMI, CHA₂DS₂-VASc or creatinine clearance: written once and reused. | IMC, CHA₂DS₂-VASc ou depuração da creatinina: escrevem-se uma vez e reutilizam-se.
+N defe 1,2 c Valor por defecto | Default value | Valor por defeito = @5
+N doc 2,2 c Docstring | Docstring | Docstring = @4
+N caso 3,2 m Caso de prueba | Test case | Caso de teste = @6
+N ia 4,2 e Código de la IA | AI-written code | Código da IA = Puede ejecutarse sin errores y dar un resultado clínicamente incorrecto. | It can run without errors and give a clinically wrong result. | Pode executar-se sem erros e dar um resultado clinicamente incorreto.
+N rai 1,3 m raise | raise | raise = @8
+N imp 2,3 e Dato imposible | Impossible value | Dado impossível = Una función clínica debe negarse a calcular con un valor imposible. | A clinical function must refuse to calculate with an impossible value. | Uma função clínica deve recusar-se a calcular com um valor impossível.
+N ass 3,3 m assert | assert | assert = @7
+N fro 4,3 c Valores frontera | Boundary values | Valores fronteira = Los límites entre categorías, como 65 y 75 años: ahí aparecen los errores. | The limits between categories, such as 65 and 75 years: that is where errors appear. | Os limites entre categorias, como 65 e 75 anos: é aí que aparecem os erros.
+E par fun son la entrada de la | are the input of the | são a entrada da
+E fun ret entrega el | delivers the | entrega o
+E ret esc da el resultado de | gives the result of | dá o resultado de
+E defe par completa los | fills in the | completa os
+E doc fun documenta la | documents the | documenta a
+E caso ret comprueba el | checks the | verifica o
+E caso ia pone a prueba el | puts to the test the | põe à prova o
+E ass caso escribe cada | writes each | escreve cada
+E fro ass se prueban con | are tested with | testam-se com
+E caso imp puede incluir un | may include an | pode incluir um
+E rai imp rechaza el | rejects the | rejeita o
+D proceso De la fórmula a la función fiable | From the formula to a reliable function | Da fórmula à função fiável
+I Escribir la función con def | Write the function with def | Escrever a função com def
+I Documentar unidades y resultado | Document units and result | Documentar unidades e resultado
+I Rechazar datos imposibles | Reject impossible values | Rejeitar dados impossíveis
+I Probar casos conocidos y fronteras | Test known cases and boundaries | Testar casos conhecidos e fronteiras
+I Reutilizarla con cada paciente | Reuse it with every patient | Reutilizá-la com cada doente
+R 030 Las reglas if que van dentro de la función | The if rules that go inside the function | As regras if que vão dentro da função
+R 090 Los casos de prueba guían a la IA | Test cases guide the AI | Os casos de teste guiam a IA
+R 010 Las primeras fórmulas clínicas: IMC y PAM | The first clinical formulas: BMI and MAP | As primeiras fórmulas clínicas: IMC e PAM
+
+# 060
+Q ¿Cómo se reparten 20 pacientes al azar y se puede comprobar? | How do we allocate 20 patients at random in a way that can be checked? | Como se distribuem 20 doentes ao acaso e se pode verificar?
+N sem 1,1 c Semilla | Seed | Semente = @4
+N pse 2,1 r Números pseudoaleatorios | Pseudo-random numbers | Números pseudoaleatórios = @3
+N ale 3,1 m Aleatorización | Randomisation | Aleatorização = @5
+N ses 4,1 e Sesgo de asignación | Allocation bias | Viés de atribuição = @6
+N rep 1,2 k Reproducibilidad | Reproducibility | Reprodutibilidade = Con la misma semilla sale la misma secuencia: otra persona puede comprobarla. | The same seed gives the same sequence: another person can check it. | Com a mesma semente sai a mesma sequência: outra pessoa pode verificá-la.
+N mod 2,2 m Módulo | Module | Módulo = @1
+N sim 3,2 m Simular mediciones | Simulated measurements | Simular medições = numpy genera muchas mediciones con una media y una desviación típica dadas. | numpy generates many measurements with a given mean and standard deviation. | O numpy gera muitas medições com uma média e um desvio-padrão dados.
+N eng 4,2 e Gráfico que engaña | Misleading chart | Gráfico que engana = Un eje de barras que no empieza en cero hace parecer enorme una diferencia pequeña. | A bar axis that does not start at zero makes a small difference look huge. | Um eixo de barras que não começa em zero faz parecer enorme uma diferença pequena.
+N ali 1,3 c Alias | Alias | Alias = @2
+N mat 2,3 m Matplotlib | Matplotlib | Matplotlib = Módulo de Python para dibujar gráficos de líneas, barras, histogramas y dispersión. | Python module for drawing line charts, bar charts, histograms and scatter plots. | Módulo de Python para desenhar gráficos de linhas, barras, histogramas e dispersão.
+N his 3,3 r Histograma | Histogram | Histograma = @7
+N bue 4,3 k Buen gráfico clínico | Good clinical chart | Bom gráfico clínico = Título claro, ejes con unidades, leyenda si hay varias series y barras desde cero. | Clear title, axes with units, a legend if there are several series, and bars from zero. | Título claro, eixos com unidades, legenda se houver várias séries e barras desde zero.
+E sem pse determina los | determines the | determina os
+E sem rep garantiza la | guarantees | garante a
+E pse ale permiten la | make possible | permitem a
+E ale ses evita el | prevents | evita o
+E mod pse genera los | generates the | gera os
+E mod sim permite | makes possible | permite
+E sim his se ven en un | are shown in a | veem-se num
+E ali mod abrevia el | shortens the | abrevia o
+E mat his dibuja un | draws a | desenha um
+E his bue puede ser un | can be a | pode ser um
+E bue eng evita el | prevents | evita o
+D comparacion Qué gráfico para cada pregunta | Which chart for each question | Que gráfico para cada pergunta
+C Una variable | One variable | Uma variável
+I Barras: frecuencias de categorías | Bars: frequencies of categories | Barras: frequências de categorias
+I Histograma: distribución cuantitativa | Histogram: quantitative distribution | Histograma: distribuição quantitativa
+C Dos variables | Two variables | Duas variáveis
+I Líneas: evolución en el tiempo | Lines: change over time | Linhas: evolução no tempo
+I Dispersión: dos cuantitativas | Scatter: two quantitative variables | Dispersão: duas quantitativas
+R 120 El histograma decide cómo resumir la variable | The histogram decides how to summarise the variable | O histograma decide como resumir a variável
+R 190 Simular miles de muestras con Monte Carlo | Simulating thousands of samples with Monte Carlo | Simular milhares de amostras com Monte Carlo
+R 210 Barajar grupos para obtener un valor p | Shuffling groups to obtain a p-value | Baralhar grupos para obter um valor p
+
+# 070
+Q ¿Por qué el CSV del registro llega sin decimales y con las tildes rotas? | Why does the registry CSV arrive without decimals and with broken accents? | Porque chega o CSV do registo sem decimais e com os acentos estragados?
+N fic 1,1 c Fichero de texto | Text file | Ficheiro de texto = Se abre con «with open(…)»: «r» lee, «w» sobrescribe y «a» añade al final. | Opened with "with open(…)": "r" reads, "w" overwrites and "a" appends. | Abre-se com «with open(…)»: «r» lê, «w» substitui e «a» acrescenta no fim.
+N csv 2,1 c CSV | CSV | CSV = @2
+N sep 3,1 c Separador | Separator | Separador = @3
+N des 4,1 e Datos desordenados | Scrambled data | Dados desordenados = Si se lee con el separador equivocado, cada línea se parte por donde no debe. | With the wrong separator, each line is split in the wrong place. | Com o separador errado, cada linha parte-se onde não deve.
+N utf 1,2 c Codificación UTF-8 | UTF-8 encoding | Codificação UTF-8 = @1
+N txt 2,2 e Todo llega como texto | Everything arrives as text | Tudo chega como texto = Al leer un CSV, «72» es texto: hay que convertirlo. Una celda vacía es un dato ausente. | When a CSV is read, "72" is text and must be converted. An empty cell is a missing value. | Ao ler um CSV, «72» é texto: é preciso convertê-lo. Uma célula vazia é um dado ausente.
+N py 3,2 m Datos en Python | Data in Python | Dados em Python = Diccionarios y listas con los que ya se puede calcular. | Dictionaries and lists that are ready for calculation. | Dicionários e listas com que já se pode calcular.
+N ser 4,2 m Serializar | Serialise | Serializar = @5
+N seu 1,3 k Seudonimizar | Pseudonymise | Pseudonimizar = @8
+N fhi 2,3 k HL7 FHIR | HL7 FHIR | HL7 FHIR = @6
+N js 3,3 c JSON | JSON | JSON = @4
+N api 4,3 m Respuesta de una API | API response | Resposta de uma API = Texto en JSON que se recorre encadenando claves e índices. | JSON text that is navigated by chaining keys and indexes. | Texto em JSON que se percorre encadeando chaves e índices.
+E fic csv puede contener un | may contain a | pode conter um
+E csv sep necesita un | needs a | precisa de um
+E sep des si es erróneo, da | if wrong, gives | se for errado, dá
+E utf fic conserva tildes en el | keeps accents in the | conserva acentos no
+E csv txt al leerlo | when read | ao lê-lo
+E txt py se convierte en | is converted to | converte-se em
+E js py se traduce a | is translated to | traduz-se para
+E py ser se pueden | you can | podem-se
+E ser js produce | produces | produz
+E fhi js se escribe en | is written in | escreve-se em
+E api js llega en | arrives in | chega em
+E seu fhi protege al enviar | protects data sent in | protege ao enviar
+D comparacion CSV o JSON | CSV or JSON | CSV ou JSON
+C CSV: tablas | CSV: tables | CSV: tabelas
+I Una fila por paciente, columnas separadas | One row per patient, separated columns | Uma linha por doente, colunas separadas
+I Todo se lee como texto | Everything is read as text | Tudo se lê como texto
+I Registros y hojas de cálculo | Registries and spreadsheets | Registos e folhas de cálculo
+C JSON: datos anidados | JSON: nested data | JSON: dados aninhados
+I Diccionarios y listas unos dentro de otros | Dictionaries and lists inside one another | Dicionários e listas uns dentro dos outros
+I Distingue números, texto y null | Distinguishes numbers, text and null | Distingue números, texto e null
+I API e historia clínica (FHIR) | APIs and health records (FHIR) | API e processo clínico (FHIR)
+R 020 Convertir «81,5» en un número | Converting "81,5" into a number | Converter «81,5» num número
+R 080 La respuesta de un modelo de IA llega en JSON | An AI model's response arrives in JSON | A resposta de um modelo de IA chega em JSON
+R 100 Pandas lee el CSV con separador y coma decimal | Pandas reads the CSV with separator and decimal comma | O Pandas lê o CSV com separador e vírgula decimal
+
+# 080
+Q ¿Por qué un asistente de IA inventa referencias que parecen reales? | Why does an AI assistant invent references that look real? | Porque é que um assistente de IA inventa referências que parecem reais?
+N pro 1,1 c Prompt | Prompt | Prompt = @3
+N llm 2,1 m LLM | LLM | LLM = @1
+N tok 3,1 c Token | Token | Token = @2
+N cuo 4,1 c Coste y cuota | Cost and quota | Custo e quota = Se paga por tokens de entrada y salida; el nivel gratuito limita las peticiones. | Input and output tokens are paid for; the free tier limits the requests. | Paga-se por tokens de entrada e de saída; o nível gratuito limita os pedidos.
+N api 1,2 m API | API | API = @8
+N cor 2,2 e Fecha de corte | Cut-off date | Data de corte = @7
+N sof 3,2 m Softmax | Softmax | Softmax = @5
+N tem 4,2 c Temperatura | Temperature | Temperatura = @4
+N cla 1,3 k Clave en Secretos | Key in Secrets | Chave em Segredos = La clave identifica a quien pregunta. Nunca se escribe en el código. | The key identifies who is asking. It is never written in the code. | A chave identifica quem pergunta. Nunca se escreve no código.
+N ver 2,3 k Verificación | Verification | Verificação = Comprobar la respuesta en la fuente o con un caso de resultado conocido. | Checking the answer at the source or with a case whose result is known. | Verificar a resposta na fonte ou com um caso de resultado conhecido.
+N alu 3,3 e Alucinación | Hallucination | Alucinação = @6
+N vari 4,3 e Variabilidad | Variability | Variabilidade = La misma pregunta puede recibir respuestas distintas. | The same question can receive different answers. | A mesma pergunta pode receber respostas diferentes.
+E pro llm da contexto al | gives context to the | dá contexto ao
+E api pro envía el | sends the | envia o
+E cla api identifica en la | identifies you to the | identifica na
+E llm tok predice el siguiente | predicts the next | prevê o seguinte
+E tok cuo se cuenta en | is counted in | conta-se em
+E llm cor tiene una | has a | tem uma
+E sof tok da probabilidad a cada | gives a probability to each | dá probabilidade a cada
+E tem sof modifica la | modifies the | modifica a
+E tem vari al subir, aumenta la | when raised, increases | ao subir, aumenta a
+E cor alu favorece la | favours | favorece a
+E ver alu detecta la | detects | deteta a
+D ciclo Cómo genera texto un LLM | How an LLM generates text | Como gera texto um LLM
+I Lee el texto como tokens | Reads the text as tokens | Lê o texto como tokens
+I Calcula probabilidades del siguiente | Calculates probabilities for the next one | Calcula probabilidades do seguinte
+I Elige un token | Chooses a token | Escolhe um token
+I Lo añade al texto | Adds it to the text | Acrescenta-o ao texto
+R 070 Leer el JSON que devuelve la API | Reading the JSON returned by the API | Ler o JSON que a API devolve
+R 090 Verificar y corregir el código que genera | Checking and correcting the code it generates | Verificar e corrigir o código que gera
+R 190 Medir la variabilidad de sus respuestas | Measuring the variability of its answers | Medir a variabilidade das suas respostas
+R 300 Usarlo para leer artículos con criterio | Using it to read papers critically | Usá-lo para ler artigos com critério

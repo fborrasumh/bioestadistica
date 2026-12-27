@@ -1,0 +1,230 @@
+# 250
+Q ¿Es real que las mujeres tengan 10 mg/dL más de HDL? ¿Y bajó la PAS con menos sal? | Do women really have 10 mg/dL more HDL? And did SBP fall with less salt? | É real que as mulheres tenham mais 10 mg/dL de HDL? E a PAS desceu com menos sal?
+N dis 1,1 k Diseño del estudio | Study design | Desenho do estudo = Decide la prueba: una muestra, dos grupos distintos o los mismos pacientes dos veces. | It decides the test: one sample, two different groups, or the same patients twice. | Decide o teste: uma amostra, dois grupos distintos ou os mesmos doentes duas vezes.
+N wel 2,1 m t de Welch | Welch's t-test | t de Welch = @3
+N d 3,1 r d de Cohen | Cohen's d | d de Cohen = @6
+N rel 4,1 k Relevancia clínica | Clinical relevance | Relevância clínica = Compara la diferencia, en sus unidades, con la mínima clínicamente importante. | Compares the difference, in its units, with the minimum clinically important one. | Compara a diferença, nas suas unidades, com a mínima clinicamente importante.
+N apa 1,2 m t apareada | Paired t-test | t emparelhado = @4
+N dif 2,2 r Diferencia de medias e IC | Mean difference and CI | Diferença de médias e IC = Cuánto difieren los grupos, en mg/dL o mmHg, y con qué precisión. | How much the groups differ, in mg/dL or mmHg, and how precisely. | Quanto diferem os grupos, em mg/dL ou mmHg, e com que precisão.
+N est 3,2 r Estadístico t | t statistic | Estatística t = Diferencia observada dividida entre su error estándar. | Observed difference divided by its standard error. | Diferença observada dividida pelo seu erro padrão.
+N qq 4,2 m Gráfico Q-Q | Q-Q plot | Gráfico Q-Q = @5
+N una 1,3 m t para una muestra | One-sample t-test | t para uma amostra = @1
+N cau 2,3 e Antes-después sin control | Before-after, no control | Antes-depois sem controlo = El cambio puede deberse a la regresión a la media, no a la intervención. | The change may be due to regression to the mean, not to the intervention. | A mudança pode dever-se à regressão à média, não à intervenção.
+N nor 3,3 e Asimetría y muestra pequeña | Skewness, small sample | Assimetria e amostra pequena = La t deja de ser fiable: usa logaritmos o una prueba no paramétrica. | The t-test is no longer reliable: use logarithms or a non-parametric test. | O t deixa de ser fiável: usa logaritmos ou um teste não paramétrico.
+N man 4,3 m Mann-Whitney | Mann-Whitney | Mann-Whitney = @8
+F est t = {diferencia observada − diferencia bajo H₀//error estándar} | t = {observed difference − difference under H₀//standard error} | t = {diferença observada − diferença sob H₀//erro padrão}
+F d d = {x̄₁ − x̄₂//s conjunta} | d = {x̄₁ − x̄₂//pooled s} | d = {x̄₁ − x̄₂//s conjunto}
+E dis wel dos grupos distintos: | two different groups: | dois grupos distintos:
+E dis apa mismos pacientes: | same patients: | mesmos doentes:
+E apa una equivale, en diferencias, a | on differences, equals | equivale, em diferenças, a
+E wel dif estima la | estimates the | estima a
+E apa dif estima la | estimates the | estima a
+E dif d entre la DE, da la | over the SD, gives | sobre o DP, dá o
+E dif est entre su error, da el | over its error, gives | sobre o seu erro, dá a
+E d rel orienta sobre la | gives an idea of the | orienta sobre a
+E apa cau cuidado con el | beware of | cuidado com o
+E nor est hacen poco fiable el | make unreliable the | tornam pouco fiável a
+E qq nor revela la | reveals | revela a
+E nor man aconsejan usar | call for | aconselham usar
+D jerarquia El diseño elige la prueba | The design chooses the test | O desenho escolhe o teste
+I a - ¿Qué medias comparo? | Which means am I comparing? | Que médias comparo?
+I b a Una frente a una referencia | One against a reference | Uma face a uma referência
+I c a Dos grupos distintos | Two different groups | Dois grupos distintos
+I d a Los mismos pacientes dos veces | The same patients twice | Os mesmos doentes duas vezes
+I e b t para una muestra | One-sample t-test | t para uma amostra
+I f c t de Welch | Welch's t-test | t de Welch
+I g d t apareada | Paired t-test | t emparelhado
+R 210 El valor p, bien interpretado | The p-value, properly interpreted | O valor p, bem interpretado
+R 240 La misma idea con proporciones apareadas | The same idea with paired proportions | A mesma ideia com proporções emparelhadas
+R 260 Más de dos grupos y pruebas no paramétricas | More than two groups and non-parametric tests | Mais de dois grupos e testes não paramétricos
+
+# 260
+Q ¿Por qué no basta con hacer una prueba t para cada pareja de grupos? | Why is it not enough to run a t-test for each pair of groups? | Porque não basta fazer um teste t para cada par de grupos?
+N mul 1,1 e Comparaciones múltiples | Multiple comparisons | Comparações múltiplas = Con 20 pruebas sin efecto real, la probabilidad de algún p < 0,05 es del 64 %. | With 20 tests and no real effect, the probability of some p < 0.05 is 64%. | Com 20 testes sem efeito real, a probabilidade de algum p < 0,05 é de 64 %.
+N ano 2,1 m ANOVA | ANOVA | ANOVA = @1
+N f 3,1 r Estadístico F | F statistic | Estatística F = @2
+N eta 4,1 r η² | η² | η² = @3
+N hac 1,3 e p-hacking | p-hacking | p-hacking = @10
+N hol 1,2 m Holm y Bonferroni | Holm and Bonferroni | Holm e Bonferroni = Ajustan los valores p según el número de comparaciones. Holm es más potente. | They adjust the p-values for the number of comparisons. Holm is more powerful. | Ajustam os valores p segundo o número de comparações. Holm é mais potente.
+N tuk 3,2 m Tukey (post hoc) | Tukey (post hoc) | Tukey (post hoc) = @5
+N gru 4,2 k Qué grupos difieren | Which groups differ | Que grupos diferem = En la cohorte, la PAS de los obesos supera en unos 11 mmHg a la de normopeso. | In the cohort, SBP in obese patients is about 11 mmHg higher than in normal weight. | Na coorte, a PAS dos obesos supera em cerca de 11 mmHg a dos de peso normal.
+N reg 2,3 k Registro previo | Prior registration | Registo prévio = Fijar la variable principal y el análisis antes de ver los datos. | Setting the main variable and the analysis before seeing the data. | Fixar a variável principal e a análise antes de ver os dados.
+N ran 3,3 c Rangos | Ranks | Postos = Usar el orden de los datos en lugar de sus valores: resiste a los atípicos. | Using the order of the data instead of their values: resists outliers. | Usar a ordem dos dados em vez dos valores: resiste aos atípicos.
+N kru 2,2 m Kruskal-Wallis | Kruskal-Wallis | Kruskal-Wallis = @8
+N ord 4,3 c Variables ordinales | Ordinal variables | Variáveis ordinais = Escalas de dolor, de Rankin o de triaje; también muestras pequeñas muy asimétricas. | Pain, Rankin or triage scales; also small, very skewed samples. | Escalas de dor, de Rankin ou de triagem; também amostras pequenas muito assimétricas.
+F mul 1 − 0,95^[k] | 1 − 0.95^[k] | 1 − 0,95^[k]
+F f F = {varianza entre grupos//varianza dentro de los grupos} | F = {variance between groups//variance within groups} | F = {variância entre grupos//variância dentro dos grupos}
+F eta {SC entre//SC total} | {SS between//SS total} | {SQ entre//SQ total}
+E ano mul evita las | avoids | evita as
+E ano f se basa en el | is based on the | baseia-se na
+E f eta no da la magnitud; sí | gives no size, unlike | não dá a magnitude; sim
+E f tuk si es significativo, sigue | if significant, then | se significativa, segue
+E tuk gru identifica | identifies | identifica
+E hol mul corrigen las | correct for | corrigem as
+E hol hac penalizan el | penalise | penalizam o
+E kru ano sin normalidad, sustituye al | without normality, replaces | sem normalidade, substitui a
+E reg hac previene el | prevents | previne o
+E ran kru son la base de | are the basis of | são a base de
+E ord ran se analizan con | are analysed with | analisam-se com
+D proceso Comparar tres grupos sin engañarse | Comparing three groups without being misled | Comparar três grupos sem se enganar
+I Mirar los grupos en un gráfico | Look at the groups in a chart | Ver os grupos num gráfico
+I ANOVA: ¿alguna media difiere? | ANOVA: does any mean differ? | ANOVA: alguma média difere?
+I Si es así, Tukey: ¿cuáles? | If so, Tukey: which ones? | Se sim, Tukey: quais?
+I Dar diferencias, IC y η² | Report differences, CI and η² | Dar diferenças, IC e η²
+R 250 Dos grupos: la prueba t | Two groups: the t-test | Dois grupos: o teste t
+R 210 El error de tipo I, uno a uno | Type I error, one at a time | O erro de tipo I, um a um
+R 300 Elegir la mejor de 30 variantes engaña igual | Choosing the best of 30 variants misleads in the same way | Escolher a melhor de 30 variantes engana da mesma forma
+
+# 270
+Q Más tensión, más creatinina: ¿qué queda al comparar a igual edad? | Higher pressure, higher creatinine: what is left at equal age? | Mais tensão, mais creatinina: o que resta ao comparar com idade igual?
+N sim 1,1 m Regresión simple | Simple regression | Regressão simples = @1
+N mc 2,1 m Mínimos cuadrados | Least squares | Mínimos quadrados = @3
+N res 3,1 r Residuos | Residuals | Resíduos = @4
+N dia 4,1 k ¿Es válido el modelo? | Is the model valid? | O modelo é válido? = Una curva indica falta de linealidad; un embudo, varianza no constante. | A curve shows lack of linearity; a funnel shows non-constant variance. | Uma curva indica falta de linearidade; um funil, variância não constante.
+N mul 1,2 m Regresión múltiple | Multiple regression | Regressão múltipla = @6
+N pen 2,2 r Pendiente (β₁) | Slope (β₁) | Declive (β₁) = @2
+N r2 3,2 r R² | R² | R² = @5
+N ip 4,2 r Intervalo de predicción | Prediction interval | Intervalo de predição = @11
+N con 1,3 e Confusión | Confounding | Confundimento = @8
+N aju 2,3 r Coeficiente ajustado | Adjusted coefficient | Coeficiente ajustado = Cambio medio de Y por unidad de X, con las demás variables del modelo constantes. | Mean change in Y per unit of X, holding the other variables in the model constant. | Variação média de Y por unidade de X, com as outras variáveis do modelo constantes.
+N rsd 3,3 e Confusión residual | Residual confounding | Confundimento residual = @9
+N cau 4,3 k Causalidad | Causation | Causalidade = Ni ajustando se demuestra con datos observacionales. La referencia es el ensayo aleatorizado. | Not proven by observational data, even adjusted. The reference is the randomised trial. | Nem ajustando se demonstra com dados observacionais. A referência é o ensaio aleatorizado.
+F sim Y = β₀ + β₁X + ε
+F mul Y = β₀ + β₁X₁ + β₂X₂ + … + ε
+E sim mc se estima por | is estimated by | estima-se por
+E mc res hacen mínimos los | minimise the | minimizam os
+E res dia permiten comprobar | let you check | permitem verificar
+E sim mul con más variables, es | with more variables, is | com mais variáveis, é
+E mc pen estiman la | estimate the | estimam o
+E res r2 cuanto menores, mayor | the smaller, the higher | quanto menores, maior
+E r2 ip si es bajo, ensancha el | if low, widens the | se for baixo, alarga o
+E mul con controla la | controls for | controla o
+E mul aju da cada | gives each | dá cada
+E pen aju al ajustar, pasa a | once adjusted, becomes | ao ajustar, passa a
+E rsd aju sigue sesgando el | still biases the | continua a enviesar o
+E rsd cau impide afirmar | rules out claiming | impede afirmar
+D proceso Cómo se descubre la confusión por la edad | How confounding by age is uncovered | Como se descobre o confundimento pela idade
+I PAS y creatinina se asocian | SBP and creatinine are associated | PAS e creatinina associam-se
+I La edad eleva las dos | Age raises both | A idade eleva as duas
+I Se añade la edad al modelo | Age is added to the model | Junta-se a idade ao modelo
+I El coeficiente baja más de dos tercios | The coefficient falls by over two thirds | O coeficiente desce mais de dois terços
+I La edad confundía la asociación | Age was confounding the association | A idade confundia a associação
+R 130 Correlación y confusión, la primera mirada | Correlation and confounding, a first look | Correlação e confundimento, o primeiro olhar
+R 280 Cuando la respuesta es sí o no | When the response is yes or no | Quando a resposta é sim ou não
+R 300 La confusión al leer un artículo | Confounding when reading a paper | O confundimento ao ler um artigo
+
+# 280
+Q ¿Cuánto del riesgo de los diabéticos se debe a la diabetes y cuánto a la edad? | How much of diabetic patients' risk is due to diabetes, and how much to age? | Quanto do risco dos diabéticos se deve à diabetes e quanto à idade?
+N bin 1,1 c Respuesta binaria | Binary response | Resposta binária = El evento ocurre o no ocurre. Una recta daría probabilidades negativas o mayores de 1. | The event happens or it does not. A straight line would give probabilities below 0 or above 1. | O evento ocorre ou não ocorre. Uma reta daria probabilidades negativas ou maiores que 1.
+N rl 2,1 m Regresión logística | Logistic regression | Regressão logística = @1
+N lgt 3,1 r Logit | Logit | Logit = @2
+N fl 4,1 m Función logística | Logistic function | Função logística = @3
+N epv 1,2 c Eventos por variable | Events per variable | Eventos por variável = @5
+N co 2,2 r Coeficiente β | Coefficient β | Coeficiente β = Cambio del logit por cada unidad más de la variable, a igualdad de las demás. | Change in the logit per extra unit of the variable, other things being equal. | Variação do logit por cada unidade a mais da variável, em igualdade das outras.
+N or 3,2 r OR ajustada | Adjusted OR | OR ajustado = @4
+N pro 4,2 r Probabilidad predicha | Predicted probability | Probabilidade prevista = @7
+N sob 1,3 e Sobreajuste | Overfitting | Sobreajustamento = @6
+N ns 2,3 e «No significativo» | "Not significant" | «Não significativo» = Un factor no significativo en un modelo pequeño no queda descartado: puede faltar potencia. | A factor that is not significant in a small model is not ruled out: power may be lacking. | Um fator não significativo num modelo pequeno não fica excluído: pode faltar potência.
+N inc 3,3 k Incremento clínico | Clinical increment | Incremento clínico = Expresar la OR por 10 años o por 10 mmHg, no por una unidad diminuta. | Giving the OR per 10 years or per 10 mmHg, not per tiny unit. | Exprimir o OR por 10 anos ou por 10 mmHg, não por uma unidade minúscula.
+N val 4,3 k Validar antes de usar | Validate before use | Validar antes de usar = Comprobar discriminación y calibración en pacientes distintos de los del ajuste. | Check discrimination and calibration in patients other than those used to fit it. | Verificar discriminação e calibração em doentes diferentes dos do ajuste.
+F lgt ln {p//1 − p}
+F fl p = {1//1 + e^[−(β₀ + β₁X₁ + …)]}
+F or e^[β]
+F inc e^[kβ]
+E rl bin modela una | models a | modela uma
+E rl lgt trabaja con el | works with the | trabalha com o
+E lgt fl se deshace con la | is undone by the | desfaz-se com a
+E fl pro da la | gives the | dá a
+E rl co estima cada | estimates each | estima cada
+E co or e^β es la | e^β is the | e^β é o
+E or inc se expresa por | is given per | exprime-se por
+E co ns puede salir | may come out | pode sair
+E epv rl limita las variables de la | limits the variables in | limita as variáveis da
+E epv sob si son pocos, hay | if few, cause | se forem poucos, há
+E sob ns con pocos eventos, también | with few events, also | com poucos eventos, também
+E pro val hay que | you must | é preciso
+D proceso De los datos del paciente a su riesgo | From the patient's data to their risk | Dos dados do doente ao seu risco
+I Edad, sexo, PAS, tabaco, diabetes | Age, sex, SBP, smoking, diabetes | Idade, sexo, PAS, tabaco, diabetes
+I Suma ponderada: el logit | Weighted sum: the logit | Soma ponderada: o logit
+I Función logística | Logistic function | Função logística
+I Probabilidad entre 0 y 1 | Probability between 0 and 1 | Probabilidade entre 0 e 1
+R 230 La OR cruda de la tabla 2 × 2 | The crude OR from the 2 × 2 table | O OR bruto da tabela 2 × 2
+R 270 Ajustar por otras variables, con una recta | Adjusting for other variables, with a line | Ajustar por outras variáveis, com uma reta
+R 290 Validar el modelo en otros pacientes | Validating the model in other patients | Validar o modelo noutros doentes
+
+# 290
+Q «Exactitud del 89 %, AUC de 0,90»: ¿compramos este sistema de IA? | "Accuracy 89%, AUC 0.90": should we buy this AI system? | «Exatidão de 89 %, AUC de 0,90»: compramos este sistema de IA?
+N mod 1,1 m Modelo predictivo | Predictive model | Modelo preditivo = @1
+N apa 2,1 e Rendimiento aparente | Apparent performance | Desempenho aparente = @2
+N int 3,1 m Validación interna | Internal validation | Validação interna = @3
+N cru 4,1 m Validación cruzada | Cross-validation | Validação cruzada = @4
+N exa 1,2 e Exactitud engañosa | Misleading accuracy | Exatidão enganadora = Si el evento ocurre en el 11 %, decir siempre «no» acierta el 89 %. | If the event occurs in 11%, always saying "no" is right 89% of the time. | Se o evento ocorre em 11 %, dizer sempre «não» acerta 89 %.
+N dis 2,2 r Discriminación (AUC) | Discrimination (AUC) | Discriminação (AUC) = @6
+N ext 3,2 m Validación externa | External validation | Validação externa = @5
+N equ 4,2 k Equidad por subgrupos | Fairness across subgroups | Equidade por subgrupos = Un modelo puede ir bien en conjunto y mal en hombres o en mujeres por separado. | A model may work well overall and badly in men or women separately. | Um modelo pode funcionar bem no conjunto e mal em homens ou em mulheres em separado.
+N tri 1,3 k TRIPOD+AI | TRIPOD+AI | TRIPOD+AI = @11
+N bri 2,3 r Puntuación de Brier | Brier score | Pontuação de Brier = @8
+N cal 3,3 r Calibración | Calibration | Calibração = @7
+N rec 4,3 m Recalibración | Recalibration | Recalibração = @9
+F bri media de (probabilidad − resultado)² | mean of (probability − outcome)² | média de (probabilidade − resultado)²
+F cal O/E = {eventos observados//eventos esperados} | O/E = {observed events//expected events} | O/E = {eventos observados//eventos esperados}
+E mod apa con sus propios datos, da | on its own data, gives | com os próprios dados, dá
+E int apa corrige el optimismo del | corrects the optimism of | corrige o otimismo do
+E cru int es una forma de | is a form of | é uma forma de
+E mod exa no se juzga por su | is not judged by its | não se avalia pela
+E exa dis se sustituye por la | is replaced by | substitui-se pela
+E ext int va más allá de la | goes further than | vai além da
+E ext dis suele mantener la | usually preserves | costuma manter a
+E ext cal suele empeorar la | usually worsens | costuma piorar a
+E ext equ debe comprobar la | must check | deve verificar a
+E bri cal refleja la | reflects | reflete a
+E cal rec si falla, exige | if poor, calls for | se falhar, exige
+E bri dis incluye también la | also includes | inclui também a
+E tri exa pide más que una | asks for more than | pede mais do que uma
+D proceso Cinco preguntas antes de adoptar un modelo | Five questions before adopting a model | Cinco perguntas antes de adotar um modelo
+I ¿Con qué pacientes se midió? | Which patients was it tested on? | Com que doentes se mediu?
+I ¿Ordena bien el riesgo? AUC | Does it rank risk well? AUC | Ordena bem o risco? AUC
+I ¿Un 20 % es un 20 %? Calibración | Is 20% really 20%? Calibration | 20 % são 20 %? Calibração
+I ¿Funciona en nuestra población? | Does it work in our population? | Funciona na nossa população?
+I ¿Y en cada subgrupo? | And in each subgroup? | E em cada subgrupo?
+R 160 Qué mide exactamente el AUC | What exactly the AUC measures | O que mede exatamente a AUC
+R 280 El modelo logístico que se valida | The logistic model being validated | O modelo logístico que se valida
+R 090 Reservar datos: la ley de Goodhart | Holding data out: Goodhart's law | Reservar dados: a lei de Goodhart
+
+# 300
+Q «El café reduce un 30 % la mortalidad»: ¿qué le digo a mi paciente? | "Coffee cuts mortality by 30%": what do I tell my patient? | «O café reduz 30 % a mortalidade»: o que digo ao meu doente?
+N pic 1,1 m Pregunta PICO | PICO question | Pergunta PICO = @2
+N dis 2,1 c Diseño del estudio | Study design | Desenho do estudo = Lo decisivo: si el investigador asigna la exposición al azar o solo observa. | The decisive point: whether the researcher assigns the exposure at random or only observes. | O decisivo: se o investigador atribui a exposição ao acaso ou só observa.
+N cau 3,1 k Conclusión causal | Causal conclusion | Conclusão causal = Un ensayo aleatorizado bien hecho puede sostenerla; un estudio observacional, con mucha cautela. | A well-run randomised trial can support it; an observational study, only with great caution. | Um ensaio aleatorizado bem feito pode sustentá-la; um estudo observacional, com muita cautela.
+N gui 4,1 m Guías de publicación | Reporting guidelines | Guias de publicação = @7
+N lec 1,2 m Lectura crítica | Critical appraisal | Leitura crítica = @1
+N ses 2,2 e Sesgos | Biases | Vieses = De selección, de información y de confusión. No se arreglan con más pacientes. | Selection, information and confounding. More patients do not fix them. | De seleção, de informação e de confundimento. Não se resolvem com mais doentes.
+N vi 3,2 c Validez interna | Internal validity | Validade interna = @5
+N ve 4,2 c Validez externa | External validity | Validade externa = @6
+N llm 1,3 e Ayuda de la IA | Help from AI | Ajuda da IA = Recuerda qué preguntar, pero puede inventar datos: todo lo que afirma se verifica. | It reminds you what to ask, but it can invent data: everything it says is checked. | Recorda o que perguntar, mas pode inventar dados: tudo o que afirma se verifica.
+N abs 2,3 r Efecto absoluto con IC | Absolute effect with CI | Efeito absoluto com IC = Un 30 % menos puede ser solo 2 puntos en 10 años. El IC da la precisión, no la validez. | 30% less may be only 2 points in 10 years. The CI gives precision, not validity. | Menos 30 % pode ser só 2 pontos em 10 anos. O IC dá a precisão, não a validade.
+N mej 3,3 m Mejora recursiva | Recursive improvement | Melhoria recursiva = @10
+N res 4,3 k Pruebas reservadas | Held-out tests | Testes reservados = @11
+E pic dis lleva a mirar el | leads you to the | leva a ver o
+E lec pic empieza por la | starts with the | começa pela
+E dis cau permite o impide la | allows or prevents a | permite ou impede a
+E gui cau ayudan a valorar la | help to assess the | ajudam a avaliar a
+E lec ses busca los | looks for | procura os
+E ses vi amenazan la | threaten the | ameaçam a
+E vi cau es necesaria para la | is needed for the | é necessária para a
+E vi ve es requisito de la | is a condition for | é requisito da
+E llm lec apoya la | supports | apoia a
+E lec abs exige ver el | asks to see the | exige ver o
+E mej res se mide con | is measured with | mede-se com
+E mej vi también necesita | also needs | também precisa de
+D comparacion Precisión no es validez | Precision is not validity | Precisão não é validade
+C El azar | Chance | O acaso
+I Se reduce con más pacientes | Falls with more patients | Reduz-se com mais doentes
+I Se cuantifica con el IC y el valor p | Quantified by the CI and the p-value | Quantifica-se com o IC e o valor p
+C Los sesgos | Biases | Os vieses
+I No se reducen con más pacientes | Do not fall with more patients | Não se reduzem com mais doentes
+I Se evitan con el diseño y la medida | Avoided through design and measurement | Evitam-se com o desenho e a medida
+R 230 Pasar del riesgo relativo al absoluto | From relative to absolute risk | Passar do risco relativo ao absoluto
+R 240 McNemar para comparar dos versiones | McNemar to compare two versions | McNemar para comparar duas versões
+R 090 El ciclo de mejora recursiva | The recursive improvement cycle | O ciclo de melhoria recursiva
+R 270 Qué es la confusión | What confounding is | O que é o confundimento

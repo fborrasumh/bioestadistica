@@ -1,0 +1,194 @@
+# 200
+Q 74 de 120 hipertensos controlados: ¿se cumple el objetivo del 65 %? | 74 of 120 hypertensive patients controlled: is the 65% target met? | 74 de 120 hipertensos controlados: cumpre-se o objetivo de 65 %?
+N par 1,1 c Parámetro | Parameter | Parâmetro = @1
+N est 2,1 m Estimador | Estimator | Estimador = @2
+N pun 3,1 r Estimación puntual | Point estimate | Estimativa pontual = @3
+N wil 4,1 m Wilson (proporción) | Wilson (proportion) | Wilson (proporção) = Método recomendado para una proporción. Wald falla con muestras pequeñas o proporciones extremas. | Recommended method for a proportion. Wald fails with small samples or extreme proportions. | Método recomendado para uma proporção. Wald falha com amostras pequenas ou proporções extremas.
+N con 1,2 c Nivel de confianza | Confidence level | Nível de confiança = @5
+N ic 2,2 r Intervalo de confianza | Confidence interval | Intervalo de confiança = @4
+N mar 3,2 r Margen de error | Margin of error | Margem de erro = @8
+N t 4,2 m t de Student (media) | Student's t (mean) | t de Student (média) = @6
+N err 1,3 e Error de interpretación | Misinterpretation | Erro de interpretação = No es el rango de los pacientes ni la probabilidad de que el parámetro esté en ese intervalo. | It is not the range of the patients, nor the probability that the parameter is in that interval. | Não é o intervalo dos doentes nem a probabilidade de o parâmetro estar nesse intervalo.
+N dec 2,3 k Decisión | Decision | Decisão = Si el objetivo cae dentro del intervalo, los datos no permiten afirmar ni negar que se cumpla. | If the target lies inside the interval, the data cannot confirm or deny that it is met. | Se o objetivo cair dentro do intervalo, os dados não permitem afirmar nem negar que se cumpre.
+N n 3,3 c Tamaño muestral n | Sample size n | Tamanho da amostra n = Se calcula antes del estudio, a partir de la precisión deseada. | Calculated before the study, from the desired precision. | Calcula-se antes do estudo, a partir da precisão desejada.
+N var 4,3 c Variabilidad | Variability | Variabilidade = Cuanto más varían los pacientes, más ancho es el intervalo. | The more the patients vary, the wider the interval. | Quanto mais variam os doentes, mais largo é o intervalo.
+F ic estimación ± margen de error | estimate ± margin of error | estimativa ± margem de erro
+F mar t · {s//√n}
+F n n = {1,96² · p(1 − p)//e²} | n = {1.96² · p(1 − p)//e²} | n = {1,96² · p(1 − p)//e²}
+E est par aproxima el | approximates the | aproxima o
+E est pun da una | gives a | dá uma
+E pun ic es el punto de partida del | is the start of the | é o ponto de partida do
+E wil pun da un buen IC para la | gives a good CI for the | dá um bom IC para a
+E con ic al subir, ensancha el | when raised, widens the | ao subir, alarga o
+E mar ic es la mitad del | is half the | é metade do
+E t mar fija el | sets the | fixa a
+E n mar al crecer, reduce el | as it grows, reduces the | ao crescer, reduz a
+E var mar aumenta el | increases the | aumenta a
+E ic err se presta a | is prone to | presta-se a
+E ic dec orienta la | guides the | orienta a
+D comparacion Qué dice y qué no dice un IC del 95 % | What a 95% CI says and does not say | O que diz e o que não diz um IC de 95 %
+C Sí dice | It does say | Diz
+I El método acierta en el 95 % de las muestras | The method is right in 95% of samples | O método acerta em 95 % das amostras
+I Qué valores son compatibles con los datos | Which values are compatible with the data | Que valores são compatíveis com os dados
+C No dice | It does not say | Não diz
+I Que el 95 % de los pacientes esté dentro | That 95% of the patients lie inside | Que 95 % dos doentes estejam dentro
+I Que haya un 95 % de probabilidad de acertar con este | That this one has a 95% probability of being right | Que este tenha 95 % de probabilidade de acertar
+R 190 El error estándar, base del intervalo | The standard error, basis of the interval | O erro padrão, base do intervalo
+R 180 No es un intervalo de referencia | It is not a reference interval | Não é um intervalo de referência
+R 210 El intervalo también sirve para contrastar | The interval can also be used to test | O intervalo também serve para testar
+
+# 210
+Q «p = 0,03»: ¿qué significa y qué no significa? | "p = 0.03": what does it mean and what does it not mean? | «p = 0,03»: o que significa e o que não significa?
+N h0 1,1 c Hipótesis nula (H₀) | Null hypothesis (H₀) | Hipótese nula (H₀) = @1
+N per 2,1 m Prueba de permutaciones | Permutation test | Teste de permutações = @9
+N p 3,1 r Valor p | p-value | Valor p = @3
+N mal 4,1 e «p es P(H₀)» | "p is P(H₀)" | «p é P(H₀)» = El error más frecuente: p se calcula suponiendo que H₀ es cierta. | The most common mistake: p is calculated assuming that H₀ is true. | O erro mais frequente: p calcula-se supondo que H₀ é verdadeira.
+N h1 1,2 c Hipótesis alternativa (H₁) | Alternative hypothesis (H₁) | Hipótese alternativa (H₁) = @2
+N ii 2,2 e Error de tipo II (β) | Type II error (β) | Erro de tipo II (β) = @6
+N alf 3,2 c Nivel α | Level α | Nível α = @4
+N i 4,2 e Error de tipo I | Type I error | Erro de tipo I = @5
+N efe 1,3 r Tamaño del efecto | Effect size | Tamanho do efeito = @8
+N pot 2,3 r Potencia (1 − β) | Power (1 − β) | Potência (1 − β) = @7
+N n 3,3 c Tamaño muestral n | Sample size n | Tamanho da amostra n = Con 40 pacientes por grupo, la potencia del ensayo del caso ronda el 60 %. | With 40 patients per group, the power of the trial in the case is about 60%. | Com 40 doentes por grupo, a potência do ensaio do caso ronda os 60 %.
+N rel 4,3 k Relevancia clínica | Clinical relevance | Relevância clínica = Si el efecto importa al paciente. Con muestras enormes, lo trivial sale significativo. | Whether the effect matters to the patient. With huge samples, trivial effects are significant. | Se o efeito importa ao doente. Com amostras enormes, o trivial sai significativo.
+F alf α = 0,05 | α = 0.05 | α = 0,05
+E h0 h1 se opone a la | is opposed to the | opõe-se à
+E per h0 simula el azar bajo la | simulates chance under | simula o acaso sob a
+E per p obtiene el | obtains the | obtém o
+E p mal se confunde con | is confused with | confunde-se com
+E p alf se compara con el | is compared with | compara-se com o
+E alf i es el riesgo de | is the risk of | é o risco de
+E h1 ii si es cierta, puede haber | if true, may bring | se verdadeira, pode haver
+E ii pot su complementario es la | its complement is | o seu complementar é a
+E efe pot si es mayor, sube la | if larger, raises | se for maior, sobe a
+E n pot al crecer, sube la | as it grows, raises | ao crescer, sobe a
+E n rel no garantiza | does not guarantee | não garante
+D comparacion Dos formas de equivocarse | Two ways of being wrong | Duas formas de errar
+C H₀ es cierta: no hay efecto | H₀ is true: there is no effect | H₀ é verdadeira: não há efeito
+I Rechazar H₀: error de tipo I (α) | Reject H₀: type I error (α) | Rejeitar H₀: erro de tipo I (α)
+I No rechazarla: acierto | Do not reject it: correct | Não a rejeitar: acerto
+C H₀ es falsa: hay efecto | H₀ is false: there is an effect | H₀ é falsa: há efeito
+I Rechazar H₀: acierto (potencia, 1 − β) | Reject H₀: correct (power, 1 − β) | Rejeitar H₀: acerto (potência, 1 − β)
+I No rechazarla: error de tipo II (β) | Do not reject it: type II error (β) | Não a rejeitar: erro de tipo II (β)
+R 200 El intervalo da la misma decisión y la magnitud | The interval gives the same decision and the size | O intervalo dá a mesma decisão e a magnitude
+R 260 El riesgo de hacer muchas comparaciones | The risk of making many comparisons | O risco de fazer muitas comparações
+R 250 El contraste aplicado a las medias | The test applied to means | O teste aplicado às médias
+
+# 220
+Q Fuman el 28 % de los hombres y el 18 % de las mujeres: ¿es azar? | 28% of men and 18% of women smoke: is it chance? | Fumam 28 % dos homens e 18 % das mulheres: é acaso?
+N una 1,1 c Una proporción | One proportion | Uma proporção = Se compara con un valor de referencia, como el 22 % de tabaquismo del plan de salud. | Compared with a reference value, such as the health plan's 22% smoking rate. | Compara-se com um valor de referência, como os 22 % de tabagismo do plano de saúde.
+N bin 2,1 m Prueba binomial exacta | Exact binomial test | Teste binomial exato = @1
+N com 3,1 k Comunicar bien | Report properly | Comunicar bem = Las dos proporciones, su diferencia, el IC 95 % y el valor p. | Both proportions, their difference, the 95% CI and the p-value. | As duas proporções, a sua diferença, o IC 95 % e o valor p.
+N new 4,1 m Método de Newcombe | Newcombe method | Método de Newcombe = @7
+N dos 1,2 c Dos grupos distintos | Two different groups | Dois grupos distintos = Proporciones independientes: cada paciente está en un solo grupo. | Independent proportions: each patient is in only one group. | Proporções independentes: cada doente está num só grupo.
+N z 2,2 m Prueba z | z-test | Teste z = @3
+N dif 3,2 r Diferencia de proporciones | Difference in proportions | Diferença de proporções = @4
+N n 4,2 c Tamaño muestral | Sample size | Tamanho da amostra = Pasar de un 20 % a un 15 % exige unos 900 pacientes por grupo. | Going from 20% to 15% needs about 900 patients per group. | Passar de 20 % para 15 % exige cerca de 900 doentes por grupo.
+N mis 1,3 c Los mismos pacientes | The same patients | Os mesmos doentes = Datos apareados: cada paciente se compara consigo mismo. | Paired data: each patient is compared with themselves. | Dados emparelhados: cada doente compara-se consigo mesmo.
+N mcn 2,3 m McNemar | McNemar | McNemar = Contraste para proporciones apareadas. Se estudia en el Tema 240. | Test for paired proportions. It is studied in Topic 240. | Teste para proporções emparelhadas. Estuda-se no Tema 240.
+N fre 3,3 e Esperadas pequeñas | Small expected counts | Esperadas pequenas = Con frecuencias esperadas menores de 5, la aproximación z o ji cuadrado no es fiable. | With expected frequencies below 5, the z or chi-squared approximation is not reliable. | Com frequências esperadas inferiores a 5, a aproximação z ou qui-quadrado não é fiável.
+N fis 4,3 m Exacta de Fisher | Fisher's exact test | Teste exato de Fisher = @6
+F z z = {p̂₁ − p̂₂//error estándar bajo H₀} ; z² = χ² | z = {p̂₁ − p̂₂//standard error under H₀} ; z² = χ² | z = {p̂₁ − p̂₂//erro padrão sob H₀} ; z² = χ²
+F dif p̂₁ − p̂₂
+E una bin se contrasta con la | is tested with the | testa-se com o
+E bin com aporta su valor p para | gives its p-value to | dá o seu valor p para
+E dos z se comparan con la | are compared with the | comparam-se com o
+E z dif contrasta la | tests the | testa a
+E dif com es lo primero al | comes first when you | é o primeiro ao
+E new dif da el IC de la | gives the CI of the | dá o IC da
+E n dif si es pequeño, exige más | if small, needs more | se pequena, exige mais
+E mis mcn se analizan con | are analysed with | analisam-se com
+E z fre no vale con | is not valid with | não vale com
+E fre fis se resuelven con la | are handled by | resolvem-se com o
+E dos mis no se tratan como | are not treated as | não se tratam como
+D jerarquia ¿Qué prueba uso? | Which test do I use? | Que teste uso?
+I a - ¿Qué comparo? | What am I comparing? | O que comparo?
+I b a Una proporción con una referencia | One proportion with a reference | Uma proporção com uma referência
+I c a Dos grupos distintos | Two different groups | Dois grupos distintos
+I d a Los mismos pacientes | The same patients | Os mesmos doentes
+I e b Binomial exacta | Exact binomial | Binomial exato
+I f c Esperadas ≥ 5: z o ji cuadrado | Expected ≥ 5: z or chi-squared | Esperadas ≥ 5: z ou qui-quadrado
+I g c Esperadas pequeñas: Fisher | Small expected counts: Fisher | Esperadas pequenas: Fisher
+I h d McNemar | McNemar | McNemar
+R 170 La binomial, base de la prueba exacta | The binomial, basis of the exact test | A binomial, base do teste exato
+R 230 De la diferencia al riesgo relativo y al NNT | From the difference to relative risk and NNT | Da diferença ao risco relativo e ao NNT
+R 240 Cuando son los mismos pacientes | When they are the same patients | Quando são os mesmos doentes
+
+# 230
+Q «Reduce un 33 % el riesgo de infarto»: ¿debería tomarlo mi paciente? | "Cuts heart attack risk by 33%": should my patient take it? | «Reduz 33 % o risco de enfarte»: deve o meu doente tomá-lo?
+N tab 1,1 m Tabla 2 × 2 | 2 × 2 table | Tabela 2 × 2 = Expuestos y no expuestos frente a evento sí y evento no: a, b, c y d. | Exposed and unexposed against event yes and event no: a, b, c and d. | Expostos e não expostos face a evento sim e evento não: a, b, c e d.
+N rie 2,1 r Riesgo | Risk | Risco = @2
+N rr 3,1 r Riesgo relativo (RR) | Relative risk (RR) | Risco relativo (RR) = @4
+N rrr 4,1 r Reducción relativa (RRR) | Relative reduction (RRR) | Redução relativa (RRR) = @7
+N chi 1,2 m Ji cuadrado | Chi-squared | Qui-quadrado = Contrasta si dos variables cualitativas son independientes comparando observadas y esperadas. | Tests whether two qualitative variables are independent by comparing observed and expected counts. | Testa se duas variáveis qualitativas são independentes, comparando observadas e esperadas.
+N odd 2,2 r Odds | Odds | Odds = @3
+N dr 3,2 r Diferencia de riesgos (DR) | Risk difference (RD) | Diferença de riscos (DR) = @6
+N tit 4,2 e Titular engañoso | Misleading headline | Título enganador = Del 3 % al 2 % es un 33 % menos en términos relativos, pero solo 1 punto en absolutos. | From 3% to 2% is 33% less in relative terms, but only 1 point in absolute terms. | De 3 % para 2 % são menos 33 % em termos relativos, mas só 1 ponto em absolutos.
+N cc 1,3 c Casos y controles | Case-control study | Casos e controlos = El investigador fija cuántos casos incluye: no se puede calcular el riesgo. | The researcher sets how many cases to include: the risk cannot be calculated. | O investigador fixa quantos casos inclui: não se pode calcular o risco.
+N or 2,3 r Odds ratio (OR) | Odds ratio (OR) | Odds ratio (OR) = @5
+N nnt 3,3 r NNT | NNT | NNT = @9
+N pac 4,3 k Decisión del paciente | The patient's decision | Decisão do doente = Necesita el beneficio absoluto y el período de tiempo, los efectos adversos y el coste. | Needs the absolute benefit and the time period, the adverse effects and the cost. | Precisa do benefício absoluto e do período de tempo, dos efeitos adversos e do custo.
+F rie {a//a + b} ; {c//c + d}
+F rr {R₁//R₀}
+F or {a · d//b · c}
+F dr R₁ − R₀
+F nnt {1//|DR|} | {1//|RD|} | {1//|DR|}
+F rrr 1 − RR
+F chi χ² = Σ {(O − E)²//E}
+E tab chi se contrasta con la | is tested with | testa-se com o
+E tab rie da en cada grupo el | gives in each group the | dá em cada grupo o
+E tab odd da en cada grupo las | gives in each group the | dá em cada grupo as
+E rie rr su cociente es el | their ratio is the | o seu quociente é o
+E rie dr su resta es la | subtracted, gives the | a sua subtração é a
+E rr rrr da la | gives the | dá a
+E rrr tit si va sola, crea un | on its own, creates a | se for sozinha, cria um
+E dr nnt su inverso es el | its inverse is the | o seu inverso é o
+E nnt pac informa la | informs | informa a
+E odd or su cociente es la | their ratio is the | o seu quociente é o
+E cc or solo permiten la | only allows the | só permitem o
+D comparacion El mismo ensayo, dos mensajes | The same trial, two messages | O mesmo ensaio, duas mensagens
+C Efecto relativo | Relative effect | Efeito relativo
+I Del 3 % al 2 %: −33 % | From 3% to 2%: −33% | De 3 % para 2 %: −33 %
+I Parecido en pacientes de distinto riesgo | Similar in patients at different risk | Parecido em doentes de risco diferente
+C Efecto absoluto | Absolute effect | Efeito absoluto
+I Del 3 % al 2 %: −1 punto; NNT = 100 en 5 años | From 3% to 2%: −1 point; NNT = 100 over 5 years | De 3 % para 2 %: −1 ponto; NNT = 100 em 5 anos
+I Depende del riesgo de partida | Depends on the baseline risk | Depende do risco de partida
+R 110 La tabla de contingencia, paso a paso | The contingency table, step by step | A tabela de contingência, passo a passo
+R 280 La OR ajustada por otras variables | The OR adjusted for other variables | O OR ajustado por outras variáveis
+R 300 Leer un titular con criterio | Reading a headline critically | Ler um título com critério
+
+# 240
+Q El asistente y la enfermera coinciden en el 78 %: ¿es mucho o es azar? | The assistant and the nurse agree in 78%: is that a lot, or chance? | O assistente e a enfermeira coincidem em 78 %: é muito ou é acaso?
+N apa 1,1 c Datos apareados | Paired data | Dados emparelhados = @1
+N mcn 2,1 m Prueba de McNemar | McNemar's test | Teste de McNemar = @3
+N dis 3,1 r Pares discordantes | Discordant pairs | Pares discordantes = @2
+N mej 4,1 k ¿Cuál es mejor? | Which one is better? | Qual é melhor? = De los 30 casos en que discrepan, el modelo nuevo acierta 22 y el anterior 8. | Of the 30 cases where they differ, the new model is right in 22 and the old one in 8. | Dos 30 casos em que discordam, o modelo novo acerta 22 e o anterior 8.
+N ind 1,2 e Tratarlos como independientes | Treating them as independent | Tratá-los como independentes = Desperdicia información: el valor p sale mucho mayor. | Wastes information: the p-value comes out much larger. | Desperdiça informação: o valor p sai muito maior.
+N po 2,2 r Acuerdo observado (Pₒ) | Observed agreement (Pₒ) | Acordo observado (Pₒ) = @4
+N kap 3,2 r Kappa de Cohen (κ) | Cohen's kappa (κ) | Kappa de Cohen (κ) = @6
+N pon 4,2 m Kappa ponderada | Weighted kappa | Kappa ponderado = @7
+N aso 1,3 e Asociación | Association | Associação = Si uno puntúa siempre un nivel más, están asociados y nunca coinciden. | If one always scores one level higher, they are associated and never agree. | Se um pontua sempre um nível acima, estão associados e nunca coincidem.
+N pe 2,3 r Acuerdo por azar (Pₑ) | Chance agreement (Pₑ) | Acordo por acaso (Pₑ) = @5
+N prd 3,3 e Paradoja de kappa | Kappa paradox | Paradoxo do kappa = @8
+N val 4,3 k Validez | Validity | Validade = Dos observadores pueden coincidir y equivocarse los dos: se mide frente a una referencia. | Two observers can agree and both be wrong: it is measured against a reference standard. | Dois observadores podem coincidir e errar os dois: mede-se face a uma referência.
+F mcn χ² = {(b − c)²//b + c}
+F kap κ = {Pₒ − Pₑ//1 − Pₑ}
+E apa mcn se comparan con la | are compared with | comparam-se com o
+E ind apa es el error típico con | is the typical error with | é o erro típico com
+E mcn dis usa solo los | uses only the | usa só os
+E dis mej deciden | decide | decidem
+E dis kap si son muchos, bajan la | if many, lower | se forem muitos, baixam o
+E po kap menos el azar, da la | minus chance, gives | menos o acaso, dá o
+E pe kap se descuenta en la | is discounted in | desconta-se no
+E aso po no implica un alto | does not imply high | não implica um alto
+E kap pon en ordinales, pasa a | in ordinal scales, use | em ordinais, passa a
+E kap prd puede sufrir la | can suffer from the | pode sofrer o
+E pon val no mide la | does not measure | não mede a
+D proceso Del 78 % de acuerdo a una kappa moderada | From 78% agreement to a moderate kappa | De 78 % de acordo a um kappa moderado
+I Acuerdo observado: 78 % | Observed agreement: 78% | Acordo observado: 78 %
+I Acuerdo por azar: 59 % | Agreement by chance: 59% | Acordo por acaso: 59 %
+I Se descuenta el azar: κ = (Pₒ − Pₑ) / (1 − Pₑ) | Chance is discounted: κ = (Pₒ − Pₑ) / (1 − Pₑ) | Desconta-se o acaso: κ = (Pₒ − Pₑ) / (1 − Pₑ)
+I κ ≈ 0,47: moderada | κ ≈ 0.47: moderate | κ ≈ 0,47: moderado
+R 220 Lo mismo, con grupos independientes | The same, with independent groups | O mesmo, com grupos independentes
+R 160 La validez: comparar con un patrón de referencia | Validity: comparing with a reference standard | A validade: comparar com um padrão de referência
+R 300 McNemar para saber si un prompt mejora | McNemar to find out whether a prompt improves | McNemar para saber se um prompt melhora

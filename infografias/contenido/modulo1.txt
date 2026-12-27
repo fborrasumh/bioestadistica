@@ -1,0 +1,179 @@
+# 000
+Q ¿Cómo trabajo en Colab sin perder nada y sin exponer datos? | How do I work in Colab without losing anything or exposing data? | Como trabalho no Colab sem perder nada e sem expor dados?
+N jup 1,1 c Cuaderno Jupyter | Jupyter notebook | Caderno Jupyter = Documento interactivo que combina texto, código ejecutable y resultados (.ipynb). | Interactive document that combines text, executable code and results (.ipynb). | Documento interativo que combina texto, código executável e resultados (.ipynb).
+N colab 2,1 m Google Colab | Google Colab | Google Colab = Servicio gratuito que abre y ejecuta cuadernos desde el navegador, sin instalar nada. | Free service that opens and runs notebooks from the browser, with nothing to install. | Serviço gratuito que abre e executa cadernos no navegador, sem instalar nada.
+N drive 3,1 k Tu copia en Drive | Your copy in Drive | A tua cópia no Drive = El original es de solo lectura: guarda una copia y trabaja siempre en ella. | The original is read-only: save a copy and always work in it. | O original é só de leitura: guarda uma cópia e trabalha sempre nela.
+N share 4,1 k Compartir y descargar | Share and download | Partilhar e descarregar = Tu copia se comparte, se comenta y se descarga como cualquier documento de Google. | Your copy can be shared, commented on and downloaded like any Google document. | A tua cópia partilha-se, comenta-se e descarrega-se como qualquer documento do Google.
+N texto 1,2 c Celda de texto | Text cell | Célula de texto = Se escribe en Markdown; las fórmulas, en LaTeX entre signos de dólar. | Written in Markdown; formulas are written in LaTeX between dollar signs. | Escreve-se em Markdown; as fórmulas, em LaTeX entre cifrões.
+N cod 2,2 c Celda de código | Code cell | Célula de código = Contiene instrucciones en Python. Se ejecuta con ▶ y el resultado aparece debajo. | Contains Python instructions. Run it with ▶ and the result appears below. | Contém instruções em Python. Executa-se com ▶ e o resultado aparece por baixo.
+N orden 3,2 c Orden de ejecución | Execution order | Ordem de execução = Cuenta el orden en que ejecutas las celdas, no el orden en que aparecen. | What counts is the order in which you run the cells, not the order in which they appear. | Conta a ordem em que executas as células, não a ordem em que aparecem.
+N err 4,2 e NameError | NameError | NameError = La variable no existe: no se definió o no se ejecutó la celda que la define. | The variable does not exist: it was never defined, or the cell that defines it was not run. | A variável não existe: não foi definida ou a célula que a define não foi executada.
+N datos 1,3 e Datos de pacientes | Patient data | Dados de doentes = Nunca se introducen: ni nombres, ni números de historia, ni nada que identifique a alguien. | Never enter them: no names, no record numbers, nothing that identifies a person. | Nunca se introduzem: nem nomes, nem números de processo, nem nada que identifique alguém.
+N ia 2,3 m Asistente de IA | AI assistant | Assistente de IA = Genera, explica y corrige código. Puede equivocarse: verifica siempre lo que propone. | Generates, explains and corrects code. It can be wrong: always check what it proposes. | Gera, explica e corrige código. Pode errar: verifica sempre o que propõe.
+N secr 3,3 k Panel Secretos | Secrets panel | Painel Segredos = Guarda la clave de acceso fuera del código. La clave es como una contraseña. | Keeps the access key out of the code. The key is like a password. | Guarda a chave de acesso fora do código. A chave é como uma palavra-passe.
+E colab jup abre y ejecuta | opens and runs | abre e executa
+E colab drive guarda en | saves to | guarda em
+E drive share permite | allows you to | permite
+E jup texto contiene | contains | contém
+E jup cod contiene | contains | contém
+E cod orden depende de | depends on | depende de
+E orden err si falla, da | if wrong, gives | se falhar, dá
+E ia cod genera y explica | writes and explains | gera e explica
+E ia secr lee la clave en | reads its key from | lê a chave em
+E ia datos nunca recibe | must never get | nunca recebe
+D proceso Tus cinco primeros pasos | Your first five steps | Os teus cinco primeiros passos
+I Inicia sesión en Google | Sign in to Google | Inicia sessão no Google
+I Abre el cuaderno en Colab | Open the notebook in Colab | Abre o caderno no Colab
+I Guarda una copia en Drive | Save a copy in Drive | Guarda uma cópia no Drive
+I Ponle nombre | Rename it | Dá-lhe um nome
+I Ejecuta la primera celda | Run the first cell | Executa a primeira célula
+K Trabaja siempre en tu copia, no en el original. | Always work in your copy, not in the original. | Trabalha sempre na tua cópia, não no original.
+K Si el cuaderno se comporta de forma extraña, reinicia la sesión y ejecuta todas las celdas. | If the notebook behaves strangely, restart the session and run all the cells. | Se o caderno se comportar de forma estranha, reinicia a sessão e executa todas as células.
+K Los mensajes de error se leen desde la última línea. | Read error messages from the last line. | As mensagens de erro leem-se a partir da última linha.
+K Nunca introduzcas datos de pacientes, guarda la clave en Secretos y verifica lo que diga la IA. | Never enter patient data, keep the key in Secrets and check what the AI says. | Nunca introduzas dados de doentes, guarda a chave em Segredos e verifica o que a IA disser.
+R 010 El mismo entorno, ya con cálculos clínicos | The same environment, now with clinical calculations | O mesmo ambiente, já com cálculos clínicos
+R 080 Por qué se equivoca un asistente de IA | Why an AI assistant makes mistakes | Porque se engana um assistente de IA
+
+# 010
+Q ¿Cómo se pasa de una paciente a 3.000 personas con hipertensión? | How do we go from one patient to 3,000 people with hypertension? | Como se passa de uma doente a 3000 pessoas com hipertensão?
+N pob 1,1 c Población | Population | População = @2
+N mue 2,1 c Muestra | Sample | Amostra = @3
+N var 3,1 c Variable | Variable | Variável = @6
+N cuan 4,1 c Cuantitativa | Quantitative | Quantitativa = Continua (peso, glucemia) o discreta (ingresos en el último año). | Continuous (weight, glucose) or discrete (admissions in the last year). | Contínua (peso, glicemia) ou discreta (internamentos no último ano).
+N par 1,2 r Parámetro | Parameter | Parâmetro = @4
+N est 2,2 r Estadístico | Statistic | Estatística = @5
+N cual 4,2 c Cualitativa | Qualitative | Qualitativa = Nominal (grupo sanguíneo) u ordinal (disnea mMRC). Con dos categorías es dicotómica. | Nominal (blood group) or ordinal (mMRC dyspnoea). With two categories it is dichotomous. | Nominal (grupo sanguíneo) ou ordinal (dispneia mMRC). Com duas categorias é dicotómica.
+N mbe 1,3 k Medicina basada en la evidencia | Evidence-based medicine | Medicina baseada na evidência = Integra la mejor evidencia disponible con la experiencia clínica y los valores del paciente. | Integrates the best available evidence with clinical experience and the patient's values. | Integra a melhor evidência disponível com a experiência clínica e os valores do doente.
+N bio 2,3 m Bioestadística | Biostatistics | Bioestatística = @1
+N cod 3,3 m Código en Python | Python code | Código em Python = Hace el análisis reproducible, escalable y trazable. | Makes the analysis reproducible, scalable and traceable. | Torna a análise reprodutível, escalável e rastreável.
+N ia 4,3 e Asistente de IA | AI assistant | Assistente de IA = Ayuda a escribir código, pero puede equivocarse: toda respuesta se verifica. | Helps to write code, but it can be wrong: every answer is checked. | Ajuda a escrever código, mas pode errar: toda a resposta se verifica.
+E pob mue se estudia con una | is studied with a | estuda-se com uma
+E pob par se describe con el | is described by the | descreve-se com o
+E mue est se resume en el | is summarised by the | resume-se na
+E est par estima el | estimates the | estima o
+E mue var registra cada | records each | regista cada
+E var cuan puede ser | can be | pode ser
+E var cual puede ser | can be | pode ser
+E bio est calcula el | calculates the | calcula a
+E bio mbe sostiene la | supports | sustenta a
+E cod bio aplica la | applies | aplica a
+E ia cod ayuda a escribir | helps to write | ajuda a escrever
+D jerarquia Tipos de variables clínicas | Types of clinical variables | Tipos de variáveis clínicas
+I a - Variable clínica | Clinical variable | Variável clínica
+I b a Cuantitativa | Quantitative | Quantitativa
+I c a Cualitativa | Qualitative | Qualitativa
+I d b Continua: peso, glucemia | Continuous: weight, glucose | Contínua: peso, glicemia
+I e b Discreta: número de ingresos | Discrete: number of admissions | Discreta: número de internamentos
+I f c Nominal: grupo sanguíneo | Nominal: blood group | Nominal: grupo sanguíneo
+I g c Ordinal: disnea mMRC | Ordinal: mMRC dyspnoea | Ordinal: dispneia mMRC
+R 020 Cada tipo de variable tiene su tipo de dato en Python | Each type of variable has its data type in Python | Cada tipo de variável tem o seu tipo de dado em Python
+R 200 Cómo el estadístico estima el parámetro, con su intervalo | How the statistic estimates the parameter, with its interval | Como a estatística estima o parâmetro, com o seu intervalo
+R 130 El tipo de variable decide el gráfico | The type of variable decides the chart | O tipo de variável decide o gráfico
+
+# 020
+Q ¿Qué es «81,5» para Python: un peso o un texto? | What is "81,5" to Python: a weight or a piece of text? | O que é «81,5» para o Python: um peso ou um texto?
+N num 1,1 c int y float | int and float | int e float = Números: enteros (edad, ingresos) y decimales (peso, glucemia). | Numbers: integers (age, admissions) and decimals (weight, glucose). | Números: inteiros (idade, internamentos) e decimais (peso, glicemia).
+N str 2,1 c Texto (str) | Text (str) | Texto (str) = @2
+N met 3,1 m Métodos de limpieza | Cleaning methods | Métodos de limpeza = .strip() quita espacios, .lower() pasa a minúsculas y .replace() sustituye. | .strip() removes spaces, .lower() converts to lower case and .replace() substitutes. | .strip() retira espaços, .lower() passa a minúsculas e .replace() substitui.
+N none 4,1 e None | None | None = @8
+N tipo 1,2 c Tipo de dato | Data type | Tipo de dado = @1
+N boo 2,2 c bool | bool | bool = True o False: variables dicotómicas, como diabetes sí/no. | True or False: dichotomous variables, such as diabetes yes/no. | True ou False: variáveis dicotómicas, como diabetes sim/não.
+N dic 3,2 m Diccionario | Dictionary | Dicionário = @7
+N coh 4,2 k Cohorte | Cohort | Coorte = Lista de diccionarios: cada elemento es la ficha de un paciente. | List of dictionaries: each element is one patient's record. | Lista de dicionários: cada elemento é a ficha de um doente.
+N tup 2,3 m Tupla | Tuple | Tuplo = @6
+N lis 3,3 m Lista | List | Lista = @5
+N ind 4,3 c Índice | Index | Índice = @4
+E tipo num puede ser | can be | pode ser
+E tipo str puede ser | can be | pode ser
+E tipo boo puede ser | can be | pode ser
+E str num se convierte en | is converted to | converte-se em
+E met str limpian el | clean the | limpam o
+E none dic ocupa un hueco en | fills a gap in the | ocupa uma lacuna no
+E boo dic se guarda en un | is stored in a | guarda-se num
+E dic coh ficha de una | is one record in a | ficha de uma
+E lis coh agrupa la | groups the | agrupa a
+E ind lis localiza en la | locates items in a | localiza na
+E tup lis no cambia; sí la | is fixed, unlike a | não muda; já a
+D comparacion Tres estructuras, tres usos | Three structures, three uses | Três estruturas, três usos
+C Lista [ ] | List [ ] | Lista [ ]
+I Serie ordenada y modificable | Ordered, modifiable series | Série ordenada e modificável
+I Glucemias de un ingreso | Glucose values of one admission | Glicemias de um internamento
+C Tupla ( ) | Tuple ( ) | Tuplo ( )
+I Valores fijos que van juntos | Fixed values that go together | Valores fixos que andam juntos
+I Presión sistólica y diastólica | Systolic and diastolic pressure | Pressão sistólica e diastólica
+C Diccionario { } | Dictionary { } | Dicionário { }
+I Pares clave → valor | Key → value pairs | Pares chave → valor
+I Ficha de un paciente | One patient's record | Ficha de um doente
+R 010 De qué tipo de variable procede cada dato | Which type of variable each value comes from | De que tipo de variável procede cada dado
+R 100 La lista de diccionarios se convierte en DataFrame | The list of dictionaries becomes a DataFrame | A lista de dicionários converte-se em DataFrame
+R 070 El texto exportado llega en ficheros CSV | Exported text arrives in CSV files | O texto exportado chega em ficheiros CSV
+
+# 030
+Q ¿Cómo se escribe «si cumple dos criterios, activa la alerta»? | How do we write "if two criteria are met, trigger the alert"? | Como se escreve «se cumprir dois critérios, ativa o alerta»?
+N dato 1,1 k Dato clínico | Clinical value | Dado clínico = Un valor registrado, como FR = 24 rpm o PAS = 96 mmHg. | A recorded value, such as RR = 24 breaths/min or SBP = 96 mmHg. | Um valor registado, como FR = 24 cpm ou PAS = 96 mmHg.
+N comp 2,1 m Comparación | Comparison | Comparação = @2
+N bool 3,1 r True o False | True or False | True ou False = Resultado de toda comparación. Al sumar, True vale 1 y False vale 0. | The result of every comparison. When added, True counts as 1 and False as 0. | Resultado de toda a comparação. Ao somar, True vale 1 e False vale 0.
+N logi 4,1 m and · or · not | and · or · not | and · or · not = @3
+N none 1,2 e Dato ausente | Missing value | Dado ausente = Comparar None con un número da error: comprueba antes con «is None». | Comparing None with a number raises an error: check first with "is None". | Comparar None com um número dá erro: verifica antes com «is None».
+N fron 2,2 e Valor frontera | Boundary value | Valor fronteira = @6
+N ifs 3,2 m if · elif · else | if · elif · else | if · elif · else = @4
+N punt 4,2 r Puntuación qSOFA | qSOFA score | Pontuação qSOFA = Suma de tres criterios: FR ≥ 22, PAS ≤ 100 y alteración del estado mental. | Sum of three criteria: RR ≥ 22, SBP ≤ 100 and altered mental status. | Soma de três critérios: FR ≥ 22, PAS ≤ 100 e alteração do estado mental.
+N sang 2,3 c Sangría | Indentation | Indentação = @5
+N rama 3,3 r Primera rama cierta | First true branch | Primeiro ramo verdadeiro = Python evalúa de arriba abajo y ejecuta solo la primera rama que se cumple. | Python evaluates from top to bottom and runs only the first branch that is met. | O Python avalia de cima para baixo e executa só o primeiro ramo que se cumpre.
+N alert 4,3 k Decisión clínica | Clinical decision | Decisão clínica = Clasificar al paciente o activar una alerta: con qSOFA, 2 puntos o más. | Classify the patient or trigger an alert: with qSOFA, 2 points or more. | Classificar o doente ou ativar um alerta: com qSOFA, 2 pontos ou mais.
+E dato comp entra en una | goes into a | entra numa
+E none dato impide usar el | blocks the use of a | impede usar o
+E comp bool devuelve | returns | devolve
+E logi bool combinan | combine | combinam
+E fron comp decide entre < y ≤ | decides < or ≤ in a | decide entre < e ≤
+E bool ifs controla | controls | controla
+E bool punt se suma en la | adds up in the | soma-se na
+E ifs rama ejecuta la | runs the | executa o
+E sang rama delimita la | marks out the | delimita o
+E rama alert determina la | determines the | determina a
+E punt alert orienta la | guides the | orienta a
+D proceso El IMC se clasifica en orden | BMI is classified in order | O IMC classifica-se por ordem
+I ¿Existe el dato? | Does the value exist? | O dado existe?
+I ¿IMC < 18,5? Bajo peso | BMI < 18.5? Underweight | IMC < 18,5? Baixo peso
+I ¿IMC < 25? Normal | BMI < 25? Normal | IMC < 25? Normal
+I ¿IMC < 30? Sobrepeso | BMI < 30? Overweight | IMC < 30? Excesso de peso
+I Si no: obesidad | Otherwise: obesity | Senão: obesidade
+R 020 El valor lógico es un tipo de dato | The Boolean value is a data type | O valor lógico é um tipo de dado
+R 040 Un if dentro de un bucle revisa a todos los pacientes | An if inside a loop checks every patient | Um if dentro de um ciclo revê todos os doentes
+R 050 Los valores frontera son los mejores casos de prueba | Boundary values make the best test cases | Os valores fronteira são os melhores casos de teste
+
+# 040
+Q ¿Cuántos pacientes de la planta han tenido una hipoglucemia? | How many patients on the ward have had hypoglycaemia? | Quantos doentes da enfermaria tiveram uma hipoglicemia?
+N serie 1,1 k Serie de datos | Data series | Série de dados = Glucemias de un paciente, o la lista de pacientes de una cohorte. | One patient's glucose values, or the list of patients in a cohort. | Glicemias de um doente, ou a lista de doentes de uma coorte.
+N buc 2,1 m Bucle for | for loop | Ciclo for = Repite las mismas acciones con cada elemento de una serie. | Repeats the same actions with each element of a series. | Repete as mesmas ações com cada elemento de uma série.
+N ite 3,1 c Iteración | Iteration | Iteração = @2
+N ani 4,1 m Bucles anidados | Nested loops | Ciclos aninhados = @5
+N zip 1,2 m zip y enumerate | zip and enumerate | zip e enumerate = zip() empareja varias listas; enumerate() da la posición y el valor. | zip() pairs up several lists; enumerate() gives the position and the value. | zip() emparelha várias listas; enumerate() dá a posição e o valor.
+N acu 2,2 m Acumulador | Accumulator | Acumulador = @3
+N cond 3,2 c Condición (if) | Condition (if) | Condição (if) = Dentro del bucle detecta valores de alarma, como glucemia < 70 mg/dL. | Inside the loop it detects alarm values, such as glucose < 70 mg/dL. | Dentro do ciclo deteta valores de alarme, como glicemia < 70 mg/dL.
+N whi 4,2 m Bucle while | while loop | Ciclo while = Repite mientras la condición sea cierta. Se usa si no se sabe cuántas vueltas harán falta. | Repeats while the condition is true. Used when the number of rounds is not known. | Repete enquanto a condição for verdadeira. Usa-se quando não se sabe quantas voltas serão precisas.
+N med 1,3 r Media | Mean | Média = El total acumulado dividido entre el número de valores. | The accumulated total divided by the number of values. | O total acumulado dividido pelo número de valores.
+N cont 2,3 m Contador | Counter | Contador = @4
+N prev 3,3 r Prevalencia | Prevalence | Prevalência = @6
+N inf 4,3 e Bucle infinito | Infinite loop | Ciclo infinito = Si dentro no cambia nada que afecte a la condición, el while no termina nunca. | If nothing inside changes the condition, the while loop never ends. | Se nada lá dentro alterar a condição, o while nunca termina.
+F prev {casos//total} | {cases//total} | {casos//total}
+E buc serie recorre la | goes through the | percorre a
+E buc ite repite cada | repeats each | repete cada
+E ite ani puede contener | may contain | pode conter
+E zip serie emparejan la | pair up the | emparelham a
+E buc acu actualiza el | updates the | atualiza o
+E ite cond comprueba la | checks the | verifica a
+E acu med permite la | gives the | permite a
+E cond cont suma 1 al | adds 1 to the | soma 1 ao
+E cont prev es el numerador de la | is the numerator of | é o numerador da
+E whi cond depende de la | depends on the | depende da
+E whi inf corre riesgo de | may become an | corre risco de
+D proceso Contar hipoglucemias en una planta | Counting hypoglycaemia on a ward | Contar hipoglicemias numa enfermaria
+I casos = 0, antes del bucle | cases = 0, before the loop | casos = 0, antes do ciclo
+I Para cada paciente | For each patient | Para cada doente
+I ¿Alguna glucemia < 70? | Any glucose < 70? | Alguma glicemia < 70?
+I Si la hay, casos + 1 | If so, cases + 1 | Se houver, casos + 1
+I Prevalencia = casos / total | Prevalence = cases / total | Prevalência = casos / total
+R 030 La condición que se comprueba en cada vuelta | The condition checked in each round | A condição que se verifica em cada volta
+R 090 Un bucle que pide y corrige código | A loop that requests and corrects code | Um ciclo que pede e corrige código
+R 100 Pandas hace estos recorridos en una línea | Pandas does these passes in one line | O Pandas faz estes percursos numa linha
