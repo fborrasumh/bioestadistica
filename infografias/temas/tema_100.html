@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tema 100. Estructuras de datos con Pandas: tratamiento de valores perdidos y atípicos en registros clínicos · Infografía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#0F2237;--acero:#2E4B6B;--gris:#50677F;--papel:#F3F6FA;--linea:#D8E0E9;--linea2:#E8EEF4;--brasa:#E4572E;--brasa-osc:#B93B17;--forja:#0B7566;
+--c:#1F6FB2;--m:#0B7566;--r:#A66A00;--e:#C9441F;--k:#6B4FD8;
+--display:"Bricolage Grotesque",Georgia,serif;--texto:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 var(--texto);-webkit-font-smoothing:antialiased}
+a{color:var(--acero)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:2px;border-radius:6px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--tinta);color:#EAF1F7}.top .w{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.logo{font:800 21px var(--display);letter-spacing:-.02em;color:#fff;text-decoration:none;padding:8px 0}
+.logo i{font-style:normal;color:#FF8A66}
+.nav{display:flex;gap:4px;margin-left:auto}.nav a{color:#C3D3E2;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}.nav a:hover{background:#1D3852;color:#fff}
+.lang{display:flex;gap:4px}.lang button{font-weight:600;font-size:14px;border:1.5px solid #3A5876;background:none;color:#C3D3E2;border-radius:999px;padding:6px 12px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--tinta);border-color:#fff}
+.hd{padding:30px 0 22px}.hd .mod{margin:0;font-weight:600;color:var(--gris)}
+.hd h1{font:800 clamp(27px,3.6vw,42px)/1.12 var(--display);letter-spacing:-.025em;margin:4px 0 14px;max-width:26ch;max-width:min(100%,920px);text-wrap:balance}
+.hd .q{font:600 clamp(18px,1.9vw,22px)/1.4 var(--texto);color:var(--brasa-osc);margin:0;max-width:60ch;text-wrap:pretty}
+h2{font:700 25px/1.2 var(--display);letter-spacing:-.015em;margin:0 0 6px}h3{font:700 18px/1.3 var(--display);margin:0 0 6px}
+.sub{color:var(--gris);margin:0 0 16px;max-width:70ch}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--linea2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em 2px}.fr>span:last-child{padding:2px .3em 0}
+.rz>span{border-top:1.5px solid currentColor;padding:2px 3px 0;display:inline-block;vertical-align:middle}
+.mt{white-space:nowrap}sub,sup{line-height:0}
+.hidden{display:none!important}
+.pie{color:var(--gris);font-size:14px;padding:26px 0 40px;border-top:1px solid var(--linea);margin-top:40px}
+
+.barra{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 12px}
+.ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--gris);margin:0;padding:0;list-style:none}.ley li{display:flex;align-items:center;gap:7px}.ley span{width:12px;height:12px;border-radius:4px}
+.bts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.bt{border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px}.bt:hover{border-color:var(--brasa)}.bt[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.zona{display:grid;gap:12px}
+.mapa{background:#fff;border:1px solid var(--linea);border-radius:16px;overflow-x:auto;padding:6px}
+.mapa svg{display:block;width:100%;height:auto;min-width:860px}
+.nd{cursor:pointer}.nd rect{transition:stroke-width .15s}.nd:hover rect.cj,.nd.sel rect.cj{stroke-width:4.5}.nd:focus{outline:none}.nd:focus-visible rect.cj{stroke:var(--brasa);stroke-width:5}
+.nd,.rl{transition:opacity .25s}.apaga .nd:not(.on),.apaga .rl:not(.on){opacity:.16}
+.rl.tapada{cursor:pointer}.rl:not(.tapada) .int{display:none}.rl.tapada .vb{display:none}
+.oculto{opacity:0!important;pointer-events:none}
+.ficha{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px 22px;min-height:178px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 36px;align-items:start}.ficha.vacia{display:block}
+.ficha .cat{font-weight:600;font-size:14px;margin:0 0 2px}.ficha h3{font-size:22px;margin:0 0 8px}.ficha p{margin:0 0 12px}
+.fm{background:var(--papel);border-radius:10px;padding:12px 14px;font-size:17px;margin:0 0 14px;overflow-x:auto}
+.ficha ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}.ficha li{border-bottom:1px solid var(--linea2);padding:7px 0;font-size:15px;line-height:1.4}
+.ficha li button,.rels button{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--linea);text-align:left}.ficha li button:hover,.rels button:hover{text-decoration-color:var(--brasa)}
+.ficha em,.rels em{font-style:normal;color:var(--gris)}
+details.rels{margin-top:12px}.rels summary{cursor:pointer;font-weight:600;padding:6px 0}.rels ol{columns:2;column-gap:40px;margin:8px 0 0;padding-left:22px;font-size:15px}.rels li{break-inside:avoid;margin:0 0 6px}
+section{margin-top:44px}
+.dg{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:10px;overflow-x:auto;text-align:center}.dg svg{max-width:100%;height:auto}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.ideas{margin:0;padding:0;list-style:none;counter-reset:i}.ideas li{padding:11px 0;border-bottom:1px solid var(--linea)}.ideas li:first-child{border-top:1px solid var(--linea)}
+.errs{margin:0;padding:0;list-style:none}.errs li{position:relative;padding:11px 0 11px 30px;border-bottom:1px solid var(--linea)}.errs li:first-child{border-top:1px solid var(--linea)}.errs li::before{content:"✕";position:absolute;left:4px;color:var(--e);font-weight:700}
+.con{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.con a{display:block;height:100%;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}.con a:hover{border-color:var(--brasa)}.con b{display:block;font:700 16px var(--display);margin-bottom:3px}
+.seguir{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.seguir a{background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 16px}.seguir a:hover{background:var(--acero)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pn a{font-weight:600}
+@media(max-width:1000px){.bts{margin-left:0}}
+@media(max-width:760px){.ficha{display:block;min-height:0}.mapa svg{min-width:940px}.dos{grid-template-columns:1fr}.rels ol{columns:1}.dg svg{max-width:none;min-width:620px;max-height:none}.nav{margin-left:0;order:3;width:100%}.lang{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{@page{size:A4 landscape;margin:9mm}body{background:#fff;font-size:9.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.bts,.ficha,.seguir,.pn,details.rels,.sub{display:none!important}.w{max-width:none;padding:0}.hd{padding:0 0 6px}.hd h1{font-size:19pt;margin:0 0 4px}.hd .q{font-size:12pt}.zona{display:block}.mapa,.dg{border:0;padding:0;overflow:visible}.mapa svg{min-width:0;max-height:145mm}.dg svg{min-width:0;max-height:54mm}.dg{margin:0}.apaga .nd,.apaga .rl{opacity:1!important}section{margin-top:9px;break-inside:avoid}#sMapa{break-after:page;margin-top:4px}.dos{display:grid;grid-template-columns:2fr 3fr!important;gap:22px}.con{gap:8px;grid-template-columns:repeat(3,1fr)}.con a,.con b{font-size:8.5pt;line-height:1.3}.ideas li,.errs li{padding-top:3px;padding-bottom:3px}.con a{padding:6px 10px}h2{font-size:14pt}.pie{margin-top:8px;padding:6px 0 0;font-size:8.5pt}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="logo" href="../index.html">Bio<i>estadística</i></a>
+<nav class="nav" id="nav"></nav><div class="lang" id="lang" role="group" aria-label="Idioma · Language"></div></div></div>
+<main class="w">
+<header class="hd"><p class="mod" id="mod"></p><h1 id="tit"></h1><p class="q" id="q"></p></header>
+<section id="sMapa" style="margin-top:8px">
+<h2 data-t="mapa"></h2><p class="sub" data-t="mapaS"></p>
+<div class="barra"><ul class="ley" id="ley"></ul><div class="bts"><button class="bt" id="bPaso" type="button"></button><button class="bt" id="bTapa" type="button" aria-pressed="false"></button><button class="bt" id="bImp" type="button" data-t="imp"></button></div></div>
+<div class="zona"><div class="mapa" id="mapa" tabindex="-1"></div><aside class="ficha" id="ficha" aria-live="polite"></aside></div>
+<details class="rels" id="rels"><summary data-t="rels"></summary><ol id="relL"></ol></details>
+</section>
+<section><h2 id="dgT"></h2><div class="dg" id="dg"></div></section>
+<section class="dos"><div><h2 data-t="ideas"></h2><ul class="ideas" id="ideas"></ul></div><div id="cErr"><h2 data-t="errs"></h2><ul class="errs" id="errs"></ul></div></section>
+<section><h2 data-t="con"></h2><p class="sub" data-t="conS"></p><ul class="con" id="con"></ul><div class="seguir" id="seguir"></div><div class="pn" id="pn"></div></section>
+<footer class="pie" id="pie"></footer>
+</main>
+<script id="D" type="application/json">{"n":"100","nodos":[{"id":"reg","c":1,"r":1,"cat":"k","t":["Registro clínico","Clinical registry","Registo clínico"],"d":["400 pacientes con duplicados, errores y huecos que no impiden calcular una media.","400 patients with duplicates, errors and gaps that do not stop you calculating a mean.","400 doentes com duplicados, erros e lacunas que não impedem calcular uma média."]},{"id":"df","c":2,"r":1,"cat":"m","t":["DataFrame","DataFrame","DataFrame"],"d":["Tabla de datos de Pandas, con filas y columnas","Pandas data table, with rows and columns","Tabela de dados do Pandas, com linhas e colunas"]},{"id":"exp","c":3,"r":1,"cat":"m","t":["Exploración","Exploration","Exploração"],"d":["info(), describe() y value_counts(): la primera revisión obligatoria.","info(), describe() and value_counts(): the first compulsory review.","info(), describe() e value_counts(): a primeira revisão obrigatória."]},{"id":"ati","c":4,"r":1,"cat":"k","t":["Atípico real","Genuine outlier","Atípico real"],"d":["Extremo pero posible, como un colesterol de 340 mg/dL: se conserva.","Extreme but possible, such as a cholesterol of 340 mg/dL: it is kept.","Extremo mas possível, como um colesterol de 340 mg/dL: conserva-se."]},{"id":"imp","c":1,"r":2,"cat":"e","t":["Imputación simple","Simple imputation","Imputação simples"],"d":["Rellenar con la media mantiene el tamaño, pero reduce la variabilidad.","Filling with the mean keeps the sample size but reduces the variability.","Preencher com a média mantém o tamanho, mas reduz a variabilidade."]},{"id":"nan","c":2,"r":2,"cat":"e","t":["Valor perdido (NaN)","Missing value (NaN)","Valor em falta (NaN)"],"d":["Dato ausente. Antes de tratarlo hay que preguntarse por qué falta. Nunca es un cero.","Absent value. Before treating it, ask why it is missing. It is never a zero.","Dado ausente. Antes de o tratar é preciso perguntar porque falta. Nunca é um zero."]},{"id":"err","c":3,"r":2,"cat":"e","t":["Error de registro","Recording error","Erro de registo"],"d":["Valor imposible o incoherente, debido a un fallo al registrar el dato","Impossible or inconsistent value, due to a failure when recording the data","Valor impossível ou incoerente, devido a uma falha ao registar o dado"]},{"id":"ric","c":4,"r":2,"cat":"r","t":["Criterio del RIC","IQR criterion","Critério do AIQ"],"d":["Señala como atípico lo que está a más de 1,5 × RIC de los cuartiles.","Flags as an outlier anything more than 1.5 × IQR from the quartiles.","Assinala como atípico o que está a mais de 1,5 × AIQ dos quartis."],"f":["Q1 − 1,5 × RIC ; Q3 + 1,5 × RIC","Q1 − 1.5 × IQR ; Q3 + 1.5 × IQR","Q1 − 1,5 × AIQ ; Q3 + 1,5 × AIQ"]},{"id":"mec","c":1,"r":3,"cat":"c","t":["Por qué falta","Why it is missing","Porque falta"],"d":["Al azar, según otras variables o según el propio valor ausente.","At random, depending on other variables, or depending on the missing value itself.","Ao acaso, segundo outras variáveis ou segundo o próprio valor ausente."]},{"id":"log","c":2,"r":3,"cat":"m","t":["Registro de limpieza","Cleaning log","Registo de limpeza"],"d":["Documento que recoge cada cambio realizado en los datos y su motivo","Document recording each change made to the data and its reason","Documento que recolhe cada alteração feita nos dados e o seu motivo"]},{"id":"pla","c":3,"r":3,"cat":"m","t":["Reglas de plausibilidad","Plausibility rules","Regras de plausibilidade"],"d":["Rangos fisiológicos posibles y coherencia: la PAD no puede superar a la PAS.","Possible physiological ranges and consistency: DBP cannot exceed SBP.","Intervalos fisiológicos possíveis e coerência: a PAD não pode superar a PAS."]}],"rel":[{"a":"reg","b":"df","t":["se carga en un","is loaded into a","carrega-se num"]},{"a":"df","b":"exp","t":["se revisa con la","is reviewed by","revê-se com a"]},{"a":"exp","b":"ati","t":["descubre algún","uncovers a","descobre algum"]},{"a":"exp","b":"err","t":["descubre cada","uncovers each","descobre cada"]},{"a":"df","b":"nan","t":["marca cada","marks each","marca cada"]},{"a":"mec","b":"nan","t":["explica el","explains the","explica o"]},{"a":"imp","b":"nan","t":["sustituye el","replaces the","substitui o"]},{"a":"pla","b":"err","t":["detectan el","detect the","detetam o"]},{"a":"err","b":"nan","t":["si hay duda, pasa a","if in doubt, becomes","em caso de dúvida, passa a"]},{"a":"ric","b":"ati","t":["señala el","flags the","assinala o"]},{"a":"nan","b":"log","t":["se anota en el","is noted in the","anota-se no"]},{"a":"pla","b":"log","t":["se documentan en el","are documented in the","documentam-se no"]}],"diag":{"tipo":"comparacion","titulo":["¿Error o atípico real?","Error or genuine outlier?","Erro ou atípico real?"],"nodos":[],"columnas":[{"t":["Error de registro","Recording error","Erro de registo"],"items":[["Imposible o incoherente: 680 kg","Impossible or inconsistent: 680 kg","Impossível ou incoerente: 680 kg"],["Se detecta por plausibilidad","Detected by plausibility","Deteta-se por plausibilidade"],["Corregir si es evidente; si no, NaN","Correct if obvious; otherwise NaN","Corrigir se for evidente; senão, NaN"]]},{"t":["Valor atípico real","Genuine outlier","Valor atípico real"],"items":[["Extremo pero posible: 340 mg/dL","Extreme but possible: 340 mg/dL","Extremo mas possível: 340 mg/dL"],["Se detecta con el RIC","Detected with the IQR","Deteta-se com o AIQ"],["Conservar: es información clínica","Keep: it is clinical information","Conservar: é informação clínica"]]}]},"ideas":[["Un DataFrame es una tabla: una fila por paciente, una columna por variable.","A DataFrame is a table: one row per patient, one column per variable.","Um DataFrame é uma tabela: uma linha por doente, uma coluna por variável."],["<code>info()<\/code>, <code>describe()<\/code> y <code>value_counts()<\/code> son la primera revisión obligatoria de cualquier conjunto de datos.","<code>info()<\/code>, <code>describe()<\/code> and <code>value_counts()<\/code> are the first mandatory review of any dataset.","<code>info()<\/code>, <code>describe()<\/code> e <code>value_counts()<\/code> são a primeira revisão obrigatória de qualquer conjunto de dados."],["Los valores perdidos se cuantifican y se tratan según por qué faltan; nunca se rellenan con cero.","Missing values are quantified and handled according to why they are missing; they are never filled with zero.","Os valores em falta quantificam-se e tratam-se segundo o motivo por que faltam; nunca se preenchem com zero."],["Un error de registro se corrige o se marca como perdido; un valor atípico real se conserva.","A recording error is corrected or marked as missing; a real outlier is kept.","Um erro de registo corrige-se ou marca-se como em falta; um valor atípico real conserva-se."],["Cada decisión de limpieza se anota en un registro.","Every cleaning decision is recorded in a log.","Cada decisão de limpeza anota-se num registo."]],"con":[{"n":"070","t":["Leer bien el fichero antes de limpiarlo","Reading the file properly before cleaning it","Ler bem o ficheiro antes de o limpar"],"tit":["Gestión de ficheros y formatos de intercambio de datos sanitarios: CSV y JSON","File management and health data exchange formats: CSV and JSON","Gestão de ficheiros e formatos de intercâmbio de dados de saúde: CSV e JSON"]},{"n":"110","t":["Unir el registro limpio con otras fuentes","Joining the clean registry with other sources","Unir o registo limpo a outras fontes"],"tit":["Integración de fuentes de datos clínicos y elaboración de tablas de frecuencias","Integrating clinical data sources and building frequency tables","Integração de fontes de dados clínicos e elaboração de tabelas de frequências"]},{"n":"120","t":["El rango intercuartílico, con detalle","The interquartile range in detail","O intervalo interquartil, em pormenor"],"tit":["Estadística descriptiva univariante: medidas de tendencia central, dispersión y forma","Univariate descriptive statistics: measures of central tendency, dispersion and shape","Estatística descritiva univariada: medidas de tendência central, dispersão e forma"]}],"q":["¿Qué hago con un paciente que pesa 680 kg en el registro?","What do I do with a patient who weighs 680 kg in the registry?","O que faço com um doente que pesa 680 kg no registo?"],"tit":["Estructuras de datos con Pandas: tratamiento de valores perdidos y atípicos en registros clínicos","Data structures with Pandas: handling missing values and outliers in clinical records","Estruturas de dados com Pandas: tratamento de valores em falta e atípicos em registos clínicos"],"err":[["<b>Rellenar con cero<\/b> los valores perdidos de una variable clínica.","<b>Filling with zero<\/b> the missing values of a clinical variable.","<b>Preencher com zero<\/b> os valores em falta de uma variável clínica."],["<b>Eliminar todos los valores atípicos<\/b> sin distinguir errores de valores extremos reales.","<b>Removing all outliers<\/b> without distinguishing errors from real extreme values.","<b>Eliminar todos os valores atípicos<\/b> sem distinguir erros de valores extremos reais."],["<b>Usar <code>and<\/code>/<code>or<\/code> en lugar de <code>&amp;<\/code>/<code>|<\/code><\/b> al filtrar con Pandas: produce <code>ValueError<\/code>.","<b>Using <code>and<\/code>/<code>or<\/code> instead of <code>&amp;<\/code>/<code>|<\/code><\/b> when filtering with Pandas: it raises <code>ValueError<\/code>.","<b>Usar <code>and<\/code>/<code>or<\/code> em vez de <code>&amp;<\/code>/<code>|<\/code><\/b> ao filtrar com Pandas: produz <code>ValueError<\/code>."],["<b>Olvidar los paréntesis<\/b> en las condiciones combinadas: <code>cohorte[\"edad\"] &gt;= 65 &amp; cohorte[\"diabetes\"] == \"Sí\"<\/code> no hace lo que parece.","<b>Forgetting the parentheses<\/b> in combined conditions: <code>cohorte[\"edad\"] &gt;= 65 &amp; cohorte[\"diabetes\"] == \"Sí\"<\/code> does not do what it seems.","<b>Esquecer os parênteses<\/b> nas condições combinadas: <code>cohorte[\"edad\"] &gt;= 65 &amp; cohorte[\"diabetes\"] == \"Sí\"<\/code> não faz o que parece."],["<b>Modificar una copia en lugar del original:<\/b> para cambiar valores, usar siempre <code>.loc[filas, columna]<\/code>.","<b>Modifying a copy instead of the original:<\/b> to change values, always use <code>.loc[rows, column]<\/code>.","<b>Modificar uma cópia em vez do original:<\/b> para mudar valores, usar sempre <code>.loc[linhas, coluna]<\/code>."],["<b>No documentar<\/b> los cambios: el análisis deja de ser reproducible.","<b>Not documenting<\/b> the changes: the analysis stops being reproducible.","<b>Não documentar<\/b> as alterações: a análise deixa de ser reprodutível."]],"cuad":"Tema_100_Pandas_valores_perdidos_y_atipicos_en_registros_clinicos.ipynb","mod":3,"modt":["Módulo 3. Procesado inicial de datos","Module 3. Initial data processing","Módulo 3. Processamento inicial de dados"],"ant":"090","sig":"110"}</script>
+<script>
+const D=JSON.parse(document.getElementById('D').textContent),$=i=>document.getElementById(i),IDS=['es','en','pt'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L=(()=>{const q=new URLSearchParams(location.search).get('lang');let g=null;try{g=localStorage.getItem('bio_info_lang')}catch{}return IDS.includes(q)?q:IDS.includes(g)?g:'es'})();
+const li=()=>IDS.indexOf(L),T=a=>a[li()];
+const TX={
+ es:{mapa:'Mapa de relaciones',mapaS:'Pulsa un concepto para ver qué significa y con qué se conecta. Cada flecha se lee como una frase.',rels:'Leer todas las relaciones como frases',ideas:'Ideas clave',errs:'Errores frecuentes',con:'Cómo se conecta con otros temas',conS:'Este tema se apoya en unos y prepara otros.',imp:'Imprimir',paso:'Recorrer paso a paso',sig:'Siguiente',todo:'Ver todo',tapa:'Ponme a prueba',destapa:'Mostrar relaciones',tema:'Tema',cuad:'Cuaderno de Colab',pres:'Presentación',vid:'Vídeo',app:'Practicar en la app',ind:'Todas las infografías',ant:'Anterior',pos:'Siguiente',rel:'Se relaciona así',ini:'Elige un concepto',iniT:'Aquí verás su definición, su fórmula si la tiene y sus relaciones.',iniP:'Relaciones ocultas',iniPT:'Di en voz alta cómo se relacionan dos conceptos unidos por una flecha. Después pulsa el signo de interrogación para comprobarlo.',c:'Concepto',m:'Método o herramienta',r:'Medida o resultado',e:'Error o riesgo',k:'Clínica y decisión',pie:'Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0. Contenido de los cuadernos de la asignatura; diagramas con el estilo de ClarIA. Todos los casos son sintéticos.',infs:'Infografías',lead:'Un mapa de relaciones por cada tema de la asignatura: qué conceptos hay, cómo se conectan y adónde llevan.',busca:'Buscar un concepto o un tema',nada:'Ningún tema contiene esa palabra.',web:'Web de la asignatura'},
+ en:{mapa:'Relationship map',mapaS:'Select a concept to see what it means and what it connects to. Each arrow reads as a sentence.',rels:'Read all the relationships as sentences',ideas:'Key ideas',errs:'Common mistakes',con:'How it connects with other topics',conS:'This topic builds on some topics and prepares for others.',imp:'Print',paso:'Go step by step',sig:'Next',todo:'Show all',tapa:'Test me',destapa:'Show relationships',tema:'Topic',cuad:'Colab notebook',pres:'Presentation',vid:'Video (in Spanish)',app:'Practise in the app',ind:'All infographics',ant:'Previous',pos:'Next',rel:'How it relates',ini:'Choose a concept',iniT:'You will see its definition, its formula if it has one, and its relationships here.',iniP:'Relationships hidden',iniPT:'Say aloud how two concepts joined by an arrow are related. Then select the question mark to check.',c:'Concept',m:'Method or tool',r:'Measure or result',e:'Error or risk',k:'Clinic and decision',pie:'Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0. Content from the course notebooks; diagrams in the ClarIA style. All cases are synthetic.',infs:'Infographics',lead:'One relationship map for each topic of the course: which concepts there are, how they connect and where they lead.',busca:'Search for a concept or a topic',nada:'No topic contains that word.',web:'Course website'},
+ pt:{mapa:'Mapa de relações',mapaS:'Seleciona um conceito para ver o que significa e com que se liga. Cada seta lê-se como uma frase.',rels:'Ler todas as relações como frases',ideas:'Ideias-chave',errs:'Erros frequentes',con:'Como se liga a outros temas',conS:'Este tema apoia-se nuns e prepara outros.',imp:'Imprimir',paso:'Percorrer passo a passo',sig:'Seguinte',todo:'Ver tudo',tapa:'Põe-me à prova',destapa:'Mostrar relações',tema:'Tema',cuad:'Caderno do Colab',pres:'Apresentação',vid:'Vídeo (em espanhol)',app:'Praticar na app',ind:'Todas as infografias',ant:'Anterior',pos:'Seguinte',rel:'Relaciona-se assim',ini:'Escolhe um conceito',iniT:'Aqui verás a definição, a fórmula, se a tiver, e as relações.',iniP:'Relações ocultas',iniPT:'Diz em voz alta como se relacionam dois conceitos unidos por uma seta. Depois seleciona o ponto de interrogação para verificar.',c:'Conceito',m:'Método ou ferramenta',r:'Medida ou resultado',e:'Erro ou risco',k:'Clínica e decisão',pie:'Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · CC BY 4.0. Conteúdo dos cadernos da disciplina; diagramas com o estilo do ClarIA. Todos os casos são sintéticos.',infs:'Infografias',lead:'Um mapa de relações para cada tema da disciplina: que conceitos há, como se ligam e aonde levam.',busca:'Procurar um conceito ou um tema',nada:'Nenhum tema contém essa palavra.',web:'Site da disciplina'}};
+const COL={c:'#1F6FB2',m:'#0B7566',r:'#A66A00',e:'#C9441F',k:'#6B4FD8'},FONDO={c:'#EDF5FC',m:'#E6F4F1',r:'#FCF3E2',e:'#FDEEE8',k:'#F1EEFC'};
+const PAL={ink:'#0F2237',steel:'#5D7691',line:'#C7D2DC'},CO=['#E4572E','#0E8C7A','#1F6FB2','#C98200','#6B4FD8'];
+const WEB='https://fborrasumh.github.io/bioestadistica/',num=n=>String(+n);
+function botones(pinta){
+  $('lang').innerHTML=IDS.map(l=>`<button type="button" lang="${l}" data-l="${l}" aria-pressed="${l===L}">${{es:'ES',en:'EN',pt:'PT'}[l]}</button>`).join('');
+  $('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;L=b.dataset.l;try{localStorage.setItem('bio_info_lang',L)}catch{}botones(pinta);pinta()};
+  document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=TX[L][e.dataset.t]);
+}
+const parte=(s,n)=>{let r=wrap(s,n);for(let k=n-1;k>5;k--){const t=wrap(s,k);if(t.length>r.length)break;r=t}return r};
+const wrap=(s,max)=>{const o=[];let c='';for(const w of String(s).split(/\s+/)){if(c&&(c+' '+w).length>max){o.push(c);c=w}else c=c?c+' '+w:w}if(c)o.push(c);return o};
+
+/* ── mapa de relaciones: rejilla de 4 × 3, relaciones solo entre casillas contiguas ── */
+function borde(n,tx,ty,g){const dx=tx-n.x,dy=ty-n.y,k=Math.min(dx?(n.w/2)/Math.abs(dx):1e9,dy?(n.h/2)/Math.abs(dy):1e9),l=Math.hypot(dx,dy);return [n.x+dx*k+dx/l*g,n.y+dy*k+dy/l*g]}
+function flechaS(a,b,col){const an=Math.atan2(b[1]-a[1],b[0]-a[0]),bx=b[0]-Math.cos(an)*12,by=b[1]-Math.sin(an)*12,p=-Math.sin(an)*6.5,q=Math.cos(an)*6.5,f=x=>x.toFixed(1);
+  return `<path d="M${f(a[0])},${f(a[1])} L${f(bx)},${f(by)}" fill="none" stroke="${col}" stroke-width="2.4"/><polygon points="${f(b[0])},${f(b[1])} ${f(bx+p)},${f(by+q)} ${f(bx-p)},${f(by-q)}" fill="${col}"/>`}
+function svgMapa(){
+  const W=208,GX=124,GY=84,M=22,ns=D.nodos.map(n=>({...n,ls:wrap(T(n.t),19)})),P={};
+  const cols=Math.max(...ns.map(n=>n.c)),rows=Math.max(...ns.map(n=>n.r)),hs=[],ys=[];let y=M;
+  for(let r=1;r<=rows;r++){hs[r]=Math.max(64,...ns.filter(n=>n.r===r).map(n=>n.ls.length*23+30));ys[r]=y+hs[r]/2;y+=hs[r]+GY}
+  const H=y-GY+M,TW=cols*W+(cols-1)*GX+2*M;
+  ns.forEach(n=>P[n.id]={x:M+W/2+(n.c-1)*(W+GX),y:ys[n.r],w:W,h:hs[n.r]});
+  let s='';
+  D.rel.forEach((e,i)=>{const a=P[e.a],b=P[e.b],p=borde(a,b.x,b.y,3),q=borde(b,a.x,a.y,4),hor=a.y===b.y,ls=parte(T(e.t),hor?14:20),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,lw=Math.max(...ls.map(l=>l.length))*8+12,lh=ls.length*17+5;
+    const yy=hor?my-lh/2-6:my;
+    s+=`<g class="rl" data-i="${i}" data-a="${e.a}" data-b="${e.b}">${flechaS(p,q,PAL.steel)}<g class="vb"><rect x="${mx-lw/2}" y="${yy-lh/2}" width="${lw}" height="${lh}" rx="6" fill="#fff"/>${ls.map((l,j)=>`<text x="${mx}" y="${yy+(j-(ls.length-1)/2)*17}" text-anchor="middle" dominant-baseline="central" font-size="14.5" font-weight="500" fill="#33495F">${esc(l)}</text>`).join('')}</g><g class="int"><circle cx="${mx}" cy="${my}" r="17" fill="${PAL.ink}"/><text x="${mx}" y="${my+1}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" fill="#fff">?</text></g></g>`});
+  ns.forEach(n=>{const p=P[n.id];s+=`<g class="nd" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(T(n.t))}"><rect class="cj" x="${p.x-W/2}" y="${p.y-p.h/2}" width="${W}" height="${p.h}" rx="13" fill="${FONDO[n.cat]}" stroke="${COL[n.cat]}" stroke-width="2.4"/>${n.ls.map((l,j)=>`<text x="${p.x}" y="${p.y+(j-(n.ls.length-1)/2)*23}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" fill="${PAL.ink}">${esc(l)}</text>`).join('')}</g>`});
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TW} ${H}" role="group" aria-label="${esc(TX[L].mapa+': '+T(D.tit))}" font-family="'Instrument Sans',system-ui,sans-serif">${s}</svg>`;
+}
+
+/* ── diagramas de ClarIA (proceso, ciclo, jerarquía, comparación) ── */
+const FS=18,LH=23,hBox=l=>Math.max(62,l.length*LH+28),maxP=a=>Math.max(...a.map(s=>Math.max(...s.split(/\s+/).map(w=>w.length))));
+function caja(x,y,w,h,ls,col,{badge=null,fill='#fff',txt=PAL.ink,bold=false}={}){const top=y+h/2-(ls.length-1)*LH/2;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="${col}" stroke-width="3"/>`+ls.map((l,i)=>`<text x="${x+w/2}" y="${top+i*LH}" text-anchor="middle" dominant-baseline="central" font-size="${FS}" font-weight="${bold?700:500}" fill="${txt}">${esc(l)}</text>`).join('')+(badge!=null?`<circle cx="${x+6}" cy="${y+6}" r="15" fill="${col}"/><text x="${x+6}" y="${y+7}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">${badge}</text>`:'')}
+function quebrada(pts){let s='';for(let i=0;i<pts.length-2;i++)s+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i+1][0]}" y2="${pts[i+1][1]}" stroke="${PAL.steel}" stroke-width="2.4" stroke-linecap="round"/>`;return s+flechaS(pts.at(-2),pts.at(-1),PAL.steel)}
+function svgDiag(){
+  const g=D.diag,tx=o=>T(o.t);let s='',W,H;
+  if(g.tipo==='proceso'){
+    const t=g.nodos.map(tx),n=t.length,bw=Math.max(186,maxP(t)*FS*.6+30),gx=46,ls=t.map(x=>wrap(x,Math.floor((bw-24)/(FS*.54)))),h=Math.max(...ls.map(hBox)),cols=n<=5?n:Math.ceil(n/2),rows=Math.ceil(n/cols);
+    W=cols*bw+(cols-1)*gx+60;H=rows*h+(rows-1)*60+56;
+    ls.forEach((l,i)=>{const r=Math.floor(i/cols),c=i%cols,x=32+c*(bw+gx),y=28+r*(h+60);if(i){if(c)s+=flechaS([x-gx+3,y+h/2],[x-5,y+h/2],PAL.steel);else{const px=32+(cols-1)*(bw+gx)+bw/2,m=y-30;s+=quebrada([[px,y-58],[px,m],[x+bw/2,m],[x+bw/2,y-4]])}}s+=caja(x,y,bw,h,l,CO[i%5],{badge:i+1})});
+  }else if(g.tipo==='ciclo'){
+    const t=g.nodos.map(tx),n=t.length,bw=Math.max(205,maxP(t)*FS*.6+30),ls=t.map(x=>wrap(x,Math.floor((bw-24)/(FS*.54)))),h=Math.max(...ls.map(hBox)),rx=Math.max(330,n*62),ry=n>4?165:135;
+    W=2*rx+bw+60;H=2*ry+h+56;const cx=W/2,cy=H/2,P=t.map((_,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return {x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),w:bw,h}});
+    P.forEach((p,i)=>{const q=P[(i+1)%n];s+=flechaS(borde(p,q.x,q.y,4),borde(q,p.x,p.y,5),PAL.steel)});P.forEach((p,i)=>s+=caja(p.x-bw/2,p.y-h/2,bw,h,ls[i],CO[i%5],{badge:i+1}));
+  }else if(g.tipo==='jerarquia'){
+    const ns=g.nodos,ch=i=>ns.filter(n=>n.padre===i),bw=Math.max(250,maxP(ns.map(tx))*FS*.6+30),gx=70,gy=14,ls={},Y={},DD={};ns.forEach(n=>ls[n.id]=wrap(tx(n),Math.floor((bw-24)/(FS*.54))));const h=Math.max(...Object.values(ls).map(hBox));let hoja=0;
+    const pon=(n,d)=>{DD[n.id]=d;const c=ch(n.id);if(!c.length)Y[n.id]=hoja++*(h+gy);else{c.forEach(m=>pon(m,d+1));Y[n.id]=(Y[c[0].id]+Y[c.at(-1).id])/2}};pon(ns.find(n=>!n.padre),0);
+    const pr=Math.max(...Object.values(DD))+1;W=pr*bw+(pr-1)*gx+56;H=hoja*(h+gy)-gy+56;
+    ns.forEach(n=>{const x=28+DD[n.id]*(bw+gx),y=28+Y[n.id];if(n.padre){const px=x-gx,py=28+Y[n.padre]+h/2,m=px+gx/2;s+=quebrada(py===y+h/2?[[px+2,py],[x-5,py]]:[[px+2,py],[m,py],[m,y+h/2],[x-5,y+h/2]])}s+=caja(x,y,bw,h,ls[n.id],CO[DD[n.id]%5],{bold:!n.padre})});
+  }else{
+    const cs=g.columnas,k=cs.length,cw=k===2?470:350,ga=26,mc=Math.floor((cw-28)/(FS*.52)),hd=cs.map(c=>wrap(tx(c),mc)),hh=Math.max(...hd.map(l=>Math.max(54,l.length*LH+22))),it=cs.map(c=>c.items.map(x=>wrap(T(x),mc))),rows=Math.max(...it.map(x=>x.length)),rh=[...Array(rows)].map((_,r)=>Math.max(...it.map(c=>c[r]?hBox(c[r]):0)));
+    W=k*cw+(k-1)*ga+56;let y=28;cs.forEach((c,i)=>s+=caja(28+i*(cw+ga),y,cw,hh,hd[i],['#C24420','#0B7566','#1F6FB2'][i],{fill:['#C24420','#0B7566','#1F6FB2'][i],txt:'#fff',bold:true}));y+=hh+14;
+    rh.forEach((h,r)=>{it.forEach((c,i)=>{if(c[r])s+=caja(28+i*(cw+ga),y,cw,h,c[r],['#C24420','#0B7566','#1F6FB2'][i])});y+=h+12});H=y-12+28;
+  }
+  const des=g.tipo==='comparacion'?g.columnas.map(c=>tx(c)+': '+c.items.map(T).join('; ')).join('. '):g.nodos.map(tx).join(' → ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(T(g.titulo))}" font-family="'Instrument Sans',system-ui,sans-serif"><title>${esc(T(g.titulo))}</title><desc>${esc(des)}</desc>${s}</svg>`;
+}
+
+/* ── página de un tema ── */
+let sel=null,tapa=false,paso=0;const vistas=new Set();
+const nodo=i=>D.nodos.find(n=>n.id===i),frase=(e,pre='')=>`<button type="button" data-n="${e.a}">${esc(T(nodo(e.a).t))}</button> <em>${tapa&&!vistas.has(D.rel.indexOf(e))?'…?…':esc(T(e.t))}</em> <button type="button" data-n="${e.b}">${esc(T(nodo(e.b).t))}</button>`;
+function pintaFicha(){
+  const f=$('ficha');f.classList.toggle('vacia',!sel);if(!sel){f.innerHTML=`<h3>${TX[L][tapa?'iniP':'ini']}</h3><p>${TX[L][tapa?'iniPT':'iniT']}</p>`;return}
+  const n=nodo(sel);f.innerHTML=`<div><p class="cat" style="color:${COL[n.cat]}">${TX[L][n.cat]}</p><h3>${esc(T(n.t))}</h3><p>${T(n.d)}</p>${n.f?`<div class="fm">${T(n.f)}</div>`:''}</div><ul aria-label="${TX[L].rel}">${D.rel.filter(e=>e.a===sel||e.b===sel).map(e=>`<li>${frase(e)}</li>`).join('')}</ul>`;
+}
+function estado(){
+  const sv=$('mapa').querySelector('svg'),ve=new Set(paso?D.nodos.slice(0,paso).map(n=>n.id):D.nodos.map(n=>n.id));
+  sv.classList.toggle('apaga',!!sel&&!paso);const cerca=new Set([sel]);D.rel.forEach(e=>{if(e.a===sel)cerca.add(e.b);if(e.b===sel)cerca.add(e.a)});
+  sv.querySelectorAll('.nd').forEach(g=>{const i=g.dataset.n;g.classList.toggle('on',cerca.has(i));g.classList.toggle('sel',i===sel);g.classList.toggle('oculto',!ve.has(i));g.tabIndex=ve.has(i)?0:-1});
+  sv.querySelectorAll('.rl').forEach(g=>{const {a,b,i}=g.dataset,t=tapa&&!vistas.has(+i);g.classList.toggle('on',a===sel||b===sel);g.classList.toggle('oculto',!(ve.has(a)&&ve.has(b)));g.classList.toggle('tapada',t);if(t){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',T(nodo(a).t)+' ? '+T(nodo(b).t))}else['tabindex','role','aria-label'].forEach(x=>g.removeAttribute(x))});
+  $('bPaso').textContent=paso?`${TX[L].sig} (${paso}/${D.nodos.length})`:TX[L].paso;$('bTapa').textContent=TX[L][tapa?'destapa':'tapa'];$('bTapa').setAttribute('aria-pressed',tapa);
+  $('relL').innerHTML=D.rel.map(e=>`<li>${frase(e)}</li>`).join('');pintaFicha();
+}
+function elige(i){sel=(sel===i&&!paso)?null:i;if(paso&&D.nodos.findIndex(n=>n.id===i)>=paso)paso=0;estado()}
+function pintaTema(){
+  const t=TX[L],h=n=>`tema_${n}.html`,n0=num(D.n),lq=L==='es'?'':L+'/';
+  document.title=`${t.tema} ${n0}. ${T(D.tit)}`;$('mod').textContent=`${t.tema} ${n0} · ${T(D.modt)}`;$('tit').textContent=T(D.tit);$('q').textContent=T(D.q);
+  $('nav').innerHTML=`<a href="../index.html">${t.ind}</a>`;
+  $('ley').innerHTML=[...'cmrek'].filter(c=>D.nodos.some(n=>n.cat===c)).map(c=>`<li><span style="background:${COL[c]}"></span>${t[c]}</li>`).join('');
+  $('mapa').innerHTML=svgMapa();$('dgT').textContent=T(D.diag.titulo);$('dg').innerHTML=svgDiag();
+  $('ideas').innerHTML=D.ideas.map(x=>`<li>${T(x)}</li>`).join('');$('errs').innerHTML=D.err.map(x=>`<li>${T(x)}</li>`).join('');$('cErr').classList.toggle('hidden',!D.err.length);
+  $('con').innerHTML=D.con.map(c=>`<li><a href="${h(c.n)}"><b>${t.tema} ${num(c.n)}. ${esc(T(c.tit))}</b>${esc(T(c.t))}</a></li>`).join('');
+  $('seguir').innerHTML=[[`https://colab.research.google.com/github/fborrasumh/bioestadistica/blob/main/cuadernos/${lq}${D.cuad}`,t.cuad],[`${WEB}presentaciones/${lq}tema_${D.n}.html`,t.pres],[`${WEB}videos/ver.html?t=${n0}`,t.vid],...(+D.n?[[`${WEB}${L==='es'?'':'?lang='+L}#tema-${n0}`,t.app]]:[])].map(([u,x])=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`).join('');
+  $('pn').innerHTML=(D.ant?`<a href="${h(D.ant)}">← ${t.tema} ${num(D.ant)}</a>`:'<span></span>')+(D.sig?`<a href="${h(D.sig)}">${t.tema} ${num(D.sig)} →</a>`:'');
+  $('pie').textContent=t.pie;estado();
+}
+function iniciaTema(){
+  botones(pintaTema);pintaTema();
+  const ac=e=>{const r=e.target.closest('.rl.tapada'),n=e.target.closest('[data-n]');if(r){vistas.add(+r.dataset.i);estado();return true}if(n){elige(n.dataset.n);return true}};
+  $('mapa').addEventListener('click',e=>{if(!ac(e)&&sel){sel=null;estado()}});
+  $('mapa').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(ac(e))e.preventDefault()}});
+  ['ficha','relL'].forEach(i=>$(i).addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n){sel=n.dataset.n;paso=0;estado()}}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){sel=null;paso=0;estado()}});
+  $('bPaso').onclick=()=>{paso=paso>=D.nodos.length?0:paso+1;sel=paso?D.nodos[paso-1].id:null;estado();const m=$('mapa'),g=paso&&m.querySelector(`.nd[data-n="${sel}"]`);if(g&&m.scrollWidth>m.clientWidth){const r=g.getBoundingClientRect(),q=m.getBoundingClientRect();m.scrollLeft+=r.left+r.width/2-q.left-q.width/2}};
+  $('bTapa').onclick=()=>{tapa=!tapa;vistas.clear();sel=null;paso=0;estado()};$('bImp').onclick=()=>print();
+}
+
+/* ── índice ── */
+function iniciaIndice(){
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const pinta=()=>{const t=TX[L],q=norm($('bq').value.trim());document.title=`${t.infs} · Bioestadística`;$('h').textContent=t.infs;$('lead').textContent=t.lead;$('bq').placeholder=t.busca;$('bq').setAttribute('aria-label',t.busca);$('nav').innerHTML=`<a href="${WEB}">${t.web}</a>`;$('pie').textContent=t.pie;let hay=0;
+    $('lista').innerHTML=D.mods.map((m,i)=>{const ts=D.temas.filter(x=>x.mod===i&&(!q||norm(T(x.tit)+' '+T(x.q)+' '+T(x.cc)).includes(q)));hay+=ts.length;return ts.length?`<section><h2>${esc(T(m))}</h2><ul class="tl">${ts.map(x=>`<li><a href="temas/tema_${x.n}.html"><span class="n">${num(x.n)}</span><span><b>${esc(T(x.tit))}</b><span class="qq">${esc(T(x.q))}</span></span></a></li>`).join('')}</ul></section>`:''}).join('')||`<p>${t.nada}</p>`};
+  botones(pinta);pinta();$('bq').addEventListener('input',pinta);
+}
+
+iniciaTema();
+</script>
+</body></html>
